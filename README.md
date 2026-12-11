@@ -37,6 +37,10 @@ Every demo pairs a working preview with the React code that runs it.
 | [Color Picker](https://patrick-w-mcmahon.github.io/dear-imreact/#color-picker) | Explore a color wheel, presets, saved swatches, and configurable color formats. |
 | [Countdown Display](https://patrick-w-mcmahon.github.io/dear-imreact/#countdown) | Try a timer with app-owned controls or a custom readout. |
 | [Modal Dialog](https://patrick-w-mcmahon.github.io/dear-imreact/#modal) | Confirm a change or open a small form without leaving the current screen. |
+| [Searchable Dropdown](https://patrick-w-mcmahon.github.io/dear-imreact/#combobox) | Filter options by typing, then commit one with the keyboard or pointer. |
+| [Menu Bar](https://patrick-w-mcmahon.github.io/dear-imreact/#menu-bar) | Try traditional application dropdown menus. |
+| [Ribbon](https://patrick-w-mcmahon.github.io/dear-imreact/#ribbon) | Switch tabs and use grouped tools. |
+| [Context Menu](https://patrick-w-mcmahon.github.io/dear-imreact/#context-menu) | Open item-specific actions with right-click or Shift+F10. |
 
 ## Run the catalog locally
 

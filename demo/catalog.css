@@ -78,3 +78,8 @@ button{font:inherit}
 .demo-countdown {display:grid;gap:.7rem;max-inline-size:28rem;--di-countdown-finished:#b05a23;}
 [data-catalog-theme=dark] .demo-countdown {--di-countdown-finished:#ffc28e;}
 .demo-palette>div {display:flex;align-items:center;gap:.75rem;}
+@media(min-width:671px) {
+  .catalog-sidebar{height:100vh;min-height:0;gap:20px;}
+  .catalog-sidebar nav{min-height:0;overflow:auto;scrollbar-width:thin;}
+  .catalog-sidebar .repo{flex:none;}
+}

@@ -1,5 +1,6 @@
 import {useId, type ReactNode} from "react";
 import {ColorPicker, type ColorPickerProps} from "./ColorPicker.js";
+import {Combobox, type ComboboxOption} from "./Combobox.js";
 import {CollapsiblePanel, type CollapsiblePanelProps} from "./CollapsiblePanel.js";
 import {NumberDial, NumberInput, NumberScrub, NumberSlider} from "./NumberControls.js";
 
@@ -10,6 +11,8 @@ export type SchemaField<T extends object> = FieldBase & (
   | {type: "text"; name: KeysOf<T, string>; control?: "input" | "textarea"}
   | ({type: "text"; name: KeysOf<T, string>; control: "color"} & Pick<ColorPickerProps,
       "formats" | "defaultFormat" | "presets" | "savedColors" | "onSavedColorsChange">)
+  | {type: "text"; name: KeysOf<T, string>; control: "combobox"; options: readonly ComboboxOption[];
+      placeholder?: string}
   | {type: "checkbox"; name: KeysOf<T, boolean>}
   | ({type: "number"; name: KeysOf<T, number>; step?: number} & (
       | {control?: "input" | "scrub"; min?: number; max?: number}
@@ -78,7 +81,10 @@ export function SchemaForm<T extends object>({
         onChange={event => update(event.currentTarget.checked)} />;
     } else if (field.type === "text") {
       const value = String(values[field.name] ?? "");
-      control = field.control === "color"
+      control = field.control === "combobox"
+        ? <Combobox {...props} label={field.label} value={value} options={field.options}
+            placeholder={field.placeholder} onChange={update} />
+        : field.control === "color"
         ? <ColorPicker {...props} label={field.label} value={value} onChange={update} formats={field.formats}
             defaultFormat={field.defaultFormat} presets={field.presets} savedColors={field.savedColors}
             onSavedColorsChange={field.onSavedColorsChange} />

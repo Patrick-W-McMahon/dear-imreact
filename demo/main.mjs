@@ -84,7 +84,31 @@ import confirmModalCode from "./examples/modal-confirm.jsx?source";
 import SettingsModal from "./examples/modal-settings.jsx";
 import settingsModalCode from "./examples/modal-settings.jsx?source";
 
+import ComboboxDemo from "./examples/combobox.jsx";
+import comboboxCode from "./examples/combobox.jsx?source";
+import ComboboxFormDemo from "./examples/combobox-form.jsx";
+import comboboxFormCode from "./examples/combobox-form.jsx?source";
+
+import ContextMenuDemo from "./examples/context-menu.jsx";
+import contextMenuCode from "./examples/context-menu.jsx?source";
+import MenuBarDemo from "./examples/menu-bar.jsx";
+import menuBarCode from "./examples/menu-bar.jsx?source";
+import RibbonDemo from "./examples/ribbon.jsx";
+import ribbonCode from "./examples/ribbon.jsx?source";
+
 const widgets=[
+ {id:"menu-bar",name:"Menu Bar",tag:"Commands",symbol:"≡",
+  summary:"Organize app commands into traditional dropdown menus.",
+  examples:[["Editor menu bar","Open a menu and run a command with the mouse or keyboard.",MenuBarDemo,menuBarCode]]},
+ {id:"ribbon",name:"Ribbon",tag:"Commands",symbol:"▤",
+  summary:"Present grouped tools under tabs in an app-wide ribbon.",
+  examples:[["Tabbed ribbon","Switch tabs and try the command groups.",RibbonDemo,ribbonCode]]},
+ {id:"context-menu",name:"Context Menu",tag:"Commands",symbol:"⋯",
+  summary:"Attach commands to any surface with a right-click or keyboard gesture.",
+  examples:[["Item actions","Right-click the item, or focus it and press Shift+F10.",ContextMenuDemo,contextMenuCode]]},
+ {id:"combobox",name:"Searchable Dropdown",tag:"Controls",symbol:"v",
+  summary:"Search and select an option with the keyboard or pointer.",
+  examples:[["Drink selector","Type to filter the choices. Arrow keys skip the unavailable flavor.",ComboboxDemo,comboboxCode],["Delivery form","Use a searchable city field in a Schema Form.",ComboboxFormDemo,comboboxFormCode]]},
  {id:"modal",name:"Modal Dialog",tag:"Overlay",symbol:"▣",
   summary:"Open a native modal for a confirmation or any React content.",
   examples:[["Confirm a change","The safe action has initial focus. Escape closes without changing the preview.",ConfirmModal,confirmModalCode],["Settings window","Put a Schema Form in the dialog and close it without losing your values.",SettingsModal,settingsModalCode]]},
