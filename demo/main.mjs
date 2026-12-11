@@ -47,6 +47,15 @@ function Example({item,index}){
 }
 function App(){
  const [widget,setWidget]=React.useState(getRoute);
+ const [dark,setDark]=React.useState(()=>{
+  try {return localStorage.getItem("dear-imreact-catalog-theme")==="dark";}
+  catch {return false;}
+ });
+ React.useLayoutEffect(()=>{
+  const theme=dark?"dark":"light";
+  document.documentElement.dataset.catalogTheme=theme;
+  try {localStorage.setItem("dear-imreact-catalog-theme",theme);} catch {}
+ },[dark]);
  const heading=React.useRef(null);
  React.useEffect(()=>{
   function route(){
@@ -61,6 +70,8 @@ function App(){
   h("a",{className:"skip",href:"#component-heading",onClick:e=>{e.preventDefault();heading.current?.focus();}},"Skip to component"),
   h("aside",{className:"catalog-sidebar"},
    h("div",{className:"brand"},h("span",{className:"brand-mark","aria-hidden":"true"},"DI"),h("div",null,h("strong",null,"Dear ImReact"),h("span",null,"Component catalog"))),
+   h("button",{className:"theme-toggle",type:"button","aria-pressed":dark,onClick:()=>setDark(value=>!value)},
+    h("span",null,"Dark theme"),h("span",{className:"theme-switch","aria-hidden":"true"})),
    h("nav",{"aria-label":"Widget demos"},h("p",{className:"sidebar-label"},"Widgets"),
     ...widgets.map(w=>h("a",{key:w.id,href:"#"+w.id,"aria-current":w.id===widget.id?"page":undefined},h("span",{"aria-hidden":"true"},w.symbol),w.name))),
    h("a",{className:"repo",href:"https://github.com/Patrick-W-McMahon/dear-imreact"},"← Back to GitHub repo")),

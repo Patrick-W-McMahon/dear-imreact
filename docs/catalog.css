@@ -1,6 +1,22 @@
 *{box-sizing:border-box}
 :root{color-scheme:light;color:#17243a;background:#f3f6fc;font:15px/1.55 system-ui,sans-serif;--line:#d7e0ee;--muted:#4c5f7a;--accent:#22559d}
 body{margin:0}
+:root[data-catalog-theme=dark]{color-scheme:dark;color:#e5edf9;background:#101827;--line:#354661;--muted:#bacbe2;--accent:#9fc5ff}
+[data-catalog-theme=dark] .catalog-sidebar,[data-catalog-theme=dark] .example{background:#192436}
+[data-catalog-theme=dark] .catalog-sidebar nav a{color:#d4e1f1}
+[data-catalog-theme=dark] .catalog-sidebar nav a span{color:#a0c7ff}
+[data-catalog-theme=dark] .catalog-sidebar nav a[aria-current=page]{background:#243f66;border-color:#618cbe;color:#f1f6ff}
+[data-catalog-theme=dark] .catalog-sidebar nav a:hover,[data-catalog-theme=dark] .repo:hover{background:#2c4667}
+[data-catalog-theme=dark] .repo{border-color:#5f7aa0}
+[data-catalog-theme=dark] .skip,[data-catalog-theme=dark] .example-guide code{background:#263c5b}
+[data-catalog-theme=dark] .preview-content{background:#111b2b;border-color:var(--line)}
+.theme-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-14px 0 0;width:100%;min-height:34px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:transparent;color:inherit;cursor:pointer;text-align:left}
+.theme-toggle:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.theme-switch{display:block;width:30px;height:17px;padding:2px;border-radius:12px;background:#63768f;flex:none}
+.theme-switch::before{content:"";display:block;width:13px;height:13px;border-radius:50%;background:#fff}
+.theme-toggle[aria-pressed=true] .theme-switch{background:#3b6eae}
+.theme-toggle[aria-pressed=true] .theme-switch::before{transform:translateX(13px)}
+@media(max-width:670px){.theme-toggle{margin:0;width:max-content;gap:12px}}
 a{color:inherit}
 button{font:inherit}
 .preview-content>button,.code-header button{color:#17335f;background:#f7faff;border:1px solid #a8bfdf;border-radius:6px;padding:5px 10px;cursor:pointer}.preview-content>button:hover,.code-header button:hover{background:#dbe9ff}
