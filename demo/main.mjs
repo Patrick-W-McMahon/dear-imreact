@@ -52,7 +52,18 @@ import LightPanel from "./examples/panel-light.jsx";
 import lightPanelCode from "./examples/panel-light.jsx?source";
 
 const h=React.createElement;
+import SchemaDemo from "./examples/schema-form.jsx";
+import schemaCode from "./examples/schema-form.jsx?source";
+import NumbersDemo from "./examples/number-controls.jsx";
+import numbersCode from "./examples/number-controls.jsx?source";
+
 const widgets=[
+ {id:"schema-form",name:"Schema Form",tag:"Data entry",symbol:"#",
+  summary:"Render a form from field definitions and choose controls without changing the value type.",
+  examples:[["Light settings","Try a number input, slider, scrub field and dial. Tags uses the existing Editable List.",SchemaDemo,schemaCode]]},
+ {id:"number-controls",name:"Number Controls",tag:"Controls",symbol:"+",
+  summary:"Use a number input, slider, scrub field, or dial directly in any React view.",
+  examples:[["Shared value","Try any of the four controls and watch the others update.",NumbersDemo,numbersCode]]},
  {id:"docking",name:"Docking Workspace",tag:"Layout",symbol:"▥",
   summary:"Arrange editor panels with tab groups, docking previews and resizable splits.",
   examples:[["Editor workspace","Drag a tab before or after another; Preview is closable, while Editor stays. Reset brings the original tabs back.",Dock,dockCode],["Light inspector","Reorder six tabs across two groups. Tools and Inspector stay open; the others can close. Reset brings them back.",LightDock,lightDockCode],["Rounded tabs","Rounded top corners, set with tabRadius: 10px.",RoundDock,roundDockCode],["Square tabs","The same workspace with square corners, set with tabRadius: 0px.",SquareDock,squareDockCode],["Soft-rounded tabs","A larger 16px radius softens the same top corners.",SoftRoundDock,softRoundCode],["Left-cut tabs","The leading edge is diagonal and the trailing edge stays square.",LeftCutDock,leftCutCode],["Right-cut tabs","The trailing edge is diagonal, with room for the close button.",RightCutDock,rightCutCode]]},
@@ -73,7 +84,7 @@ const widgets=[
 ];
 function getRoute(){
  const hash=window.location.hash.slice(1);
- return widgets.find(widget=>widget.id===hash)??widgets[0];
+ return widgets.find(widget=>widget.id===hash)??widgets.find(widget=>widget.id==="docking");
 }
 function Example({item,index}){
  const [title,description,Preview,source]=item;

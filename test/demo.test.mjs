@@ -4,9 +4,9 @@ import assert from "node:assert/strict";
 const read=name=>readFile(new URL("../"+name,import.meta.url),"utf8");
 test("every catalog route has paired source and an executable React preview",async()=>{
  const demo=await read("demo/main.mjs");
- for(const id of ["docking","tree-view","collapsible-panel","editable-list","data-grid","card-grid","quick-actions"]) assert.ok(demo.includes('id:"'+id+'"'));
+ for(const id of ["docking","tree-view","collapsible-panel","editable-list","data-grid","card-grid","quick-actions","schema-form","number-controls"]) assert.ok(demo.includes('id:"'+id+'"'));
  const sourceImports=Array.from(demo.matchAll(/from "(\.\/examples\/[^"]+)\?source"/g),m=>m[1]);
- assert.equal(sourceImports.length,25);
+ assert.equal(sourceImports.length,27);
  assert.ok(sourceImports.includes("./examples/card-basic.jsx"));
  assert.ok(sourceImports.includes("./examples/tree-search.jsx"));
  for(const file of sourceImports){

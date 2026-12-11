@@ -7,3 +7,5 @@ export * from "./EditableList.js";
 export * from "./DataGrid.js";
 export * from "./Card.js";
 export * from "./QuickActions.js";
+export * from "./NumberControls.js";
+export * from "./SchemaForm.js";
