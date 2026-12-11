@@ -22,6 +22,8 @@ import EmptyList from "./examples/editable-list-empty.mjs";
 import emptyListCode from "./examples/editable-list-empty.mjs?source";
 import GridDemo from "./examples/data-grid.mjs";
 import gridCode from "./examples/data-grid.mjs?source";
+import BasicCardGrid from "./examples/card-basic.mjs";
+import basicCardCode from "./examples/card-basic.mjs?source";
 import CardsDemo from "./examples/card-actions.mjs";
 import cardsCode from "./examples/card-actions.mjs?source";
 import StandaloneActions from "./examples/standalone-actions.mjs";
@@ -45,7 +47,7 @@ const widgets=[
  {id:"data-grid",name:"Data Grid",tag:"Data entry",symbol:"#",
   summary:"An accessible table with inline editors for selected columns.",
   examples:[["Studio inventory","Edit an asset name or quantity. Save commits the value; Cancel leaves it unchanged.",GridDemo,gridCode]]},
- {id:"card-grid",name:"Card Grid",tag:"Layout",symbol:"▦",summary:"Responsive cards with optional side actions.",examples:[["Resource gallery","Hover over a card to reveal a translucent rail overlapping its right edge. On touch, use the actions button.",CardsDemo,cardsCode]]},
+ {id:"card-grid",name:"Card Grid",tag:"Layout",symbol:"▦",summary:"Responsive cards with optional side actions.",examples:[["Plain card grid","A responsive grid of cards with no menus or actions.",BasicCardGrid,basicCardCode],["Card grid with quick actions","Hover over a card to reveal a translucent rail overlapping its right edge. On touch, use the actions button.",CardsDemo,cardsCode]]},
  {id:"quick-actions",name:"Quick Actions",tag:"Controls",symbol:"⋯",summary:"Attach a slim action rail to a card or any other content.",examples:[["Actions on plain content","The action rail wraps a simple panel here, without any Card component.",StandaloneActions,actionsCode]]},
  {id:"collapsible-panel",name:"Collapsible Panel",tag:"Disclosure",symbol:"▤",
   summary:"Show or hide a group of controls without resetting what’s inside.",
