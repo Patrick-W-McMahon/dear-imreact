@@ -108,3 +108,6 @@ Match the Quick Actions hover outline to custom hosts with
 The contained overlay leaves the host outline uninterrupted.
 
 Every catalog preview runs from the same JSX file shown in its copyable example.
+
+On pointer devices, a pop-out sits beneath the rounded edge of its host. The
+join follows `--di-action-frame-radius` without taking space from the icons.

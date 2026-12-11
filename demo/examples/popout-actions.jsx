@@ -29,7 +29,7 @@ export default function Example() {
       >
         <strong>Note preview</strong>
         <div role="status">
-          {saved ? "Note pinned" : "Rail opens outside the panel."}
+          {saved ? "Note pinned" : "The controls extend from the side."}
         </div>
       </section>
     </QuickActions>
