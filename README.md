@@ -95,3 +95,6 @@ Collapsing preserves items and selection.
 
 Set Workspace `theme.tabRadius` to `"0px"` for square tab corners or to a
 positive radius for rounded top corners. This is visual only.
+
+For tabbed EditableList controls, set `trayJoin="curved"` for soft shoulders
+or leave the default `"square"`. Tune the curve using `--di-list-join-size`.

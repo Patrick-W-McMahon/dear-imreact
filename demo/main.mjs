@@ -18,6 +18,8 @@ import EditableDemo from "./examples/editable-list.mjs";
 import editableCode from "./examples/editable-list.mjs?source";
 import TabbedList from "./examples/editable-list-tabbed.mjs";
 import tabbedListCode from "./examples/editable-list-tabbed.mjs?source";
+import CurvedList from "./examples/editable-list-curved.mjs";
+import curvedListCode from "./examples/editable-list-curved.mjs?source";
 import HeaderList from "./examples/editable-list-header.mjs";
 import headerListCode from "./examples/editable-list-header.mjs?source";
 import ControlledList from "./examples/editable-list-controlled.mjs";
@@ -51,7 +53,7 @@ const widgets=[
   examples:[["Documentation tree","Expand API reference, then select a child to update the label.",Tree,treeCode],["Searchable tree","Filter by name. Matching branches open automatically, and clearing the search restores your prior expansion.",SearchTree,searchCode],["Terminal folders","Compact rows, a green palette, and alternate icons.",TerminalTree,terminalCode]]},
  {id:"editable-list",name:"Editable List",tag:"Data entry",symbol:"+",
   summary:"A small list with a selected item and separate add/remove actions.",
-  examples:[["Project checklist","Select a task to enable Remove, or add a new task with +.",EditableDemo,editableCode],["Tabbed controls","The plus and minus buttons share a slim tray attached to the lower edge.",TabbedList,tabbedListCode],["Collapsible list with buttons","Click the header to collapse. The labeled Add and Remove buttons stay independent.",HeaderList,headerListCode],["Collapsible list without action buttons","The header and the external control open the same list; the app shows the selected ID.",ControlledList,controlledListCode],["Add-only empty state","Try a custom empty message and an Add action without Remove.",EmptyList,emptyListCode]]},
+  examples:[["Project checklist","Select a task to enable Remove, or add a new task with +.",EditableDemo,editableCode],["Tabbed controls","The plus and minus buttons share a slim tray attached to the lower edge.",TabbedList,tabbedListCode],["Tabbed controls with a curved join","The same tray with soft shoulders where it meets the list. The center seam stays straight.",CurvedList,curvedListCode],["Collapsible list with buttons","Click the header to collapse. The labeled Add and Remove buttons stay independent.",HeaderList,headerListCode],["Collapsible list without action buttons","The header and the external control open the same list; the app shows the selected ID.",ControlledList,controlledListCode],["Add-only empty state","Try a custom empty message and an Add action without Remove.",EmptyList,emptyListCode]]},
  {id:"data-grid",name:"Data Grid",tag:"Data entry",symbol:"#",
   summary:"An accessible table with inline editors for selected columns.",
   examples:[["Studio inventory","Edit an asset name or quantity. Save commits the value; Cancel leaves it unchanged.",GridDemo,gridCode]]},

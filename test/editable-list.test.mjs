@@ -52,3 +52,11 @@ test("optional collapse exposes an accessible button and a hidden body",()=>{
  assert.ok(html.includes('id="'+target+'" hidden'));
  assert.doesNotMatch(html,/aria-label="Add item"/);
 });
+
+test("the tray join is square by default and its curves are decorative",()=>{
+ const props={variant:"tabbed",onAdd(){},onRemove(){}};
+ assert.match(render(props),/data-tray-join="square"/);
+ const curved=render({...props,trayJoin:"curved"});
+ assert.match(curved,/data-tray-join="curved"/);
+ assert.equal((curved.match(/<svg aria-hidden="true" focusable="false"/g)||[]).length,2);
+});

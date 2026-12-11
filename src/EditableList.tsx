@@ -13,6 +13,8 @@ export interface EditableListProps<T> {
   className?: string;
   /** Use a narrow, attached button tray instead of the full-width footer. */
   variant?: "default" | "tabbed" | "header";
+  /** Shape where the tabbed action tray meets the list. */
+  trayJoin?: "square" | "curved";
   collapsible?: boolean;
   /** Applies when collapsing is enabled and open is not controlled. */
   defaultOpen?: boolean;
@@ -32,7 +34,7 @@ export interface EditableListProps<T> {
 
 export function EditableList<T>({
   items, getItemId, renderItem, label = "Items", emptyText = "No items yet.",
-  className, variant = "default", collapsible = false, defaultOpen = true, open, onOpenChange,
+  className, variant = "default", trayJoin = "square", collapsible = false, defaultOpen = true, open, onOpenChange,
   selectedId, onSelectionChange, onAdd, onRemove,
   addLabel = "Add item", removeLabel = "Remove selected item",
 }: EditableListProps<T>): React.ReactElement {
@@ -62,7 +64,14 @@ export function EditableList<T>({
   }
 
   const actions = (onAdd || onRemove) && (
-        <div className="di-editable-list__actions">
+        <div className="di-editable-list__actions" data-tray-join={variant === "tabbed" ? trayJoin : undefined}>
+          {variant === "tabbed" && trayJoin === "curved" && (["start","end"] as const).map(side => (
+            <svg key={side} aria-hidden="true" focusable="false" className="di-editable-list__join"
+              data-side={side} viewBox="0 0 10 10">
+              <path d="M0 .5 C5 .5 8.5 3.8 8.5 9 H10 V0 H0 Z" className="di-editable-list__join-fill"/>
+              <path d="M0 .5 C5 .5 8.5 3.8 8.5 9" className="di-editable-list__join-line"/>
+            </svg>
+          ))}
           {onAdd && <button className="di-editable-list__action" type="button" aria-label={addLabel}
             title={addLabel} onClick={onAdd}><span aria-hidden="true">+</span>{variant === "header" && <span>Add</span>}</button>}
           {onRemove && <button className="di-editable-list__action" type="button" aria-label={removeLabel}
