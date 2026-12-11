@@ -191,3 +191,33 @@
 .di-tab-skin,.di-tab-skin::after{position:absolute;pointer-events:none;clip-path:polygon(var(--di-tab-left-cut) 0,calc(100% - var(--di-tab-right-cut)) 0,100% 100%,0 100%)}
 .di-tab-skin{z-index:-1;inset:0;background:var(--di-tab-edge)}
 .di-tab-skin::after{content:"";inset:1px;background:var(--di-tab-fill)}
+
+/* An active host owns the single hover outline. */
+.di-action-host{--di-action-frame-radius:8px;--di-action-frame-width:1px;--di-action-frame-color:#7598b8}
+.di-action-host>.di-card{border-radius:var(--di-action-frame-radius)}
+.di-action-host::after{content:"";position:absolute;inset:0;border:var(--di-action-frame-width) solid var(--di-action-frame-color);border-radius:var(--di-action-frame-radius);z-index:3;pointer-events:none;opacity:0}
+.di-action-host[data-showing=true]::after{opacity:1}
+.di-action-rail{transform:none;transition:opacity 140ms ease}
+.di-action-host[data-side=start] .di-action-rail{transform:none}
+@media(hover:hover) and (min-width:621px){
+ .di-action-host:not([data-dismissed=true]):hover::after{opacity:1}
+ .di-action-host[data-presentation=overlay] .di-action-rail{
+   inset-block:var(--di-action-frame-width);height:auto;overflow:auto;border:none;
+   --di-action-inner-radius:max(0px,calc(var(--di-action-frame-radius) - var(--di-action-frame-width)))
+ }
+ .di-action-host[data-presentation=overlay][data-side=end] .di-action-rail{
+   inset-inline-start:auto;inset-inline-end:var(--di-action-frame-width);
+   border-start-end-radius:var(--di-action-inner-radius);border-end-end-radius:var(--di-action-inner-radius)
+ }
+ .di-action-host[data-presentation=overlay][data-side=start] .di-action-rail{
+   inset-inline-start:var(--di-action-frame-width);inset-inline-end:auto;
+   border-start-start-radius:var(--di-action-inner-radius);border-end-start-radius:var(--di-action-inner-radius)
+ }
+ .di-action-host[data-presentation=adjacent] .di-action-rail{height:100%;min-height:0;overflow:auto;border:var(--di-action-frame-width) solid var(--di-action-frame-color)}
+ .di-action-host[data-presentation=adjacent][data-side=end] .di-action-rail{
+   inset-inline-start:calc(100% - var(--di-action-frame-width));border-start-end-radius:var(--di-action-frame-radius);border-end-end-radius:var(--di-action-frame-radius)
+ }
+ .di-action-host[data-presentation=adjacent][data-side=start] .di-action-rail{
+   inset-inline-end:calc(100% - var(--di-action-frame-width));border-start-start-radius:var(--di-action-frame-radius);border-end-start-radius:var(--di-action-frame-radius)
+ }
+}

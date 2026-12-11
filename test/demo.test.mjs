@@ -7,11 +7,14 @@ test("every catalog route has paired source and an executable React preview",asy
  for(const id of ["docking","tree-view","collapsible-panel","editable-list","data-grid","card-grid","quick-actions"]) assert.ok(demo.includes('id:"'+id+'"'));
  const sourceImports=Array.from(demo.matchAll(/from "(\.\/examples\/[^"]+)\?source"/g),m=>m[1]);
  assert.equal(sourceImports.length,25);
- assert.ok(sourceImports.includes("./examples/card-basic.mjs"));
- assert.ok(sourceImports.includes("./examples/tree-search.mjs"));
+ assert.ok(sourceImports.includes("./examples/card-basic.jsx"));
+ assert.ok(sourceImports.includes("./examples/tree-search.jsx"));
  for(const file of sourceImports){
   assert.ok(demo.includes('from "'+file+'"'));
-  assert.match(await read("demo/"+file.slice(2)),/export default function Example/);
+  const example=await read("demo/"+file.slice(2));
+  assert.match(example,/export default function Example/);
+  assert.doesNotMatch(example,/React\.createElement/);
+  assert.match(example,/<[A-Z][a-zA-Z]/);
  }
  assert.ok(demo.includes('href:"https://github.com/Patrick-W-McMahon/dear-imreact"'));
  assert.ok(demo.includes("Back to GitHub repo"));

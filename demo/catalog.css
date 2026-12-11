@@ -69,3 +69,5 @@ button{font:inherit}
 
 [data-catalog-theme=dark] .di-card{--di-card-bg:#192436;--di-card-text:#e5edf9;--di-card-border:#506688}
 .preview-content>.di-action-host{max-width:min(420px,calc(100% - 38px))}
+
+[data-catalog-theme=dark] .di-action-host{--di-action-frame-color:#8baed5}

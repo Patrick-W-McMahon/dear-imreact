@@ -102,3 +102,9 @@ or leave the default `"square"`. Tune the curve using `--di-list-join-size`.
 
 Set Workspace `tabShape="cut-start"` or `tabShape="cut-end"` for one diagonal
 edge. Omit it for square or rounded tabs styled with `theme.tabRadius`.
+
+Match the Quick Actions hover outline to custom hosts with
+`--di-action-frame-radius`, `--di-action-frame-width` and `--di-action-frame-color`.
+The contained overlay leaves the host outline uninterrupted.
+
+Every catalog preview runs from the same JSX file shown in its copyable example.
