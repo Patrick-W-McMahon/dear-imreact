@@ -1,4 +1,7 @@
 <p align="center"><img src="assets/banner.svg" alt="Dear ImReact: reusable widgets for React"></p>
+<p align="center">
+  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/"><img src="assets/live-demo.svg" alt="Open the live Dear ImReact demo" width="177" height="37"></a>
+</p>
 
 # Dear ImReact
 
