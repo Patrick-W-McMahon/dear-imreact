@@ -73,3 +73,12 @@ and `getValue`. Set a column's `editor` to `text` or `number` to enable editing.
 The app receives proposed values in `onCellChange` and updates its own rows.
 Press Enter to save or Escape to cancel. Both widgets support style overrides
 through the `--di-control-*` CSS variables.
+
+## Cards and Quick Actions
+
+`CardGrid` lays out `Card` content responsively. `QuickActions` wraps any content,
+not just a card. Give each action an ID, accessible label, icon and `onAction`
+callback; toggle actions can expose `pressed`. The rail opens on pointer hover,
+keyboard focus, or with the actions button on touch. Escape dismisses it.
+Use `side="start"` to attach it to the other edge. Leave room for its 36px
+rail in layouts that clip overflow, or customize the `--di-rail-*` styles.

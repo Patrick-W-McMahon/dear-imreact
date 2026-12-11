@@ -55,6 +55,7 @@
 .di-tab-item{display:inline-flex;align-items:stretch;flex:none;position:relative}
 .di-tabs:has(.di-tab-close){gap:3px}
 .di-tab-item:has(.di-tab-close){border-radius:5px 5px 0 0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--di-muted) 42%,var(--di-surface));background:color-mix(in srgb,var(--di-muted) 7%,var(--di-surface))}
+.di-tab-item:has(.di-tab-close)[data-selected=false]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--di-muted) 21%,var(--di-surface))}
 .di-tab-item[data-selected=true]{background:var(--di-bg)}
 .di-tab-item:hover,.di-tab-item:focus-within{background:color-mix(in srgb,var(--di-accent) 16%,var(--di-surface))}
 .di-tab-item[data-selected=true]:is(:hover,:focus-within){background:color-mix(in srgb,var(--di-accent) 14%,var(--di-bg))}
@@ -91,3 +92,33 @@
 .di-data-grid-editor input,input.di-data-grid-editor{width:100%;min-width:70px;max-width:190px;box-sizing:border-box;background:var(--di-control-bg);color:inherit;border:1px solid var(--di-control-border);border-radius:5px;padding:4px 6px;font:inherit}
 .di-data-grid-actions{display:flex;flex-wrap:wrap;gap:3px;margin-block:4px}
 .di-data-grid-error{color:#95242b}
+
+.di-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--di-card-min-width,188px)),1fr));gap:14px 46px;padding-inline-end:36px;align-items:stretch}
+.di-card{display:flex;flex-direction:column;min-width:0;height:100%;border-radius:9px;overflow:hidden;border:1px solid var(--di-card-border,#bccde3);background:var(--di-card-bg,#fafdff);color:var(--di-card-text,#253952)}
+.di-card-media img{display:block;width:100%;height:auto}
+.di-card-body{padding:10px 13px}
+.di-card-heading{font-weight:700}
+.di-card-detail{margin-top:3px;font-size:.9rem}
+.di-action-host{position:relative;min-width:0;isolation:isolate;--di-rail-width:36px}
+.di-action-host[data-showing=true]{z-index:1}
+.di-action-trigger,.di-action-rail button{box-sizing:border-box;display:grid;place-items:center;width:30px;min-height:30px;border:1px solid transparent;border-radius:5px;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:0}
+.di-action-trigger{position:absolute;inset-block-start:5px;inset-inline-end:5px;z-index:2;background:var(--di-rail-bg,#243b58);color:var(--di-rail-text,#f2f7ff);opacity:0}
+.di-action-trigger:focus-visible,.di-action-trigger:hover{opacity:1}
+.di-action-trigger:focus-visible,.di-action-rail button:focus-visible{outline:2px solid var(--di-rail-accent,#a8d3ff);outline-offset:-2px}
+.di-action-rail{position:absolute;inset-block-start:0;inset-inline-start:100%;z-index:1;width:var(--di-rail-width);min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;align-items:center;padding:4px 2px;border-radius:0 8px 8px 0;background:var(--di-rail-bg,#243b58);color:var(--di-rail-text,#f2f7ff);opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-5px);transition:opacity 140ms ease,transform 140ms ease}
+.di-action-host[data-side=start] .di-action-rail{inset-inline-start:auto;inset-inline-end:100%;border-radius:8px 0 0 8px;transform:translateX(5px)}
+.di-action-host[data-showing=true] .di-action-rail{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.di-action-rail button:hover,.di-action-rail button:focus-visible{background:var(--di-rail-hover,#496783)}
+.di-action-rail button[aria-pressed=true]{color:var(--di-rail-accent,#a8d3ff)}
+.di-action-rail button:disabled{opacity:.55;cursor:default}
+@media(max-width:620px),(hover:none){
+ .di-card-grid{padding-inline-end:0;gap:12px}
+ .di-action-trigger{opacity:1}
+ .di-action-host .di-action-rail,.di-action-host[data-side=start] .di-action-rail{inset-inline-start:auto;inset-inline-end:5px;inset-block-start:38px;min-height:0;border-radius:7px}
+}
+@media(prefers-reduced-motion:reduce){.di-action-rail{transition:none}}
+
+@media(hover:hover) and (min-width:621px){
+ .di-action-host:not([data-dismissed=true]):hover{z-index:1}
+ .di-action-host:not([data-dismissed=true]):hover .di-action-rail{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+}

@@ -14,6 +14,10 @@ import EditableDemo from "./examples/editable-list.mjs";
 import editableCode from "./examples/editable-list.mjs?source";
 import GridDemo from "./examples/data-grid.mjs";
 import gridCode from "./examples/data-grid.mjs?source";
+import CardsDemo from "./examples/card-actions.mjs";
+import cardsCode from "./examples/card-actions.mjs?source";
+import StandaloneActions from "./examples/standalone-actions.mjs";
+import actionsCode from "./examples/standalone-actions.mjs?source";
 import Panel from "./examples/panel-default.mjs";
 import panelCode from "./examples/panel-default.mjs?source";
 import LightPanel from "./examples/panel-light.mjs";
@@ -33,6 +37,8 @@ const widgets=[
  {id:"data-grid",name:"Data Grid",tag:"Data entry",symbol:"#",
   summary:"An accessible table with inline editors for selected columns.",
   examples:[["Studio inventory","Edit an asset name or quantity. Save commits the value; Cancel leaves it unchanged.",GridDemo,gridCode]]},
+ {id:"card-grid",name:"Card Grid",tag:"Layout",symbol:"▦",summary:"Responsive cards with optional side actions.",examples:[["Resource gallery","Hover over a card and move straight onto its action icons. On touch, use the actions button.",CardsDemo,cardsCode]]},
+ {id:"quick-actions",name:"Quick Actions",tag:"Controls",symbol:"⋯",summary:"Attach a slim action rail to a card or any other content.",examples:[["Actions on plain content","The action rail wraps a simple panel here, without any Card component.",StandaloneActions,actionsCode]]},
  {id:"collapsible-panel",name:"Collapsible Panel",tag:"Disclosure",symbol:"▤",
   summary:"Show or hide a group of controls without resetting what’s inside.",
   examples:[["Display options","Change an option, close the group and reopen it.",Panel,panelCode],["Controlled light panel","Use either the header or the external button. Both update the same state.",LightPanel,lightPanelCode]]}

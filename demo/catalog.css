@@ -66,3 +66,6 @@ button{font:inherit}
 
 [data-catalog-theme=dark] :is(.di-editable-list,.di-data-grid){--di-control-bg:#192436;--di-control-text:#e5edf9;--di-control-border:#506688;--di-control-accent:#a0c7ff;--di-control-hover:#294365;--di-control-header:#24334b}
 [data-catalog-theme=dark] .di-data-grid-error{color:#ffadad}
+
+[data-catalog-theme=dark] .di-card{--di-card-bg:#192436;--di-card-text:#e5edf9;--di-card-border:#506688}
+.preview-content>.di-action-host{max-width:min(420px,calc(100% - 38px))}
