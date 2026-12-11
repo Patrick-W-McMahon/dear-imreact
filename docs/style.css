@@ -124,7 +124,7 @@
 }
 
 .di-editable-list[data-variant=tabbed]:has(.di-editable-list__actions){position:relative;isolation:isolate;margin-block-end:34px;border-radius:8px 8px 6px 6px}
-.di-editable-list[data-variant=tabbed] .di-editable-list__actions{position:absolute;inset-block-start:calc(100% - 1px);inset-inline-end:14px;gap:0;padding:0;background:transparent}
+.di-editable-list[data-variant=tabbed] .di-editable-list__actions{position:absolute;inset-block-start:100%;inset-inline-end:14px;gap:0;padding:0;background:transparent}
 .di-editable-list[data-variant=tabbed] .di-editable-list__action{position:relative;box-sizing:border-box;display:grid;place-items:center;background:var(--di-control-header);width:32px;min-height:28px;border:1px solid var(--di-control-border);border-radius:0;padding:0;font-size:18px;font-weight:650;line-height:1}
 .di-editable-list[data-variant=tabbed] .di-editable-list__action:first-child{border-end-start-radius:9px}
 .di-editable-list[data-variant=tabbed] .di-editable-list__action:last-child{border-end-end-radius:9px}
@@ -143,7 +143,10 @@
 .di-editable-list[data-variant=header] .di-editable-list__actions{padding:0;border-radius:0;background:transparent;margin-inline-start:auto}
 .di-editable-list[data-variant=header] .di-editable-list__action{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 9px}
 
-.di-editable-list__header .di-editable-list__toggle{display:inline-flex;align-items:center;gap:8px;font-weight:650;padding:2px 5px;text-align:start}
+.di-editable-list__header:has(.di-editable-list__toggle){display:flex;align-items:stretch;gap:0;padding:0}
+.di-editable-list__header:has(.di-editable-list__toggle):is(:hover,:focus-within){background:var(--di-control-hover)}
+.di-editable-list .di-editable-list__header .di-editable-list__toggle{flex:1 1 auto;display:flex;align-items:center;gap:8px;font-weight:650;padding:8px 10px;text-align:start;border:0;border-radius:8px 8px 0 0;background:transparent}
+.di-editable-list[data-variant=header] .di-editable-list__header:has(.di-editable-list__toggle) .di-editable-list__actions{align-self:center;margin:4px 8px 4px 0}
 .di-editable-list__chevron{display:inline-block;font-size:19px;line-height:1}
 .di-editable-list__toggle[aria-expanded=true] .di-editable-list__chevron{transform:rotate(90deg)}
 
@@ -152,3 +155,5 @@
  .di-action-host[data-presentation=overlay][data-side=start] .di-action-trigger{inset-inline-start:calc(var(--di-rail-width) + 7px);inset-inline-end:auto}
  .di-action-host[data-presentation=overlay] .di-action-trigger:focus-visible{pointer-events:auto}
 }
+
+.di-editable-list .di-editable-list__header .di-editable-list__toggle:hover{background:transparent}
