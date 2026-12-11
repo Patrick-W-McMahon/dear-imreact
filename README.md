@@ -85,7 +85,8 @@ rail in layouts that clip overflow, or customize the `--di-rail-*` styles.
 
 Use `variant="tabbed"` on `EditableList` for a slim, curved action tray instead
 of the default bar. Choose `presentation="overlay"` on `QuickActions` for a
-translucent rail that straddles the host edge instead of sitting beside it.
+translucent rail that sits flush inside the host edge. The default adjacent rail
+pops out beside the host. The overlay scrolls internally if needed.
 
 Use `variant="header"` for plainly labeled Add and Remove actions in the title row.
 
