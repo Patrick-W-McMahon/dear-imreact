@@ -71,3 +71,9 @@ button{font:inherit}
 .preview-content>.di-action-host{max-width:min(420px,calc(100% - 38px))}
 
 [data-catalog-theme=dark] .di-action-host{--di-action-frame-color:#8baed5}
+.demo-flow {display:flex;align-items:center;gap:1.25rem;padding:2rem 1.5rem;}
+.demo-flow button {min-width:6rem;padding:.65rem .8rem;border:1px solid var(--line);border-radius:.45rem;background:Canvas;color:CanvasText;cursor:pointer;}
+.demo-flow button[aria-pressed=true] {border-color:var(--accent);outline:2px solid var(--accent);}
+.demo-storyboard {min-width:33rem;padding:1.5rem 1rem;}
+.demo-countdown {display:grid;gap:.7rem;max-inline-size:28rem;--di-countdown-finished:#b05a23;}
+[data-catalog-theme=dark] .demo-countdown {--di-countdown-finished:#ffc28e;}

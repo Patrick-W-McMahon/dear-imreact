@@ -62,7 +62,22 @@ import profileFormCode from "./examples/schema-profile.jsx?source";
 import AudioForm from "./examples/schema-audio.jsx";
 import audioFormCode from "./examples/schema-audio.jsx?source";
 
+import FlowView from "./examples/viewport-diagram.jsx";
+import flowCode from "./examples/viewport-diagram.jsx?source";
+import CardView from "./examples/viewport-cards.jsx";
+import cardViewCode from "./examples/viewport-cards.jsx?source";
+import CountdownTimer from "./examples/countdown-timer.jsx";
+import timerCode from "./examples/countdown-timer.jsx?source";
+import CountdownReadout from "./examples/countdown-readout.jsx";
+import readoutCode from "./examples/countdown-readout.jsx?source";
+
 const widgets=[
+ {id:"pan-zoom",name:"Pan and Zoom Viewport",tag:"Layout",symbol:"+" ,
+  summary:"Pan and zoom any React content without coupling the surface to the app's model.",
+  examples:[["Signal routing","Drag the empty canvas to pan, use the wheel to zoom, or select a node.",FlowView,flowCode],["Storyboard","Navigate a responsive card canvas with transform state controlled by the app.",CardView,cardViewCode]]},
+ {id:"countdown",name:"Countdown Display",tag:"Time",symbol:"#",
+  summary:"Display time from a caller-owned value or use the optional deadline hook.",
+  examples:[["Session timer","Start, pause, and reset a short timer. The buttons belong to the app.",CountdownTimer,timerCode],["Queue readout","A standalone readout with a custom format and a different finished state.",CountdownReadout,readoutCode]]},
  {id:"schema-form",name:"Schema Form",tag:"Data entry",symbol:"#",
   summary:"Render a form from field definitions and choose controls without changing the value type.",
   examples:[["Light settings","Open Advanced properties to find the scrub field and dial. Tags uses the existing Editable List.",SchemaDemo,schemaCode],["Profile form","Edit a profile and submit the values through a regular form.",ProfileForm,profileFormCode],["Audio settings","Control the advanced group from outside and lock the fields without losing their values.",AudioForm,audioFormCode]]},

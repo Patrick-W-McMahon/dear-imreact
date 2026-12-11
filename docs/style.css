@@ -330,3 +330,37 @@
   .di-schema-field { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
 }
 .di-schema-section-inner { padding: 0; margin: 0; border: 0; }
+.di-viewport {
+  color: var(--di-viewport-text, inherit);
+  border: 1px solid var(--di-viewport-border, var(--line, GrayText));
+  border-radius: .55rem;
+  overflow: hidden;
+}
+.di-viewport-toolbar {
+  display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+  padding: .45rem .7rem; border-bottom: 1px solid var(--di-viewport-border, var(--line, GrayText));
+}
+.di-viewport-toolbar button {
+  font: inherit; color: inherit; padding: .2rem .55rem; cursor: pointer;
+  background: transparent; border: 1px solid var(--di-viewport-border, var(--line, GrayText)); border-radius: .3rem;
+}
+.di-viewport-toolbar button:disabled { cursor: default; opacity: .55; }
+.di-viewport-toolbar span { min-inline-size: 4ch; text-align: center; font-variant-numeric: tabular-nums; }
+.di-viewport-surface {
+  position: relative; block-size: var(--di-viewport-height, 18rem);
+  overflow: hidden; overflow: clip; cursor: grab; touch-action: none;
+  background-color: var(--di-viewport-bg, transparent);
+  background-image: radial-gradient(var(--di-viewport-dot, var(--line, GrayText)) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.di-viewport-surface:focus-visible {outline: 2px solid var(--di-viewport-focus, var(--accent, Highlight)); outline-offset: -2px;}
+.di-viewport-surface[data-panning] { cursor: grabbing; user-select: none; }
+.di-viewport-content { position: absolute; inset: 0 auto auto 0; inline-size: max-content; transform-origin: top left; }
+.di-countdown {
+  display: inline-block;
+  font-size: var(--di-countdown-size, 1.75rem);
+  font-weight: var(--di-countdown-weight, 650);
+  font-variant-numeric: tabular-nums;
+  color: var(--di-countdown-color, inherit);
+}
+.di-countdown[data-finished] { color: var(--di-countdown-finished, var(--di-countdown-color, inherit)); }

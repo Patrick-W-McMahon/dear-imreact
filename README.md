@@ -33,6 +33,9 @@ Every demo pairs a working preview with the React code that runs it.
 | [Schema Form](https://patrick-w-mcmahon.github.io/dear-imreact/#schema-form) | Try a light inspector, a profile form, or audio settings with collapsible controls. |
 | [Number Controls](https://patrick-w-mcmahon.github.io/dear-imreact/#number-controls) | Adjust one value with an input, a squared slider, a scrub field, or a dial. |
 
+|| [Pan and Zoom Viewport](https://patrick-w-mcmahon.github.io/dear-imreact/#pan-zoom) | Navigate interactive diagrams, card canvases, or your own content. |
+| [Countdown Display](https://patrick-w-mcmahon.github.io/dear-imreact/#countdown) | Try a timer with app-owned controls or a custom readout. |
+
 ## Run the catalog locally
 
 You’ll need Node.js, npm, and Git.
