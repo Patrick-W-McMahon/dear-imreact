@@ -71,7 +71,15 @@ import timerCode from "./examples/countdown-timer.jsx?source";
 import CountdownReadout from "./examples/countdown-readout.jsx";
 import readoutCode from "./examples/countdown-readout.jsx?source";
 
+import ColorPickerDemo from "./examples/color-picker.jsx";
+import colorPickerCode from "./examples/color-picker.jsx?source";
+import ColorFormDemo from "./examples/color-form.jsx";
+import colorFormCode from "./examples/color-form.jsx?source";
+
 const widgets=[
+ {id:"color-picker",name:"Color Picker",tag:"Controls",symbol:"#",
+  summary:"Choose colors with a square swatch, color wheel, presets and optional saved colors.",
+  examples:[["Accent swatch","Try the wheel, keyboard sliders, a preset, or hex, RGB, and HSL entry.",ColorPickerDemo,colorPickerCode],["Theme form","Use the same picker inside Schema Form with only HSL and HEX enabled.",ColorFormDemo,colorFormCode]]},
  {id:"pan-zoom",name:"Pan and Zoom Viewport",tag:"Layout",symbol:"+" ,
   summary:"Pan and zoom any React content without coupling the surface to the app's model.",
   examples:[["Signal routing","Drag the empty canvas to pan, use the wheel to zoom, or select a node.",FlowView,flowCode],["Storyboard","Navigate a responsive card canvas with transform state controlled by the app.",CardView,cardViewCode]]},

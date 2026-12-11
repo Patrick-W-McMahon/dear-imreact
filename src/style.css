@@ -364,3 +364,36 @@
   color: var(--di-countdown-color, inherit);
 }
 .di-countdown[data-finished] { color: var(--di-countdown-finished, var(--di-countdown-color, inherit)); }
+.di-color-trigger,.di-color-grid button {
+  padding:0; cursor:pointer; border:1px solid var(--di-color-line, var(--line, GrayText)); border-radius:.2rem;
+}
+.di-color-trigger {inline-size:2.25rem;block-size:2.25rem;box-shadow:inset 0 0 0 2px Canvas;}
+.di-color-trigger:disabled {opacity:.55;cursor:default;}
+.di-color-popover {
+  position:fixed;z-index:var(--di-color-z-index,1000);box-sizing:border-box;
+  width:min(20rem,calc(100% - 16px));overflow:auto;display:grid;gap:.55rem;
+  border:1px solid var(--di-color-line,var(--line,GrayText));border-radius:.65rem;
+  padding:.75rem;background:var(--di-color-bg,Canvas);color:var(--di-color-text,CanvasText);
+  box-shadow:0 .6rem 1.8rem #0004;font:inherit;
+}
+.di-color-head {display:flex;align-items:center;justify-content:space-between;gap:.5rem;}
+.di-color-wheel {
+  position:relative;margin:.1rem auto;inline-size:min(100%,8.5rem);aspect-ratio:1;border-radius:50%;
+  border:1px solid var(--di-color-line,var(--line,GrayText));touch-action:none;cursor:crosshair;
+  background:radial-gradient(circle closest-side,#fff,transparent),
+    conic-gradient(from 90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);
+}
+.di-color-wheel span {
+  position:absolute;inline-size:.7rem;block-size:.7rem;transform:translate(-50%,-50%);pointer-events:none;
+  border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #152033;
+}
+.di-color-channel,.di-color-format {display:grid;grid-template-columns:5.2rem minmax(0,1fr);align-items:center;gap:.35rem;}
+.di-color-popover input:not([type="range"]),.di-color-popover select,.di-color-popover button:not(.di-color-grid button) {
+  min-inline-size:0;font:inherit;padding:.2rem .35rem;color:inherit;background:transparent;
+  border:1px solid var(--di-color-line,var(--line,GrayText));border-radius:.3rem;
+}
+.di-color-popover button {cursor:pointer;}
+.di-color-popover [aria-invalid=true] {outline:2px solid #a63030;}
+.di-color-grid {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.25rem;margin:.25rem 0;}
+.di-color-grid button {aspect-ratio:1;}
+.di-color-grid button[aria-pressed=true] {outline:2px solid var(--di-color-accent,var(--accent,Highlight));outline-offset:1px;}

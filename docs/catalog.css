@@ -77,3 +77,4 @@ button{font:inherit}
 .demo-storyboard {min-width:33rem;padding:1.5rem 1rem;}
 .demo-countdown {display:grid;gap:.7rem;max-inline-size:28rem;--di-countdown-finished:#b05a23;}
 [data-catalog-theme=dark] .demo-countdown {--di-countdown-finished:#ffc28e;}
+.demo-palette>div {display:flex;align-items:center;gap:.75rem;}

@@ -34,6 +34,7 @@ Every demo pairs a working preview with the React code that runs it.
 | [Number Controls](https://patrick-w-mcmahon.github.io/dear-imreact/#number-controls) | Adjust one value with an input, a squared slider, a scrub field, or a dial. |
 
 || [Pan and Zoom Viewport](https://patrick-w-mcmahon.github.io/dear-imreact/#pan-zoom) | Navigate interactive diagrams, card canvases, or your own content. |
+| [Color Picker](https://patrick-w-mcmahon.github.io/dear-imreact/#color-picker) | Explore a color wheel, presets, saved swatches, and configurable color formats. |
 | [Countdown Display](https://patrick-w-mcmahon.github.io/dear-imreact/#countdown) | Try a timer with app-owned controls or a custom readout. |
 
 ## Run the catalog locally
@@ -72,6 +73,8 @@ Set a positive `theme.tabRadius` for rounded tabs, or use `tabShape="cut-start"`
 Pass `sections`, `values`, and `onChange` to `SchemaForm`. Each field declares its data type and can choose a control. A numeric field, for example, can use a plain input or request a `slider`, `scrub`, or `dial`. Set `disclosure` on a section to use the built-in Collapsible Panel, or supply a custom renderer to embed another widget such as Editable List.
 
 `NumberInput`, `NumberSlider`, `NumberScrub`, and `NumberDial` are also available individually. Use `--di-slider-active` and `--di-slider-track` to theme the shared slider, and `--di-scrub-width` to size the draggable number box.
+
+Color Picker can be used on its own or as a Schema Form text field with `control: "color"`. Choose the allowed `formats` (hex, RGB, or HSL), provide presets, and use `savedColors` with `onSavedColorsChange` if the app needs to persist favorites. The picker uses React DOM and is intended for browser-rendered interfaces.
 
 ### Lists, tables, and action rails
 
