@@ -17,3 +17,9 @@ test("card grid composes cards, media, and an independent action rail",()=>{
 test("an empty action rail doesn't add controls or a wrapper",()=>{
   assert.equal(renderToStaticMarkup(h(QuickActions,{actions:[]},"Content")),"Content");
 });
+
+test("offers a translucent overlay without changing the default rail",()=>{
+ const props={actions:[{id:"info",label:"Info",icon:"i",onAction(){}}]};
+ assert.match(renderToStaticMarkup(h(QuickActions,props,"Card")),/data-presentation="adjacent"/);
+ assert.match(renderToStaticMarkup(h(QuickActions,{...props,presentation:"overlay"},"Card")),/data-presentation="overlay"/);
+});

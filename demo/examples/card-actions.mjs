@@ -13,7 +13,7 @@ export default function Example(){
   return h(React.Fragment,null,
     h(CardGrid,null,...cards.map(card=>{
       const favorite=saved.includes(card.id);
-      return h(QuickActions,{key:card.id,label:"Actions for "+card.title,actions:[
+      return h(QuickActions,{key:card.id,presentation:"overlay",label:"Actions for "+card.title,actions:[
         {id:"save",label:"Favorite "+card.title,icon:favorite?"★":"☆",pressed:favorite,
           onAction:()=>setSaved(values=>values.includes(card.id)?values.filter(v=>v!==card.id):[...values,card.id])},
         {id:"info",label:"About "+card.title,icon:"ⓘ",onAction:()=>setDetail(card.detail)}

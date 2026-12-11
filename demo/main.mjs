@@ -12,6 +12,14 @@ import TerminalTree from "./examples/tree-terminal.mjs";
 import terminalCode from "./examples/tree-terminal.mjs?source";
 import EditableDemo from "./examples/editable-list.mjs";
 import editableCode from "./examples/editable-list.mjs?source";
+import TabbedList from "./examples/editable-list-tabbed.mjs";
+import tabbedListCode from "./examples/editable-list-tabbed.mjs?source";
+import HeaderList from "./examples/editable-list-header.mjs";
+import headerListCode from "./examples/editable-list-header.mjs?source";
+import ControlledList from "./examples/editable-list-controlled.mjs";
+import controlledListCode from "./examples/editable-list-controlled.mjs?source";
+import EmptyList from "./examples/editable-list-empty.mjs";
+import emptyListCode from "./examples/editable-list-empty.mjs?source";
 import GridDemo from "./examples/data-grid.mjs";
 import gridCode from "./examples/data-grid.mjs?source";
 import CardsDemo from "./examples/card-actions.mjs";
@@ -27,17 +35,17 @@ const h=React.createElement;
 const widgets=[
  {id:"docking",name:"Docking Workspace",tag:"Layout",symbol:"▥",
   summary:"Arrange editor panels with tab groups, docking previews and resizable splits.",
-  examples:[["Editor workspace","Drag a tab before or after another; Preview is closable, while Editor stays. Reset brings the original tabs back.",Dock,dockCode],["Light inspector","Global closable tabs with a per-panel override: Scene closes, Tools stays.",LightDock,lightDockCode]]},
+  examples:[["Editor workspace","Drag a tab before or after another; Preview is closable, while Editor stays. Reset brings the original tabs back.",Dock,dockCode],["Light inspector","Reorder six tabs across two groups. Tools and Inspector stay open; the others can close. Reset brings them back.",LightDock,lightDockCode]]},
  {id:"tree-view",name:"Tree View",tag:"Navigation",symbol:"⌘",
   summary:"Explore nested content with mouse controls, arrow keys and type-ahead.",
   examples:[["Documentation tree","Expand API reference, then select a child to update the label.",Tree,treeCode],["Searchable tree","Filter by name. Matching branches open automatically, and clearing the search restores your prior expansion.",SearchTree,searchCode],["Terminal folders","Compact rows, a green palette, and alternate icons.",TerminalTree,terminalCode]]},
  {id:"editable-list",name:"Editable List",tag:"Data entry",symbol:"+",
   summary:"A small list with a selected item and separate add/remove actions.",
-  examples:[["Project checklist","Select a task to enable Remove, or add a new task with +.",EditableDemo,editableCode]]},
+  examples:[["Project checklist","Select a task to enable Remove, or add a new task with +.",EditableDemo,editableCode],["Tabbed controls","The plus and minus buttons share a slim tray attached to the lower edge.",TabbedList,tabbedListCode],["Header actions","Use the chevron to collapse the list. Labeled Add and Remove buttons stay separate from the title control.",HeaderList,headerListCode],["Controlled disclosure and selection","The external button and chevron control the same list; the app shows the selected ID.",ControlledList,controlledListCode],["Add-only empty state","Try a custom empty message and an Add action without Remove.",EmptyList,emptyListCode]]},
  {id:"data-grid",name:"Data Grid",tag:"Data entry",symbol:"#",
   summary:"An accessible table with inline editors for selected columns.",
   examples:[["Studio inventory","Edit an asset name or quantity. Save commits the value; Cancel leaves it unchanged.",GridDemo,gridCode]]},
- {id:"card-grid",name:"Card Grid",tag:"Layout",symbol:"▦",summary:"Responsive cards with optional side actions.",examples:[["Resource gallery","Hover over a card and move straight onto its action icons. On touch, use the actions button.",CardsDemo,cardsCode]]},
+ {id:"card-grid",name:"Card Grid",tag:"Layout",symbol:"▦",summary:"Responsive cards with optional side actions.",examples:[["Resource gallery","Hover over a card to reveal a translucent rail overlapping its right edge. On touch, use the actions button.",CardsDemo,cardsCode]]},
  {id:"quick-actions",name:"Quick Actions",tag:"Controls",symbol:"⋯",summary:"Attach a slim action rail to a card or any other content.",examples:[["Actions on plain content","The action rail wraps a simple panel here, without any Card component.",StandaloneActions,actionsCode]]},
  {id:"collapsible-panel",name:"Collapsible Panel",tag:"Disclosure",symbol:"▤",
   summary:"Show or hide a group of controls without resetting what’s inside.",

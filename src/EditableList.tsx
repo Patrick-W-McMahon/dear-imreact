@@ -11,6 +11,13 @@ export interface EditableListProps<T> {
   label?: string;
   emptyText?: React.ReactNode;
   className?: string;
+  /** Use a narrow, attached button tray instead of the full-width footer. */
+  variant?: "default" | "tabbed" | "header";
+  collapsible?: boolean;
+  /** Applies when collapsing is enabled and open is not controlled. */
+  defaultOpen?: boolean;
+  open?: boolean;
+  onOpenChange?: (open:boolean)=>void;
   /** When supplied, controls selection; null means no item is selected. */
   selectedId?: string | null;
   onSelectionChange?: (id: string | null) => void;
@@ -25,10 +32,18 @@ export interface EditableListProps<T> {
 
 export function EditableList<T>({
   items, getItemId, renderItem, label = "Items", emptyText = "No items yet.",
-  className, selectedId, onSelectionChange, onAdd, onRemove,
+  className, variant = "default", collapsible = false, defaultOpen = true, open, onOpenChange,
+  selectedId, onSelectionChange, onAdd, onRemove,
   addLabel = "Add item", removeLabel = "Remove selected item",
 }: EditableListProps<T>): React.ReactElement {
   const titleId = useId();
+  const bodyId = titleId + "-body";
+  const [localOpen,setLocalOpen] = useState(defaultOpen);
+  const expanded = !collapsible || (open ?? localOpen);
+  function toggle(){
+    if(open === undefined) setLocalOpen(!expanded);
+    onOpenChange?.(!expanded);
+  }
   const [localId, setLocalId] = useState<string | null>(null);
   const controlled = selectedId !== undefined;
   const activeId = controlled ? selectedId : localId;
@@ -46,9 +61,25 @@ export function EditableList<T>({
     select(null);
   }
 
+  const actions = (onAdd || onRemove) && (
+        <div className="di-editable-list__actions">
+          {onAdd && <button className="di-editable-list__action" type="button" aria-label={addLabel}
+            title={addLabel} onClick={onAdd}><span aria-hidden="true">+</span>{variant === "header" && <span>Add</span>}</button>}
+          {onRemove && <button className="di-editable-list__action" type="button" aria-label={removeLabel}
+            title={removeLabel} disabled={!activeRow} onClick={remove}><span aria-hidden="true">&#8722;</span>{variant === "header" && <span>Remove</span>}</button>}
+        </div>
+      );
+
   return (
-    <div className={["di-editable-list", className].filter(Boolean).join(" ")} role="group" aria-labelledby={titleId}>
-      <div className="di-editable-list__header" id={titleId}>{label}</div>
+    <div className={["di-editable-list", className].filter(Boolean).join(" ")} role="group" data-variant={variant} aria-labelledby={titleId}>
+      <div className="di-editable-list__header">
+        {collapsible ? <button className="di-editable-list__toggle" type="button" id={titleId}
+          aria-expanded={expanded} aria-controls={bodyId} onClick={toggle}>
+          <span className="di-editable-list__chevron" aria-hidden="true">&#8250;</span>{label}
+        </button> : <span id={titleId}>{label}</span>}
+        {variant === "header" && expanded && actions}
+      </div>
+      <div id={bodyId} hidden={!expanded}>
       {rows.length ? (
         <ul className="di-editable-list__items" aria-labelledby={titleId}>
           {rows.map(({item, id}) => (
@@ -59,14 +90,8 @@ export function EditableList<T>({
           ))}
         </ul>
       ) : <div className="di-editable-list__empty" role="status">{emptyText}</div>}
-      {(onAdd || onRemove) && (
-        <div className="di-editable-list__actions">
-          {onAdd && <button className="di-editable-list__action" type="button" aria-label={addLabel}
-            title={addLabel} onClick={onAdd}><span aria-hidden="true">+</span></button>}
-          {onRemove && <button className="di-editable-list__action" type="button" aria-label={removeLabel}
-            title={removeLabel} disabled={!activeRow} onClick={remove}><span aria-hidden="true">&#8722;</span></button>}
-        </div>
-      )}
+      </div>
+      {variant !== "header" && expanded && actions}
     </div>
   );
 }

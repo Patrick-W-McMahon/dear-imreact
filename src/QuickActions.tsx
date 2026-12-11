@@ -12,12 +12,13 @@ export interface QuickActionsProps {
   children:React.ReactNode;
   actions:readonly QuickAction[];
   label?:string;
+  presentation?:"adjacent"|"overlay";
   side?:"start"|"end";
   className?:string;
 }
 
 /** Wrap any content to attach an independent, accessible action rail. */
-export function QuickActions({children,actions,label="Quick actions",side="end",className}:QuickActionsProps){
+export function QuickActions({children,actions,label="Quick actions",side="end",presentation="adjacent",className}:QuickActionsProps){
   const id=useId();
   const trigger=useRef<HTMLButtonElement>(null);
   const [open,setOpen]=useState(false);
@@ -27,7 +28,7 @@ export function QuickActions({children,actions,label="Quick actions",side="end",
   const showing=!dismissed&&(open||hovering||focused);
   if(!actions.length)return <>{children}</>;
   return <div className={["di-action-host",className].filter(Boolean).join(" ")}
-    data-side={side} data-showing={showing} data-dismissed={dismissed}
+    data-side={side} data-presentation={presentation} data-showing={showing} data-dismissed={dismissed}
     onPointerEnter={e=>{if(e.pointerType==="mouse"&&e.currentTarget.ownerDocument.defaultView?.matchMedia("(hover:hover) and (min-width:621px)").matches){setHovering(true);setDismissed(false);}}}
     onPointerLeave={()=>setHovering(false)}
     onFocus={e=>{if(e.target.matches(":focus-visible"))setFocused(true);}}

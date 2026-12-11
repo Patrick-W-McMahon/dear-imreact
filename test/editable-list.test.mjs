@@ -32,3 +32,23 @@ test("disables removal when there is no valid selection and announces an empty l
   assert.match(html, /aria-label="Remove selected item"[^>]*disabled/);
   assert.doesNotMatch(html, /aria-label="Add item"/);
 });
+
+test("the default footer and compact tabbed controls are separately selectable",()=>{
+ assert.match(render({onAdd(){}}),/data-variant="default"/);
+ assert.match(render({variant:"tabbed",onAdd(){}}),/data-variant="tabbed"/);
+});
+
+test("header variant includes visible labels next to the icons",()=>{
+ const html=render({variant:"header",onAdd(){},onRemove(){}});
+ assert.match(html,/data-variant="header"/);
+ assert.match(html,/<span>Add<\/span>/);
+ assert.match(html,/<span>Remove<\/span>/);
+});
+
+test("optional collapse exposes an accessible button and a hidden body",()=>{
+ const html=render({collapsible:true,defaultOpen:false,onAdd(){}});
+ const target=html.match(/aria-expanded="false" aria-controls="([^"]+)"/)?.[1];
+ assert.ok(target);
+ assert.ok(html.includes('id="'+target+'" hidden'));
+ assert.doesNotMatch(html,/aria-label="Add item"/);
+});

@@ -82,3 +82,13 @@ callback; toggle actions can expose `pressed`. The rail opens on pointer hover,
 keyboard focus, or with the actions button on touch. Escape dismisses it.
 Use `side="start"` to attach it to the other edge. Leave room for its 36px
 rail in layouts that clip overflow, or customize the `--di-rail-*` styles.
+
+Use `variant="tabbed"` on `EditableList` for a slim, curved action tray instead
+of the default bar. Choose `presentation="overlay"` on `QuickActions` for a
+translucent rail that straddles the host edge instead of sitting beside it.
+
+Use `variant="header"` for plainly labeled Add and Remove actions in the title row.
+
+Enable `collapsible` to show a separate chevron in any style. Use `defaultOpen`
+for the initial state or `open` with `onOpenChange` to control it externally.
+Collapsing preserves items and selection.
