@@ -1,11 +1,17 @@
 import {readFile} from "node:fs/promises";
 import {test} from "node:test";
 import assert from "node:assert/strict";
-test("the published demo lists every widget and links back to the repository",async()=>{
- const demo=await readFile(new URL("../demo/index.html",import.meta.url),"utf8");
- const published=await readFile(new URL("../docs/index.html",import.meta.url),"utf8");
- assert.equal(demo,published);
- for(const hash of ["app","tree-view","collapsible-panel"]) assert.ok(demo.includes('href="#'+hash+'"'));
- assert.ok(demo.includes('href="https://github.com/Patrick-W-McMahon/dear-imreact"'));
- assert.ok(demo.includes('Back to GitHub repo</a>'));
+const read=name=>readFile(new URL("../"+name,import.meta.url),"utf8");
+test("every catalog route has paired source and an executable React preview",async()=>{
+ const demo=await read("demo/main.mjs");
+ for(const id of ["docking","tree-view","collapsible-panel"]) assert.ok(demo.includes('id:"'+id+'"'));
+ const sourceImports=Array.from(demo.matchAll(/from "(\.\/examples\/[^"]+)\?source"/g),m=>m[1]);
+ assert.equal(sourceImports.length,6);
+ for(const file of sourceImports){
+  assert.ok(demo.includes('from "'+file+'"'));
+  assert.match(await read("demo/"+file.slice(2)),/export default function Example/);
+ }
+ assert.ok(demo.includes('href:"https://github.com/Patrick-W-McMahon/dear-imreact"'));
+ assert.ok(demo.includes("Back to GitHub repo"));
+ assert.match(await read("demo/index.html"),/catalog\.css/);
 });

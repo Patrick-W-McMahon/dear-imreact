@@ -1,22 +1,75 @@
 import React from "react";
 import {createRoot} from "react-dom/client";
-import {Workspace,stack,lightTheme} from "../dist/index.js";
-import {TreeDemo} from "./tree-demo.mjs";
-import {PanelDemo} from "./panel-demo.mjs";
+import Dock from "./examples/dock-default.mjs";
+import dockCode from "./examples/dock-default.mjs?source";
+import LightDock from "./examples/dock-light.mjs";
+import lightDockCode from "./examples/dock-light.mjs?source";
+import Tree from "./examples/tree-default.mjs";
+import treeCode from "./examples/tree-default.mjs?source";
+import TerminalTree from "./examples/tree-terminal.mjs";
+import terminalCode from "./examples/tree-terminal.mjs?source";
+import Panel from "./examples/panel-default.mjs";
+import panelCode from "./examples/panel-default.mjs?source";
+import LightPanel from "./examples/panel-light.mjs";
+import lightPanelCode from "./examples/panel-light.mjs?source";
 
 const h=React.createElement;
-const start=()=>({kind:"split",id:"demo-split",axis:"horizontal",ratio:.56,first:stack("work",["editor","preview"]),second:stack("side",["inspector","notes"])});
-const panels={
- editor:{title:"Editor",content:h("p",null,"Drag this tab into the side panel or pull it to an edge to split the workspace.")},
- preview:{title:"Preview",content:h("p",null,"Tabs and panels use the same layout model; no content is tied to this position.")},
- inspector:{title:"Inspector",content:h("p",null,"Drop a tab here to combine panels, or aim for a tinted edge.")},
- notes:{title:"Notes",content:h("p",null,"Move and resize freely. Reset restores the sample layout.")}
-};
-function Demo(){
- const [layout,setLayout]=React.useState(start);
- const [light,setLight]=React.useState(false);
- return h(React.Fragment,null,h("button",{type:"button",className:"reset",onClick:()=>setLayout(start())},"Reset layout")," ",
- h("button",{type:"button",className:"reset","aria-pressed":light,onClick:()=>setLight(v=>!v)},"Light workspace"),
- h("div",{className:"demo-stage"},h(Workspace,{layout,onLayoutChange:setLayout,panels,theme:light?lightTheme:undefined})),h(TreeDemo),h(PanelDemo));
+const widgets=[
+ {id:"docking",name:"Docking Workspace",tag:"Layout",symbol:"▥",
+  summary:"Arrange editor panels with tab groups, docking previews and resizable splits.",
+  examples:[["Editor workspace","Drag a tab to move it, or grab the header to move the full panel.",Dock,dockCode],["Light inspector","The same interaction model with a brighter skin and a thicker divider.",LightDock,lightDockCode]]},
+ {id:"tree-view",name:"Tree View",tag:"Navigation",symbol:"⌘",
+  summary:"Explore nested content with mouse controls, arrow keys and type-ahead.",
+  examples:[["Documentation tree","Expand API reference, then select a child to update the label.",Tree,treeCode],["Terminal folders","Compact rows, a green palette, and alternate icons.",TerminalTree,terminalCode]]},
+ {id:"collapsible-panel",name:"Collapsible Panel",tag:"Disclosure",symbol:"▤",
+  summary:"Show or hide a group of controls without resetting what’s inside.",
+  examples:[["Document filters","Check a filter, close the group and reopen it.",Panel,panelCode],["Controlled light panel","Use either the header or the external button. Both update the same state.",LightPanel,lightPanelCode]]}
+];
+function getRoute(){
+ const hash=window.location.hash.slice(1);
+ return widgets.find(widget=>widget.id===hash)??widgets[0];
 }
-createRoot(document.getElementById("app")).render(h(Demo));
+function Example({item,index}){
+ const [title,description,Preview,source]=item;
+ const [copied,setCopied]=React.useState("");
+ async function copy(){
+  try {await navigator.clipboard.writeText(source);setCopied("Copied");}
+  catch {setCopied("Select the code to copy");}
+ }
+ return h("article",{className:"example","aria-labelledby":"example-"+index},
+  h("div",{className:"example-head"},h("h2",{id:"example-"+index},title),h("p",null,description)),
+  h("div",{className:"example-body"},
+   h("section",{className:"preview","aria-label":title+" live preview"},h("div",{className:"example-label"},h("span",{className:"live-dot","aria-hidden":"true"}),"Live preview"),h("div",{className:"preview-content"},h(Preview))),
+   h("section",{className:"code","aria-label":title+" source code"},
+    h("div",{className:"code-header"},h("div",{className:"example-label"},"React example"),h("button",{type:"button",onClick:copy,"aria-label":"Copy code for "+title},copied||"Copy")),
+    h("pre",{tabIndex:0},h("code",null,source))
+   )));
+}
+function App(){
+ const [widget,setWidget]=React.useState(getRoute);
+ const heading=React.useRef(null);
+ React.useEffect(()=>{
+  function route(){
+   setWidget(getRoute());
+   window.scrollTo(0,0);
+   requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}));
+  }
+  window.addEventListener("hashchange",route);
+  return ()=>window.removeEventListener("hashchange",route);
+ },[]);
+ return h(React.Fragment,null,
+  h("a",{className:"skip",href:"#component-heading",onClick:e=>{e.preventDefault();heading.current?.focus();}},"Skip to component"),
+  h("aside",{className:"catalog-sidebar"},
+   h("div",{className:"brand"},h("span",{className:"brand-mark","aria-hidden":"true"},"DI"),h("div",null,h("strong",null,"Dear ImReact"),h("span",null,"Component catalog"))),
+   h("nav",{"aria-label":"Widget demos"},h("p",{className:"sidebar-label"},"Widgets"),
+    ...widgets.map(w=>h("a",{key:w.id,href:"#"+w.id,"aria-current":w.id===widget.id?"page":undefined},h("span",{"aria-hidden":"true"},w.symbol),w.name))),
+   h("a",{className:"repo",href:"https://github.com/Patrick-W-McMahon/dear-imreact"},"← Back to GitHub repo")),
+  h("main",{className:"catalog-main"},
+   h("header",{className:"catalog-hero"},
+    h("div",{className:"eyebrow"},"Component / "+widget.tag),
+    h("h1",{id:"component-heading",tabIndex:-1,ref:heading},widget.name),
+    h("p",null,widget.summary),
+    h("div",{className:"example-guide"},"Imports shown for the open-source preview. Include the library stylesheet "," ",h("code",null,'import "dear-imreact/style.css";')," once in your app.")),
+   h("div",{className:"examples",key:widget.id},...widget.examples.map((item,index)=>h(Example,{key:item[0],item,index})))));
+}
+createRoot(document.getElementById("app")).render(h(App));

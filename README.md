@@ -17,7 +17,7 @@ Use [GitHub Issues](https://github.com/Patrick-W-McMahon/dear-imreact/issues) fo
 
 ## Interactive demo
 
-Run `npm run demo:build`, then open `demo-dist/index.html`. The demo runs without an external service. It exercises tab selection, docking previews, and resizing.
+Run `npm run demo:build`, then open `demo-dist/index.html`. The demo runs offline. The catalog lists each widget with interactive previews and copyable React source.
 
 ## Theming
 
