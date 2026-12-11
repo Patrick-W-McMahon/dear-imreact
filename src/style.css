@@ -25,3 +25,17 @@
 .di-grip span{width:12px;height:10px;opacity:.75;border-block:1px solid var(--di-muted);pointer-events:none}
 .di-drag-ghost{position:fixed;top:0;left:0;padding:7px 11px;background:var(--di-surface);color:var(--di-text);border:1px solid var(--di-accent);border-radius:var(--di-preview-radius);box-shadow:0 3px 12px #0008;pointer-events:none;z-index:20;font:var(--di-font-size) var(--di-font-family)}
 .di-tabs button:focus-visible{outline:2px solid var(--di-accent);outline-offset:-2px}
+
+.di-tree{--di-tree-bg:#141e2e;--di-tree-text:#edf5ff;--di-tree-muted:#a8bed9;--di-tree-hover:#22334b;--di-tree-selected:#294b73;--di-tree-selected-text:#fff;--di-tree-focus:#86c4ff;--di-tree-guide:#47607e;--di-tree-icon:#9ac5f0;--di-tree-row-height:36px;--di-tree-indent:18px;--di-tree-radius:6px;--di-tree-font-family:system-ui,sans-serif;--di-tree-font-size:14px;--di-tree-icon-size:17px;--di-tree-gap:7px;box-sizing:border-box;min-width:0;background:var(--di-tree-bg);color:var(--di-tree-text);font:var(--di-tree-font-size)/1.35 var(--di-tree-font-family);padding:5px;border-radius:var(--di-tree-radius);overflow:auto}
+.di-tree-row{cursor:pointer;display:flex;align-items:center;gap:var(--di-tree-gap);min-width:0;min-height:var(--di-tree-row-height);padding-inline:5px 8px;border-radius:var(--di-tree-radius)}
+.di-tree-row:hover{background:var(--di-tree-hover)}
+.di-tree-row[aria-selected=true]{background:var(--di-tree-selected);color:var(--di-tree-selected-text)}
+.di-tree-row:focus-visible{outline:2px solid var(--di-tree-focus);outline-offset:-2px}
+.di-tree-row[aria-disabled=true]{opacity:.55;cursor:default}
+.di-tree-indent{align-self:stretch;width:calc(var(--di-tree-depth) * var(--di-tree-indent));flex:none}
+.di-tree[data-guides=on] .di-tree-indent{background:repeating-linear-gradient(to right,transparent 0,transparent calc(var(--di-tree-indent) - 1px),var(--di-tree-guide) calc(var(--di-tree-indent) - 1px),var(--di-tree-guide) var(--di-tree-indent))}
+.di-tree-icon,.di-tree-toggle{flex:none;width:var(--di-tree-icon-size);height:var(--di-tree-icon-size);color:var(--di-tree-icon);display:grid;place-items:center}
+.di-tree-icon svg,.di-tree-toggle svg{width:100%;height:100%}
+.di-tree-toggle[data-branch=yes]:hover{background:var(--di-tree-hover);border-radius:4px}
+.di-tree-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.di-tree-empty{color:var(--di-tree-muted);padding:8px}

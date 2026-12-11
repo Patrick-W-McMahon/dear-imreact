@@ -31,3 +31,15 @@ starting point, or override CSS custom properties from an app's own stylesheet.
 
 The docking model is independent of the skin. The demo switches themes without
 resetting the layout.
+
+## Tree View
+
+TreeView renders nested nodes with stable IDs. It supports mouse, arrow keys,
+Home/End, Enter or Space for selection, and type-ahead by label. Give each tree
+its own accessible label. Apps can control selection and expansion or leave
+them to the widget, customize icons and labels, and react to selection without
+coupling the tree to a data source.
+
+Theme tokens include background, text, hover, selected and focus colors;
+font, row height, indentation, radius, icon size and spacing. The live demo
+includes Midnight, Light and Terminal skins plus a compact-row toggle.

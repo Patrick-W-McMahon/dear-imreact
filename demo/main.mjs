@@ -1,6 +1,7 @@
 import React from "react";
 import {createRoot} from "react-dom/client";
 import {Workspace,stack,lightTheme} from "../dist/index.js";
+import {TreeDemo} from "./tree-demo.mjs";
 
 const h=React.createElement;
 const start=()=>({kind:"split",id:"demo-split",axis:"horizontal",ratio:.56,first:stack("work",["editor","preview"]),second:stack("side",["inspector","notes"])});
@@ -15,6 +16,6 @@ function Demo(){
  const [light,setLight]=React.useState(false);
  return h(React.Fragment,null,h("button",{type:"button",className:"reset",onClick:()=>setLayout(start())},"Reset layout")," ",
  h("button",{type:"button",className:"reset","aria-pressed":light,onClick:()=>setLight(v=>!v)},"Light workspace"),
- h("div",{className:"demo-stage"},h(Workspace,{layout,onLayoutChange:setLayout,panels,theme:light?lightTheme:undefined})));
+ h("div",{className:"demo-stage"},h(Workspace,{layout,onLayoutChange:setLayout,panels,theme:light?lightTheme:undefined})),h(TreeDemo));
 }
 createRoot(document.getElementById("app")).render(h(Demo));
