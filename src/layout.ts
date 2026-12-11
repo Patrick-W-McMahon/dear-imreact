@@ -1,0 +1,52 @@
+export interface Stack { readonly kind: "stack"; readonly id: string; readonly tabs: readonly string[]; readonly active: string }
+export interface Split { readonly kind: "split"; readonly id: string; readonly axis: "horizontal" | "vertical"; readonly ratio: number; readonly first: Layout; readonly second: Layout }
+export type Layout = Stack | Split;
+export type Edge = "left" | "right" | "top" | "bottom" | "center";
+export const stack = (id: string, tabs: readonly string[], active = tabs[0]): Stack => {
+  if (!tabs.length || !tabs.includes(active) || new Set(tabs).size !== tabs.length) throw new Error("Invalid dock stack");
+  return { kind: "stack", id, tabs: [...tabs], active };
+};
+export function findStack(node: Layout, id: string): Stack | undefined {
+  return node.kind === "stack" ? (node.id === id ? node : undefined) : findStack(node.first, id) ?? findStack(node.second, id);
+}
+function hasId(node: Layout, id: string): boolean {
+  return node.id === id || (node.kind === "split" && (hasId(node.first,id) || hasId(node.second,id)));
+}
+function edit(node: Layout, action: (node: Layout) => Layout | null): Layout | null {
+  const changed = action(node);
+  if (changed !== node || node.kind === "stack") return changed;
+  const first = edit(node.first, action), second = edit(node.second, action);
+  if (!first || !second) return first ?? second;
+  return first === node.first && second === node.second ? node : {...node,first,second};
+}
+export function selectTab(root: Layout, group: string, tab: string): Layout {
+  return edit(root,n => n.kind === "stack" && n.id === group && n.tabs.includes(tab) && n.active !== tab
+    ? {...n,active:tab} : n) ?? root;
+}
+export function moveTab(root: Layout, from: string, tab: string, to: string, edge: Edge, newId: string): Layout {
+  const source = findStack(root,from), target = findStack(root,to);
+  if (!source?.tabs.includes(tab) || !target || (from !== to && target.tabs.includes(tab))) return root;
+  if (from === to && edge === "center") return selectTab(root,from,tab);
+  if (from === to && source.tabs.length === 1) return root;
+  if (edge !== "center" && (!newId || hasId(root,newId) || hasId(root,newId+":split"))) return root;
+  const pruned = edit(root,n => {
+    if (n !== source) return n;
+    const tabs = source.tabs.filter(id => id !== tab);
+    if (!tabs.length) return null;
+    return {...source,tabs,active:source.active === tab ? tabs[Math.min(source.tabs.indexOf(tab),tabs.length-1)] : source.active};
+  });
+  if (!pruned) return root;
+  return edit(pruned,n => {
+    if (n.kind !== "stack" || n.id !== to) return n;
+    if (edge === "center") return {...n,tabs:[...n.tabs,tab],active:tab};
+    const inserted = stack(newId,[tab]);
+    const leading = edge === "left" || edge === "top";
+    return {kind:"split",id:newId+":split",axis:edge==="left" || edge==="right" ? "horizontal":"vertical",
+      ratio:leading ? .35:.65,first:leading ? inserted:n,second:leading ? n:inserted};
+  }) ?? root;
+}
+export function resizeSplit(root: Layout, id: string, ratio: number): Layout {
+  if (!Number.isFinite(ratio)) return root;
+  const clamped = Math.max(.12,Math.min(.88,ratio));
+  return edit(root,n => n.kind === "split" && n.id === id && n.ratio !== clamped ? {...n,ratio:clamped}:n) ?? root;
+}

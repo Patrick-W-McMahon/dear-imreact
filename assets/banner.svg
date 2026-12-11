@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 210" role="img" aria-labelledby="title">
+<title id="title">Dear ImReact: dockable workspaces for React</title><defs><linearGradient id="g"><stop stop-color="#101a2c"/><stop offset="1" stop-color="#233959"/></linearGradient></defs>
+<rect width="960" height="210" rx="20" fill="url(#g)"/><g fill="none" stroke="#80baff" stroke-width="3"><rect x="52" y="43" width="193" height="124" rx="8"/><path d="M52 69h193m-115 0v98m0-51h115"/><rect x="137" y="75" width="99" height="31" rx="3" fill="#386198"/></g>
+<text x="283" y="106" font-family="system-ui,sans-serif" font-size="56" font-weight="700" fill="#f4f9ff">Dear ImReact</text><text x="287" y="146" font-family="system-ui,sans-serif" font-size="24" fill="#a9c4e9">Dockable workspaces for React</text></svg>
