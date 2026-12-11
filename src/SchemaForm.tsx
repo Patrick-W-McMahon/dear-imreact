@@ -1,4 +1,5 @@
 import {useId, type ReactNode} from "react";
+import {CollapsiblePanel, type CollapsiblePanelProps} from "./CollapsiblePanel.js";
 import {NumberDial, NumberInput, NumberScrub, NumberSlider} from "./NumberControls.js";
 
 type FieldBase = {label: string; description?: string; disabled?: boolean};
@@ -23,11 +24,15 @@ export interface CustomFieldContext<T extends object> {
   setValue: <K extends keyof T>(name: K, value: T[K]) => void;
 }
 
-export interface SchemaSection<T extends object> {
+type SectionDisclosure = Pick<CollapsiblePanelProps, "defaultOpen" | "open" | "onOpenChange" | "theme">;
+
+export type SchemaSection<T extends object> = {
   id: string;
-  label?: string;
   fields: readonly SchemaField<T>[];
-}
+} & (
+  | {label?: string; disclosure?: never}
+  | {label: string; disclosure: SectionDisclosure}
+);
 
 export interface SchemaFormProps<T extends object> {
   label: string;
@@ -99,12 +104,21 @@ export function SchemaForm<T extends object>({
   }
   return (
     <div className={["di-schema-form", className].filter(Boolean).join(" ")} role="group" aria-label={label}>
-      {sections.map(section => (
-        <fieldset key={section.id} className="di-schema-section" disabled={disabled}>
-          {section.label && <legend>{section.label}</legend>}
-          {section.fields.map(field => renderField(field, section.id))}
-        </fieldset>
-      ))}
+      {sections.map(section => {
+        const fields = section.fields.map(field => renderField(field, section.id));
+        return section.disclosure ? (
+          <CollapsiblePanel key={section.id} title={section.label} {...section.disclosure}>
+            <fieldset className="di-schema-section di-schema-section-inner" disabled={disabled} aria-label={section.label}>
+              {fields}
+            </fieldset>
+          </CollapsiblePanel>
+        ) : (
+          <fieldset key={section.id} className="di-schema-section" disabled={disabled}>
+            {section.label && <legend>{section.label}</legend>}
+            {fields}
+          </fieldset>
+        );
+      })}
     </div>
   );
 }

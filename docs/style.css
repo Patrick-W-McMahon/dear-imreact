@@ -283,3 +283,4 @@
 @media (max-width: 38rem) {
   .di-schema-field { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
 }
+.di-schema-section-inner { padding: 0; margin: 0; border: 0; }

@@ -35,3 +35,15 @@ test("numeric controls can be used without a Schema Form", () => {
     assert.match(html, /value="42"/);
   }
 });
+test("optional disclosure uses Collapsible Panel and keeps fields mounted", () => {
+  const html = renderToStaticMarkup(createElement(SchemaForm, {
+    label: "Profile",
+    sections: [{id: "advanced", label: "Advanced properties", disclosure: {defaultOpen: false},
+      fields: [{type: "text", name: "notes", label: "Notes"}]}],
+    values: {notes: "Keep me"}, onChange() {},
+  }));
+  assert.match(html, /class="di-panel"/);
+  assert.match(html, /aria-expanded="false"/);
+  assert.match(html, /class="di-panel-body"[^>]+hidden/);
+  assert.match(html, /value="Keep me"/);
+});

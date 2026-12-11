@@ -8,12 +8,20 @@ const sections = [
     fields: [
       { name: "name", type: "text", label: "Name" },
       { name: "intensity", type: "number", control: "slider", label: "Intensity", min: 0, max: 100 },
+
+      { name: "channels", type: "number", label: "Channels", min: 1, max: 16 },
+      { name: "shadows", type: "checkbox", label: "Cast shadows" },
+    ],
+  },
+  {
+    id: "advanced",
+    label: "Advanced properties",
+    disclosure: { defaultOpen: false },
+    fields: [
       { name: "offset", type: "number", control: "scrub", label: "Offset", min: -30, max: 30,
         description: "Drag the grip or type a number." },
       { name: "rotation", type: "number", control: "dial", label: "Rotation", min: 0, max: 360,
         description: "Drag the dial or use the arrow keys." },
-      { name: "channels", type: "number", label: "Channels", min: 1, max: 16 },
-      { name: "shadows", type: "checkbox", label: "Cast shadows" },
     ],
   },
   {

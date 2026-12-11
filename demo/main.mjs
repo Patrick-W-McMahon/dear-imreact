@@ -60,7 +60,7 @@ import numbersCode from "./examples/number-controls.jsx?source";
 const widgets=[
  {id:"schema-form",name:"Schema Form",tag:"Data entry",symbol:"#",
   summary:"Render a form from field definitions and choose controls without changing the value type.",
-  examples:[["Light settings","Try a number input, slider, scrub field and dial. Tags uses the existing Editable List.",SchemaDemo,schemaCode]]},
+  examples:[["Light settings","Open Advanced properties to find the scrub field and dial. Tags uses the existing Editable List.",SchemaDemo,schemaCode]]},
  {id:"number-controls",name:"Number Controls",tag:"Controls",symbol:"+",
   summary:"Use a number input, slider, scrub field, or dial directly in any React view.",
   examples:[["Shared value","Try any of the four controls and watch the others update.",NumbersDemo,numbersCode]]},
