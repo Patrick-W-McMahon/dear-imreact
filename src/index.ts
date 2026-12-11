@@ -13,3 +13,4 @@ export * from "./PanZoomViewport.js";
 export * from "./CountdownDisplay.js";
 export * from "./colorMath.js";
 export * from "./ColorPicker.js";
+export * from "./Modal.js";

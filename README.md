@@ -36,6 +36,7 @@ Every demo pairs a working preview with the React code that runs it.
 || [Pan and Zoom Viewport](https://patrick-w-mcmahon.github.io/dear-imreact/#pan-zoom) | Navigate interactive diagrams, card canvases, or your own content. |
 | [Color Picker](https://patrick-w-mcmahon.github.io/dear-imreact/#color-picker) | Explore a color wheel, presets, saved swatches, and configurable color formats. |
 | [Countdown Display](https://patrick-w-mcmahon.github.io/dear-imreact/#countdown) | Try a timer with app-owned controls or a custom readout. |
+| [Modal Dialog](https://patrick-w-mcmahon.github.io/dear-imreact/#modal) | Confirm a change or open a small form without leaving the current screen. |
 
 ## Run the catalog locally
 

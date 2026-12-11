@@ -79,7 +79,15 @@ import colorFormCode from "./examples/color-form.jsx?source";
 import FloatDock from "./examples/dock-floating.jsx";
 import floatDockCode from "./examples/dock-floating.jsx?source";
 
+import ConfirmModal from "./examples/modal-confirm.jsx";
+import confirmModalCode from "./examples/modal-confirm.jsx?source";
+import SettingsModal from "./examples/modal-settings.jsx";
+import settingsModalCode from "./examples/modal-settings.jsx?source";
+
 const widgets=[
+ {id:"modal",name:"Modal Dialog",tag:"Overlay",symbol:"▣",
+  summary:"Open a native modal for a confirmation or any React content.",
+  examples:[["Confirm a change","The safe action has initial focus. Escape closes without changing the preview.",ConfirmModal,confirmModalCode],["Settings window","Put a Schema Form in the dialog and close it without losing your values.",SettingsModal,settingsModalCode]]},
  {id:"color-picker",name:"Color Picker",tag:"Controls",symbol:"#",
   summary:"Choose colors with a square swatch, color wheel, presets and optional saved colors.",
   examples:[["Accent swatch","Try the wheel, keyboard sliders, a preset, or hex, RGB, and HSL entry.",ColorPickerDemo,colorPickerCode],["Theme form","Use the same picker inside Schema Form with only HSL and HEX enabled.",ColorFormDemo,colorFormCode]]},

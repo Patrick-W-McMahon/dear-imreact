@@ -165,6 +165,6 @@ export function ColorPicker({
             {currentSaved?"Remove current color":"Save current color"}
           </button>}
         </div>
-      </div>, document.body)}
+      </div>, trigger.current?.closest("dialog[open]") ?? document.body)}
   </>;
 }
