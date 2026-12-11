@@ -7,8 +7,8 @@ const start = () => ({
   second: stack("side", ["inspector", "notes"])
 });
 const panels = {
-  editor: {title:"Editor", content:"Drag this tab or grab an empty part of the header to move the whole panel."},
-  preview: {title:"Preview", content:"Drop at the center to combine tabs or along an edge to split."},
+  editor: {title:"Editor", content:"A fixed tab. Drag Preview to either side of it to change the order."},
+  preview: {title:"Preview", closable:true, content:"Drag next to Editor to reorder, or click X to close. Reset restores this tab."},
   inspector: {title:"Inspector", content:"Drag the separator to resize the workspace."},
   notes: {title:"Notes", content:"Panels can hold any React content."}
 };

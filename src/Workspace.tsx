@@ -1,5 +1,5 @@
 import * as React from "react";
-import {moveStack, moveTab, resizeSplit, selectTab, type Edge, type Layout, type Split, type Stack} from "./layout.js";
+import {closeTab, findStack, moveStack, moveTab, reorderTab, resizeSplit, selectTab, type Edge, type Layout, type Split, type Stack} from "./layout.js";
 
 /** Optional design tokens. CSS variables can also be overridden by a class. */
 export type WorkspaceTheme = Partial<Record<
@@ -20,19 +20,21 @@ export const lightTheme: WorkspaceTheme = {
 export interface WorkspaceProps {
   layout: Layout;
   onLayoutChange: (layout: Layout) => void;
-  panels: Readonly<Record<string,{title:string;content:React.ReactNode}>>;
+  panels: Readonly<Record<string,{title:string;content:React.ReactNode;closable?:boolean}>>;
+  /** Default for tabs without a per-panel closable override. */
+  closableTabs?:boolean;
   className?: string;
   theme?: WorkspaceTheme;
 }
 type Point = {x:number;y:number};
-type Target = {stack:string;edge:Edge};
+type Target = {stack:string;edge:Edge;anchor?:string;after?:boolean};
 type Drag = {pointer:number;source:string;tab?:string;label:string;start:Point;last:Point;started:boolean};
 const edgeAt=(box:DOMRect,p:Point):Edge=>{
   const x=(p.x-box.left)/Math.max(box.width,1), y=(p.y-box.top)/Math.max(box.height,1);
   const edge=Math.min(x,1-x,y,1-y);
   return edge >= .23 ? "center" : edge === x ? "left" : edge === 1-x ? "right" : edge === y ? "top" : "bottom";
 };
-export function Workspace({layout,onLayoutChange,panels,className,theme}:WorkspaceProps) {
+export function Workspace({layout,onLayoutChange,panels,className,theme,closableTabs=false}:WorkspaceProps) {
   const styles = Object.fromEntries(Object.entries(theme??{}).map(([key,value])=>
     ["--di-"+tokenNames[key as keyof WorkspaceTheme],value])) as React.CSSProperties;
   const scope=React.useId();
@@ -50,8 +52,16 @@ export function Workspace({layout,onLayoutChange,panels,className,theme}:Workspa
   function getTarget(point:Point):Target|null {
     const workspace=root.current;
     if (!workspace) return null;
-    const element=workspace.ownerDocument.elementFromPoint(point.x,point.y)?.closest<HTMLElement>("[data-dock-stack]");
+    const hit=workspace.ownerDocument.elementFromPoint(point.x,point.y);
+    const element=hit?.closest<HTMLElement>("[data-dock-stack]");
     if (!element || element.closest("[data-dear-workspace]")!==workspace || !element.dataset.dockStack) return null;
+    const tab=hit?.closest<HTMLElement>("[data-di-tab]");
+    if(drag.current?.tab!==undefined&&tab?.dataset.diTab){
+      const box=tab.getBoundingClientRect();
+      const rtl=getComputedStyle(tab).direction==="rtl";
+      const after=rtl?point.x<box.left+box.width/2:point.x>=box.left+box.width/2;
+      return {stack:element.dataset.dockStack,edge:"center",anchor:tab.dataset.diTab,after};
+    }
     return {stack:element.dataset.dockStack,edge:edgeAt(element.getBoundingClientRect(),point)};
   }
   function cancel() {
@@ -87,7 +97,7 @@ export function Workspace({layout,onLayoutChange,panels,className,theme}:Workspa
       }
       const hit=active ? getTarget(active.last):null;
       const next=hit && !(active?.tab===undefined && active?.source===hit.stack) ? hit:null;
-      setTarget(old=>old?.stack===next?.stack && old?.edge===next?.edge ? old:next);
+      setTarget(old=>old?.stack===next?.stack && old?.edge===next?.edge && old?.anchor===next?.anchor && old?.after===next?.after ? old:next);
     });
   }
   function onDrop(e:React.PointerEvent<HTMLDivElement>) {
@@ -97,9 +107,13 @@ export function Workspace({layout,onLayoutChange,panels,className,theme}:Workspa
     if (next) {
       const {layout:latest,onLayoutChange:apply}=current.current;
       const newId=scope+"-panel-"+(++counter.current);
-      const updated=job.tab===undefined ? moveStack(latest,job.source,next.stack,next.edge,newId+":split")
-        : moveTab(latest,job.source,job.tab,next.stack,next.edge,newId);
-      if (updated!==latest) {apply(updated);say(job.label+" docked "+next.edge);}
+      let updated=latest;
+      if(job.tab===undefined) updated=moveStack(latest,job.source,next.stack,next.edge,newId+":split");
+      else if(next.anchor){
+        const joined=job.source===next.stack?latest:moveTab(latest,job.source,job.tab,next.stack,"center",newId);
+        if(joined!==latest||job.source===next.stack)updated=reorderTab(joined,next.stack,job.tab,next.anchor,next.after);
+      }else updated=moveTab(latest,job.source,job.tab,next.stack,next.edge,newId);
+      if (updated!==latest) {apply(updated);say(job.label+(next.anchor?" tab moved":" docked "+next.edge));}
     }
     cancel();
   }
@@ -112,6 +126,20 @@ export function Workspace({layout,onLayoutChange,panels,className,theme}:Workspa
     drag.current={pointer:e.pointerId,source:node.id,tab,label,start,last:start,started:false};
     e.currentTarget.setPointerCapture(e.pointerId);
   }
+  function dismiss(group:string,tab:string){
+    if(!(panels[tab]?.closable??closableTabs))return;
+    const next=closeTab(current.current.layout,group,tab);
+    if(next===current.current.layout)return;
+    current.current.onLayoutChange(next);
+    say((panels[tab]?.title??tab)+" closed");
+    const currentStack=findStack(next,group);
+    requestAnimationFrame(()=>{
+      const workspace=root.current;
+      const active=currentStack?.active;
+      if(active) workspace?.ownerDocument.getElementById(scope+"-tab-"+encodeURIComponent(active))?.focus();
+      else (workspace?.querySelector<HTMLElement>("[role=tab][aria-selected=true]")??workspace)?.focus();
+    });
+  }
   function renderStack(node:Stack) {
     return <section className="di-stack" data-dock-stack={node.id}>
       <header className="di-header" onPointerDown={e=>begin(e,node)}
@@ -119,10 +147,14 @@ export function Workspace({layout,onLayoutChange,panels,className,theme}:Workspa
         <div className="di-tabs" role="tablist" aria-label="Docked panels">
         {node.tabs.map((id,index)=>{
           const tabId=scope+"-tab-"+encodeURIComponent(id), panelId=tabId+"-panel";
-          return <button key={id} id={tabId} type="button" role="tab" aria-controls={panelId}
+          const closable=panels[id]?.closable??closableTabs;
+          const mark=target?.stack===node.id&&target.anchor===id?(target.after?"after":"before"):undefined;
+          return <span className="di-tab-item" key={id} role="presentation" data-di-tab={id} data-insert={mark} data-selected={id===node.active}>
+          <button id={tabId} type="button" role="tab" aria-controls={panelId}
             aria-selected={id===node.active} tabIndex={id===node.active?0:-1}
             onClick={e=>{if (!skipClick.current || e.detail===0) onLayoutChange(selectTab(layout,node.id,id));}}
             onKeyDown={e=>{
+              if(e.key==="Delete"&&closable){e.preventDefault();dismiss(node.id,id);return;}
               const offset=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;
               const indexTo=e.key==="Home"?0:e.key==="End"?node.tabs.length-1:offset?(index+offset+node.tabs.length)%node.tabs.length:index;
               if (indexTo!==index) {
@@ -134,15 +166,20 @@ export function Workspace({layout,onLayoutChange,panels,className,theme}:Workspa
             }}
             onPointerDown={e=>begin(e,node,id)}>
             {panels[id]?.title??id}
-          </button>;
+          </button>
+          {closable&&<button type="button" className="di-tab-close" aria-label={"Close "+(panels[id]?.title??id)}
+            onPointerDown={e=>e.stopPropagation()} onClick={()=>dismiss(node.id,id)}>
+            <span aria-hidden="true">×</span></button>}
+          </span>;
         })}
         </div>
         <div className="di-grip" title="Drag the whole panel" aria-hidden="true"><span/></div>
       </header>
-      <div className="di-content" role="tabpanel" tabIndex={0}
+      {node.tabs.length?<div className="di-content" role="tabpanel" tabIndex={0}
         id={scope+"-tab-"+encodeURIComponent(node.active)+"-panel"}
         aria-labelledby={scope+"-tab-"+encodeURIComponent(node.active)}>{panels[node.active]?.content}</div>
-      {target?.stack===node.id && <div className={"di-dock-preview di-dock-"+target.edge} aria-hidden="true"/>}
+        :<div className="di-content di-empty">No panels open.</div>}
+      {target?.stack===node.id && !target.anchor && <div className={"di-dock-preview di-dock-"+target.edge} aria-hidden="true"/>}
     </section>;
   }
   function renderSplit(node:Split):React.ReactNode {
@@ -172,7 +209,7 @@ export function Workspace({layout,onLayoutChange,panels,className,theme}:Workspa
     </div>;
   }
   const render=(node:Layout):React.ReactNode=>node.kind==="stack"?renderStack(node):renderSplit(node);
-  return <div ref={root} data-dear-workspace="" className={["di-workspace",className].filter(Boolean).join(" ")} style={styles}
+  return <div ref={root} data-dear-workspace="" tabIndex={-1} className={["di-workspace",className].filter(Boolean).join(" ")} style={styles}
     onPointerMove={onMove} onPointerUp={onDrop} onPointerCancel={cancel}>
     {render(layout)}
     <div className="di-drag-ghost" ref={ghost} hidden aria-hidden="true"/>

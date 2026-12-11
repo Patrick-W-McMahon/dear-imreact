@@ -66,3 +66,25 @@ export function moveStack(root: Layout, from: string, to: string, edge: Edge, sp
       ratio:leading?.35:.65,first:leading?source:target,second:leading?target:source};
   }) ?? root;
 }
+
+/** Reorder by a stable anchor, so no stale tab indices are used after a drag. */
+export function reorderTab(root: Layout, group: string, tab: string, anchor: string, after = false): Layout {
+  return edit(root,node=>{
+    if(node.kind!=="stack"||node.id!==group||tab===anchor||!node.tabs.includes(tab)||!node.tabs.includes(anchor))return node;
+    const tabs=node.tabs.filter(id=>id!==tab);
+    tabs.splice(tabs.indexOf(anchor)+(after?1:0),0,tab);
+    return tabs.every((id,i)=>id===node.tabs[i])?node:{...node,tabs};
+  })??root;
+}
+
+/** Close a single tab. An empty root stays available for a caller to reset. */
+export function closeTab(root: Layout, group: string, tab: string): Layout {
+  return edit(root,node=>{
+    if(node.kind!=="stack"||node.id!==group)return node;
+    const index=node.tabs.indexOf(tab);
+    if(index<0)return node;
+    const tabs=node.tabs.filter(id=>id!==tab);
+    if(!tabs.length)return node===root?{...node,tabs,active:""}:null;
+    return {...node,tabs,active:node.active===tab?tabs[Math.min(index,tabs.length-1)]:node.active};
+  })??root;
+}

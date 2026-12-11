@@ -17,7 +17,7 @@ const h=React.createElement;
 const widgets=[
  {id:"docking",name:"Docking Workspace",tag:"Layout",symbol:"▥",
   summary:"Arrange editor panels with tab groups, docking previews and resizable splits.",
-  examples:[["Editor workspace","Drag a tab to move it, or grab the header to move the full panel.",Dock,dockCode],["Light inspector","The same interaction model with a brighter skin and a thicker divider.",LightDock,lightDockCode]]},
+  examples:[["Editor workspace","Drag a tab before or after another; Preview is closable, while Editor stays. Reset brings the original tabs back.",Dock,dockCode],["Light inspector","Global closable tabs with a per-panel override: Scene closes, Tools stays.",LightDock,lightDockCode]]},
  {id:"tree-view",name:"Tree View",tag:"Navigation",symbol:"⌘",
   summary:"Explore nested content with mouse controls, arrow keys and type-ahead.",
   examples:[["Documentation tree","Expand API reference, then select a child to update the label.",Tree,treeCode],["Terminal folders","Compact rows, a green palette, and alternate icons.",TerminalTree,terminalCode]]},

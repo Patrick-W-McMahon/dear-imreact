@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {stack,findStack,moveStack,moveTab,resizeSplit,selectTab} from "../dist/layout.js";
+import {stack,findStack,moveStack,moveTab,reorderTab,closeTab,resizeSplit,selectTab} from "../dist/layout.js";
 const base=()=>({kind:"split",id:"root",axis:"horizontal",ratio:.5,first:stack("a",["one","two"]),second:stack("b",["three"])});
 test("activates a tab without mutating or needlessly replacing layout",()=>{
  const a=base(), b=selectTab(a,"a","two");
@@ -36,4 +36,21 @@ test("a header move preserves all tabs and the active tab",()=>{
  assert.deepEqual(b.first.tabs,["one","two"]);
  assert.deepEqual(moveStack(a,"a","b","center","none"),stack("b",["three","one","two"],"two"));
  assert.equal(moveStack(a,"a","a","left","none"),a);
+});
+
+test("reorders tabs in both directions without moving or resetting the stack",()=>{
+ const a=base(), b=reorderTab(a,"a","two","one"), c=reorderTab(b,"a","two","one",true);
+ assert.deepEqual(b.first.tabs,["two","one"]);
+ assert.equal(b.first.active,"one");
+ assert.equal(b.second,a.second);
+ assert.deepEqual(c.first.tabs,["one","two"]);
+ assert.equal(reorderTab(a,"a","one","invalid"),a);
+});
+test("closing chooses a nearby tab, collapses empty splits and allows an empty root",()=>{
+ const a=base(), b=closeTab(a,"a","one");
+ assert.equal(b.first.active,"two");
+ const c=closeTab(b,"a","two");
+ assert.deepEqual(c,stack("b",["three"]));
+ assert.deepEqual(closeTab(c,"b","three"),{kind:"stack",id:"b",tabs:[],active:""});
+ assert.equal(closeTab(a,"a","unknown"),a);
 });

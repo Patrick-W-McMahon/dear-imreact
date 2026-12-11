@@ -51,3 +51,11 @@
 .di-panel-indicator svg{width:100%;height:100%}
 .di-panel-body{box-sizing:border-box;border-top:1px solid var(--di-panel-border);padding:var(--di-panel-body-padding);max-height:var(--di-panel-body-max);overflow:auto}
 .di-panel-body[hidden]{display:none!important}
+
+.di-tab-item{display:inline-flex;align-items:stretch;flex:none;position:relative}
+.di-tab-item[data-selected=true]{background:var(--di-bg)}
+.di-tabs .di-tab-close{min-width:28px;padding:0 7px;color:var(--di-muted);cursor:pointer;font-size:17px;line-height:1}
+.di-tabs .di-tab-close:hover{color:var(--di-text);background:var(--di-border)}
+.di-tab-item[data-insert]::after{content:"";position:absolute;inset-block:3px;inset-inline-start:0;width:3px;background:var(--di-accent);z-index:2;pointer-events:none}
+.di-tab-item[data-insert=after]::after{inset-inline-start:auto;inset-inline-end:0}
+.di-empty{color:var(--di-muted)}
