@@ -63,3 +63,6 @@ button{font:inherit}
 .tree-search-example>input{display:block;width:min(100%,420px);font:inherit;color:inherit;background:#f8fbff;border:1px solid #829abb;border-radius:6px;padding:6px 10px}
 [data-catalog-theme=dark] .tree-search-example>input{background:#17263d}
 .tree-search-example>p{font-size:.88rem;color:var(--muted);margin:6px 0 10px}
+
+[data-catalog-theme=dark] :is(.di-editable-list,.di-data-grid){--di-control-bg:#192436;--di-control-text:#e5edf9;--di-control-border:#506688;--di-control-accent:#a0c7ff;--di-control-hover:#294365;--di-control-header:#24334b}
+[data-catalog-theme=dark] .di-data-grid-error{color:#ffadad}

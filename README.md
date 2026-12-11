@@ -59,3 +59,17 @@ In a Workspace, drag within the tab strip to reorder tabs. Set
 closableTabs on the workspace to show close buttons by default, or set a panel
 definition's closable flag to override that default. Delete closes a focused
 closable tab. The app can restore closed tabs through its controlled layout.
+
+## Editable List
+
+Use `EditableList` with controlled `items`, stable `getItemId` IDs and a
+`renderItem` function. `onAdd` and `onRemove` let the app decide how to change
+its data. Select an item to enable removal. Add and remove are independently optional.
+
+## Data Grid
+
+Use `DataGrid` with rows, a stable `getRowId`, and columns that supply a label
+and `getValue`. Set a column's `editor` to `text` or `number` to enable editing.
+The app receives proposed values in `onCellChange` and updates its own rows.
+Press Enter to save or Escape to cancel. Both widgets support style overrides
+through the `--di-control-*` CSS variables.

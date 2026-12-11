@@ -7,10 +7,10 @@ export default function Example(){
     React.createElement("button",{type:"button",onClick:()=>setOpen(!open)},open?"Close externally":"Open externally"),
     React.createElement("div",{style:{marginTop:10}},
       React.createElement(CollapsiblePanel,{
-        title:"File types",headingLevel:4,open,onOpenChange:setOpen,
+        title:"Preview settings",headingLevel:4,open,onOpenChange:setOpen,
         theme:{...lightPanelTheme,radius:"4px",maxBodyHeight:"110px"},
         renderIndicator:expanded=>expanded?"−":"+"
-      },React.createElement("label",null,React.createElement("input",{type:"checkbox"})," PDF"))
+      },React.createElement("label",null,React.createElement("input",{type:"checkbox"})," Show preview labels"))
     )
   );
 }

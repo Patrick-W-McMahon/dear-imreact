@@ -10,6 +10,10 @@ import SearchTree from "./examples/tree-search.mjs";
 import searchCode from "./examples/tree-search.mjs?source";
 import TerminalTree from "./examples/tree-terminal.mjs";
 import terminalCode from "./examples/tree-terminal.mjs?source";
+import EditableDemo from "./examples/editable-list.mjs";
+import editableCode from "./examples/editable-list.mjs?source";
+import GridDemo from "./examples/data-grid.mjs";
+import gridCode from "./examples/data-grid.mjs?source";
 import Panel from "./examples/panel-default.mjs";
 import panelCode from "./examples/panel-default.mjs?source";
 import LightPanel from "./examples/panel-light.mjs";
@@ -23,9 +27,15 @@ const widgets=[
  {id:"tree-view",name:"Tree View",tag:"Navigation",symbol:"⌘",
   summary:"Explore nested content with mouse controls, arrow keys and type-ahead.",
   examples:[["Documentation tree","Expand API reference, then select a child to update the label.",Tree,treeCode],["Searchable tree","Filter by name. Matching branches open automatically, and clearing the search restores your prior expansion.",SearchTree,searchCode],["Terminal folders","Compact rows, a green palette, and alternate icons.",TerminalTree,terminalCode]]},
+ {id:"editable-list",name:"Editable List",tag:"Data entry",symbol:"+",
+  summary:"A small list with a selected item and separate add/remove actions.",
+  examples:[["Project checklist","Select a task to enable Remove, or add a new task with +.",EditableDemo,editableCode]]},
+ {id:"data-grid",name:"Data Grid",tag:"Data entry",symbol:"#",
+  summary:"An accessible table with inline editors for selected columns.",
+  examples:[["Studio inventory","Edit an asset name or quantity. Save commits the value; Cancel leaves it unchanged.",GridDemo,gridCode]]},
  {id:"collapsible-panel",name:"Collapsible Panel",tag:"Disclosure",symbol:"▤",
   summary:"Show or hide a group of controls without resetting what’s inside.",
-  examples:[["Document filters","Check a filter, close the group and reopen it.",Panel,panelCode],["Controlled light panel","Use either the header or the external button. Both update the same state.",LightPanel,lightPanelCode]]}
+  examples:[["Display options","Change an option, close the group and reopen it.",Panel,panelCode],["Controlled light panel","Use either the header or the external button. Both update the same state.",LightPanel,lightPanelCode]]}
 ];
 function getRoute(){
  const hash=window.location.hash.slice(1);
