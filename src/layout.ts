@@ -50,3 +50,19 @@ export function resizeSplit(root: Layout, id: string, ratio: number): Layout {
   const clamped = Math.max(.12,Math.min(.88,ratio));
   return edit(root,n => n.kind === "split" && n.id === id && n.ratio !== clamped ? {...n,ratio:clamped}:n) ?? root;
 }
+
+/** Relocate a whole panel, keeping its active tab and relative tab order. */
+export function moveStack(root: Layout, from: string, to: string, edge: Edge, splitId: string): Layout {
+  const source = findStack(root,from), target = findStack(root,to);
+  if (!source || !target || source === target || source.tabs.some(id=>target.tabs.includes(id))) return root;
+  if (edge !== "center" && (!splitId || hasId(root,splitId))) return root;
+  const pruned = edit(root,n=>n===source?null:n);
+  if (!pruned) return root;
+  return edit(pruned,n=>{
+    if (n!==target) return n;
+    if (edge === "center") return {...target,tabs:[...target.tabs,...source.tabs],active:source.active};
+    const leading = edge === "left" || edge === "top";
+    return {kind:"split",id:splitId,axis:edge==="left" || edge==="right"?"horizontal":"vertical",
+      ratio:leading?.35:.65,first:leading?source:target,second:leading?target:source};
+  }) ?? root;
+}

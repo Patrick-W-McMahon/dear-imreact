@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {stack,findStack,moveTab,resizeSplit,selectTab} from "../dist/layout.js";
+import {stack,findStack,moveStack,moveTab,resizeSplit,selectTab} from "../dist/layout.js";
 const base=()=>({kind:"split",id:"root",axis:"horizontal",ratio:.5,first:stack("a",["one","two"]),second:stack("b",["three"])});
 test("activates a tab without mutating or needlessly replacing layout",()=>{
  const a=base(), b=selectTab(a,"a","two");
@@ -25,4 +25,15 @@ test("invalid targets and conflicting IDs do not drop anything",()=>{
  assert.equal(moveTab(a,"a","one","b","top","b"),a);
  assert.equal(resizeSplit(a,"root",Infinity),a);
  assert.equal(resizeSplit(a,"root",.99).ratio,.88);
+});
+
+test("a header move preserves all tabs and the active tab",()=>{
+ let a=selectTab(base(),"a","two");
+ const b=moveStack(a,"a","b","top","relocated");
+ assert.equal(b.axis,"vertical");
+ assert.equal(b.first,findStack(a,"a"));
+ assert.equal(b.first.active,"two");
+ assert.deepEqual(b.first.tabs,["one","two"]);
+ assert.deepEqual(moveStack(a,"a","b","center","none"),stack("b",["three","one","two"],"two"));
+ assert.equal(moveStack(a,"a","a","left","none"),a);
 });

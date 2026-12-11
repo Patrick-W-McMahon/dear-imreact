@@ -1,8 +1,8 @@
-<p align="center"><img src="assets/banner.svg" alt="Dear ImReact: dockable workspaces for React"></p>
+<p align="center"><img src="assets/banner.svg" alt="Dear ImReact: reusable widgets for React"></p>
 
 # Dear ImReact
 
-A React docking library for tools, editors and workspaces. The first widget is a resizable docking workspace with tabs and full-area drop previews. The package is an early preview.
+A React widget library for tools, editors and workspaces. The first widget is a resizable docking workspace with tabs and full-area drop previews. The package is an early preview.
 
 ## Development
 
@@ -15,3 +15,16 @@ Use [GitHub Issues](https://github.com/Patrick-W-McMahon/dear-imreact/issues) fo
 ## Interactive demo
 
 Run `npm run demo:build`, then open `demo-dist/index.html`. The demo runs without an external service. It exercises tab selection, docking previews, and resizing.
+
+## Theming
+
+Pass a `theme` object to `Workspace` for per-instance colors, fonts, header
+height, tab padding, divider size and content spacing. Use `lightTheme` as a
+starting point, or override CSS custom properties from an app's own stylesheet.
+
+```tsx
+<Workspace {...props} theme={{ ...lightTheme, accent: "#9238c4", headerHeight: "40px" }} />
+```
+
+The docking model is independent of the skin. The demo switches themes without
+resetting the layout.

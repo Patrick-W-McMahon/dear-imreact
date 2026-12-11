@@ -1,23 +1,43 @@
 import * as React from "react";
-import {findStack, moveTab, resizeSplit, selectTab, type Edge, type Layout, type Split, type Stack} from "./layout.js";
+import {moveStack, moveTab, resizeSplit, selectTab, type Edge, type Layout, type Split, type Stack} from "./layout.js";
+
+/** Optional design tokens. CSS variables can also be overridden by a class. */
+export type WorkspaceTheme = Partial<Record<
+  "background"|"surface"|"text"|"muted"|"accent"|"border"|"drop"|
+  "fontFamily"|"fontSize"|"headerHeight"|"tabPadding"|"dividerSize"|"contentPadding"|"previewRadius",
+  string
+>>;
+const tokenNames = {
+  background:"bg",surface:"surface",text:"text",muted:"muted",accent:"accent",border:"border",drop:"drop",
+  fontFamily:"font-family",fontSize:"font-size",headerHeight:"header-height",tabPadding:"tab-padding",
+  dividerSize:"divider-size",contentPadding:"content-padding",previewRadius:"preview-radius"
+} as const;
+export const lightTheme: WorkspaceTheme = {
+  background:"#f8fbff",surface:"#e3edfa",text:"#192940",muted:"#394e68",accent:"#1e62b4",
+  border:"#9eb2ce",drop:"#2872bb42"
+};
 
 export interface WorkspaceProps {
   layout: Layout;
   onLayoutChange: (layout: Layout) => void;
   panels: Readonly<Record<string,{title:string;content:React.ReactNode}>>;
   className?: string;
+  theme?: WorkspaceTheme;
 }
 type Point = {x:number;y:number};
 type Target = {stack:string;edge:Edge};
-type Drag = {pointer:number; source:string;tab:string;start:Point;last:Point;started:boolean};
+type Drag = {pointer:number;source:string;tab?:string;label:string;start:Point;last:Point;started:boolean};
 const edgeAt=(box:DOMRect,p:Point):Edge=>{
   const x=(p.x-box.left)/Math.max(box.width,1), y=(p.y-box.top)/Math.max(box.height,1);
   const edge=Math.min(x,1-x,y,1-y);
   return edge >= .23 ? "center" : edge === x ? "left" : edge === 1-x ? "right" : edge === y ? "top" : "bottom";
 };
-export function Workspace({layout,onLayoutChange,panels,className}:WorkspaceProps) {
+export function Workspace({layout,onLayoutChange,panels,className,theme}:WorkspaceProps) {
+  const styles = Object.fromEntries(Object.entries(theme??{}).map(([key,value])=>
+    ["--di-"+tokenNames[key as keyof WorkspaceTheme],value])) as React.CSSProperties;
   const scope=React.useId();
   const root=React.useRef<HTMLDivElement>(null);
+  const ghost=React.useRef<HTMLDivElement>(null);
   const drag=React.useRef<Drag|null>(null);
   const frame=React.useRef<number|null>(null);
   const skipClick=React.useRef(false);
@@ -37,6 +57,7 @@ export function Workspace({layout,onLayoutChange,panels,className}:WorkspaceProp
   function cancel() {
     drag.current=null;
     if (frame.current!==null) {cancelAnimationFrame(frame.current);frame.current=null;}
+    if(ghost.current) ghost.current.hidden=true;
     setTarget(null);
   }
   React.useEffect(()=>{
@@ -59,7 +80,13 @@ export function Workspace({layout,onLayoutChange,panels,className}:WorkspaceProp
     if (frame.current===null) frame.current=requestAnimationFrame(()=>{
       frame.current=null;
       const active=drag.current;
-      const next=active ? getTarget(active.last):null;
+      if (active && ghost.current) {
+        ghost.current.textContent=active.label;
+        ghost.current.style.transform=`translate3d(${active.last.x+15}px,${active.last.y+15}px,0)`;
+        ghost.current.hidden=false;
+      }
+      const hit=active ? getTarget(active.last):null;
+      const next=hit && !(active?.tab===undefined && active?.source===hit.stack) ? hit:null;
       setTarget(old=>old?.stack===next?.stack && old?.edge===next?.edge ? old:next);
     });
   }
@@ -69,14 +96,27 @@ export function Workspace({layout,onLayoutChange,panels,className}:WorkspaceProp
     const next=job.started ? getTarget({x:e.clientX,y:e.clientY}):null;
     if (next) {
       const {layout:latest,onLayoutChange:apply}=current.current;
-      const updated=moveTab(latest,job.source,job.tab,next.stack,next.edge,scope+"-panel-"+(++counter.current));
-      if (updated!==latest) {apply(updated);say((panels[job.tab]?.title??job.tab)+" docked "+next.edge);}
+      const newId=scope+"-panel-"+(++counter.current);
+      const updated=job.tab===undefined ? moveStack(latest,job.source,next.stack,next.edge,newId+":split")
+        : moveTab(latest,job.source,job.tab,next.stack,next.edge,newId);
+      if (updated!==latest) {apply(updated);say(job.label+" docked "+next.edge);}
     }
     cancel();
   }
+  function begin(e:React.PointerEvent<HTMLElement>,node:Stack,tab?:string) {
+    if(e.button!==0||!e.isPrimary)return;
+    e.stopPropagation();
+    skipClick.current=false;
+    const start={x:e.clientX,y:e.clientY};
+    const label=tab===undefined ? "Panel · "+(panels[node.active]?.title??node.active) : (panels[tab]?.title??tab);
+    drag.current={pointer:e.pointerId,source:node.id,tab,label,start,last:start,started:false};
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
   function renderStack(node:Stack) {
     return <section className="di-stack" data-dock-stack={node.id}>
-      <div className="di-tabs" role="tablist" aria-label="Docked panels">
+      <header className="di-header" onPointerDown={e=>begin(e,node)}
+        onLostPointerCapture={()=>{if(drag.current?.source===node.id)cancel();}}>
+        <div className="di-tabs" role="tablist" aria-label="Docked panels">
         {node.tabs.map((id,index)=>{
           const tabId=scope+"-tab-"+encodeURIComponent(id), panelId=tabId+"-panel";
           return <button key={id} id={tabId} type="button" role="tab" aria-controls={panelId}
@@ -92,17 +132,13 @@ export function Workspace({layout,onLayoutChange,panels,className}:WorkspaceProp
                 onLayoutChange(selectTab(layout,node.id,next));
               }
             }}
-            onPointerDown={e=>{
-              if (e.button!==0 || !e.isPrimary) return;
-              skipClick.current=false;
-              const start={x:e.clientX,y:e.clientY};
-              drag.current={pointer:e.pointerId,source:node.id,tab:id,start,last:start,started:false};
-              e.currentTarget.setPointerCapture(e.pointerId);
-            }} onLostPointerCapture={()=>{if(drag.current?.source===node.id)cancel();}}>
+            onPointerDown={e=>begin(e,node,id)}>
             {panels[id]?.title??id}
           </button>;
         })}
-      </div>
+        </div>
+        <div className="di-grip" title="Drag the whole panel" aria-hidden="true"><span/></div>
+      </header>
       <div className="di-content" role="tabpanel" tabIndex={0}
         id={scope+"-tab-"+encodeURIComponent(node.active)+"-panel"}
         aria-labelledby={scope+"-tab-"+encodeURIComponent(node.active)}>{panels[node.active]?.content}</div>
@@ -111,8 +147,8 @@ export function Workspace({layout,onLayoutChange,panels,className}:WorkspaceProp
   }
   function renderSplit(node:Split):React.ReactNode {
     const horizontal=node.axis==="horizontal";
-    const size=horizontal ? {gridTemplateColumns:`minmax(0,${node.ratio}fr) 7px minmax(0,${1-node.ratio}fr)`}
-      : {gridTemplateRows:`minmax(0,${node.ratio}fr) 7px minmax(0,${1-node.ratio}fr)`};
+    const size=horizontal ? {gridTemplateColumns:`minmax(0,${node.ratio}fr) var(--di-divider-size) minmax(0,${1-node.ratio}fr)`}
+      : {gridTemplateRows:`minmax(0,${node.ratio}fr) var(--di-divider-size) minmax(0,${1-node.ratio}fr)`};
     return <div className="di-split" data-axis={node.axis} style={size}>
       {render(node.first)}
       <div className="di-divider" tabIndex={0} role="separator" aria-label="Resize panels"
@@ -136,9 +172,10 @@ export function Workspace({layout,onLayoutChange,panels,className}:WorkspaceProp
     </div>;
   }
   const render=(node:Layout):React.ReactNode=>node.kind==="stack"?renderStack(node):renderSplit(node);
-  return <div ref={root} data-dear-workspace="" className={["di-workspace",className].filter(Boolean).join(" ")}
+  return <div ref={root} data-dear-workspace="" className={["di-workspace",className].filter(Boolean).join(" ")} style={styles}
     onPointerMove={onMove} onPointerUp={onDrop} onPointerCancel={cancel}>
     {render(layout)}
+    <div className="di-drag-ghost" ref={ghost} hidden aria-hidden="true"/>
     <span className="di-sr" role="status">{announcement}</span>
   </div>;
 }
