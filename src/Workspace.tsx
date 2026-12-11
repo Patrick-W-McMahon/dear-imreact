@@ -1,5 +1,5 @@
 import * as React from "react";
-import {closeTab, findStack, moveStack, moveTab, reorderTab, resizeSplit, selectTab, type Edge, type Layout, type Split, type Stack} from "./layout.js";
+import {closeTab, findStack, moveStack, moveTab, reorderTab, resizeSplit, restoreTab, selectTab, type Edge, type Layout, type Split, type Stack} from "./layout.js";
 
 /** Optional design tokens. CSS variables can also be overridden by a class. */
 export type WorkspaceTheme = Partial<Record<
@@ -17,7 +17,13 @@ export const lightTheme: WorkspaceTheme = {
   border:"#9eb2ce",drop:"#2872bb42"
 };
 
+export interface FloatingPanel { readonly tab: string; readonly group: string; readonly x: number; readonly y: number; }
+
 export interface WorkspaceProps {
+  /** Enables the Float action and Alt-drag for docked tabs. */
+  allowFloating?: boolean;
+  floatingPanels?: readonly FloatingPanel[];
+  onFloatingPanelsChange?: (panels: readonly FloatingPanel[]) => void;
   layout: Layout;
   onLayoutChange: (layout: Layout) => void;
   panels: Readonly<Record<string,{title:string;content:React.ReactNode;closable?:boolean}>>;
@@ -36,7 +42,7 @@ const edgeAt=(box:DOMRect,p:Point):Edge=>{
   const edge=Math.min(x,1-x,y,1-y);
   return edge >= .23 ? "center" : edge === x ? "left" : edge === 1-x ? "right" : edge === y ? "top" : "bottom";
 };
-export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape,closableTabs=false}:WorkspaceProps) {
+export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape,closableTabs=false,allowFloating=false,floatingPanels,onFloatingPanelsChange}:WorkspaceProps) {
   const styles = Object.fromEntries(Object.entries(theme??{}).map(([key,value])=>
     ["--di-"+tokenNames[key as keyof WorkspaceTheme],value])) as React.CSSProperties;
   const scope=React.useId();
@@ -48,9 +54,109 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
   const counter=React.useRef(0);
   const [target,setTarget]=React.useState<Target|null>(null);
   const [announcement,say]=React.useState("");
+  const [localFloating,setLocalFloating]=React.useState<readonly FloatingPanel[]>([]);
+  const floating=floatingPanels??localFloating;
+  const [frontFloating,setFrontFloating]=React.useState<string>();
+  const floatingDrag=React.useRef<{tab:string;pointer:number;start:Point;origin:Point}|null>(null);
   const current=React.useRef({layout,onLayoutChange});
   current.current={layout,onLayoutChange};
 
+    function updateFloating(next: readonly FloatingPanel[]) {
+    if (floatingPanels === undefined) setLocalFloating(next);
+    onFloatingPanelsChange?.(next);
+  }
+  function floatTab(group: string, tab: string, position?: Point) {
+    if (!allowFloating || (floatingPanels !== undefined && !onFloatingPanelsChange) ||
+        floating.some(panel => panel.tab===tab)) return;
+    const latest=current.current.layout, updated=closeTab(latest,group,tab);
+    if(updated===latest)return;
+    const offset=20+floating.length*24;
+    updateFloating([...floating,{tab,group,x:position?.x??offset,y:position?.y??offset+30}]);
+    setFrontFloating(tab);
+    current.current.onLayoutChange(updated);
+    say((panels[tab]?.title??tab)+" floated");
+    requestAnimationFrame(()=>root.current?.ownerDocument.getElementById(scope+"-float-"+encodeURIComponent(tab))?.focus());
+  }
+  function dockTab(panel: FloatingPanel, group = panel.group) {
+    if (floatingPanels !== undefined && !onFloatingPanelsChange) return;
+    const latest=current.current.layout, updated=restoreTab(latest,group,panel.tab);
+    if(updated===latest)return;
+    updateFloating(floating.filter(item=>item!==panel));
+    current.current.onLayoutChange(updated);
+    say((panels[panel.tab]?.title??panel.tab)+" docked");
+    requestAnimationFrame(()=>root.current?.ownerDocument.getElementById(scope+"-tab-"+encodeURIComponent(panel.tab))?.focus());
+  }
+  function moveFloating(panel: FloatingPanel, x: number, y: number) {
+    if (floatingPanels !== undefined && !onFloatingPanelsChange) return;
+    const width=root.current?.clientWidth??0, height=root.current?.clientHeight??0;
+    const next={...panel,x:Math.max(0,Math.min(x,width-Math.min(260,width))),
+      y:Math.max(0,Math.min(y,height-Math.min(168,height)))};
+    updateFloating(floating.map(item=>item.tab===panel.tab?next:item));
+  }
+  function floatingDockTarget(x:number,y:number):string|undefined {
+    const workspace=root.current;
+    if(!workspace)return;
+    for(const hit of workspace.ownerDocument.elementsFromPoint(x,y)){
+      const header=hit.closest(".di-header");
+      const stack=header?.closest<HTMLElement>("[data-dock-stack]");
+      if(stack?.closest("[data-dear-workspace]")===workspace)return stack.dataset.dockStack;
+    }
+  }
+  function renderFloating(panel: FloatingPanel) {
+    const name=panels[panel.tab]?.title??panel.tab;
+    const label=scope+"-float-title-"+encodeURIComponent(panel.tab);
+    return <section key={panel.tab} className="di-floating-panel" aria-labelledby={label}
+      onPointerDown={()=>setFrontFloating(panel.tab)} onFocus={()=>setFrontFloating(panel.tab)}
+      style={{zIndex:panel.tab===frontFloating?3:2,left:
+      "clamp(0px, "+panel.x+"px, max(0px, 100% - min(260px, 100%)))",
+      top:"clamp(0px, "+panel.y+"px, max(0px, 100% - min(168px, 100%)))"}}>
+      <header className="di-floating-header" id={scope+"-float-"+encodeURIComponent(panel.tab)}
+        tabIndex={0} aria-label={name+" floating window. Arrow keys move the window."}
+        onKeyDown={e=>{
+          if(e.target!==e.currentTarget)return;
+          const offsets:Record<string,Point>={ArrowLeft:{x:-12,y:0},ArrowRight:{x:12,y:0},ArrowUp:{x:0,y:-12},ArrowDown:{x:0,y:12}};
+          const offset=offsets[e.key];
+          if(!offset)return;
+          e.preventDefault();
+          const windowBox=e.currentTarget.parentElement?.getBoundingClientRect(), workspaceBox=root.current?.getBoundingClientRect();
+          if(windowBox&&workspaceBox)moveFloating(panel,windowBox.left-workspaceBox.left+offset.x,windowBox.top-workspaceBox.top+offset.y);
+        }}
+        onPointerDown={e=>{
+          if(e.button!==0||!e.isPrimary||!root.current)return;
+          const box=e.currentTarget.parentElement?.getBoundingClientRect(), space=root.current.getBoundingClientRect();
+          if(!box)return;
+          e.stopPropagation();
+          e.currentTarget.focus({preventScroll:true});
+          e.currentTarget.setPointerCapture(e.pointerId);
+          floatingDrag.current={tab:panel.tab,pointer:e.pointerId,start:{x:e.clientX,y:e.clientY},origin:{x:box.left-space.left,y:box.top-space.top}};
+          setFrontFloating(panel.tab);
+        }}
+        onPointerMove={e=>{
+          const active=floatingDrag.current;
+          if(active?.pointer!==e.pointerId||active.tab!==panel.tab)return;
+          const dx=e.clientX-active.start.x,dy=e.clientY-active.start.y;
+          if(Math.hypot(dx,dy)<4)return;
+          const candidate=floatingDockTarget(e.clientX,e.clientY);
+          setTarget(old=>candidate===old?.stack?old:candidate?{stack:candidate,edge:"center"}:null);
+          moveFloating(panel,active.origin.x+dx,active.origin.y+dy);
+        }}
+        onPointerUp={e=>{
+          const active=floatingDrag.current;
+          if(active?.pointer!==e.pointerId||active.tab!==panel.tab)return;
+          floatingDrag.current=null;
+          setTarget(null);
+          if(Math.hypot(e.clientX-active.start.x,e.clientY-active.start.y)<4)return;
+          const candidate=floatingDockTarget(e.clientX,e.clientY);
+          if(candidate)dockTab(panel,candidate);
+        }}
+        onLostPointerCapture={()=>{if(floatingDrag.current?.tab===panel.tab){floatingDrag.current=null;setTarget(null);}}}>
+        <strong id={label}>{name}</strong>
+        <button type="button" onPointerDown={e=>e.stopPropagation()} onClick={()=>dockTab(panel)}
+          aria-label={"Dock "+name}>Dock</button>
+      </header>
+      <div className="di-floating-content">{panels[panel.tab]?.content}</div>
+    </section>;
+  }
   function getTarget(point:Point):Target|null {
     const workspace=root.current;
     if (!workspace) return null;
@@ -105,6 +211,13 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
   function onDrop(e:React.PointerEvent<HTMLDivElement>) {
     const job=drag.current;
     if (!job||job.pointer!==e.pointerId) return;
+    if (allowFloating && job.started && e.altKey && job.tab && root.current) {
+      const space=root.current.getBoundingClientRect();
+      if(e.clientX>=space.left&&e.clientX<=space.right&&e.clientY>=space.top&&e.clientY<=space.bottom){
+        floatTab(job.source,job.tab,{x:e.clientX-space.left-30,y:e.clientY-space.top-15});
+        cancel();return;
+      }
+    }
     const next=job.started ? getTarget({x:e.clientX,y:e.clientY}):null;
     if (next) {
       const {layout:latest,onLayoutChange:apply}=current.current;
@@ -176,6 +289,9 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
           </span>;
         })}
         </div>
+        {allowFloating&&node.active&&<button type="button" className="di-float-action"
+          aria-label={"Float "+(panels[node.active]?.title??node.active)}
+          onPointerDown={e=>e.stopPropagation()} onClick={()=>floatTab(node.id,node.active)}>Float</button>}
         <div className="di-grip" title="Drag the whole panel" aria-hidden="true"><span/></div>
       </header>
       {node.tabs.length?<div className="di-content" role="tabpanel" tabIndex={0}
@@ -212,9 +328,10 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
     </div>;
   }
   const render=(node:Layout):React.ReactNode=>node.kind==="stack"?renderStack(node):renderSplit(node);
-  return <div ref={root} data-dear-workspace="" tabIndex={-1} className={["di-workspace",className].filter(Boolean).join(" ")} style={styles}
+  return <div ref={root} data-dear-workspace="" data-floating={allowFloating||undefined} tabIndex={-1} className={["di-workspace",className].filter(Boolean).join(" ")} style={styles}
     onPointerMove={onMove} onPointerUp={onDrop} onPointerCancel={cancel}>
     {render(layout)}
+    {allowFloating&&floating.map(renderFloating)}
     <div className="di-drag-ghost" ref={ghost} hidden aria-hidden="true"/>
     <span className="di-sr" role="status">{announcement}</span>
   </div>;

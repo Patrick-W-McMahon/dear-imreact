@@ -88,3 +88,13 @@ export function closeTab(root: Layout, group: string, tab: string): Layout {
     return {...node,tabs,active:node.active===tab?tabs[Math.min(index,tabs.length-1)]:node.active};
   })??root;
 }
+/** Restore a floating tab to its former group, or the first available group. */
+export function restoreTab(root: Layout, group: string, tab: string): Layout {
+  function owns(node: Layout): boolean {
+    return node.kind==="stack" ? node.tabs.includes(tab) : owns(node.first)||owns(node.second);
+  }
+  function first(node: Layout): Stack { return node.kind==="stack"?node:first(node.first); }
+  if (owns(root)) return root;
+  const target=findStack(root,group)??first(root);
+  return edit(root,node=>node===target?{...target,tabs:[...target.tabs,tab],active:tab}:node)??root;
+}

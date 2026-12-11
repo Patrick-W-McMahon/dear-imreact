@@ -57,6 +57,8 @@ Open `demo-dist/index.html` in your browser. The built catalog runs locally with
 
 Drag a tab to reorder it, move it into another group, or dock it along an edge. Drag the blank header to move the whole group. To control which tabs can close, set `closableTabs` on the workspace or override it with a panel’s `closable` flag.
 
+Enable `allowFloating` to let a tab become a movable panel inside the workspace. Select a tab and click **Float** (or hold Alt while dragging it), move it by its header, and drop it on another tab strip. The **Dock** button returns it to its original group when that group still exists. Use `floatingPanels` and `onFloatingPanelsChange` if your app needs to save or reset the positions.
+
 Use `theme` to customize a workspace without changing its layout. For example, this gives a light workspace square tabs:
 
 ~~~tsx
