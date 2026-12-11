@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 395" role="img" aria-labelledby="title desc">
+<title id="title">Dear ImReact widget preview</title>
+<desc id="desc">A dockable workspace with a folder tree, card gallery, and Schema Form. The form shows a squared slider, scrub field, and collapsed advanced group.</desc>
+<rect x="1" y="1" width="958" height="393" rx="20" fill="#0c1423" stroke="#354762"/>
+<g font-family="system-ui, sans-serif">
+  <text x="29" y="38" font-size="15" font-weight="700" letter-spacing="2" fill="#9dc6ff">BUILD AN EDITOR WORKSPACE</text>
+  <text x="29" y="64" font-size="16" fill="#bdcce2">Dock panels, browse assets, and edit settings with the same reusable widgets.</text>
+  <g stroke="#3c506e" fill="#142035">
+    <rect x="28" y="88" width="212" height="266" rx="10"/>
+    <rect x="250" y="88" width="406" height="266" rx="10"/>
+    <rect x="666" y="88" width="266" height="266" rx="10"/>
+  </g>
+  <g fill="#edf4ff" font-size="15" font-weight="650">
+    <text x="46" y="120">Assets</text><text x="268" y="120">Gallery</text><text x="684" y="120">Light settings</text>
+  </g>
+  <path d="M28 135h212m10 0h406m10 0h266" fill="none" stroke="#3c506e"/>
+  <g fill="#aaccff"><rect x="42" y="133" width="57" height="2"/><rect x="265" y="133" width="69" height="2"/><rect x="682" y="133" width="112" height="2"/></g>
+  <text x="349" y="120" font-size="14" fill="#b6c6dc">Preview</text>
+  <rect x="42" y="180" width="183" height="32" rx="6" fill="#264674"/>
+  <path d="m48 161 4 4 4-4m5 67 4 4 4-4m0 33 4 4 4-4" fill="none" stroke="#9dc6ff" stroke-width="2"/>
+  <g fill="#d5e5ff" font-size="14">
+    <text x="65" y="169">Scenes</text><text x="65" y="201">Studio</text>
+    <text x="80" y="235">Environment</text><text x="88" y="267">Props</text><text x="65" y="301">Audio</text>
+  </g>
+  <g fill="#1b2b42" stroke="#3c506e">
+    <rect x="267" y="151" width="178" height="159" rx="8"/><rect x="461" y="151" width="178" height="159" rx="8"/>
+  </g>
+  <rect x="276" y="160" width="160" height="104" rx="4" fill="#253f66"/>
+  <rect x="470" y="160" width="160" height="104" rx="4" fill="#263953"/>
+  <path d="M277 252l55-49 30 24 28-32 45 57z" fill="#698fba"/><circle cx="393" cy="185" r="10" fill="#bad4f4"/>
+  <path d="M482 245l28-30 22 11 31-39 52 58z" fill="#7a7dad"/><circle cx="594" cy="186" r="9" fill="#dfb6eb"/>
+  <rect x="407" y="195" width="29" height="57" rx="4" fill="#10192c" fill-opacity=".86"/>
+  <path d="M415 211h13m-7-6v12m-6 19h13" stroke="#b7d8ff" stroke-width="2"/>
+  <g fill="#edf4ff" font-size="14"><text x="280" y="289">Stage lights</text><text x="475" y="289">Set reference</text></g>
+  <g fill="#d5e5ff" font-size="14">
+    <text x="684" y="164">Name</text><text x="684" y="207">Intensity</text>
+    <text x="684" y="246">Offset</text><text x="693" y="304">Advanced properties</text>
+  </g>
+  <g stroke="#3c506e" fill="#0f1929"><rect x="780" y="146" width="133" height="26" rx="4"/><rect x="780" y="226" width="49" height="28" rx="4"/><rect x="684" y="281" width="229" height="37" rx="5"/></g>
+  <text x="789" y="164" font-size="13" fill="#edf4ff">Key light</text><text x="798" y="245" font-size="13" fill="#edf4ff">08</text>
+  <rect x="780" y="198" width="132" height="5" rx="1" fill="#405674"/>
+  <rect x="780" y="198" width="86" height="5" rx="1" fill="#9dc6ff"/>
+  <rect x="861" y="193" width="14" height="15" rx="1" fill="#9dc6ff" stroke="#122038" stroke-width="2"/>
+  <path d="m896 295 4 4 4-4" fill="none" stroke="#9dc6ff" stroke-width="2"/>
+  <text x="29" y="377" fill="#a9bad4" font-size="13">Docking Workspace  /  Tree View  /  Card Grid + Quick Actions  /  Schema Form</text>
+</g>
+</svg>

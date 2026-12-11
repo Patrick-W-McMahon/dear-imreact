@@ -1,4 +1,4 @@
-import {useRef, useState, type PointerEvent} from "react";
+import {useRef, useState, type CSSProperties, type PointerEvent} from "react";
 
 export interface NumberControlProps {
   id?: string;
@@ -32,10 +32,13 @@ export interface NumberSliderProps extends NumberControlProps {
   max: number;
 }
 
-export function NumberSlider({value, onChange, ...props}: NumberSliderProps) {
+export function NumberSlider({value, min, max, onChange, ...props}: NumberSliderProps) {
+  const fraction = max > min ? Math.max(0, Math.min(1, (value - min) / (max - min))) : 0;
   return (
     <div className="di-number-slider">
-      <input {...props} type="range" value={value} onChange={event => onChange(event.currentTarget.valueAsNumber)} />
+      <input {...props} type="range" min={min} max={max} value={value}
+        style={{"--di-slider-position": fraction * 100 + "%"} as CSSProperties}
+        onChange={event => onChange(event.currentTarget.valueAsNumber)} />
       <output aria-hidden="true">{value}</output>
     </div>
   );

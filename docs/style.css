@@ -254,7 +254,49 @@
 }
 .di-schema-control :is([type="range"], [type="checkbox"]) { accent-color: var(--di-field-accent); }
 .di-number-slider, .di-number-scrub, .di-number-dial { display: flex; align-items: center; gap: .55rem; }
-.di-number-slider input { flex: 1; min-inline-size: 0; }
+.di-number-slider input {
+  --di-slider-fill: var(--di-slider-active, var(--di-field-accent, var(--accent, #22559d)));
+  --di-slider-base: var(--di-slider-track, var(--di-field-line, var(--line, #a5b1c3)));
+  --di-slider-outline: var(--di-slider-focus, var(--di-slider-fill));
+  --di-slider-size: 1rem;
+  --di-slider-rail: linear-gradient(to right, var(--di-slider-fill) 0 var(--di-slider-position),
+    var(--di-slider-base) var(--di-slider-position) 100%);
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  block-size: 2rem;
+  flex: 1;
+  min-inline-size: 0;
+  cursor: pointer;
+}
+.di-number-slider input:dir(rtl) {
+  --di-slider-rail: linear-gradient(to left, var(--di-slider-fill) 0 var(--di-slider-position),
+    var(--di-slider-base) var(--di-slider-position) 100%);
+}
+.di-number-slider input::-webkit-slider-runnable-track {
+  height: .375rem; background: var(--di-slider-rail); border-radius: 1px;
+}
+.di-number-slider input::-moz-range-track {
+  height: .375rem; background: var(--di-slider-rail); border-radius: 1px;
+}
+.di-number-slider input::-webkit-slider-thumb {
+  appearance: none; width: var(--di-slider-size); height: var(--di-slider-size);
+  margin-top: -.3125rem; border: 1px solid var(--di-slider-fill); border-radius: 2px;
+  background: var(--di-slider-fill); box-shadow: 0 0 0 2px var(--di-slider-thumb-edge, Canvas);
+}
+.di-number-slider input::-moz-range-thumb {
+  width: var(--di-slider-size); height: var(--di-slider-size); box-sizing: border-box;
+  border: 1px solid var(--di-slider-fill); border-radius: 2px;
+  background: var(--di-slider-fill); box-shadow: 0 0 0 2px var(--di-slider-thumb-edge, Canvas);
+}
+.di-number-slider input:focus-visible { outline: 2px solid var(--di-slider-outline); outline-offset: 2px; }
+.di-number-slider input:disabled { opacity: .55; cursor: default; }
+@media (forced-colors: active) {
+  .di-number-slider input { appearance: auto; -webkit-appearance: auto; }
+}
 .di-number-slider output, .di-number-dial output { font-variant-numeric: tabular-nums; }
 .di-number-scrub { inline-size: min(100%, var(--di-scrub-width, 7ch)); }
 .di-number-scrub input {

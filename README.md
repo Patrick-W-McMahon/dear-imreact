@@ -3,9 +3,29 @@
   <a href="https://patrick-w-mcmahon.github.io/dear-imreact/"><img src="assets/live-demo.svg" alt="Open the live Dear ImReact demo" width="177" height="37"></a>
 </p>
 
+<p align="center">
+  <img src="assets/badge-preview.svg" alt="Early preview">
+  <img src="assets/badge-react.svg" alt="React 18 and 19">
+  <a href="LICENSE"><img src="assets/badge-license.svg" alt="MIT license"></a>
+  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/"><img src="assets/badge-examples.svg" alt="Live examples"></a>
+</p>
+
 # Dear ImReact
 
-A React widget library for tools, editors and workspaces. The first widget is a resizable docking workspace with tabs and full-area drop previews. The package is an early preview.
+A React widget library for building editors, admin tools, and workspaces. Start with one control or combine them in a dockable workspace. The package is an early preview.
+
+[![Dear ImReact widget preview: docking workspace, tree, cards with quick actions, and Schema Form](assets/widget-preview.svg)](https://patrick-w-mcmahon.github.io/dear-imreact/)
+
+### Try a widget
+
+| Explore | What to try |
+| --- | --- |
+| [Docking Workspace](https://patrick-w-mcmahon.github.io/dear-imreact/#docking) | Reorder tabs, dock a panel, or resize a split. |
+| [Tree View](https://patrick-w-mcmahon.github.io/dear-imreact/#tree-view) | Search a hierarchy without losing its context. |
+| [Card Grid + Quick Actions](https://patrick-w-mcmahon.github.io/dear-imreact/#card-grid) | Compare a plain gallery with a hover action rail. |
+| [Schema Form](https://patrick-w-mcmahon.github.io/dear-imreact/#schema-form) | Try a light inspector, profile form, or audio settings. |
+| [Number Controls](https://patrick-w-mcmahon.github.io/dear-imreact/#number-controls) | Edit one value with a slider, scrub box, dial, or plain input. |
+
 
 ## Development
 
@@ -18,6 +38,13 @@ Use [GitHub Issues](https://github.com/Patrick-W-McMahon/dear-imreact/issues) fo
 ## Interactive demo
 
 Run `npm run demo:build`, then open `demo-dist/index.html`. The demo runs offline. The catalog lists each widget with interactive previews and copyable React source.
+
+## Schema Form and Number Controls
+
+Give `SchemaForm` sections, controlled `values`, and an `onChange` callback. A number field can use the default input or request a `slider`, `scrub`, or `dial` with `control`. A custom field can render another widget, and a section's `disclosure` options opt into the built-in Collapsible Panel without resetting its fields.
+
+`NumberInput`, `NumberSlider`, `NumberScrub`, and `NumberDial` are individually exported. Set `--di-slider-active` or `--di-slider-track` to theme the shared slider. The numeric preview shows all four bound to the same value.
+
 
 ## Theming
 
