@@ -58,3 +58,8 @@ button{font:inherit}
 @media(max-width:670px){#app{display:block}.catalog-sidebar{position:static;min-height:0;border-right:0;border-bottom:1px solid var(--line);gap:12px;padding:14px 18px}.catalog-sidebar nav{display:flex;flex-wrap:wrap;gap:4px}.catalog-sidebar nav a{margin:0;padding:5px 6px}.sidebar-label{width:100%;margin:0}.repo{margin:0}.catalog-main{padding-top:22px}}
 
 .code .example-label{color:#abc4e9}.example-label{display:block}.example{box-shadow:0 3px 10px #102a4f0a}.preview-content .di-workspace{color-scheme:dark}.preview-content .di-tabs{scrollbar-width:thin}.preview-content .di-workspace button:not(.di-tab-close):not([role=tab]){color:inherit}
+
+.tree-search-example>label{display:block;margin-bottom:4px;font-weight:650}
+.tree-search-example>input{display:block;width:min(100%,420px);font:inherit;color:inherit;background:#f8fbff;border:1px solid #829abb;border-radius:6px;padding:6px 10px}
+[data-catalog-theme=dark] .tree-search-example>input{background:#17263d}
+.tree-search-example>p{font-size:.88rem;color:var(--muted);margin:6px 0 10px}

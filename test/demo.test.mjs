@@ -6,7 +6,8 @@ test("every catalog route has paired source and an executable React preview",asy
  const demo=await read("demo/main.mjs");
  for(const id of ["docking","tree-view","collapsible-panel"]) assert.ok(demo.includes('id:"'+id+'"'));
  const sourceImports=Array.from(demo.matchAll(/from "(\.\/examples\/[^"]+)\?source"/g),m=>m[1]);
- assert.equal(sourceImports.length,6);
+ assert.equal(sourceImports.length,7);
+ assert.ok(sourceImports.includes("./examples/tree-search.mjs"));
  for(const file of sourceImports){
   assert.ok(demo.includes('from "'+file+'"'));
   assert.match(await read("demo/"+file.slice(2)),/export default function Example/);

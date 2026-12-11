@@ -6,6 +6,8 @@ import LightDock from "./examples/dock-light.mjs";
 import lightDockCode from "./examples/dock-light.mjs?source";
 import Tree from "./examples/tree-default.mjs";
 import treeCode from "./examples/tree-default.mjs?source";
+import SearchTree from "./examples/tree-search.mjs";
+import searchCode from "./examples/tree-search.mjs?source";
 import TerminalTree from "./examples/tree-terminal.mjs";
 import terminalCode from "./examples/tree-terminal.mjs?source";
 import Panel from "./examples/panel-default.mjs";
@@ -20,7 +22,7 @@ const widgets=[
   examples:[["Editor workspace","Drag a tab before or after another; Preview is closable, while Editor stays. Reset brings the original tabs back.",Dock,dockCode],["Light inspector","Global closable tabs with a per-panel override: Scene closes, Tools stays.",LightDock,lightDockCode]]},
  {id:"tree-view",name:"Tree View",tag:"Navigation",symbol:"⌘",
   summary:"Explore nested content with mouse controls, arrow keys and type-ahead.",
-  examples:[["Documentation tree","Expand API reference, then select a child to update the label.",Tree,treeCode],["Terminal folders","Compact rows, a green palette, and alternate icons.",TerminalTree,terminalCode]]},
+  examples:[["Documentation tree","Expand API reference, then select a child to update the label.",Tree,treeCode],["Searchable tree","Filter by name. Matching branches open automatically, and clearing the search restores your prior expansion.",SearchTree,searchCode],["Terminal folders","Compact rows, a green palette, and alternate icons.",TerminalTree,terminalCode]]},
  {id:"collapsible-panel",name:"Collapsible Panel",tag:"Disclosure",symbol:"▤",
   summary:"Show or hide a group of controls without resetting what’s inside.",
   examples:[["Document filters","Check a filter, close the group and reopen it.",Panel,panelCode],["Controlled light panel","Use either the header or the external button. Both update the same state.",LightPanel,lightPanelCode]]}
