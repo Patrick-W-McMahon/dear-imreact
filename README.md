@@ -43,3 +43,14 @@ coupling the tree to a data source.
 Theme tokens include background, text, hover, selected and focus colors;
 font, row height, indentation, radius, icon size and spacing. The live demo
 includes Midnight, Light and Terminal skins plus a compact-row toggle.
+
+## Collapsible Panel
+
+Use a CollapsiblePanel to hold arbitrary content such as filters, forms or
+settings. The header is a keyboard-operable button; collapsing hides the body
+without resetting any nested inputs. Panels can be individually controlled with
+open/onOpenChange or start open or closed with defaultOpen.
+
+Use the theme tokens for color, sizing, padding and scroll height. The header
+indicator is replaceable, and a panel can be made a labeled region where useful.
+The live demo lists each widget in its navigation.
