@@ -15,3 +15,10 @@ test("renders independently labeled tabs, a live region and an accessible divide
  assert.doesNotMatch(markup,/Unselected/);
  assert.equal((markup.match(/role="tabpanel"/g)||[]).length,2);
 });
+
+test("tab corner radius is a per-workspace theme token",()=>{
+ const layout=stack("one",["a"]),panels={a:{title:"A",content:"Panel"}};
+ const render=tabRadius=>renderToStaticMarkup(React.createElement(Workspace,{layout,panels,onLayoutChange(){},theme:{tabRadius}}));
+ assert.match(render("0px"),/--di-tab-radius:0px/);
+ assert.match(render("10px"),/--di-tab-radius:10px/);
+});

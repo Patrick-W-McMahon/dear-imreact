@@ -92,3 +92,6 @@ Use `variant="header"` for plainly labeled Add and Remove actions in the title r
 Enable `collapsible` to show a separate chevron in any style. Use `defaultOpen`
 for the initial state or `open` with `onOpenChange` to control it externally.
 Collapsing preserves items and selection.
+
+Set Workspace `theme.tabRadius` to `"0px"` for square tab corners or to a
+positive radius for rounded top corners. This is visual only.

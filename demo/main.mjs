@@ -4,6 +4,10 @@ import Dock from "./examples/dock-default.mjs";
 import dockCode from "./examples/dock-default.mjs?source";
 import LightDock from "./examples/dock-light.mjs";
 import lightDockCode from "./examples/dock-light.mjs?source";
+import RoundDock from "./examples/dock-rounded.mjs";
+import roundDockCode from "./examples/dock-rounded.mjs?source";
+import SquareDock from "./examples/dock-square.mjs";
+import squareDockCode from "./examples/dock-square.mjs?source";
 import Tree from "./examples/tree-default.mjs";
 import treeCode from "./examples/tree-default.mjs?source";
 import SearchTree from "./examples/tree-search.mjs";
@@ -41,7 +45,7 @@ const h=React.createElement;
 const widgets=[
  {id:"docking",name:"Docking Workspace",tag:"Layout",symbol:"▥",
   summary:"Arrange editor panels with tab groups, docking previews and resizable splits.",
-  examples:[["Editor workspace","Drag a tab before or after another; Preview is closable, while Editor stays. Reset brings the original tabs back.",Dock,dockCode],["Light inspector","Reorder six tabs across two groups. Tools and Inspector stay open; the others can close. Reset brings them back.",LightDock,lightDockCode]]},
+  examples:[["Editor workspace","Drag a tab before or after another; Preview is closable, while Editor stays. Reset brings the original tabs back.",Dock,dockCode],["Light inspector","Reorder six tabs across two groups. Tools and Inspector stay open; the others can close. Reset brings them back.",LightDock,lightDockCode],["Rounded tabs","Rounded top corners, set with tabRadius: 10px.",RoundDock,roundDockCode],["Square tabs","The same workspace with square corners, set with tabRadius: 0px.",SquareDock,squareDockCode]]},
  {id:"tree-view",name:"Tree View",tag:"Navigation",symbol:"⌘",
   summary:"Explore nested content with mouse controls, arrow keys and type-ahead.",
   examples:[["Documentation tree","Expand API reference, then select a child to update the label.",Tree,treeCode],["Searchable tree","Filter by name. Matching branches open automatically, and clearing the search restores your prior expansion.",SearchTree,searchCode],["Terminal folders","Compact rows, a green palette, and alternate icons.",TerminalTree,terminalCode]]},

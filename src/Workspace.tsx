@@ -4,12 +4,12 @@ import {closeTab, findStack, moveStack, moveTab, reorderTab, resizeSplit, select
 /** Optional design tokens. CSS variables can also be overridden by a class. */
 export type WorkspaceTheme = Partial<Record<
   "background"|"surface"|"text"|"muted"|"accent"|"border"|"drop"|
-  "fontFamily"|"fontSize"|"headerHeight"|"tabPadding"|"dividerSize"|"contentPadding"|"previewRadius",
+  "fontFamily"|"fontSize"|"headerHeight"|"tabPadding"|"tabRadius"|"dividerSize"|"contentPadding"|"previewRadius",
   string
 >>;
 const tokenNames = {
   background:"bg",surface:"surface",text:"text",muted:"muted",accent:"accent",border:"border",drop:"drop",
-  fontFamily:"font-family",fontSize:"font-size",headerHeight:"header-height",tabPadding:"tab-padding",
+  fontFamily:"font-family",fontSize:"font-size",headerHeight:"header-height",tabPadding:"tab-padding",tabRadius:"tab-radius",
   dividerSize:"divider-size",contentPadding:"content-padding",previewRadius:"preview-radius"
 } as const;
 export const lightTheme: WorkspaceTheme = {
