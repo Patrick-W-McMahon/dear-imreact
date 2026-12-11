@@ -19,7 +19,7 @@ const sections = [
     disclosure: { defaultOpen: false },
     fields: [
       { name: "offset", type: "number", control: "scrub", label: "Offset", min: -30, max: 30,
-        description: "Drag the grip or type a number." },
+        description: "Drag the number box left or right, or click to type." },
       { name: "rotation", type: "number", control: "dial", label: "Rotation", min: 0, max: 360,
         description: "Drag the dial or use the arrow keys." },
     ],

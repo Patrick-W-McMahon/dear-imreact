@@ -44,13 +44,14 @@ export function NumberSlider({value, onChange, ...props}: NumberSliderProps) {
 export function NumberScrub({value, onChange, step = 1, ...props}: NumberControlProps) {
   const drag = useRef<{id: number; x: number; value: number} | null>(null);
   const increment = Number.isFinite(step) && step > 0 ? step : 1;
-  function start(event: PointerEvent<HTMLSpanElement>) {
+  function start(event: PointerEvent<HTMLDivElement>) {
     if (props.disabled || event.button !== 0 || drag.current) return;
     event.preventDefault();
+    event.currentTarget.querySelector("input")?.focus({preventScroll: true});
     event.currentTarget.setPointerCapture(event.pointerId);
     drag.current = {id: event.pointerId, x: event.clientX, value};
   }
-  function move(event: PointerEvent<HTMLSpanElement>) {
+  function move(event: PointerEvent<HTMLDivElement>) {
     const origin = drag.current;
     if (!origin || origin.id !== event.pointerId || props.disabled) return;
     const ticks = Math.trunc((event.clientX - origin.x) / 5);
@@ -59,14 +60,14 @@ export function NumberScrub({value, onChange, step = 1, ...props}: NumberControl
     const next = Math.min(props.max ?? Infinity, Math.max(props.min ?? -Infinity, candidate));
     if (next !== value) onChange(next);
   }
-  function stop(event: PointerEvent<HTMLSpanElement>) {
+  function stop(event: PointerEvent<HTMLDivElement>) {
     if (drag.current?.id === event.pointerId) drag.current = null;
   }
   return (
-    <div className="di-number-scrub" data-disabled={props.disabled || undefined}>
-      <span className="di-number-scrub-grip" title="Drag left or right to adjust" aria-hidden="true"
-        onPointerDown={start} onPointerMove={move} onPointerUp={stop}
-        onPointerCancel={stop} onLostPointerCapture={stop}>↔</span>
+    <div className="di-number-scrub" data-disabled={props.disabled || undefined}
+      title="Drag left or right to adjust, or click to type"
+      onPointerDown={start} onPointerMove={move} onPointerUp={stop}
+      onPointerCancel={stop} onLostPointerCapture={stop}>
       <NumberInput {...props} value={value} step={increment} onChange={onChange} />
     </div>
   );

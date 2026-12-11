@@ -256,15 +256,19 @@
 .di-number-slider, .di-number-scrub, .di-number-dial { display: flex; align-items: center; gap: .55rem; }
 .di-number-slider input { flex: 1; min-inline-size: 0; }
 .di-number-slider output, .di-number-dial output { font-variant-numeric: tabular-nums; }
-.di-number-scrub-grip {
-  padding: .3rem .55rem;
-  border: 1px solid var(--di-field-line, GrayText);
-  border-radius: .35rem;
+.di-number-scrub { inline-size: min(100%, var(--di-scrub-width, 7ch)); }
+.di-number-scrub input {
+  appearance: textfield;
+  -moz-appearance: textfield;
   cursor: ew-resize;
   touch-action: none;
-  user-select: none;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  padding-inline: .3rem;
 }
-.di-number-scrub[data-disabled] .di-number-scrub-grip { cursor: default; opacity: .55; }
+.di-number-scrub input::-webkit-inner-spin-button,
+.di-number-scrub input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.di-number-scrub input:disabled { cursor: default; }
 .di-number-dial-control { position: relative; inline-size: 2.75rem; block-size: 2.75rem; flex: none; }
 .di-number-dial-control input { opacity: 0; position: absolute; inset: 0; margin: 0; inline-size: 100%; block-size: 100%; cursor: grab; touch-action: none; }
 .di-number-dial-control input:active { cursor: grabbing; }
