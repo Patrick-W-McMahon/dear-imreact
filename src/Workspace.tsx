@@ -23,6 +23,8 @@ export interface WorkspaceProps {
   panels: Readonly<Record<string,{title:string;content:React.ReactNode;closable?:boolean}>>;
   /** Default for tabs without a per-panel closable override. */
   closableTabs?:boolean;
+  /** Optional diagonal cut on the logical leading or trailing tab edge. */
+  tabShape?: "cut-start" | "cut-end";
   className?: string;
   theme?: WorkspaceTheme;
 }
@@ -34,7 +36,7 @@ const edgeAt=(box:DOMRect,p:Point):Edge=>{
   const edge=Math.min(x,1-x,y,1-y);
   return edge >= .23 ? "center" : edge === x ? "left" : edge === 1-x ? "right" : edge === y ? "top" : "bottom";
 };
-export function Workspace({layout,onLayoutChange,panels,className,theme,closableTabs=false}:WorkspaceProps) {
+export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape,closableTabs=false}:WorkspaceProps) {
   const styles = Object.fromEntries(Object.entries(theme??{}).map(([key,value])=>
     ["--di-"+tokenNames[key as keyof WorkspaceTheme],value])) as React.CSSProperties;
   const scope=React.useId();
@@ -149,7 +151,8 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,closable
           const tabId=scope+"-tab-"+encodeURIComponent(id), panelId=tabId+"-panel";
           const closable=panels[id]?.closable??closableTabs;
           const mark=target?.stack===node.id&&target.anchor===id?(target.after?"after":"before"):undefined;
-          return <span className="di-tab-item" key={id} role="presentation" data-di-tab={id} data-insert={mark} data-selected={id===node.active}>
+          return <span className="di-tab-item" key={id} role="presentation" data-di-tab={id} data-shape={tabShape} data-insert={mark} data-selected={id===node.active}>
+          {tabShape && <span className="di-tab-skin" aria-hidden="true"/>}
           <button id={tabId} type="button" role="tab" aria-controls={panelId}
             aria-selected={id===node.active} tabIndex={id===node.active?0:-1}
             onClick={e=>{if (!skipClick.current || e.detail===0) onLayoutChange(selectTab(layout,node.id,id));}}

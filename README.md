@@ -99,3 +99,6 @@ positive radius for rounded top corners. This is visual only.
 
 For tabbed EditableList controls, set `trayJoin="curved"` for soft shoulders
 or leave the default `"square"`. Tune the curve using `--di-list-join-size`.
+
+Set Workspace `tabShape="cut-start"` or `tabShape="cut-end"` for one diagonal
+edge. Omit it for square or rounded tabs styled with `theme.tabRadius`.

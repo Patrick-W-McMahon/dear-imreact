@@ -22,3 +22,11 @@ test("tab corner radius is a per-workspace theme token",()=>{
  assert.match(render("0px"),/--di-tab-radius:0px/);
  assert.match(render("10px"),/--di-tab-radius:10px/);
 });
+
+test("diagonal tab skins are optional and decorative",()=>{
+ const layout=stack("one",["a"]),panels={a:{title:"A",content:"Panel",closable:true}};
+ const html=renderToStaticMarkup(React.createElement(Workspace,{layout,panels,onLayoutChange(){},tabShape:"cut-end"}));
+ assert.match(html,/data-shape="cut-end"/);
+ assert.match(html,/class="di-tab-skin" aria-hidden="true"/);
+ assert.match(html,/aria-label="Close A"/);
+});

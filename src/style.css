@@ -173,3 +173,21 @@
  .di-action-host[data-side=start] .di-action-trigger{inset-inline-start:5px;inset-inline-end:auto}
  .di-action-host[data-side=start] .di-action-rail{inset-inline-start:5px;inset-inline-end:auto}
 }
+
+/* Cut styles shape only the tab's paint layer. Controls retain rectangular hit targets. */
+.di-workspace .di-tab-item[data-shape]:is([data-selected],:hover,:focus-within){
+  isolation:isolate;background:transparent;box-shadow:none;
+  --di-tab-cut-size:12px;--di-tab-left-cut:0px;--di-tab-right-cut:0px;
+  --di-tab-edge:color-mix(in srgb,var(--di-muted) 23%,var(--di-surface));
+  --di-tab-fill:var(--di-surface)
+}
+.di-workspace .di-tab-item[data-shape=cut-start]{padding-inline-start:var(--di-tab-cut-size)}
+.di-workspace .di-tab-item[data-shape=cut-end]{padding-inline-end:var(--di-tab-cut-size)}
+.di-workspace .di-tab-item:is([data-shape=cut-start]:dir(ltr),[data-shape=cut-end]:dir(rtl)){--di-tab-left-cut:var(--di-tab-cut-size)}
+.di-workspace .di-tab-item:is([data-shape=cut-end]:dir(ltr),[data-shape=cut-start]:dir(rtl)){--di-tab-right-cut:var(--di-tab-cut-size)}
+.di-workspace .di-tab-item[data-shape][data-selected=true]{--di-tab-fill:var(--di-bg)}
+.di-workspace .di-tab-item[data-shape]:is(:hover,:focus-within){--di-tab-fill:color-mix(in srgb,var(--di-accent) 16%,var(--di-surface))}
+.di-workspace .di-tab-item[data-shape][data-selected=true]:is(:hover,:focus-within){--di-tab-fill:color-mix(in srgb,var(--di-accent) 14%,var(--di-bg))}
+.di-tab-skin,.di-tab-skin::after{position:absolute;pointer-events:none;clip-path:polygon(var(--di-tab-left-cut) 0,calc(100% - var(--di-tab-right-cut)) 0,100% 100%,0 100%)}
+.di-tab-skin{z-index:-1;inset:0;background:var(--di-tab-edge)}
+.di-tab-skin::after{content:"";inset:1px;background:var(--di-tab-fill)}
