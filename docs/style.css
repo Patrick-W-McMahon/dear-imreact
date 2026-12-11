@@ -18,9 +18,9 @@
 .di-header{display:flex;min-width:0;min-height:var(--di-header-height);align-items:stretch;background:var(--di-surface);border-bottom:1px solid var(--di-border);touch-action:none;cursor:grab;user-select:none}
 .di-header:active,.di-tabs button:active{cursor:grabbing}
 .di-tabs{flex:0 1 auto;padding:0;gap:0;min-width:0}
-.di-tabs button{border:0;border-radius:0;border-bottom:2px solid transparent;padding:var(--di-tab-padding);margin:0}
+.di-tabs button{border:0;border-radius:0;padding:var(--di-tab-padding);margin:0}
 .di-tabs button:hover{background:color-mix(in srgb,var(--di-accent) 10%,transparent);border-color:transparent}
-.di-tabs button[aria-selected=true]{border-bottom-color:var(--di-accent);background:var(--di-bg)}
+.di-tabs button[aria-selected=true]{background:transparent}
 .di-grip{min-width:25px;flex:1;display:flex;justify-content:flex-end;align-items:center;padding-right:9px}
 .di-grip span{width:12px;height:10px;opacity:.75;border-block:1px solid var(--di-muted);pointer-events:none}
 .di-drag-ghost{position:fixed;top:0;left:0;padding:7px 11px;background:var(--di-surface);color:var(--di-text);border:1px solid var(--di-accent);border-radius:var(--di-preview-radius);box-shadow:0 3px 12px #0008;pointer-events:none;z-index:20;font:var(--di-font-size) var(--di-font-family)}
@@ -54,7 +54,9 @@
 
 .di-tab-item{display:inline-flex;align-items:stretch;flex:none;position:relative}
 .di-tab-item[data-selected=true]{background:var(--di-bg)}
-.di-tabs .di-tab-close{min-width:28px;padding:0 7px;color:var(--di-muted);cursor:pointer;font-size:17px;line-height:1}
+.di-tab-item[data-selected=true]::before{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--di-accent);z-index:1;pointer-events:none}
+.di-tab-item:has(.di-tab-close)>[role=tab]{padding-inline-end:3px}
+.di-tabs .di-tab-close{align-self:center;display:grid;place-items:center;min-width:24px;min-height:24px;margin-inline-end:4px;padding:0;border-radius:4px;color:var(--di-muted);cursor:pointer;font-size:14px;line-height:1}
 .di-tabs .di-tab-close:hover{color:var(--di-text);background:var(--di-border)}
 .di-tab-item[data-insert]::after{content:"";position:absolute;inset-block:3px;inset-inline-start:0;width:3px;background:var(--di-accent);z-index:2;pointer-events:none}
 .di-tab-item[data-insert=after]::after{inset-inline-start:auto;inset-inline-end:0}
