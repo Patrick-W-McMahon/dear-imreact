@@ -64,6 +64,8 @@ import profileFormCode from "./examples/schema-profile.jsx?source";
 import AudioForm from "./examples/schema-audio.jsx";
 import audioFormCode from "./examples/schema-audio.jsx?source";
 
+import SystemMapDemo from "./examples/system-map.jsx";
+import systemMapCode from "./examples/system-map.jsx?source";
 import FlowView from "./examples/viewport-diagram.jsx";
 import flowCode from "./examples/viewport-diagram.jsx?source";
 import CardView from "./examples/viewport-cards.jsx";
@@ -131,6 +133,9 @@ const widgets=[
  {id:"color-picker",name:"Color Picker",tag:"Controls",symbol:"#",
   summary:"Choose colors with a square swatch, color wheel, presets and optional saved colors.",
   examples:[["Accent swatch","Try the wheel, keyboard sliders, a preset, or hex, RGB, and HSL entry.",ColorPickerDemo,colorPickerCode],["Theme form","Use the same picker inside Schema Form with only HSL and HEX enabled.",ColorFormDemo,colorFormCode]]},
+ {id:"relationship-graph",name:"Relationship Graph",tag:"Layout",symbol:"↳",
+  summary:"Show a bounded single-parent system map with selectable nodes and a controllable viewport.",
+  examples:[["System map","Select a node with click or Enter, drag to pan, or use Zoom in. Try light canvas and alternate column labels.",SystemMapDemo,systemMapCode]]},
  {id:"pan-zoom",name:"Pan and Zoom Viewport",tag:"Layout",symbol:"+" ,
   summary:"Pan and zoom any React content without coupling the surface to the app's model.",
   examples:[["Signal routing","Drag the empty canvas to pan, use the wheel to zoom, or select a node.",FlowView,flowCode],["Storyboard","Navigate a responsive card canvas with transform state controlled by the app.",CardView,cardViewCode]]},
