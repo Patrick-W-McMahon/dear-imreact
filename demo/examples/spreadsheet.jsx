@@ -23,7 +23,8 @@ export default function SpreadsheetExample(){
   <SpreadsheetViewport ariaLabel="Synthetic sales spreadsheet" className="demo-sheet-viewport" rowCount={rowCount} columnCount={columnCount}
     rowHeight={rowHeight} columnWidth={columnWidth} frozenRows={1} frozenColumns={1} selection={sel} active={cell}
     getCell={(row,column)=>({text:val(row,column)})}
-    onCellMouseDown={(c,e)=>{pick(c,e.shiftKey);e.currentTarget.focus();}}
+    onCellMouseDown={(c,e)=>{if(e.button!==0)return;e.preventDefault();pick(c,e.shiftKey);e.currentTarget.focus();}}
+    onCellDragExtend={c=>pick(c,true)}
     onCellDoubleClick={(c,e)=>{pick(c,false);e.currentTarget.closest("section").querySelector("input").focus();}}
     onKeyDown={e=>{
       const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];
@@ -36,6 +37,6 @@ export default function SpreadsheetExample(){
       else if(x+columnWidth>host.scrollLeft+host.clientWidth)host.scrollLeft=x+columnWidth-host.clientWidth;}
       pick(next,e.shiftKey);
     }}/>
-  <p className="demo-sheet-hint">Click or use the arrow keys. Hold Shift to extend a range. The first row and column stay frozen when you scroll.</p>
+  <p className="demo-sheet-hint">Click and drag to select a range, or hold Shift while using the arrow keys. The first row and column stay frozen when you scroll.</p>
  </section>;
 }

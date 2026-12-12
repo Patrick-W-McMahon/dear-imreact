@@ -89,7 +89,7 @@ export function SpreadsheetTableSections(props: SpreadsheetTableProps) {
       const data=props.getCell(merge?.firstRow??row,column);
       const on=selection&&inRange(row,column,selection), active=props.active?.row===row&&props.active.column===column;
       const fixed=frozen||column<freezeCols;
-      const style={...(fixed?sticky(column<freezeCols?rowWidth+column*colWidth:undefined,frozen?top:undefined,frozen?5:3):{}),height:rowHeight,...data.style};
+      const style={...(fixed?sticky(column<freezeCols?rowWidth+column*colWidth:undefined,frozen?top:undefined,frozen?5:3):{}),height:rowHeight,...(fixed&&on?{background:"var(--di-sheet-selection, color-mix(in srgb, var(--di-sheet-accent, var(--accent, #89c5ff)) 18%, var(--di-sheet-header, var(--panel-solid, #202c3e))))"}:{}),...data.style};
       const rowSpan=merge?segment.filter(e=>e.row>=merge.firstRow&&e.row<=merge.lastRow).length:undefined;
       const colspan=merge?Math.min(cols-1,merge.lastColumn)-column+1:undefined;
       cells.push(<td key={column} id={props.idPrefix&&props.idPrefix+"-"+row+"-"+column} role="gridcell" aria-colindex={column+2}
@@ -119,22 +119,45 @@ export interface SpreadsheetViewportProps extends SpreadsheetModel {
   readonly className?: string;
   readonly onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>;
   readonly onCellMouseDown?: (cell:SpreadsheetAddress,event:React.MouseEvent<HTMLDivElement>)=>void;
+  /** Reports each new endpoint during a primary mouse drag. The app owns the range and anchor. */
+  readonly onCellDragExtend?: (cell:SpreadsheetAddress)=>void;
   readonly onCellDoubleClick?: (cell:SpreadsheetAddress,event:React.MouseEvent<HTMLDivElement>)=>void;
 }
 /** Supply calculated display values and controlled selection. Workbook state and editing stay in the app. */
-export function SpreadsheetViewport({ariaLabel="Spreadsheet",className,onKeyDown,onCellMouseDown,onCellDoubleClick,...model}:SpreadsheetViewportProps) {
+export function SpreadsheetViewport({ariaLabel="Spreadsheet",className,onKeyDown,onCellMouseDown,onCellDragExtend,onCellDoubleClick,...model}:SpreadsheetViewportProps) {
   const ref=useRef<HTMLDivElement>(null), idPrefix=useId();
+  const drag=useRef<{id:number; last:SpreadsheetAddress}|null>(null);
   const [size,setSize]=useState({scrollTop:0,viewportHeight:400});
   const read=()=>{const el=ref.current;if(el)setSize(prev=>prev.scrollTop===el.scrollTop&&prev.viewportHeight===el.clientHeight?prev:{scrollTop:el.scrollTop,viewportHeight:el.clientHeight});};
   useLayoutEffect(()=>{read();if(typeof ResizeObserver==="undefined"||!ref.current)return;const observer=new ResizeObserver(read);observer.observe(ref.current);return()=>observer.disconnect();},[]);
-  const address=(event:React.MouseEvent<HTMLDivElement>)=>{
-    const cell=(event.target as Element).closest("td[data-r][data-c]") as HTMLTableCellElement|null;
-    if(!cell||!event.currentTarget.contains(cell))return null;
+  const address=(target:EventTarget|null,host:HTMLDivElement)=>{
+    const cell=target instanceof Element?target.closest<HTMLTableCellElement>("td[data-r][data-c]"):null;
+    if(!cell||!host.contains(cell)||cell.closest("table")?.parentElement!==host)return null;
     return {row:Number(cell.dataset.r),column:Number(cell.dataset.c)};
   };
   return <div ref={ref} className={["di-spreadsheet-viewport",className].filter(Boolean).join(" ")} tabIndex={0} onScroll={read}
-    onKeyDown={onKeyDown} onMouseDown={event=>{const cell=address(event);if(cell)onCellMouseDown?.(cell,event);}}
-    onDoubleClick={event=>{const cell=address(event);if(cell)onCellDoubleClick?.(cell,event);}}>
+    onKeyDown={onKeyDown} onMouseDown={event=>{const cell=address(event.target,event.currentTarget);if(cell)onCellMouseDown?.(cell,event);}}
+    onPointerDown={event=>{
+      if(!onCellDragExtend||event.button!==0||event.pointerType!=="mouse")return;
+      drag.current=null;
+      if(event.target instanceof Element&&event.target.closest('button,input,select,textarea,a,[contenteditable=true]'))return;
+      const cell=address(event.target,event.currentTarget);
+      if(cell)drag.current={id:event.pointerId,last:cell};
+    }}
+    onPointerMove={event=>{
+      const gesture=drag.current,host=event.currentTarget;
+      if(!gesture||gesture.id!==event.pointerId)return;
+      if(!(event.buttons&1)){drag.current=null;return;}
+      const cell=address(host.ownerDocument.elementFromPoint(event.clientX,event.clientY),host);
+      if(!cell||(cell.row===gesture.last.row&&cell.column===gesture.last.column))return;
+      gesture.last=cell;
+      if(!host.hasPointerCapture(event.pointerId))host.setPointerCapture(event.pointerId);
+      onCellDragExtend?.(cell);
+    }}
+    onPointerUp={event=>{if(drag.current?.id===event.pointerId)drag.current=null;}}
+    onPointerCancel={event=>{if(drag.current?.id===event.pointerId)drag.current=null;}}
+    onLostPointerCapture={event=>{if(drag.current?.id===event.pointerId)drag.current=null;}}
+    onDoubleClick={event=>{const cell=address(event.target,event.currentTarget);if(cell)onCellDoubleClick?.(cell,event);}}>
     <table className="di-spreadsheet" role="grid" aria-label={ariaLabel} aria-rowcount={model.rowCount+1} aria-colcount={model.columnCount+1}
       aria-multiselectable={true} style={{width:(model.rowHeaderWidth??46)+model.columnCount*(model.columnWidth??104)}}>
       <SpreadsheetTableSections {...model} {...size} idPrefix={idPrefix}/>

@@ -31,3 +31,11 @@ test('filtered indices and merged spans use actual remaining rows',()=>{
  assert.doesNotMatch(html,/data-r="4" data-c="2"/);
  assert.match(html,/data-row="8"/);
 });
+
+test('selected frozen cells keep sticky positioning and use a selection background',()=>{
+ const html=render({scrollTop:0,columnCount:4,selection:{firstRow:0,lastRow:1,firstColumn:0,lastColumn:1}});
+ assert.match(html,/aria-selected="true" data-r="0" data-c="0"[^>]*position:sticky[^>]*background:var\(--di-sheet-selection/);
+ assert.match(html,/aria-selected="true" data-r="1" data-c="0"[^>]*position:sticky[^>]*background:var\(--di-sheet-selection/);
+ assert.match(html,/aria-selected="true" data-r="1" data-c="1"[^>]*class="di-spreadsheet-cell sel"/);
+ assert.doesNotMatch(html,/aria-selected="false" data-r="0" data-c="2"[^>]*background:var\(--di-sheet-selection/);
+});
