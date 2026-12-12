@@ -192,3 +192,28 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
 }
 .glass-demo-scene .di-glass-panel { max-width:580px; margin-inline:auto; }
 .glass-demo-scene p { margin:0; }
+
+/* Match the spreadsheet to the example's own Light/Dark chooser, not to the catalog page. */
+.preview[data-preview-theme="light"] .demo-sheet-viewport {
+  color-scheme:light;
+  --di-sheet-background:var(--surface,#f7faff);
+  --di-sheet-header:var(--subsurface,#e4edf9);
+  --di-sheet-ink:var(--text,#17243a);
+  --di-sheet-muted:var(--muted,#4c5f7a);
+  --di-sheet-line:var(--line,#bacbe3);
+  --di-sheet-accent:var(--accent,#22559d);
+  --di-sheet-error:#991b1b;
+  --di-sheet-selection:#d6e6ff;
+}
+.preview[data-preview-theme="dark"] .demo-sheet-viewport {
+  color-scheme:dark;
+  --di-sheet-background:var(--surface,#192436);
+  --di-sheet-header:var(--subsurface,#24334b);
+  --di-sheet-ink:var(--text,#e5edf9);
+  --di-sheet-muted:var(--muted,#bacbe2);
+  --di-sheet-line:var(--line,#526987);
+  --di-sheet-accent:var(--accent,#9fc5ff);
+  --di-sheet-error:#ffb4ad;
+  --di-sheet-selection:#314a70;
+}
+.demo-sheet-viewport .di-spreadsheet .sel { background-color:var(--di-sheet-selection); }
