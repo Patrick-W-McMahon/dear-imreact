@@ -9,6 +9,8 @@ export * from "./Card.js";
 export * from "./QuickActions.js";
 export * from "./NumberControls.js";
 export * from "./SchemaForm.js";
+export * from "./relationshipLayout.js";
+export * from "./RelationshipGraph.js";
 export * from "./PanZoomViewport.js";
 export * from "./CountdownDisplay.js";
 export * from "./colorMath.js";
