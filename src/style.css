@@ -655,3 +655,25 @@
 .di-spreadsheet .sel{background-color:color-mix(in srgb,var(--di-sheet-accent,var(--accent,#89c5ff)) 18%,transparent)}
 .di-spreadsheet .cur{box-shadow:inset 0 0 0 2px var(--di-sheet-accent,var(--accent,#89c5ff))}
 .di-spreadsheet .hl{color:var(--di-sheet-accent,var(--accent,#89c5ff))}
+
+/* OrgChart owns presentation; the platform supplies all reporting relationships. */
+.di-org-chart{min-width:0;--org-node-surface:var(--di-surface-raised,var(--di-panel,#292b34));--org-node-ink:var(--di-text,#f0f1f5);--org-edge:var(--di-border,#667080);--org-active:var(--di-accent,#789cf4)}
+.di-org-chart .di-viewport-surface{height:var(--di-org-viewport-height,440px)}
+.di-org-canvas{position:relative}
+.di-org-connections{position:absolute;inset:0;pointer-events:none}
+.di-org-connections path{fill:none;stroke:var(--org-edge);stroke-width:2;vector-effect:non-scaling-stroke}
+.di-org-connections path[data-highlight]{stroke:var(--org-active);stroke-width:2.5}
+.di-org-node{position:absolute;display:flex;align-items:stretch;box-sizing:border-box;color:var(--org-node-ink);background:var(--org-node-surface);border:1px solid var(--org-edge);border-inline-start:3px solid var(--org-tone,var(--org-edge));border-radius:8px}
+.di-org-node[data-tone=accent]{--org-tone:var(--org-active)}
+.di-org-node[data-tone=positive]{--org-tone:var(--di-success,#79b59f)}
+.di-org-node[data-tone=warning]{--org-tone:var(--di-warning,#d5a668)}
+.di-org-node[data-tone=danger]{--org-tone:var(--di-danger,#df8285)}
+.di-org-node[data-selected]{border-color:var(--org-active);box-shadow:0 0 0 1px var(--org-active)}
+.di-org-body{display:flex;flex:1;min-width:0;flex-direction:column;justify-content:center;align-items:start;gap:3px;text-align:start;background:none;border:0;border-radius:inherit;color:inherit;font:inherit;padding:8px 10px}
+.di-org-body strong,.di-org-body small{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.di-org-body small{color:var(--di-muted,#b4bac7)}
+.di-org-node button{cursor:pointer}
+.di-org-node button:focus-visible{outline:2px solid var(--org-active);outline-offset:-2px}
+.di-org-collapse{position:relative;flex:0 0 34px;align-self:center;min-block-size:34px;background:transparent;color:inherit;border:1px solid var(--org-edge);border-radius:6px;margin-inline-end:6px;font:inherit}
+@media (pointer:coarse){.di-org-collapse{flex-basis:44px;min-block-size:44px}}
+.di-org-warning{margin:0 0 .5rem;font-size:.875em}

@@ -64,6 +64,8 @@ import profileFormCode from "./examples/schema-profile.jsx?source";
 import AudioForm from "./examples/schema-audio.jsx";
 import audioFormCode from "./examples/schema-audio.jsx?source";
 
+import OrgChartDemo from "./examples/org-chart.jsx";
+import orgChartCode from "./examples/org-chart.jsx?source";
 import SystemMapDemo from "./examples/system-map.jsx";
 import systemMapCode from "./examples/system-map.jsx?source";
 import FlowView from "./examples/viewport-diagram.jsx";
@@ -133,6 +135,7 @@ const widgets=[
  {id:"color-picker",name:"Color Picker",tag:"Controls",symbol:"#",
   summary:"Choose colors with a square swatch, color wheel, presets and optional saved colors.",
   examples:[["Accent swatch","Try the wheel, keyboard sliders, a preset, or hex, RGB, and HSL entry.",ColorPickerDemo,colorPickerCode],["Theme form","Use the same picker inside Schema Form with only HSL and HEX enabled.",ColorFormDemo,colorFormCode]]},
+ {id:"org-chart",name:"Organization Chart",tag:"Layout",symbol:"O",summary:"Display managers and reports as a vertical, zoomable reporting tree.",examples:[["Corporate reporting chart","Select someone, collapse a branch, zoom or pan, and try the optional team badges.",OrgChartDemo,orgChartCode]]},
  {id:"relationship-graph",name:"Relationship Graph",tag:"Layout",symbol:"↳",
   summary:"Show a bounded single-parent system map with selectable nodes and a controllable viewport.",
   examples:[["System map","Select a node with click or Enter, drag to pan, or use Zoom in. Try light canvas and alternate column labels.",SystemMapDemo,systemMapCode]]},
