@@ -1,0 +1,30 @@
+html, body, #root { height: 100%; margin: 0; }
+body { background: #0f1115; color: #e6e8ee; font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.app { display: flex; flex-direction: column; height: 100%; }
+.app.light { background: #e9ebf0; color: #1d2130; }
+.menubar { display: flex; align-items: center; gap: 4px; padding: 6px 10px; border-bottom: 1px solid #2c313c; background: #191c22; flex-wrap: wrap; }
+.light .menubar { background: #f6f7fa; border-color: #cfd4de; }
+.brand { font-weight: 700; margin-right: 12px; letter-spacing: 0.2px; }
+.brand span { color: #4f8cff; }
+.menubar button, .menubar select { font: inherit; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 5px; padding: 4px 9px; cursor: pointer; }
+.menubar button:hover, .menubar select:hover { background: rgba(79, 140, 255, 0.15); border-color: rgba(79, 140, 255, 0.4); }
+.menubar .spacer { flex: 1; }
+.menubar a { color: #4f8cff; text-decoration: none; padding: 4px 8px; }
+.workspace { flex: 1; min-height: 0; padding: 6px; }
+.pad { padding: 12px 14px; }
+.pad h2 { margin: 0 0 8px; font-size: 15px; }
+.pad p { margin: 0 0 10px; }
+.pad kbd { font: 11px ui-monospace, monospace; padding: 1px 5px; border: 1px solid #4a5160; border-bottom-width: 2px; border-radius: 4px; }
+.pad ul { margin: 0 0 10px; padding-left: 18px; }
+.pad li { margin: 3px 0; }
+.muted { opacity: 0.7; }
+.field { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 8px; margin: 6px 0; }
+.field input[type="text"], .field input[type="number"], .field select { font: inherit; color: inherit; background: rgba(127, 127, 127, 0.12); border: 1px solid rgba(127, 127, 127, 0.35); border-radius: 4px; padding: 3px 6px; min-width: 0; }
+.foldout { border-top: 1px solid rgba(127, 127, 127, 0.25); padding: 6px 0; }
+.foldout > summary { cursor: pointer; font-weight: 600; user-select: none; }
+pre.json { margin: 0; padding: 10px 12px; font: 11.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-all; }
+.log { margin: 0; padding: 8px 12px; list-style: none; font: 12px ui-monospace, monospace; }
+.log li { padding: 2px 0; border-bottom: 1px dashed rgba(127, 127, 127, 0.2); }
+canvas.scene { display: block; width: 100%; height: 100%; }
+.big-count { font-size: 32px; font-weight: 700; margin: 6px 0 10px; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 999px; background: rgba(79, 140, 255, 0.18); color: #7aa7ff; font-size: 12px; }
