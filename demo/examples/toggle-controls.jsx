@@ -1,11 +1,32 @@
-import React,{useState} from "react";
+import React,{useId,useState} from "react";
 import {Switch,ButtonGroup} from "dear-imreact";
+
+const views=[{id:"list",label:"List"},{id:"split",label:"Split",disabled:true},{id:"cards",label:"Cards"}];
+const overlays=[{id:"labels",label:"Labels"},{id:"guides",label:"Guides"},{id:"snap",label:"Snap",disabled:true}];
+
 export default function ToggleDemo(){
+ const prefix=useId();
  const [grid,setGrid]=useState(false),[mode,setMode]=useState("list"),[layers,setLayers]=useState(["labels"]);
  return <div className="demo-toggle-stack">
-   <Switch label="Show grid" checked={grid} onCheckedChange={setGrid}/>
-   <ButtonGroup label="View style" options={[{id:"list",label:"List"},{id:"split",label:"Split",disabled:true},{id:"cards",label:"Cards"}]} value={mode} onValueChange={setMode}/>
-   <ButtonGroup label="Overlays" mode="multiple" options={[{id:"labels",label:"Labels"},{id:"guides",label:"Guides"}]} value={layers} onValueChange={setLayers}/>
-   <p role="status">Grid {grid?"on":"off"} · {mode} · {layers.length} overlays</p>
+   <section aria-label="Switch states">
+     <strong>Switches</strong>
+     <div style={{display:"flex",flexWrap:"wrap",gap:"0.25rem 1rem"}}>
+       <Switch label="Show grid" checked={grid} onCheckedChange={setGrid} aria-describedby={prefix+"-switch"}/>
+       <Switch label="Workspace sync" checked disabled onCheckedChange={()=>{}}/>
+       <Switch label="Guest editing" checked={false} disabled onCheckedChange={()=>{}}/>
+     </div>
+     <small id={prefix+"-switch"}>Use Space or Enter to toggle. Workspace sync and guest editing are locked.</small>
+   </section>
+   <section aria-label="Single selection">
+     <strong>Choose one layout</strong>
+     <p style={{margin:"0.25rem 0"}}><small id={prefix+"-layout"}>Use arrow keys to change layout. Split is unavailable.</small></p>
+     <ButtonGroup label="View style" aria-describedby={prefix+"-layout"} options={views} value={mode} onValueChange={setMode}/>
+   </section>
+   <section aria-label="Multiple selections">
+     <strong>Choose any overlays</strong>
+     <p style={{margin:"0.25rem 0"}}><small id={prefix+"-overlays"}>Tab between buttons, then use Space or Enter. Snap is unavailable.</small></p>
+     <ButtonGroup label="Overlays" aria-describedby={prefix+"-overlays"} mode="multiple" options={overlays} value={layers} onValueChange={setLayers}/>
+   </section>
+   <p role="status">Grid {grid?"on":"off"} · {views.find(view=>view.id===mode)?.label} layout · {overlays.filter(option=>layers.includes(option.id)).map(option=>option.label).join(", ")||"No overlays"}</p>
  </div>;
 }

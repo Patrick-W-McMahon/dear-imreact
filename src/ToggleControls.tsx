@@ -18,7 +18,8 @@ export function Switch({label, checked, onCheckedChange, disabled, id, className
       style={style} role="switch" aria-checked={checked} aria-describedby={description} disabled={disabled}
       onClick={() => onCheckedChange(!checked)}>
       <span className="di-switch-track" aria-hidden="true"><span className="di-switch-knob" /></span>
-      <span>{label}</span>
+      <span className="di-switch-label">{label}</span>
+      <span className="di-switch-state" aria-hidden="true">{checked ? "On" : "Off"}</span>
     </button>
   );
 }
@@ -94,7 +95,8 @@ export function ButtonGroup(props: ButtonGroupProps) {
           tabIndex={single ? (option.id === tabStop ? 0 : -1) : undefined}
           disabled={disabled || option.disabled} onFocus={() => { if (single) setFocused(option.id); }}
           onClick={() => choose(option.id)} onKeyDown={event => move(event, option.id)}>
-          {option.content ?? option.label}
+          <span className="di-button-segment-mark" aria-hidden="true" />
+          <span className="di-button-segment-label">{option.content ?? option.label}</span>
         </button>
       )}
     </div>
