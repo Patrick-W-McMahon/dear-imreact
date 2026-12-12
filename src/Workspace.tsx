@@ -22,6 +22,8 @@ export interface FloatingPanel { readonly tab: string; readonly group: string; r
 export interface WorkspaceProps {
   /** Enables the Float action and Alt-drag for docked tabs. */
   allowFloating?: boolean;
+  /** Drop a tab in open workspace space to float it without a modifier. Requires allowFloating. */
+  floatOnDrop?: boolean;
   floatingPanels?: readonly FloatingPanel[];
   onFloatingPanelsChange?: (panels: readonly FloatingPanel[]) => void;
   layout: Layout;
@@ -42,7 +44,7 @@ const edgeAt=(box:DOMRect,p:Point):Edge=>{
   const edge=Math.min(x,1-x,y,1-y);
   return edge >= .23 ? "center" : edge === x ? "left" : edge === 1-x ? "right" : edge === y ? "top" : "bottom";
 };
-export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape,closableTabs=false,allowFloating=false,floatingPanels,onFloatingPanelsChange}:WorkspaceProps) {
+export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape,closableTabs=false,allowFloating=false,floatOnDrop=false,floatingPanels,onFloatingPanelsChange}:WorkspaceProps) {
   const styles = Object.fromEntries(Object.entries(theme??{}).map(([key,value])=>
     ["--di-"+tokenNames[key as keyof WorkspaceTheme],value])) as React.CSSProperties;
   const scope=React.useId();
@@ -170,7 +172,12 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
       const after=rtl?point.x<box.left+box.width/2:point.x>=box.left+box.width/2;
       return {stack:element.dataset.dockStack,edge:"center",anchor:tab.dataset.diTab,after};
     }
-    return {stack:element.dataset.dockStack,edge:edgeAt(element.getBoundingClientRect(),point)};
+    const edge=edgeAt(element.getBoundingClientRect(),point);
+    if(allowFloating&&floatOnDrop&&drag.current?.tab!==undefined){
+      if(hit?.closest(".di-header"))return {stack:element.dataset.dockStack,edge:"center"};
+      if(edge==="center")return null;
+    }
+    return {stack:element.dataset.dockStack,edge};
   }
   function cancel() {
     drag.current=null;
@@ -187,23 +194,34 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
       if (frame.current!==null) cancelAnimationFrame(frame.current);
     };
   },[]);
+  function workspacePoint(p:Point):Point|undefined {
+    const workspace=root.current;
+    if(!workspace)return;
+    const box=workspace.getBoundingClientRect();
+    if(p.x<box.left||p.x>box.right||p.y<box.top||p.y>box.bottom)return;
+    const hit=workspace.ownerDocument.elementFromPoint(p.x,p.y);
+    if(hit?.closest("[data-dear-workspace]")!==workspace||hit.closest(".di-floating-panel"))return;
+    return {x:p.x-box.left,y:p.y-box.top};
+  }
   function onMove(e:React.PointerEvent<HTMLDivElement>) {
     const job=drag.current;
     if (!job || job.pointer!==e.pointerId) return;
     const last={x:e.clientX,y:e.clientY};
     job.last=last;
+    const forceFloat=e.altKey;
     if (!job.started && Math.hypot(last.x-job.start.x,last.y-job.start.y)<4) return;
     job.started=true;
     skipClick.current=true;
     if (frame.current===null) frame.current=requestAnimationFrame(()=>{
       frame.current=null;
       const active=drag.current;
+      const openSpace=active?.tab!==undefined&&workspacePoint(active.last);
+      const hit=active && !(allowFloating&&forceFloat&&openSpace) ? getTarget(active.last):null;
       if (active && ghost.current) {
-        ghost.current.textContent=active.label;
+        ghost.current.textContent=allowFloating&&openSpace&&!hit&&(forceFloat||floatOnDrop) ? "Float "+active.label : active.label;
         ghost.current.style.transform=`translate3d(${active.last.x+15}px,${active.last.y+15}px,0)`;
         ghost.current.hidden=false;
       }
-      const hit=active ? getTarget(active.last):null;
       const next=hit && !(active?.tab===undefined && active?.source===hit.stack) ? hit:null;
       setTarget(old=>old?.stack===next?.stack && old?.edge===next?.edge && old?.anchor===next?.anchor && old?.after===next?.after ? old:next);
     });
@@ -211,14 +229,15 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
   function onDrop(e:React.PointerEvent<HTMLDivElement>) {
     const job=drag.current;
     if (!job||job.pointer!==e.pointerId) return;
-    if (allowFloating && job.started && e.altKey && job.tab && root.current) {
-      const space=root.current.getBoundingClientRect();
-      if(e.clientX>=space.left&&e.clientX<=space.right&&e.clientY>=space.top&&e.clientY<=space.bottom){
-        floatTab(job.source,job.tab,{x:e.clientX-space.left-30,y:e.clientY-space.top-15});
+    const point={x:e.clientX,y:e.clientY};
+    const next=job.started ? getTarget(point):null;
+    if(allowFloating&&job.started&&job.tab!==undefined&&(e.altKey||floatOnDrop&&!next)){
+      const space=workspacePoint(point);
+      if(space){
+        floatTab(job.source,job.tab,{x:space.x-30,y:space.y-15});
         cancel();return;
       }
     }
-    const next=job.started ? getTarget({x:e.clientX,y:e.clientY}):null;
     if (next) {
       const {layout:latest,onLayoutChange:apply}=current.current;
       const newId=scope+"-panel-"+(++counter.current);

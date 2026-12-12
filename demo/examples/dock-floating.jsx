@@ -7,7 +7,7 @@ const start = {
   second: stack("side", ["notes"]),
 };
 const panels = {
-  canvas: { title: "Canvas", content: "Float Inspector or Notes to keep it visible over the canvas." },
+  canvas: { title: "Canvas", content: "Drag Inspector or Notes from its tab into the middle of the workspace to float it." },
   inspector: { title: "Inspector", content: "Drag this window by its header. Drop it on either tab strip to dock, or click Dock to return it." },
   notes: { title: "Notes", content: "Float more than one panel and move each independently." },
 };
@@ -20,7 +20,7 @@ export default function Example() {
       <button type="button" onClick={() => { setLayout(start); setFloating([]); }}>Reset layout</button>
       <div style={{ height: 340, marginTop: 10 }}>
         <Workspace layout={layout} onLayoutChange={setLayout} panels={panels}
-          allowFloating floatingPanels={floating} onFloatingPanelsChange={setFloating} />
+          allowFloating floatOnDrop floatingPanels={floating} onFloatingPanelsChange={setFloating} />
       </div>
     </>
   );

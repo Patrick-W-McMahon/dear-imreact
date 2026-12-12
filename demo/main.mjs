@@ -129,7 +129,7 @@ const widgets=[
   examples:[["Shared value","Try any of the four controls and watch the others update.",NumbersDemo,numbersCode]]},
  {id:"docking",name:"Docking Workspace",tag:"Layout",symbol:"▥",
   summary:"Arrange editor panels with tab groups, docking previews and resizable splits.",
-  examples:[["Editor workspace","Drag a tab before or after another; Preview is closable, while Editor stays. Reset brings the original tabs back.",Dock,dockCode],["Light inspector","Reorder six tabs across two groups. Tools and Inspector stay open; the others can close. Reset brings them back.",LightDock,lightDockCode],["Floating panels","Select a tab and click Float, or hold Alt while dragging it. Move the window by its header. Drop it on either tab strip to dock, or use the Dock button.",FloatDock,floatDockCode],["Rounded tabs","Rounded top corners, set with tabRadius: 10px.",RoundDock,roundDockCode],["Square tabs","The same workspace with square corners, set with tabRadius: 0px.",SquareDock,squareDockCode],["Soft-rounded tabs","A larger 16px radius softens the same top corners.",SoftRoundDock,softRoundCode],["Left-cut tabs","The leading edge is diagonal and the trailing edge stays square.",LeftCutDock,leftCutCode],["Right-cut tabs","The trailing edge is diagonal, with room for the close button.",RightCutDock,rightCutCode]]},
+  examples:[["Editor workspace","Drag a tab before or after another; Preview is closable, while Editor stays. Reset brings the original tabs back.",Dock,dockCode],["Light inspector","Reorder six tabs across two groups. Tools and Inspector stay open; the others can close. Reset brings them back.",LightDock,lightDockCode],["Floating panels","Drag a tab into the middle of a panel to float it. The tab strip and edges still snap; the Float button also works. Drag the floating title bar onto a tab strip to dock again.",FloatDock,floatDockCode],["Rounded tabs","Rounded top corners, set with tabRadius: 10px.",RoundDock,roundDockCode],["Square tabs","The same workspace with square corners, set with tabRadius: 0px.",SquareDock,squareDockCode],["Soft-rounded tabs","A larger 16px radius softens the same top corners.",SoftRoundDock,softRoundCode],["Left-cut tabs","The leading edge is diagonal and the trailing edge stays square.",LeftCutDock,leftCutCode],["Right-cut tabs","The trailing edge is diagonal, with room for the close button.",RightCutDock,rightCutCode]]},
  {id:"tree-view",name:"Tree View",tag:"Navigation",symbol:"⌘",
   summary:"Explore nested content with mouse controls, arrow keys and type-ahead.",
   examples:[["Documentation tree","Expand API reference, then select a child to update the label.",Tree,treeCode],["Searchable tree","Filter by name. Matching branches open automatically, and clearing the search restores your prior expansion.",SearchTree,searchCode],["Terminal folders","Compact rows, a green palette, and alternate icons.",TerminalTree,terminalCode]]},
@@ -149,9 +149,11 @@ function getRoute(){
  const hash=window.location.hash.slice(1);
  return widgets.find(widget=>widget.id===hash)??widgets.find(widget=>widget.id==="docking");
 }
-function Example({item,index}){
+function Example({item,index,catalogTheme}){
  const [title,description,Preview,source]=item;
  const [copied,setCopied]=React.useState("");
+ const [themeOverride,setThemeOverride]=React.useState(null);
+ const theme=themeOverride??catalogTheme;
  async function copy(){
   try {await navigator.clipboard.writeText(source);setCopied("Copied");}
   catch {setCopied("Select the code to copy");}
@@ -159,7 +161,13 @@ function Example({item,index}){
  return h("article",{className:"example","aria-labelledby":"example-"+index},
   h("div",{className:"example-head"},h("h2",{id:"example-"+index},title),h("p",null,description)),
   h("div",{className:"example-body"},
-   h("section",{className:"preview","aria-label":title+" live preview"},h("div",{className:"example-label"},h("span",{className:"live-dot","aria-hidden":"true"}),"Live preview"),h("div",{className:"preview-content"},h(Preview))),
+   h("section",{className:"preview","data-preview-theme":theme,"aria-label":title+" live preview"},
+    h("div",{className:"preview-heading"},
+     h("div",{className:"example-label"},h("span",{className:"live-dot","aria-hidden":"true"}),"Live preview"),
+     h("div",{className:"preview-theme-switch",role:"group","aria-label":title+" preview theme"},
+      ...[["light","Light"],["dark","Dark"]].map(([value,label])=>
+       h("button",{key:value,type:"button","aria-pressed":theme===value,onClick:()=>setThemeOverride(value)},label)))),
+    h("div",{className:"preview-content"},h(Preview))),
    h("section",{className:"code","aria-label":title+" source code"},
     h("div",{className:"code-header"},h("div",{className:"example-label"},"React example"),h("button",{type:"button",onClick:copy,"aria-label":"Copy code for "+title},copied||"Copy")),
     h("pre",{tabIndex:0},h("code",null,source))
@@ -201,6 +209,6 @@ function App(){
     h("h1",{id:"component-heading",tabIndex:-1,ref:heading},widget.name),
     h("p",null,widget.summary),
     h("div",{className:"example-guide"},"Imports shown for the open-source preview. Include the library stylesheet "," ",h("code",null,'import "dear-imreact/style.css";')," once in your app.")),
-   h("div",{className:"examples",key:widget.id},...widget.examples.map((item,index)=>h(Example,{key:item[0],item,index})))));
+   h("div",{className:"examples",key:widget.id},...widget.examples.map((item,index)=>h(Example,{key:item[0],item,index,catalogTheme:dark?"dark":"light"})))));
 }
 createRoot(document.getElementById("app")).render(h(App));

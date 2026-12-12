@@ -61,7 +61,7 @@ export function Modal({
       <header className="di-modal-header">
         <h2 id={titleId}>{title}</h2>
         {showClose&&<button type="button" aria-label="Close dialog" className="di-modal-close"
-          onClick={()=>onOpenChange(false,"close-button")}>×</button>}
+          onClick={()=>onOpenChange(false,"close-button")}><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 4l8 8m0-8-8 8"/></svg></button>}
       </header>
       <div className="di-modal-body">
         {description&&<p id={descriptionId} className="di-modal-description">{description}</p>}
