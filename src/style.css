@@ -677,3 +677,78 @@
 .di-org-collapse{position:relative;flex:0 0 34px;align-self:center;min-block-size:34px;background:transparent;color:inherit;border:1px solid var(--org-edge);border-radius:6px;margin-inline-end:6px;font:inherit}
 @media (pointer:coarse){.di-org-collapse{flex-basis:44px;min-block-size:44px}}
 .di-org-warning{margin:0 0 .5rem;font-size:.875em}
+
+/* Opt-in glass keeps its opaque fallback and never adds motion or captures focus. */
+.di-glass-panel {
+  --_glass-solid:#1c2536;
+  --_glass-tint:rgba(25,34,51,.90);
+  --_glass-border:#7888a3;
+  --_glass-text:#f4f7ff;
+  --_glass-muted:#d6e0f4;
+  --_glass-glow:rgba(111,157,232,.24);
+  --_glass-accent:#8ebcff;
+  --_glass-warm:#efbb9a;
+  --_glass-elevation:0 6px 20px rgba(5,11,23,.13);
+  min-width:0; display:grid; align-content:start; gap:var(--di-glass-gap,14px);
+  padding:var(--di-glass-padding,clamp(16px,3vw,24px)); box-sizing:border-box;
+  border:1px solid var(--di-glass-outline,var(--_glass-border));
+  border-radius:var(--di-glass-radius,16px);
+  background:var(--di-glass-solid,var(--_glass-solid));
+  color:var(--di-glass-text,var(--_glass-text));
+  box-shadow:var(--di-glass-elevation,var(--_glass-elevation));
+  overflow-wrap:anywhere;
+}
+.di-glass-panel[data-glass-theme=dark] { color-scheme:dark; }
+.di-glass-panel[data-glass-theme=light] {
+  color-scheme:light; --_glass-solid:#f5f8ff; --_glass-tint:rgba(248,251,255,.91);
+  --_glass-border:#73839d; --_glass-text:#172539; --_glass-muted:#344b67;
+  --_glass-glow:rgba(63,105,170,.22); --_glass-accent:#365e9b; --_glass-warm:#9b5940;
+}
+@media(prefers-color-scheme:light) {
+  .di-glass-panel[data-glass-theme=auto] {
+    --_glass-solid:#f5f8ff; --_glass-tint:rgba(248,251,255,.91); --_glass-border:#73839d;
+    --_glass-text:#172539; --_glass-muted:#344b67; --_glass-glow:rgba(63,105,170,.22);
+    --_glass-accent:#365e9b; --_glass-warm:#9b5940;
+  }
+}
+@supports (color:light-dark(white,black)) {
+  .di-glass-panel[data-glass-theme=auto] {
+    --_glass-solid:light-dark(#f5f8ff,#1c2536); --_glass-tint:light-dark(rgba(248,251,255,.91),rgba(25,34,51,.90));
+    --_glass-border:light-dark(#73839d,#7888a3); --_glass-text:light-dark(#172539,#f4f7ff);
+    --_glass-muted:light-dark(#344b67,#d6e0f4); --_glass-glow:light-dark(rgba(63,105,170,.22),rgba(111,157,232,.24));
+    --_glass-accent:light-dark(#365e9b,#8ebcff); --_glass-warm:light-dark(#9b5940,#efbb9a);
+  }
+}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
+  .di-glass-panel[data-glass-translucent] {
+    background:var(--di-glass-tint,var(--_glass-tint));
+    -webkit-backdrop-filter:blur(var(--di-glass-blur,10px));
+    backdrop-filter:blur(var(--di-glass-blur,10px));
+  }
+}
+.di-glass-panel[data-glass-tone=accent] { --_glass-border:var(--_glass-accent); }
+.di-glass-panel[data-glass-tone=warm] { --_glass-border:var(--_glass-warm); }
+.di-glass-panel[data-glass-glow] {
+  box-shadow:var(--di-glass-elevation,var(--_glass-elevation)),0 0 16px var(--di-glass-glow,var(--_glass-glow));
+}
+.di-glass-heading { display:grid; gap:7px; min-width:0; }
+.di-glass-heading :is(h2,h3,h4,h5,h6) { margin:0; font-size:var(--di-glass-heading-size,1.125em); }
+.di-glass-description { color:var(--di-glass-muted,var(--_glass-muted)); font-size:.94em; }
+.di-glass-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; min-width:0; }
+.di-glass-panel :focus-visible { outline:2px solid var(--di-glass-focus,var(--_glass-accent)); outline-offset:2px; }
+@media(prefers-reduced-transparency:reduce) {
+  .di-glass-panel[data-glass-translucent] {
+    background:var(--di-glass-solid,var(--_glass-solid)); -webkit-backdrop-filter:none; backdrop-filter:none;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .di-glass-panel { animation:none; transition:none; }
+}
+@media(forced-colors:active) {
+  .di-glass-panel,.di-glass-panel[data-glass-translucent] {
+    background:Canvas; color:CanvasText; border-color:CanvasText; box-shadow:none;
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+  }
+  .di-glass-description { color:CanvasText; }
+  .di-glass-panel :focus-visible { outline-color:Highlight; }
+}

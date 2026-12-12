@@ -180,3 +180,15 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
 .demo-sheet-edit label {display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
 .demo-sheet-edit input {max-width:min(100%,220px);}
 .demo-sheet-hint {font-size:12px;color:var(--muted,#8a9bb0);}
+.glass-demo-controls { display:flex; flex-wrap:wrap; gap:.5rem; }
+.glass-demo-scene {
+  padding:clamp(12px,5vw,34px); border-radius:18px;
+  background:radial-gradient(ellipse at 10% 95%,#486996,transparent 55%),
+    radial-gradient(ellipse at 88% 1%,#61436b,transparent 48%),linear-gradient(140deg,#161d37,#352d4a);
+}
+[data-preview-theme=light] .glass-demo-scene {
+  background:radial-gradient(ellipse at 10% 95%,#9bbcde,transparent 55%),
+    radial-gradient(ellipse at 88% 1%,#dfbbdc,transparent 48%),linear-gradient(135deg,#edf5ff,#eadbef);
+}
+.glass-demo-scene .di-glass-panel { max-width:580px; margin-inline:auto; }
+.glass-demo-scene p { margin:0; }
