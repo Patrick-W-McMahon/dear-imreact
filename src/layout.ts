@@ -89,12 +89,21 @@ export function closeTab(root: Layout, group: string, tab: string): Layout {
   })??root;
 }
 /** Restore a floating tab to its former group, or the first available group. */
-export function restoreTab(root: Layout, group: string, tab: string): Layout {
+export function restoreTab(root: Layout, group: string, tab: string, edge: Edge = "center", newId = ""): Layout {
   function owns(node: Layout): boolean {
     return node.kind==="stack" ? node.tabs.includes(tab) : owns(node.first)||owns(node.second);
   }
   function first(node: Layout): Stack { return node.kind==="stack"?node:first(node.first); }
   if (owns(root)) return root;
-  const target=findStack(root,group)??first(root);
-  return edit(root,node=>node===target?{...target,tabs:[...target.tabs,tab],active:tab}:node)??root;
+  const target=findStack(root,group)??(edge==="center"?first(root):undefined);
+  if(!target)return root;
+  if(edge==="center"||!target.tabs.length){
+    return edit(root,node=>node===target?{...target,tabs:[...target.tabs,tab],active:tab}:node)??root;
+  }
+  if(!newId||hasId(root,newId)||hasId(root,newId+":split"))return root;
+  const added=stack(newId,[tab]), leading=edge==="left"||edge==="top";
+  return edit(root,node=>node===target
+    ?{kind:"split",id:newId+":split",axis:edge==="left"||edge==="right"?"horizontal":"vertical",
+      ratio:leading?.35:.65,first:leading?added:target,second:leading?target:added}
+    :node)??root;
 }

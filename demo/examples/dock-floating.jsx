@@ -8,7 +8,7 @@ const start = {
 };
 const panels = {
   canvas: { title: "Canvas", content: "Drag Inspector or Notes from its tab into the middle of the workspace to float it." },
-  inspector: { title: "Inspector", content: "Drag this window by its header. Drop it on either tab strip to dock, or click Dock to return it." },
+  inspector: { title: "Inspector", content: "Drag this window by its header. Drop it on a tab strip to join, or near an edge to create a split. Dock returns it to a group." },
   notes: { title: "Notes", content: "Float more than one panel and move each independently." },
 };
 

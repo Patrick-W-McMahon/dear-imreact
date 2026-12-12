@@ -79,9 +79,9 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
     say((panels[tab]?.title??tab)+" floated");
     requestAnimationFrame(()=>root.current?.ownerDocument.getElementById(scope+"-float-"+encodeURIComponent(tab))?.focus());
   }
-  function dockTab(panel: FloatingPanel, group = panel.group) {
+  function dockTab(panel: FloatingPanel, group = panel.group, edge: Edge = "center") {
     if (floatingPanels !== undefined && !onFloatingPanelsChange) return;
-    const latest=current.current.layout, updated=restoreTab(latest,group,panel.tab);
+    const latest=current.current.layout, updated=restoreTab(latest,group,panel.tab,edge,scope+"-restored-"+(++counter.current));
     if(updated===latest)return;
     updateFloating(floating.filter(item=>item!==panel));
     current.current.onLayoutChange(updated);
@@ -95,14 +95,19 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
       y:Math.max(0,Math.min(y,height-Math.min(168,height)))};
     updateFloating(floating.map(item=>item.tab===panel.tab?next:item));
   }
-  function floatingDockTarget(x:number,y:number):string|undefined {
+  function floatingDockTarget(x:number,y:number):Target|null {
     const workspace=root.current;
-    if(!workspace)return;
+    if(!workspace)return null;
     for(const hit of workspace.ownerDocument.elementsFromPoint(x,y)){
-      const header=hit.closest(".di-header");
-      const stack=header?.closest<HTMLElement>("[data-dock-stack]");
-      if(stack?.closest("[data-dear-workspace]")===workspace)return stack.dataset.dockStack;
+      if(hit.closest(".di-floating-panel"))continue;
+      if(hit.closest("[data-dear-workspace]")!==workspace)return null;
+      const stack=hit.closest<HTMLElement>("[data-dock-stack]");
+      if(!stack?.dataset.dockStack)continue;
+      if(hit.closest(".di-header")||stack.querySelector(".di-empty"))return {stack:stack.dataset.dockStack,edge:"center"};
+      const edge=edgeAt(stack.getBoundingClientRect(),{x,y});
+      return edge==="center"?null:{stack:stack.dataset.dockStack,edge};
     }
+    return null;
   }
   function renderFloating(panel: FloatingPanel) {
     const name=panels[panel.tab]?.title??panel.tab;
@@ -139,7 +144,7 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
           const dx=e.clientX-active.start.x,dy=e.clientY-active.start.y;
           if(Math.hypot(dx,dy)<4)return;
           const candidate=floatingDockTarget(e.clientX,e.clientY);
-          setTarget(old=>candidate===old?.stack?old:candidate?{stack:candidate,edge:"center"}:null);
+          setTarget(old=>candidate?.stack===old?.stack&&candidate?.edge===old?.edge?old:candidate);
           moveFloating(panel,active.origin.x+dx,active.origin.y+dy);
         }}
         onPointerUp={e=>{
@@ -149,7 +154,7 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
           setTarget(null);
           if(Math.hypot(e.clientX-active.start.x,e.clientY-active.start.y)<4)return;
           const candidate=floatingDockTarget(e.clientX,e.clientY);
-          if(candidate)dockTab(panel,candidate);
+          if(candidate)dockTab(panel,candidate.stack,candidate.edge);
         }}
         onLostPointerCapture={()=>{if(floatingDrag.current?.tab===panel.tab){floatingDrag.current=null;setTarget(null);}}}>
         <strong id={label}>{name}</strong>
@@ -286,9 +291,10 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
           return <span className="di-tab-item" key={id} role="presentation" data-di-tab={id} data-shape={tabShape} data-insert={mark} data-selected={id===node.active}>
           {tabShape && <span className="di-tab-skin" aria-hidden="true"/>}
           <button id={tabId} type="button" role="tab" aria-controls={panelId}
-            aria-selected={id===node.active} tabIndex={id===node.active?0:-1}
+            aria-selected={id===node.active} aria-keyshortcuts={allowFloating?"Alt+Shift+F":undefined} tabIndex={id===node.active?0:-1}
             onClick={e=>{if (!skipClick.current || e.detail===0) onLayoutChange(selectTab(layout,node.id,id));}}
             onKeyDown={e=>{
+              if(allowFloating&&e.altKey&&e.shiftKey&&!e.ctrlKey&&!e.metaKey&&e.code==="KeyF"){e.preventDefault();floatTab(node.id,id);return;}
               if(e.key==="Delete"&&closable){e.preventDefault();dismiss(node.id,id);return;}
               const offset=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;
               const indexTo=e.key==="Home"?0:e.key==="End"?node.tabs.length-1:offset?(index+offset+node.tabs.length)%node.tabs.length:index;
@@ -308,7 +314,7 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
           </span>;
         })}
         </div>
-        {allowFloating&&node.active&&<button type="button" className="di-float-action"
+        {allowFloating&&!floatOnDrop&&node.active&&<button type="button" className="di-float-action"
           aria-label={"Float "+(panels[node.active]?.title??node.active)}
           onPointerDown={e=>e.stopPropagation()} onClick={()=>floatTab(node.id,node.active)}>Float</button>}
         <div className="di-grip" title="Drag the whole panel" aria-hidden="true"><span/></div>
