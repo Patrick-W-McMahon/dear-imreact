@@ -96,7 +96,21 @@ import menuBarCode from "./examples/menu-bar.jsx?source";
 import RibbonDemo from "./examples/ribbon.jsx";
 import ribbonCode from "./examples/ribbon.jsx?source";
 
+import ItemPickerDemo from "./examples/item-picker.jsx";
+import itemPickerCode from "./examples/item-picker.jsx?source";
+import WindowChromeDemo,{CaptionDemo} from "./examples/window-chrome.jsx";
+import windowCode from "./examples/window-chrome.jsx?source";
+import ToggleDemo from "./examples/toggle-controls.jsx";
+import toggleCode from "./examples/toggle-controls.jsx?source";
+import ToastDemo from "./examples/toast-demo.jsx";
+import toastCode from "./examples/toast-demo.jsx?source";
+
 const widgets=[
+ {id:"item-picker",name:"Item Picker",tag:"Controls",symbol:"+",summary:"Choose from visual cards or list rows, with search, keyboard focus and a controlled selection.",examples:[["Palette choices","Search the tiles or use arrows to preview a palette. Activate a choice to commit it.",ItemPickerDemo,itemPickerCode]]},
+ {id:"window-chrome",name:"Window Chrome",tag:"Overlay",symbol:"□",summary:"Reuse floating window controls or put a matching caption on a native dialog.",examples:[["Floating title bar","Minimize, maximize, or close; the demo owns window state.",WindowChromeDemo,windowCode],["Native modal caption","Try the optional maximize/restore control; dialog focus still follows native Modal.",CaptionDemo,windowCode]]},
+ {id:"toggle-controls",name:"Switch and Button Group",tag:"Controls",symbol:"↔",summary:"Toggle a setting, choose one mode, or independently enable several overlays.",examples:[["View controls","Toggle the grid and use arrows to skip the unavailable split layout.",ToggleDemo,toggleCode]]},
+ {id:"toast",name:"Toast Notifications",tag:"Feedback",symbol:"!",summary:"Display a timed or sticky announcement in one of six controlled positions.",examples:[["Notifications and positions","Place a notification in a corner, then dismiss it or wait for the timed one.",ToastDemo,toastCode]]},
+
  {id:"menu-bar",name:"Menu Bar",tag:"Commands",symbol:"≡",
   summary:"Organize app commands into traditional dropdown menus.",
   examples:[["Editor menu bar","Open a menu and run a command with the mouse or keyboard.",MenuBarDemo,menuBarCode]]},
@@ -184,7 +198,13 @@ function App(){
   document.documentElement.dataset.catalogTheme=theme;
   try {localStorage.setItem("dear-imreact-catalog-theme",theme);} catch {}
  },[dark]);
- const heading=React.useRef(null);
+ const heading=React.useRef(null),catalogNav=React.useRef(null);
+ React.useLayoutEffect(()=>{
+   const nav=catalogNav.current,active=nav?.querySelector('[aria-current="page"]');if(!nav||!active)return;
+   const bounds=nav.getBoundingClientRect(),a=active.getBoundingClientRect();
+   if(a.bottom>bounds.bottom)nav.scrollTop+=a.bottom-bounds.bottom;
+   else if(a.top<bounds.top)nav.scrollTop+=a.top-bounds.top;
+ },[widget]);
  React.useEffect(()=>{
   function route(){
    setWidget(getRoute());
@@ -197,12 +217,14 @@ function App(){
  return h(React.Fragment,null,
   h("a",{className:"skip",href:"#component-heading",onClick:e=>{e.preventDefault();heading.current?.focus();}},"Skip to component"),
   h("aside",{className:"catalog-sidebar"},
-   h("div",{className:"brand"},h("span",{className:"brand-mark","aria-hidden":"true"},"DI"),h("div",null,h("strong",null,"Dear ImReact"),h("span",null,"Component catalog"))),
-   h("button",{className:"theme-toggle",type:"button","aria-pressed":dark,onClick:()=>setDark(value=>!value)},
-    h("span",null,"Dark theme"),h("span",{className:"theme-switch","aria-hidden":"true"})),
-   h("nav",{"aria-label":"Widget demos"},h("p",{className:"sidebar-label"},"Widgets"),
-    ...widgets.map(w=>h("a",{key:w.id,href:"#"+w.id,"aria-current":w.id===widget.id?"page":undefined},h("span",{"aria-hidden":"true"},w.symbol),w.name))),
-   h("a",{className:"repo",href:"https://github.com/Patrick-W-McMahon/dear-imreact"},"← Back to GitHub repo")),
+   h("div",{className:"catalog-sidebar-head"},
+    h("div",{className:"brand"},h("span",{className:"brand-mark","aria-hidden":"true"},"DI"),h("div",null,h("strong",null,"Dear ImReact"),h("span",null,"Component catalog"))),
+    h("button",{className:"theme-toggle",type:"button","aria-pressed":dark,onClick:()=>setDark(value=>!value)},
+     h("span",null,"Dark theme"),h("span",{className:"theme-switch","aria-hidden":"true"}))),
+   h("nav",{className:"catalog-scroll",tabIndex:0,ref:catalogNav,"aria-label":"Widget demos"},
+    h("div",{className:"catalog-scroll-content"},h("p",{className:"sidebar-label"},"Widgets"),
+    ...widgets.map(w=>h("a",{key:w.id,href:"#"+w.id,"aria-current":w.id===widget.id?"page":undefined},h("span",{"aria-hidden":"true"},w.symbol),w.name)))),
+   h("div",{className:"catalog-sidebar-foot"},h("a",{className:"repo",href:"https://github.com/Patrick-W-McMahon/dear-imreact"},"Back to GitHub repo"))),
   h("main",{className:"catalog-main"},
    h("header",{className:"catalog-hero"},
     h("div",{className:"eyebrow"},"Component / "+widget.tag),
