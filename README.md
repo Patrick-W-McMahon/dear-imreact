@@ -98,3 +98,22 @@ See the [Contributing guide](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_COND
 ## License
 
 [MIT](LICENSE).
+
+### Organization Chart
+
+The demo catalog includes a corporate example under **Organization Chart**
+(`#org-chart`). Build it with `npm run demo:build` and open `demo-dist/index.html`.
+
+`OrgChart` takes stable `id` and optional `parentId`, `label`, and optional `detail`
+and `tone`. Pass `selectedId` and `onSelect` to own selection;
+`onActivate` fires when a person card is activated. Use `collapsedIds` and
+`onCollapsedChange` to store local view state, or `defaultCollapsedIds` for
+an uncontrolled chart. `viewport`/`onViewportChange` work like the other
+pan/zoom components. For custom visual fields, pass `renderNode` (contents
+only, not nested controls). Customize the layout with `nodeWidth`, `nodeHeight`,
+`className` and the `--di-org-viewport-height` CSS token.
+
+Unknown managers are shown as top-level entries; each circular branch has one
+connection omitted, without dropping anyone. Invalid or duplicate IDs and
+charts over 500 entries produce a safe unavailable state. The widget only
+renders the records provided to it.

@@ -30,3 +30,5 @@ export * from "./ToggleControls.js";
 export * from "./Toast.js";
 
 export * from "./SpreadsheetViewport.js";
+export * from "./orgChartLayout.js";
+export * from "./OrgChart.js";
