@@ -26,3 +26,5 @@ export * from "./WindowChrome.js";
 export * from "./ToggleControls.js";
 
 export * from "./Toast.js";
+
+export * from "./SpreadsheetViewport.js";
