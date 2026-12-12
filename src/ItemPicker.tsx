@@ -1,5 +1,5 @@
 
-import React,{useEffect,useId,useRef,useState,useImperativeHandle,type ReactNode,type Ref} from "react";
+import React,{useEffect,useLayoutEffect,useId,useRef,useState,useImperativeHandle,type ReactNode,type Ref} from "react";
 
 export type PickerValue=string|number;
 export interface PickerItem<T extends PickerValue> {
@@ -62,3 +62,78 @@ export function ItemPicker<T extends PickerValue>({value,label,sections,onPick,o
  </section>;
 }
 
+
+/** A controlled trigger and floating presentation of the same ItemPicker. */
+export interface FloatingItemPickerProps<T extends PickerValue> extends Omit<ItemPickerProps<T>,"pickerRef"> {
+ placeholder?:string;
+}
+export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose an item",...props}:FloatingItemPickerProps<T>){
+ const {value,label,sections,disabled,onPick}=props;
+ const selected=value===null?undefined:sections.flatMap(s=>s.items).find(item=>key(item.value)===key(value));
+ const id=useId(),trigger=useRef<HTMLButtonElement>(null),panel=useRef<HTMLDivElement>(null),picker=useRef<ItemPickerHandle>(null);
+ const [open,setOpen]=useState(false);
+ const close=(restore:boolean)=>{
+  setOpen(false);
+  if(restore)trigger.current?.focus({preventScroll:true});
+ };
+ useLayoutEffect(()=>{
+  const popup=panel.current,anchor=trigger.current;
+  if(!open||!popup||!anchor||disabled)return;
+  // Keep the panel in the top layer while retaining inherited app theme tokens.
+  const supported=typeof popup.showPopover==="function";
+  if(supported){popup.setAttribute("popover","manual");popup.showPopover();}
+  const place=()=>{
+   const r=anchor.getBoundingClientRect(),margin=8,gap=6,vw=document.documentElement.clientWidth,vh=window.innerHeight;
+   const width=Math.max(0,Math.min(Math.max(r.width,320),vw-margin*2));
+   const spaceBelow=Math.max(0,vh-r.bottom-gap-margin),spaceAbove=Math.max(0,r.top-gap-margin);
+   const below=spaceBelow>=Math.min(280,spaceAbove);
+   const leading=getComputedStyle(anchor).direction==="rtl"?r.right-width:r.left;
+   popup.style.width=width+"px";
+   popup.style.left=Math.max(margin,Math.min(leading,vw-width-margin))+"px";
+   popup.style.maxHeight=(below?spaceBelow:spaceAbove)+"px";
+   popup.style.top=below?r.bottom+gap+"px":"auto";
+   popup.style.bottom=below?"auto":vh-r.top+gap+"px";
+  };
+  place();
+  popup.focus({preventScroll:true});
+  picker.current?.focusSelected();
+  const dismissPointer=(e:PointerEvent)=>{
+   if(!e.composedPath().includes(anchor)&&!e.composedPath().includes(popup))setOpen(false);
+  };
+  const dismissFocus=(e:FocusEvent)=>{
+   if(!e.composedPath().includes(anchor)&&!e.composedPath().includes(popup))setOpen(false);
+  };
+  document.addEventListener("pointerdown",dismissPointer,true);
+  document.addEventListener("focusin",dismissFocus,true);
+  window.addEventListener("resize",place);
+  window.addEventListener("scroll",place,true);
+  const observer=typeof ResizeObserver==="function"?new ResizeObserver(place):null;observer?.observe(anchor);
+  return ()=>{
+   if(supported&&popup.matches(":popover-open"))popup.hidePopover();
+   document.removeEventListener("pointerdown",dismissPointer,true);
+   document.removeEventListener("focusin",dismissFocus,true);
+   window.removeEventListener("resize",place);
+   window.removeEventListener("scroll",place,true);
+   observer?.disconnect();
+  };
+ },[open,disabled]);
+ useEffect(()=>{if(disabled)setOpen(false);},[disabled]);
+ return <div className="di-floating-picker">
+  <button ref={trigger} type="button" className="di-floating-picker-trigger" disabled={disabled}
+    aria-haspopup="dialog" aria-expanded={open&&!disabled} aria-controls={open&&!disabled?id:undefined}
+    aria-label={label+": "+(selected?.label??placeholder)}
+    onClick={()=>open?close(true):setOpen(true)}
+    onKeyDown={e=>{if(e.key==="ArrowDown"&&!open){e.preventDefault();setOpen(true);}else if(e.key==="Escape"&&open){e.preventDefault();e.stopPropagation();close(true);}}}>
+    {selected?.preview!=null&&<span className="di-floating-picker-art" aria-hidden="true">{selected.preview}</span>}
+    <span className="di-floating-picker-copy"><small>{label}</small><strong>{selected?.label??placeholder}</strong>
+    {selected?.description&&<span>{selected.description}</span>}</span><span aria-hidden="true" className="di-floating-picker-caret">⌄</span>
+  </button>
+  {open&&!disabled&&<div ref={panel} id={id} role="dialog" aria-label={label} tabIndex={-1}
+    className="di-floating-picker-panel" onKeyDown={e=>{
+     if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close(true);}
+     if(e.key==="Tab"&&e.shiftKey&&e.target===e.currentTarget){e.preventDefault();close(true);}
+    }}>
+    <ItemPicker {...props} pickerRef={picker} onPick={(next,item)=>{close(true);onPick(next,item);}}/>
+  </div>}
+ </div>;
+}
