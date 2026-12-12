@@ -117,3 +117,20 @@ Unknown managers are shown as top-level entries; each circular branch has one
 connection omitted, without dropping anyone. Invalid or duplicate IDs and
 charts over 500 entries produce a safe unavailable state. The widget only
 renders the records provided to it.
+
+### Glass Panel
+
+Open the Glass Panel example in the component catalog at #glass-panel.
+Use GlassPanel for an optional tinted surface with a named heading. The
+component accepts heading, headingLevel, description, children, and actions.
+Choose a section (default) or article; tune tone, theme, and optional glow.
+Ordinary links and buttons retain all of their behavior. The panel never
+acts like a modal, receives focus on its own, or runs animations.
+
+The auto theme follows the current color scheme in modern browsers and
+the system color preference as a fallback. Use theme="light" or theme="dark"
+for an explicit host theme. Tokens such as --di-glass-solid, --di-glass-tint,
+--di-glass-outline, --di-glass-text, --di-glass-muted, and --di-glass-blur
+are scoped to the surface. It defaults to an opaque value without blur
+support, in forced colors, or when reduced transparency is requested;
+translucent={false} also forces the opaque version.
