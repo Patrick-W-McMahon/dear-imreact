@@ -1,0 +1,52 @@
+export { DockArea, type DockAreaProps } from "./DockArea";
+export { useDockApi, usePanel, type DockApi, type PanelInfo } from "./context";
+export { useDockLayout, usePersistentLayout, type DockLayoutState, type PersistentLayoutOptions } from "./hooks";
+export {
+  activatePanel,
+  addPanel,
+  bringWindowToFront,
+  clampFloatingRect,
+  closePanel,
+  column,
+  createLayout,
+  emptyLayout,
+  findNode,
+  findPanel,
+  getActivePanel,
+  getPanelIds,
+  hasPanel,
+  insertNode,
+  moveFloating,
+  moveNode,
+  movePanel,
+  normalizeLayout,
+  removePanel,
+  resizeSizes,
+  row,
+  setSplitSizes,
+  tabs,
+  DEFAULT_DOCK_RATIO,
+  type FloatingSpec,
+  type InsertOptions,
+  type NodeSpec,
+  type PanelLocation,
+  type SplitSpec,
+  type TabsSpec,
+} from "./model";
+export { parseLayout, serializeLayout, type ParseLayoutOptions } from "./serialize";
+export { hitTest, type Box, type HitResult, type HitTestInput, type MeasuredGroup, type MeasuredWindow } from "./hitTest";
+export type {
+  DockLayout,
+  DockSide,
+  DropTarget,
+  FloatingRect,
+  FloatingWindow,
+  LayoutNode,
+  NodeId,
+  PanelDefinition,
+  PanelId,
+  PanelRegistry,
+  SplitDirection,
+  SplitNode,
+  TabsNode,
+} from "./types";

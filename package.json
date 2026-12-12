@@ -1,0 +1,70 @@
+{
+  "name": "dearimreact",
+  "version": "0.1.0",
+  "description": "Dear ImReact: a Dear ImGui-style UI toolkit for React, with docking panels, tree menus and editor widgets.",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json && node scripts/copy-css.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "demo": "vite demo",
+    "demo:build": "vite build demo"
+  },
+  "keywords": [
+    "react",
+    "docking",
+    "dock",
+    "panels",
+    "layout",
+    "imgui",
+    "editor",
+    "tabs",
+    "split"
+  ],
+  "author": "Patrick W. McMahon",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Patrick-W-McMahon/dear-imreact.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Patrick-W-McMahon/dear-imreact/issues"
+  },
+  "homepage": "https://github.com/Patrick-W-McMahon/dear-imreact#readme",
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "license": "Apache-2.0"
+}
