@@ -172,3 +172,11 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
 .demo-window-tools{justify-items:start}
 .demo-swatch{display:block;min-block-size:28px;border-radius:4px;background:var(--demo-swatch)}
 
+
+
+.demo-sheet-viewport {max-width:100%;height:340px;border:1px solid var(--line-strong,#65768b);border-radius:8px;}
+.demo-sheet-example {min-width:0;}
+.demo-sheet-edit {display:flex;align-items:end;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.demo-sheet-edit label {display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.demo-sheet-edit input {max-width:min(100%,220px);}
+.demo-sheet-hint {font-size:12px;color:var(--muted,#8a9bb0);}
