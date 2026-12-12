@@ -9,6 +9,13 @@
   <a href="https://patrick-w-mcmahon.github.io/dear-imreact/"><img src="assets/badge-examples.svg" alt="Live examples"></a>
 </p>
 
+<p align="center">
+  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/#docking"><img src="assets/pill-docking.svg" alt="Try Docking Workspace"></a>
+  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/#spreadsheet-viewport"><img src="assets/pill-spreadsheet-viewport.svg" alt="Try Spreadsheet Viewport"></a>
+  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/#org-chart"><img src="assets/pill-org-chart.svg" alt="Try Organization Chart"></a>
+  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/#glass-panel"><img src="assets/pill-glass-panel.svg" alt="Try Glass Panel"></a>
+</p>
+
 # Dear ImReact
 
 Dear ImReact is a React component library for editors, admin tools, and desktop-style web apps. Use a single widget in an existing page, or combine dockable panels, trees, forms, and controls in one workspace. Your application owns the data and decides how edits are saved.
