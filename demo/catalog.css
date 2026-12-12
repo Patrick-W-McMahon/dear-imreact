@@ -217,3 +217,41 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
   --di-sheet-selection:#314a70;
 }
 .demo-sheet-viewport .di-spreadsheet .sel { background-color:var(--di-sheet-selection); }
+
+/* Keep source and preview in the same palette, including a per-example override. */
+.code[data-preview-theme="light"] {
+  color-scheme:light;background:#f4f7fc;color:#17243a;border-color:#ccd9ee;
+  --code-label:#415b7d;--code-button-bg:#fff;--code-button-text:#17335f;
+  --code-button-border:#9db3d2;--code-button-hover:#e0ebfa;--code-focus:#22559d;
+}
+.code[data-preview-theme="dark"] {
+  color-scheme:dark;background:#15233b;color:#dbe8ff;border-color:#354661;
+  --code-label:#abc4e9;--code-button-bg:#24334b;--code-button-text:#e5edf9;
+  --code-button-border:#61799d;--code-button-hover:#294365;--code-focus:#9fc5ff;
+}
+.code[data-preview-theme] pre { color:inherit; }
+.code[data-preview-theme] .example-label { color:var(--code-label); }
+.code[data-preview-theme] .code-header button {
+  background:var(--code-button-bg);color:var(--code-button-text);border-color:var(--code-button-border);
+}
+.code[data-preview-theme] .code-header button:hover { background:var(--code-button-hover); }
+.code[data-preview-theme] :focus-visible { outline-color:var(--code-focus); }
+
+/* Map the preview palette to the public window and dialog styling tokens. */
+.preview-content :is(.demo-window-tools,.demo-native-caption) {
+  --di-window-surface:var(--surface);--di-window-header-background:var(--subsurface);
+  --di-window-text:var(--text);--di-window-muted:var(--muted);
+  --di-window-border:var(--line);--di-window-divider:var(--line);
+  --di-window-hover:var(--hover);--di-window-focus:var(--accent);
+  --di-window-shadow:0 7px 20px rgb(16 34 60 / .18);
+  --di-modal-background:var(--surface);--di-modal-text:var(--text);
+  --di-modal-border:var(--line);--di-caption-background:var(--subsurface);
+}
+.demo-window-tools > button {
+  color:var(--text);background:var(--surface);border:1px solid var(--line);
+  border-radius:6px;padding:5px 10px;cursor:pointer;
+}
+.demo-window-tools > button:hover { background:var(--hover); }
+.demo-window-tools > button:focus-visible { outline-color:var(--accent); }
+.demo-window-frame { width:100%; }
+.demo-window-frame .di-window:focus-visible { outline:2px solid var(--di-window-focus);outline-offset:2px; }
