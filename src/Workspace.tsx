@@ -20,6 +20,8 @@ export const lightTheme: WorkspaceTheme = {
 export interface FloatingPanel { readonly tab: string; readonly group: string; readonly x: number; readonly y: number; }
 
 export interface WorkspaceProps {
+  /** Keeps tab selection available while preventing layout changes by the user. */
+  locked?: boolean;
   /** Enables the Float action and Alt-drag for docked tabs. */
   allowFloating?: boolean;
   /** Drop a tab in open workspace space to float it without a modifier. Requires allowFloating. */
@@ -44,7 +46,7 @@ const edgeAt=(box:DOMRect,p:Point):Edge=>{
   const edge=Math.min(x,1-x,y,1-y);
   return edge >= .23 ? "center" : edge === x ? "left" : edge === 1-x ? "right" : edge === y ? "top" : "bottom";
 };
-export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape,closableTabs=false,allowFloating=false,floatOnDrop=false,floatingPanels,onFloatingPanelsChange}:WorkspaceProps) {
+export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape,locked=false,closableTabs=false,allowFloating=false,floatOnDrop=false,floatingPanels,onFloatingPanelsChange}:WorkspaceProps) {
   const styles = Object.fromEntries(Object.entries(theme??{}).map(([key,value])=>
     ["--di-"+tokenNames[key as keyof WorkspaceTheme],value])) as React.CSSProperties;
   const scope=React.useId();
@@ -68,7 +70,7 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
     onFloatingPanelsChange?.(next);
   }
   function floatTab(group: string, tab: string, position?: Point) {
-    if (!allowFloating || (floatingPanels !== undefined && !onFloatingPanelsChange) ||
+    if (locked || !allowFloating || (floatingPanels !== undefined && !onFloatingPanelsChange) ||
         floating.some(panel => panel.tab===tab)) return;
     const latest=current.current.layout, updated=closeTab(latest,group,tab);
     if(updated===latest)return;
@@ -80,7 +82,7 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
     requestAnimationFrame(()=>root.current?.ownerDocument.getElementById(scope+"-float-"+encodeURIComponent(tab))?.focus());
   }
   function dockTab(panel: FloatingPanel, group = panel.group, edge: Edge = "center") {
-    if (floatingPanels !== undefined && !onFloatingPanelsChange) return;
+    if (locked || floatingPanels !== undefined && !onFloatingPanelsChange) return;
     const latest=current.current.layout, updated=restoreTab(latest,group,panel.tab,edge,scope+"-restored-"+(++counter.current));
     if(updated===latest)return;
     updateFloating(floating.filter(item=>item!==panel));
@@ -89,7 +91,7 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
     requestAnimationFrame(()=>root.current?.ownerDocument.getElementById(scope+"-tab-"+encodeURIComponent(panel.tab))?.focus());
   }
   function moveFloating(panel: FloatingPanel, x: number, y: number) {
-    if (floatingPanels !== undefined && !onFloatingPanelsChange) return;
+    if (locked || floatingPanels !== undefined && !onFloatingPanelsChange) return;
     const width=root.current?.clientWidth??0, height=root.current?.clientHeight??0;
     const next={...panel,x:Math.max(0,Math.min(x,width-Math.min(260,width))),
       y:Math.max(0,Math.min(y,height-Math.min(168,height)))};
@@ -118,9 +120,9 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
       "clamp(0px, "+panel.x+"px, max(0px, 100% - min(260px, 100%)))",
       top:"clamp(0px, "+panel.y+"px, max(0px, 100% - min(168px, 100%)))"}}>
       <header className="di-floating-header" id={scope+"-float-"+encodeURIComponent(panel.tab)}
-        tabIndex={0} aria-label={name+" floating window. Arrow keys move the window."}
+        tabIndex={locked?-1:0} data-layout-locked={locked||undefined} aria-label={locked?name+" floating window":name+" floating window. Arrow keys move the window."}
         onKeyDown={e=>{
-          if(e.target!==e.currentTarget)return;
+          if(locked||e.target!==e.currentTarget)return;
           const offsets:Record<string,Point>={ArrowLeft:{x:-12,y:0},ArrowRight:{x:12,y:0},ArrowUp:{x:0,y:-12},ArrowDown:{x:0,y:12}};
           const offset=offsets[e.key];
           if(!offset)return;
@@ -129,7 +131,7 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
           if(windowBox&&workspaceBox)moveFloating(panel,windowBox.left-workspaceBox.left+offset.x,windowBox.top-workspaceBox.top+offset.y);
         }}
         onPointerDown={e=>{
-          if(e.button!==0||!e.isPrimary||!root.current)return;
+          if(locked||e.button!==0||!e.isPrimary||!root.current)return;
           const box=e.currentTarget.parentElement?.getBoundingClientRect(), space=root.current.getBoundingClientRect();
           if(!box)return;
           e.stopPropagation();
@@ -158,8 +160,8 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
         }}
         onLostPointerCapture={()=>{if(floatingDrag.current?.tab===panel.tab){floatingDrag.current=null;setTarget(null);}}}>
         <strong id={label}>{name}</strong>
-        <button type="button" onPointerDown={e=>e.stopPropagation()} onClick={()=>dockTab(panel)}
-          aria-label={"Dock "+name}>Dock</button>
+        {!locked&&<button type="button" onPointerDown={e=>e.stopPropagation()} onClick={()=>dockTab(panel)}
+          aria-label={"Dock "+name}>Dock</button>}
       </header>
       <div className="di-floating-content">{panels[panel.tab]?.content}</div>
     </section>;
@@ -257,7 +259,7 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
     cancel();
   }
   function begin(e:React.PointerEvent<HTMLElement>,node:Stack,tab?:string) {
-    if(e.button!==0||!e.isPrimary)return;
+    if(locked||e.button!==0||!e.isPrimary)return;
     e.stopPropagation();
     skipClick.current=false;
     const start={x:e.clientX,y:e.clientY};
@@ -266,7 +268,7 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
     e.currentTarget.setPointerCapture(e.pointerId);
   }
   function dismiss(group:string,tab:string){
-    if(!(panels[tab]?.closable??closableTabs))return;
+    if(locked||!(panels[tab]?.closable??closableTabs))return;
     const next=closeTab(current.current.layout,group,tab);
     if(next===current.current.layout)return;
     current.current.onLayoutChange(next);
@@ -281,20 +283,20 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
   }
   function renderStack(node:Stack) {
     return <section className="di-stack" data-dock-stack={node.id}>
-      <header className="di-header" onPointerDown={e=>begin(e,node)}
+      <header className="di-header" data-layout-locked={locked||undefined} onPointerDown={e=>begin(e,node)}
         onLostPointerCapture={()=>{if(drag.current?.source===node.id)cancel();}}>
         <div className="di-tabs" role="tablist" aria-label="Docked panels">
         {node.tabs.map((id,index)=>{
           const tabId=scope+"-tab-"+encodeURIComponent(id), panelId=tabId+"-panel";
-          const closable=panels[id]?.closable??closableTabs;
+          const closable=!locked&&(panels[id]?.closable??closableTabs);
           const mark=target?.stack===node.id&&target.anchor===id?(target.after?"after":"before"):undefined;
           return <span className="di-tab-item" key={id} role="presentation" data-di-tab={id} data-shape={tabShape} data-insert={mark} data-selected={id===node.active}>
           {tabShape && <span className="di-tab-skin" aria-hidden="true"/>}
           <button id={tabId} type="button" role="tab" aria-controls={panelId}
-            aria-selected={id===node.active} aria-keyshortcuts={allowFloating?"Alt+Shift+F":undefined} tabIndex={id===node.active?0:-1}
-            onClick={e=>{if (!skipClick.current || e.detail===0) onLayoutChange(selectTab(layout,node.id,id));}}
+            aria-selected={id===node.active} data-layout-locked={locked||undefined} aria-keyshortcuts={!locked&&allowFloating?"Alt+Shift+F":undefined} tabIndex={id===node.active?0:-1}
+            onClick={e=>{if (locked || !skipClick.current || e.detail===0) onLayoutChange(selectTab(layout,node.id,id));}}
             onKeyDown={e=>{
-              if(allowFloating&&e.altKey&&e.shiftKey&&!e.ctrlKey&&!e.metaKey&&e.code==="KeyF"){e.preventDefault();floatTab(node.id,id);return;}
+              if(!locked&&allowFloating&&e.altKey&&e.shiftKey&&!e.ctrlKey&&!e.metaKey&&e.code==="KeyF"){e.preventDefault();floatTab(node.id,id);return;}
               if(e.key==="Delete"&&closable){e.preventDefault();dismiss(node.id,id);return;}
               const offset=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;
               const indexTo=e.key==="Home"?0:e.key==="End"?node.tabs.length-1:offset?(index+offset+node.tabs.length)%node.tabs.length:index;
@@ -314,10 +316,10 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
           </span>;
         })}
         </div>
-        {allowFloating&&!floatOnDrop&&node.active&&<button type="button" className="di-float-action"
+        {!locked&&allowFloating&&!floatOnDrop&&node.active&&<button type="button" className="di-float-action"
           aria-label={"Float "+(panels[node.active]?.title??node.active)}
           onPointerDown={e=>e.stopPropagation()} onClick={()=>floatTab(node.id,node.active)}>Float</button>}
-        <div className="di-grip" title="Drag the whole panel" aria-hidden="true"><span/></div>
+        {!locked&&<div className="di-grip" title="Drag the whole panel" aria-hidden="true"><span/></div>}
       </header>
       {node.tabs.length?<div className="di-content" role="tabpanel" tabIndex={0}
         id={scope+"-tab-"+encodeURIComponent(node.active)+"-panel"}
@@ -332,16 +334,17 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
       : {gridTemplateRows:`minmax(0,${node.ratio}fr) var(--di-divider-size) minmax(0,${1-node.ratio}fr)`};
     return <div className="di-split" data-axis={node.axis} style={size}>
       {render(node.first)}
-      <div className="di-divider" tabIndex={0} role="separator" aria-label="Resize panels"
+      <div className="di-divider" tabIndex={locked?-1:0} data-layout-locked={locked||undefined} role="separator" aria-hidden={locked||undefined} aria-label="Resize panels"
         aria-orientation={horizontal?"vertical":"horizontal"} aria-valuenow={Math.round(node.ratio*100)} aria-valuemin={12} aria-valuemax={88}
         onKeyDown={e=>{
+          if(locked)return;
           const delta=(horizontal?e.key==="ArrowRight":e.key==="ArrowDown")?.04:(horizontal?e.key==="ArrowLeft":e.key==="ArrowUp")?-.04:0;
           if (delta) {e.preventDefault();onLayoutChange(resizeSplit(layout,node.id,node.ratio+delta));}
         }}
-        onPointerDown={e=>{if(e.isPrimary&&e.button===0)e.currentTarget.setPointerCapture(e.pointerId);}}
+        onPointerDown={e=>{if(!locked&&e.isPrimary&&e.button===0)e.currentTarget.setPointerCapture(e.pointerId);}}
         onPointerMove={e=>{
           const divider=e.currentTarget;
-          if(!divider.hasPointerCapture(e.pointerId))return;
+          if(locked||!divider.hasPointerCapture(e.pointerId))return;
           const box=divider.parentElement?.getBoundingClientRect();
           if (!box) return;
           const ratio=horizontal?(e.clientX-box.left)/Math.max(1,box.width):(e.clientY-box.top)/Math.max(1,box.height);
@@ -352,8 +355,11 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
       {render(node.second)}
     </div>;
   }
+  React.useLayoutEffect(()=>{
+    if(locked){floatingDrag.current=null;cancel();skipClick.current=false;}
+  },[locked]);
   const render=(node:Layout):React.ReactNode=>node.kind==="stack"?renderStack(node):renderSplit(node);
-  return <div ref={root} data-dear-workspace="" data-floating={allowFloating||undefined} tabIndex={-1} className={["di-workspace",className].filter(Boolean).join(" ")} style={styles}
+  return <div ref={root} data-dear-workspace="" data-layout-locked={locked||undefined} data-floating={allowFloating||undefined} tabIndex={-1} className={["di-workspace",className].filter(Boolean).join(" ")} style={styles}
     onPointerMove={onMove} onPointerUp={onDrop} onPointerCancel={cancel}>
     {render(layout)}
     {allowFloating&&floating.map(renderFloating)}

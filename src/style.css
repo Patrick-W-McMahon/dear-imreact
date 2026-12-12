@@ -427,6 +427,10 @@
   cursor:grab;touch-action:none;user-select:none;
 }
 .di-floating-header:active{cursor:grabbing}
+.di-header[data-layout-locked],.di-header[data-layout-locked]:active,
+.di-floating-header[data-layout-locked],.di-floating-header[data-layout-locked]:active{cursor:default;touch-action:manipulation}
+.di-tabs button[role=tab][data-layout-locked],.di-tabs button[role=tab][data-layout-locked]:active{cursor:pointer;touch-action:manipulation}
+.di-divider[data-layout-locked]{visibility:hidden;pointer-events:none}
 .di-floating-content{padding:var(--di-content-padding);overflow:auto}
 .di-float-action,.di-floating-header button{
   font:inherit;color:var(--di-text);background:var(--di-surface);
