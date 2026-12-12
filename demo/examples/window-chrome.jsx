@@ -21,7 +21,7 @@ export default function FloatingChromeDemo(){
 export function CaptionDemo(){
  const [open,setOpen]=useState(false),[max,setMax]=useState(false);
  return <><button type="button" onClick={()=>setOpen(true)}>Open caption dialog</button>
-   <Modal title="Settings demo" open={open} onOpenChange={setOpen} headerVariant="window-caption"
+   <Modal className="demo-native-caption" title="Settings demo" open={open} onOpenChange={setOpen} headerVariant="window-caption"
     maximized={max} onMaximizedChange={setMax}>
     <p>Native Modal behavior with optional shared caption controls. This is not a floating window.</p>
    </Modal></>;

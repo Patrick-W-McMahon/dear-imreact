@@ -198,7 +198,7 @@ function Example({item,index,catalogTheme}){
       ...[["light","Light"],["dark","Dark"]].map(([value,label])=>
        h("button",{key:value,type:"button","aria-pressed":theme===value,onClick:()=>setThemeOverride(value)},label)))),
     h("div",{className:"preview-content"},h(Preview))),
-   h("section",{className:"code","aria-label":title+" source code"},
+   h("section",{className:"code","data-preview-theme":theme,"aria-label":title+" source code"},
     h("div",{className:"code-header"},h("div",{className:"example-label"},"React example"),h("button",{type:"button",onClick:copy,"aria-label":"Copy code for "+title},copied||"Copy")),
     h("pre",{tabIndex:0},h("code",null,source))
    )));
