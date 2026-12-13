@@ -1,19 +1,16 @@
 <p align="center"><img src="assets/banner.svg" alt="Dear ImReact: reusable widgets for React"></p>
 <p align="center">
-  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/"><img src="https://img.shields.io/badge/demo-open%20catalog-315782?style=flat" alt="Open the live Dear ImReact demo"></a>
-</p>
-<p align="center">
   <img src="https://img.shields.io/badge/status-early%20preview-A25916?style=flat" alt="Early preview">
   <img src="https://img.shields.io/badge/React-18%20%2B%2019-087EA4?logo=react&amp;logoColor=white&amp;style=flat" alt="React 18 and 19">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-29764E?style=flat" alt="MIT license"></a>
   <a href="https://patrick-w-mcmahon.github.io/dear-imreact/"><img src="https://img.shields.io/badge/examples-live-62418C?style=flat" alt="Live examples"></a>
-</p>
-
-<p align="center">
   <a href="https://patrick-w-mcmahon.github.io/dear-imreact/#docking"><img src="https://img.shields.io/badge/demo-docking-315782?style=flat" alt="Try Docking Workspace"></a>
   <a href="https://patrick-w-mcmahon.github.io/dear-imreact/#spreadsheet-viewport"><img src="https://img.shields.io/badge/demo-spreadsheet-286451?style=flat" alt="Try Spreadsheet Viewport"></a>
   <a href="https://patrick-w-mcmahon.github.io/dear-imreact/#org-chart"><img src="https://img.shields.io/badge/demo-org%20chart-62418C?style=flat" alt="Try Organization Chart"></a>
   <a href="https://patrick-w-mcmahon.github.io/dear-imreact/#glass-panel"><img src="https://img.shields.io/badge/demo-glass%20panel-3F4E85?style=flat" alt="Try Glass Panel"></a>
+</p>
+<p align="center">
+  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/"><img src="https://img.shields.io/badge/demo-open%20catalog-315782?style=for-the-badge" alt="Open the live Dear ImReact demo"></a>
 </p>
 
 # Dear ImReact
@@ -26,31 +23,53 @@ Dear ImReact is a React component library for editors, admin tools, and desktop-
 
 ## Component catalog
 
-Every demo pairs a working preview with the React code that runs it.
+Each demo has an interactive preview and a **React example** panel you can expand to read or copy the source.
+
+### Workspace and navigation
 
 | Component | What to try |
 | --- | --- |
-| [Docking Workspace](https://patrick-w-mcmahon.github.io/dear-imreact/#docking) | Rearrange tabs, split a panel, resize the layout, or compare tab styles. |
-| [Tree View](https://patrick-w-mcmahon.github.io/dear-imreact/#tree-view) | Explore a hierarchy by mouse or keyboard, or try a searchable tree. |
-| [Collapsible Panel](https://patrick-w-mcmahon.github.io/dear-imreact/#collapsible-panel) | Hide a group of controls, then reopen it without losing its state. |
-| [Editable List](https://patrick-w-mcmahon.github.io/dear-imreact/#editable-list) | Add and remove items; compare footer, attached tray, and header actions. |
-| [Data Grid](https://patrick-w-mcmahon.github.io/dear-imreact/#data-grid) | Edit a cell, then save or cancel without changing other rows. |
-| [Card Grid](https://patrick-w-mcmahon.github.io/dear-imreact/#card-grid) | Compare a responsive card gallery with and without quick actions. |
-| [Quick Actions](https://patrick-w-mcmahon.github.io/dear-imreact/#quick-actions) | Attach an action rail to a card or other content; compare overlay and pop-out variants. |
-| [Schema Form](https://patrick-w-mcmahon.github.io/dear-imreact/#schema-form) | Try a light inspector, a profile form, or audio settings with collapsible controls. |
-| [Number Controls](https://patrick-w-mcmahon.github.io/dear-imreact/#number-controls) | Adjust one value with an input, a squared slider, a scrub field, or a dial. |
+| [Docking Workspace](https://patrick-w-mcmahon.github.io/dear-imreact/#docking) | Try complex layouts, drag panels out and back, and lock their positions. |
+| [Tree View](https://patrick-w-mcmahon.github.io/dear-imreact/#tree-view) | Browse or search a keyboard-friendly tree. |
+| [Collapsible Panel](https://patrick-w-mcmahon.github.io/dear-imreact/#collapsible-panel) | Collapse content without losing its state. |
+| [Pan and Zoom Viewport](https://patrick-w-mcmahon.github.io/dear-imreact/#pan-zoom) | Pan and zoom a canvas or diagram. |
+| [Glass Panel](https://patrick-w-mcmahon.github.io/dear-imreact/#glass-panel) | Compare frosted and opaque surfaces. |
+| [Card Grid](https://patrick-w-mcmahon.github.io/dear-imreact/#card-grid) | Arrange responsive cards with optional action rails. |
 
-|| [Pan and Zoom Viewport](https://patrick-w-mcmahon.github.io/dear-imreact/#pan-zoom) | Navigate interactive diagrams, card canvases, or your own content. |
-| [Color Picker](https://patrick-w-mcmahon.github.io/dear-imreact/#color-picker) | Explore a color wheel, presets, saved swatches, and configurable color formats. |
-| [Countdown Display](https://patrick-w-mcmahon.github.io/dear-imreact/#countdown) | Try a timer with app-owned controls or a custom readout. |
-| [Modal Dialog](https://patrick-w-mcmahon.github.io/dear-imreact/#modal) | Confirm a change or open a small form without leaving the current screen. |
-| [Searchable Dropdown](https://patrick-w-mcmahon.github.io/dear-imreact/#combobox) | Filter options by typing, then commit one with the keyboard or pointer. |
-| [Menu Bar](https://patrick-w-mcmahon.github.io/dear-imreact/#menu-bar) | Try traditional application dropdown menus. |
-| [Ribbon](https://patrick-w-mcmahon.github.io/dear-imreact/#ribbon) | Switch tabs and use grouped tools. |
-| [Context Menu](https://patrick-w-mcmahon.github.io/dear-imreact/#context-menu) | Open item-specific actions with right-click or Shift+F10. |
-| [Item Picker](https://patrick-w-mcmahon.github.io/dear-imreact/#item-picker) | Open a floating picker from the current item’s display, or compare the inline variant. |
-| [Window Dialogs and Taskbar](https://patrick-w-mcmahon.github.io/dear-imreact/#window-dialogs) | Launch or restore a workspace window; compare floating chrome and a native modal caption. |
-| [Switch and Button Group](https://patrick-w-mcmahon.github.io/dear-imreact/#toggle-controls) | Try a switch, mutually exclusive choices, and independently selected buttons. |
+### Controls and commands
+
+| Component | What to try |
+| --- | --- |
+| [Menu Bar](https://patrick-w-mcmahon.github.io/dear-imreact/#menu-bar) | Open anchored dropdown menus with mouse or keyboard. |
+| [Ribbon](https://patrick-w-mcmahon.github.io/dear-imreact/#ribbon) | Compare a simple ribbon with mixed command grids and overflow. |
+| [Context Menu](https://patrick-w-mcmahon.github.io/dear-imreact/#context-menu) | Open item actions by right-click or Shift+F10. |
+| [Searchable Dropdown](https://patrick-w-mcmahon.github.io/dear-imreact/#combobox) | Search and select from a dropdown. |
+| [Item Picker](https://patrick-w-mcmahon.github.io/dear-imreact/#item-picker) | Pick palettes, images, or animated backgrounds with a floating chooser. |
+| [Color Picker](https://patrick-w-mcmahon.github.io/dear-imreact/#color-picker) | Explore a color wheel, formats, and presets. |
+| [Switch and Button Group](https://patrick-w-mcmahon.github.io/dear-imreact/#toggle-controls) | Try switches, highlighted segments, and a split button. |
+| [Number Controls](https://patrick-w-mcmahon.github.io/dear-imreact/#number-controls) | Edit a number with inputs, sliders, scrub fields, or dials. |
+| [Quick Actions](https://patrick-w-mcmahon.github.io/dear-imreact/#quick-actions) | Attach a compact action rail to content. |
+
+### Data, graphs, and code
+
+| Component | What to try |
+| --- | --- |
+| [Spreadsheet Viewport](https://patrick-w-mcmahon.github.io/dear-imreact/#spreadsheet-viewport) | Freeze panes, select ranges or headers, and format typed values. |
+| [Data Grid](https://patrick-w-mcmahon.github.io/dear-imreact/#data-grid) | Edit cells in a conventional data table. |
+| [Editable List](https://patrick-w-mcmahon.github.io/dear-imreact/#editable-list) | Add, remove, and edit items inline. |
+| [Schema Form](https://patrick-w-mcmahon.github.io/dear-imreact/#schema-form) | Build forms with grouped fields and reusable controls. |
+| [Bar and Line Charts](https://patrick-w-mcmahon.github.io/dear-imreact/#basic-charts) | Explore bar and line charts with keyboard inspection and data tables. |
+| [Relationship Graph](https://patrick-w-mcmahon.github.io/dear-imreact/#relationship-graph) | Read, pan, zoom, and select nodes in a connected graph. |
+| [Organization Chart](https://patrick-w-mcmahon.github.io/dear-imreact/#org-chart) | Collapse branches and inspect a reporting hierarchy. |
+| [Code View](https://patrick-w-mcmahon.github.io/dear-imreact/#code-view) | View and edit text with optional line numbers, a minimap, and Copy. |
+
+### Windows and feedback
+
+| Component | What to try |
+| --- | --- |
+| [Window Dialogs](https://patrick-w-mcmahon.github.io/dear-imreact/#window-dialogs) | Compare native dialogs, floating title bars, and movable taskbar windows. |
+| [Toast Notifications](https://patrick-w-mcmahon.github.io/dear-imreact/#toast) | Try position pickers, rich bodies, icons, and timed countdown bars. |
+| [Countdown Display](https://patrick-w-mcmahon.github.io/dear-imreact/#countdown) | Try timers with caller-controlled behavior or custom readouts. |
 
 ## Run the catalog locally
 
