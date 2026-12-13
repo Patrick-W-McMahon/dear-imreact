@@ -47,3 +47,5 @@ export * from "./CandlestickChart.js";
 export * from "./MediaGallery.js";
 
 export * from "./BreakdownBar.js";
+
+export * from "./VolumeMeter.js";
