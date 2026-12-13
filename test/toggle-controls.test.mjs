@@ -15,13 +15,13 @@ test("switch makes both states visible without changing its accessible label",()
   assert.equal(html.includes(' disabled=""'),checked);
  }
 });
-test("single group has one tab stop and hidden decorative selection cues",()=>{
+test("single group keeps radio semantics without visible radio inputs",()=>{
  const html=render(ButtonGroup,{label:"Layout",options,value:"cards",onValueChange(){}});
  assert.match(html,/role="radiogroup" aria-label="Layout"/);
  assert.match(html,/aria-label="Split" role="radio" aria-checked="false" tabindex="-1" disabled=""/);
  assert.match(html,/aria-label="Cards" role="radio" aria-checked="true" tabindex="0"/);
  assert.equal((html.match(/tabindex="0"/g)||[]).length,1);
- assert.equal((html.match(/class="di-button-segment-mark" aria-hidden="true"/g)||[]).length,3);
+ assert.doesNotMatch(html,/<input|di-button-segment-mark/);
 });
 test("multiple selections use button pressed semantics and retain a disabled selected option",()=>{
  const html=render(ButtonGroup,{label:"Overlays",mode:"multiple",options,value:["list","split"],onValueChange(){}});
@@ -29,5 +29,5 @@ test("multiple selections use button pressed semantics and retain a disabled sel
  assert.match(html,/aria-label="List" aria-pressed="true"/);
  assert.match(html,/aria-label="Split" aria-pressed="true" disabled=""/);
  assert.match(html,/aria-label="Cards" aria-pressed="false"/);
- assert.doesNotMatch(html,/tabindex|role="radio"/);
+ assert.doesNotMatch(html,/tabindex|role="radio"|<input|di-button-segment-mark/);
 });
