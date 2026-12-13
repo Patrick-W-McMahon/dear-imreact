@@ -11,6 +11,8 @@ export interface BreakdownBarProps {
   readonly segments:readonly BreakdownSegment[];
   readonly formatValue?:(value:number)=>ReactNode;
   readonly showTotal?:boolean;
+  /** Keep the segment and legend ordinals visible (default true). */
+  readonly showSegmentNumbers?:boolean;
   readonly totalLabel?:string;
   readonly emptyMessage?:string;
   readonly className?:string;
@@ -19,7 +21,7 @@ export interface BreakdownBarProps {
 const palette=["var(--di-breakdown-a,#3178bd)","var(--di-breakdown-b,#7954b4)","var(--di-breakdown-c,#198175)","var(--di-breakdown-d,#ac6929)","var(--di-breakdown-e,#a83c71)"];
 const defaultFormat=new Intl.NumberFormat(undefined,{maximumFractionDigits:6});
 /** A composition of measured values, not a progress indicator. */
-export function BreakdownBar({label,segments,formatValue=(n)=>defaultFormat.format(n),showTotal=true,totalLabel,
+export function BreakdownBar({label,segments,formatValue=(n)=>defaultFormat.format(n),showTotal=true,showSegmentNumbers=true,totalLabel,
   emptyMessage="No measured amounts to display.",className}:BreakdownBarProps) {
   const heading=useId();
   const data=segments.map((s,i)=>({id:s.id,label:s.label,
@@ -40,14 +42,14 @@ export function BreakdownBar({label,segments,formatValue=(n)=>defaultFormat.form
         const weight=largest?(s.value??0)/largest:0;
         if(!(weight>0))return null;
         return <span className="di-breakdown-segment" key={s.id+":"+s.number} style={{flexGrow:weight,backgroundColor:s.fill}}>
-          {weight/relativeTotal>=.085&&<span className="di-breakdown-number">{s.number}</span>}
+          {showSegmentNumbers&&weight/relativeTotal>=.085&&<span className="di-breakdown-number">{s.number}</span>}
         </span>;
       })}
     </div>
     {!relativeTotal&&<p className="di-breakdown-empty">{emptyMessage}</p>}
     {!!data.length&&<ul className="di-breakdown-legend" aria-label="Breakdown values">
       {data.map(s=><li key={s.id+":"+s.number}>
-        <span className="di-breakdown-legend-marker" aria-hidden="true"><span className="di-breakdown-swatch" style={{backgroundColor:s.fill}}/>{s.number}</span>
+        <span className="di-breakdown-legend-marker" aria-hidden="true"><span className="di-breakdown-swatch" style={{backgroundColor:s.fill}}/>{showSegmentNumbers&&s.number}</span>
         <span className="di-breakdown-label">{s.label}</span>
         <b className="di-breakdown-value">{s.value===undefined?"Unavailable":formatValue(s.value)}</b>
       </li>)}
