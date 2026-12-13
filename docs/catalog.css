@@ -416,7 +416,7 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
 @media(max-width:780px){.demo-media-storefront{grid-template-columns:minmax(0,1fr)}}
 
 .demo-item-media { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:12px; }
-.demo-item-media>p { grid-column:1/-1; }
+.demo-item-media>p,.demo-item-media-split { grid-column:1/-1; }
 .demo-item-media-card { min-width:0; padding:10px; border:1px solid var(--line); border-radius:8px; background:var(--subsurface); }
 .demo-item-media-card h3,.demo-item-media-card p { margin:0 0 8px; }
 .demo-item-media-card .di-item-picker-selected-preview { min-block-size:128px; background:#10182b; border-radius:6px; }
