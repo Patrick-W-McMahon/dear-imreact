@@ -1,5 +1,7 @@
 import BarDemo,{LineDemo} from "./examples/basic-chart.jsx";
 import basicChartCode from "./examples/basic-chart.jsx?source";
+import PieDemo,{DonutDemo,BubbleDemo} from "./examples/composition-charts.jsx";
+import compositionChartCode from "./examples/composition-charts.jsx?source";
 import React from "react";
 import {createRoot} from "react-dom/client";
 import Dock from "./examples/dock-default.jsx";
@@ -169,7 +171,7 @@ const widgets=[
   examples:[["Accent swatch","Try the wheel, keyboard sliders, a preset, or hex, RGB, and HSL entry.",ColorPickerDemo,colorPickerCode],["Theme form","Use the same picker inside Schema Form with only HSL and HEX enabled.",ColorFormDemo,colorFormCode]]},
  {id:"glass-panel",name:"Glass Panel",tag:"Layout",symbol:"G",summary:"An optional translucent surface with an opaque fallback and a semantic heading.",examples:[["Translucent panel","Switch between light and dark, compare the solid fallback, and test the normal child actions.",GlassPanelDemo,glassPanelCode]]},
  {id:"org-chart",name:"Organization Chart",tag:"Layout",symbol:"O",summary:"Display managers and reports as a vertical, zoomable reporting tree.",examples:[["Corporate reporting chart","Select someone, collapse a branch, zoom or pan, and try the optional team badges.",OrgChartDemo,orgChartCode]]},
- {id:"basic-charts",name:"Bar and Line Charts",tag:"Data",symbol:"↗",summary:"Plot a series as bars or a line, inspect exact values with the keyboard, or open the data table.",examples:[["Bar chart","Compare individual values against zero.",BarDemo,basicChartCode],["Line chart","Show trends without connecting across missing observations.",LineDemo,basicChartCode]]},
+ {id:"basic-charts",name:"Charts",tag:"Data",symbol:"↗",summary:"Compare values, trends, shares of a total, and relationships. Each chart has keyboard inspection and a data table.",examples:[["Bar chart","Compare individual values against zero.",BarDemo,basicChartCode],["Line chart","Show trends without connecting across missing observations.",LineDemo,basicChartCode],["Pie chart","Compare categories as wedges of a whole.",PieDemo,compositionChartCode],["Donut chart","Read the selected share in the cut-out center.",DonutDemo,compositionChartCode],["Bubble chart","Compare horizontal and vertical values, with circle area representing a third measure.",BubbleDemo,compositionChartCode]]},
  {id:"relationship-graph",name:"Relationship Graph",tag:"Layout",symbol:"↳",
   summary:"Show a bounded single-parent system map with selectable nodes and a controllable viewport.",
   examples:[["System map","Select a node with click or Enter, drag to pan, or use Zoom in. Try light canvas and alternate column labels.",SystemMapDemo,systemMapCode]]},
