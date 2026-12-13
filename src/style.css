@@ -1004,3 +1004,57 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
  font-size:.85em;box-shadow:0 3px 10px #0003;pointer-events:none;
 }
 .di-candlestick-chart table caption{text-align:start;padding-block:4px;font-weight:650;}
+
+/* Media gallery: scoped preview and locally scrolling thumbnails. */
+.di-media-gallery {
+  display: grid; gap: 8px; min-inline-size: 0; max-inline-size: 100%;
+  color: var(--di-text, CanvasText);
+}
+.di-media-preview { display: grid; gap: 6px; margin: 0; min-inline-size: 0; }
+.di-media-stage {
+  aspect-ratio: 16 / 9; max-block-size: 420px; display: grid; place-items: center; overflow: hidden;
+  border: 1px solid var(--di-border, GrayText); border-radius: 8px;
+  background: var(--di-surface, Canvas);
+}
+.di-media-stage img { display: block; inline-size: 100%; block-size: 100%; min-block-size: 0; object-fit: contain; }
+.di-media-preview figcaption { display: flex; gap: 10px; justify-content: space-between; overflow-wrap: anywhere; }
+.di-media-preview figcaption span { flex: none; font-variant-numeric: tabular-nums; }
+.di-media-strip { display: flex; gap: 6px; overflow-x: auto; min-inline-size: 0; padding: 4px; }
+.di-media-thumbnail {
+  box-sizing: border-box; position: relative; flex: 0 0 clamp(58px, 15%, 94px); aspect-ratio: 16 / 10;
+  background: var(--di-surface, Canvas); color: inherit; border: 2px solid var(--di-border, GrayText);
+  border-radius: 6px; padding: 0; cursor: pointer;
+}
+.di-media-thumbnail img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: 4px; }
+.di-media-thumbnail[aria-current="true"] { border-color: var(--di-accent, Highlight); }
+.di-media-thumbnail[aria-current="true"]::after {
+  content: ""; position: absolute; inset-inline-end: 3px; inset-block-end: 3px; inline-size: 8px; block-size: 8px;
+  border: 1px solid Canvas; border-radius: 50%; background: var(--di-accent, Highlight);
+}
+.di-media-thumbnail:focus-visible { outline: 2px solid var(--di-accent, Highlight); outline-offset: 1px; }
+.di-media-empty { margin: 0; padding: 10px; overflow-wrap: anywhere; }
+/* Edge controls appear in their own hover area, and stay visible for touch. */
+.di-media-stage { position: relative; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.di-media-stage video { display: block; inline-size: 100%; block-size: 100%; min-block-size: 0; object-fit: contain; }
+.di-media-edge {
+  position: absolute; inset-block-start: 50%; transform: translateY(-50%); display: grid; place-items: center;
+  width: 44px; height: 52px; border: 1px solid var(--di-border, GrayText); border-radius: 8px; padding: 0;
+  background: var(--di-surface, Canvas); color: var(--di-text, CanvasText); cursor: pointer;
+}
+.di-media-edge[data-side="start"] { inset-inline-start: 5px; }
+.di-media-edge[data-side="end"] { inset-inline-end: 5px; }
+.di-media-edge:dir(rtl) svg { transform: scaleX(-1); }
+.di-media-edge[aria-disabled="true"] { opacity: .5; cursor: default; }
+.di-media-edge:focus-visible { outline: 2px solid var(--di-accent, Highlight); outline-offset: 1px; }
+@media (hover: hover) and (pointer: fine) {
+  .di-media-edge:not(:hover):not(:focus) { opacity: 0; }
+}
+.di-media-video-mark {
+  position: absolute; inset: 0; margin: auto; display: grid; place-items: center;
+  width: 22px; height: 22px; border-radius: 50%; background: #111827; color: white; font-size: 10px; pointer-events: none;
+}
+.di-media-open-image {
+  display: block; inline-size: 100%; block-size: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in;
+}
+.di-media-open-image[aria-disabled="true"] { cursor: default; }
+.di-media-open-image:focus-visible { outline: 2px solid var(--di-accent, Highlight); outline-offset: -2px; }

@@ -1,0 +1,33 @@
+import React, {useState} from "react";
+import {MediaGallery} from "dear-imreact";
+import motionSample from "../media/motion-sample.webm";
+
+const scenes = [
+  ["Dawn ridge", "#334974", "#efad82", "#303557"],
+  ["Juniper lake", "#355e54", "#78bdab", "#263e56"],
+  ["Copper canyon", "#9f4831", "#ffd38a", "#7d3130"],
+  ["Snow line", "#5a6da5", "#e0effb", "#414975"],
+  ["Blue inlet", "#1c4f73", "#8ed6e1", "#293c72"],
+  ["Lavender dusk", "#544078", "#e6b1d4", "#302557"],
+  ["Moss valley", "#445e37", "#cfde97", "#324944"],
+];
+const landscapes = scenes.map(([label, sky, sun, ground], index) => ({
+  id: "scene-" + index, label, alt: label + ", a stylized landscape with layered ridges and a round sun",
+  src: "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">' +
+    '<path fill="' + sky + '" d="M0 0h640v360H0z"/><circle fill="' + sun +
+    '" cx="' + (146 + index * 49) + '" cy="121" r="55"/><path fill="' + sun +
+    '" opacity=".37" d="M0 220 130 144 237 207 337 132 505 224 640 158v202H0z"/>' +
+    '<path fill="' + ground + '" d="M0 273 110 205 204 254 383 185 502 261 640 203v157H0z"/>' +
+    '<path fill="#111827" opacity=".4" d="M0 322 161 273 344 313 493 254 640 297v63H0z"/></svg>'),
+}));
+
+const items = [landscapes[0], {
+  id: "motion", kind: "video", label: "Motion study", src: motionSample,
+  poster: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90"><path fill="#292948" d="M0 0h160v90H0z"/><circle fill="#f39360" cx="80" cy="45" r="27"/><path fill="#fff" d="m74 32 22 13-22 13z"/></svg>'),
+}, ...landscapes.slice(1)];
+
+export default function MediaGalleryDemo() {
+  const [selectedId, setSelectedId] = useState(items[0].id);
+  return <MediaGallery label="Landscape previews" items={items} selectedId={selectedId} onSelectionChange={setSelectedId}/>;
+}
