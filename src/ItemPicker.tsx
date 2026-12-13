@@ -120,9 +120,13 @@ export interface FloatingItemPickerProps<T extends PickerValue> extends Omit<Ite
 export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose an item",renderSelectedPreview,contextActions,...props}:FloatingItemPickerProps<T>){
  const {value,label,sections,disabled,onPick}=props;
  const selected=selectedItem(value,sections);
+ const hasArtwork=selected?.preview!=null||sections.some(section=>section.items.some(item=>!item.disabled&&item.preview!=null));
  const id=useId(),trigger=useRef<HTMLButtonElement>(null),panel=useRef<HTMLDivElement>(null),picker=useRef<ItemPickerHandle>(null);
  const [open,setOpen]=useState(false);
+ const acceptsPick=useRef(false);
+ const openPanel=()=>{acceptsPick.current=true;setOpen(true);};
  const close=(restore:boolean)=>{
+  acceptsPick.current=false;
   setOpen(false);
   if(restore)trigger.current?.focus({preventScroll:true});
  };
@@ -148,10 +152,10 @@ export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose a
   popup.focus({preventScroll:true});
   picker.current?.focusSelected();
   const dismissPointer=(e:PointerEvent)=>{
-   if(!e.composedPath().includes(anchor)&&!e.composedPath().includes(popup))setOpen(false);
+   if(!e.composedPath().includes(anchor)&&!e.composedPath().includes(popup))close(false);
   };
   const dismissFocus=(e:FocusEvent)=>{
-   if(!e.composedPath().includes(anchor)&&!e.composedPath().includes(popup))setOpen(false);
+   if(!e.composedPath().includes(anchor)&&!e.composedPath().includes(popup))close(false);
   };
   document.addEventListener("pointerdown",dismissPointer,true);
   document.addEventListener("focusin",dismissFocus,true);
@@ -167,14 +171,14 @@ export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose a
    observer?.disconnect();
   };
  },[open,disabled]);
- useEffect(()=>{if(disabled)setOpen(false);},[disabled]);
+ useEffect(()=>{if(disabled)close(false);},[disabled]);
  return <div className="di-floating-picker">
   <button ref={trigger} type="button" className="di-floating-picker-trigger" disabled={disabled}
     aria-haspopup="dialog" aria-expanded={open&&!disabled} aria-controls={open&&!disabled?id:undefined}
     aria-label={label+": "+(selected?.label??placeholder)}
-    onClick={()=>open?close(true):setOpen(true)}
-    onKeyDown={e=>{if(e.key==="ArrowDown"&&!open){e.preventDefault();setOpen(true);}else if(e.key==="Escape"&&open){e.preventDefault();e.stopPropagation();close(true);}}}>
-    {selected?.preview!=null&&<span className="di-floating-picker-art" aria-hidden="true">{selected.preview}</span>}
+    onClick={()=>open?close(true):openPanel()}
+    onKeyDown={e=>{if(e.key==="ArrowDown"&&!open){e.preventDefault();openPanel();}else if(e.key==="Escape"&&open){e.preventDefault();e.stopPropagation();close(true);}}}>
+    {hasArtwork&&<span className="di-floating-picker-art" aria-hidden="true">{selected?.preview}</span>}
     <span className="di-floating-picker-copy"><small>{label}</small><strong>{selected?.label??placeholder}</strong>
     {selected?.description&&<span>{selected.description}</span>}</span><span aria-hidden="true" className="di-floating-picker-caret">⌄</span>
   </button>
@@ -185,7 +189,7 @@ export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose a
      if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close(true);}
      if(e.key==="Tab"&&e.shiftKey&&e.target===e.currentTarget){e.preventDefault();close(true);}
     }}>
-    <ItemPicker {...props} pickerRef={picker} onPick={(next,item)=>{close(true);onPick(next,item);}}/>
+    <ItemPicker {...props} pickerRef={picker} onPick={(next,item)=>{if(!acceptsPick.current)return;close(true);onPick(next,item);}}/>
   </div>}
  </div>;
 }
