@@ -26,3 +26,15 @@ test("extreme weights stay finite and hidden total stays hidden",()=>{
  assert.equal((out.match(/flex-grow:1/g)||[]).length,2);
  assert.doesNotMatch(view([s("A",1)],{showTotal:false}),/Total:/);
 });
+
+test("segment numbers are optional while breakdown values remain",()=>{
+ const rows=[s("Code",1),s("Image",3)];
+ const normal=view(rows);
+ assert.match(normal,/class="di-breakdown-number">1/);
+ assert.match(normal,/class="di-breakdown-swatch"[^>]*><\/span>1<\/span>/);
+ const plain=view(rows,{showSegmentNumbers:false});
+ assert.equal((plain.match(/class="di-breakdown-segment"/g)||[]).length,2);
+ assert.doesNotMatch(plain,/di-breakdown-number|<\/span>[12]<\/span>/);
+ assert.match(plain,/>Code<\/span><b[^>]*>1 B/);
+ assert.match(plain,/>Image<\/span><b[^>]*>3 B/);
+});

@@ -14,11 +14,16 @@ const unknown=[
 ];
 const formatBytes=bytes=>bytes>=mib?(bytes/mib).toFixed(2)+" MiB":bytes>=1024?(bytes/1024).toFixed(0)+" KiB":bytes+" B";
 
+function SegmentNumbersOption({checked,onChange}){
+ return <label><input type="checkbox" checked={checked} onChange={e=>onChange(e.target.checked)}/> Show segment numbers</label>;
+}
 export default function BreakdownExample(){
  const [measured,setMeasured]=useState(true);
+ const [numbered,setNumbered]=useState(false);
  return <div className="demo-breakdown">
   <label><input type="checkbox" checked={measured} onChange={e=>setMeasured(e.target.checked)}/> Measured package</label>
-  <BreakdownBar label="Size and contents" segments={measured?sizes:unknown} formatValue={formatBytes} totalLabel="Measured total"/>
+  <SegmentNumbersOption checked={numbered} onChange={setNumbered}/>
+  <BreakdownBar showSegmentNumbers={numbered} label="Size and contents" segments={measured?sizes:unknown} formatValue={formatBytes} totalLabel="Measured total"/>
  </div>;
 }
 
@@ -29,6 +34,9 @@ const languages=[
  {id:"css",label:"CSS",value:8,color:"#7954b4"},
 ];
 export function LanguageBreakdownExample(){
- return <div className="demo-breakdown"><BreakdownBar label="Repository languages" segments={languages}
+ const [numbered,setNumbered]=useState(false);
+ return <div className="demo-breakdown">
+   <SegmentNumbersOption checked={numbered} onChange={setNumbered}/>
+   <BreakdownBar showSegmentNumbers={numbered} label="Repository languages" segments={languages}
    formatValue={value=>value+"%"} showTotal={false}/></div>;
 }
