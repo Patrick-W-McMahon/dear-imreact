@@ -260,15 +260,34 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
 .demo-taskbar-workspace{height:min(360px,62vh);min-height:255px;min-width:0;display:flex;flex-direction:column;isolation:isolate;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .demo-taskbar-stage{flex:1;position:relative;min-height:0;min-width:0;overflow:hidden;background:radial-gradient(ellipse at 45% 25%,color-mix(in srgb,var(--accent) 16%,var(--bg)) 0%,var(--bg) 72%)}
 .demo-taskbar-hint{padding:12px;margin:0;max-width:42ch;color:var(--ink)}
-.demo-taskbar-stage>.demo-taskbar-window{position:absolute;box-sizing:border-box;inset:10% auto auto 6%;width:min(74%,325px);height:min(80%,225px)}
-.demo-taskbar-stage>.demo-taskbar-window[data-app=counter]{inset:18% 6% auto auto;width:min(68%,290px);height:min(70%,195px)}
-.demo-taskbar-stage>.demo-taskbar-window.demo-taskbar-active{z-index:1}
+.demo-taskbar-stage>.demo-taskbar-window{
+ --demo-window-width:min(74%,325px);--demo-window-height:min(80%,225px);
+ --demo-window-start-x:6%;--demo-window-start-y:10%;
+ --di-window-border-width:1px;--di-window-border:color-mix(in srgb,var(--text) 48%,var(--surface));
+ --di-window-surface:var(--surface);--di-window-text:var(--text);
+ --di-window-header-background:color-mix(in srgb,var(--accent) 14%,var(--surface));
+ --di-window-divider:color-mix(in srgb,var(--text) 30%,var(--surface));
+ --di-window-shadow:0 5px 16px #0004;--di-window-backdrop:none;
+ position:absolute;box-sizing:border-box;right:auto;bottom:auto;
+ left:clamp(0px,var(--demo-window-x,var(--demo-window-start-x)),calc(100% - var(--demo-window-width)));
+ top:clamp(0px,var(--demo-window-y,var(--demo-window-start-y)),calc(100% - var(--demo-window-height)));
+ width:var(--demo-window-width);height:var(--demo-window-height)
+}
+.demo-taskbar-stage>.demo-taskbar-window[data-app=counter]{
+ --demo-window-width:min(68%,290px);--demo-window-height:min(70%,195px);
+ --demo-window-start-x:calc(94% - var(--demo-window-width));--demo-window-start-y:18%
+}
+.demo-taskbar-stage>.demo-taskbar-window.demo-taskbar-active{
+ z-index:1;--di-window-border:var(--accent);
+ --di-window-header-background:color-mix(in srgb,var(--accent) 23%,var(--surface))
+}
 .demo-taskbar-stage>.demo-taskbar-window.di-window-maximized{inset:0;width:100%;height:100%;border-radius:0}
 .demo-taskbar-workspace>.di-taskbar{flex:none}
 .demo-taskbar-app-content{display:grid;gap:8px;padding:10px}
 .demo-taskbar-app-content textarea{box-sizing:border-box;width:100%;min-height:68px;resize:vertical;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line)}
 .demo-taskbar-app-content output{font-size:1.7rem;font-variant-numeric:tabular-nums}
-.demo-taskbar-window .di-window-head{cursor:default;touch-action:auto}
+.demo-taskbar-window .di-window-head{user-select:none}
+@media (prefers-reduced-motion:reduce){.demo-taskbar-window,.demo-taskbar-window *{animation:none;transition:none}}
 
 /* Catalog examples consume the same Code View users can import. */
 .code[data-preview-theme] .di-code-view{
@@ -340,3 +359,10 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
  border:0;border-radius:0;--di-panel-radius:0px;--di-panel-body-max:min(55dvh,32rem);
 }
 .code.catalog-source .di-code-view-text { margin:0; }
+
+/* Segmented choices use a tinted surface and an inset line, not radio/check artwork. */
+.preview-content .di-button-group {
+  --di-segment-text:var(--text);--di-segment-bg:var(--surface);--di-segment-border:var(--line);
+  --di-segment-active-bg:color-mix(in srgb,var(--accent) 18%,var(--surface));
+  --di-segment-active-text:var(--text);--di-segment-indicator:var(--accent);
+}
