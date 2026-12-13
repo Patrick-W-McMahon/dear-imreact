@@ -104,13 +104,13 @@ button{font:inherit}
   --di-bg:var(--surface) !important;--di-surface:var(--subsurface) !important;
   --di-text:var(--text) !important;--di-muted:var(--muted) !important;--di-border:var(--line) !important;
 }
-[data-preview-theme=light] .di-tree{
+[data-preview-theme=light] .di-tree:not(.demo-classic-tree *){
   --di-tree-bg:var(--surface) !important;--di-tree-text:var(--text) !important;
   --di-tree-muted:var(--muted) !important;--di-tree-hover:var(--hover) !important;
   --di-tree-selected:var(--hover) !important;--di-tree-selected-text:var(--text) !important;
   --di-tree-guide:var(--line) !important;--di-tree-icon:var(--accent) !important;
 }
-[data-preview-theme=dark] .di-tree{
+[data-preview-theme=dark] .di-tree:not(.demo-classic-tree *){
   --di-tree-bg:var(--surface) !important;--di-tree-text:var(--text) !important;
   --di-tree-muted:var(--muted) !important;--di-tree-hover:var(--hover) !important;
 }
