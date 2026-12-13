@@ -48,7 +48,7 @@ async function run(){
    await ok("T.active('Vertical bar chart').textContent==='19'&&T.active('Vertical bar chart').classList.contains('cur')",'keyboard goes to exact value');
    await key('End',35);await key('Home',36);await ok("T.active('Vertical bar chart').textContent==='Week 2'",'Home returns to row heading');
    await open(pie);
-   await ok("T.headers('Pie chart').join(',')==='Category,Value (visits),Share'&&T.row('Pie chart',0).join(',')==='Direct,38 visits,38%'",'unit and formatted share preserved');
+   await ok("T.headers('Pie chart').join(',')==='Category,Value (visits),Share'&&T.row('Pie chart',0).join(',')==='Direct,380 visits,32.1%'",'unit and formatted share preserved');
    await open(bubble);
    await ok("T.row('Bubble chart',0).join(',')==='Harbor,14,86,90,Delivery,Shown'&&T.headers('Bubble chart').join(',')==='Point,Hours,Quality score,Responses,Category,Plot'",'mixed numeric and descriptive bubble columns preserved');
    await open(candle);
