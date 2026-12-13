@@ -1,19 +1,19 @@
 <p align="center"><img src="assets/banner.svg" alt="Dear ImReact: reusable widgets for React"></p>
 <p align="center">
-  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/"><img src="assets/live-demo.svg" alt="Open the live Dear ImReact demo" width="177" height="37"></a>
+  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/"><img src="https://img.shields.io/badge/demo-open%20catalog-315782?style=flat" alt="Open the live Dear ImReact demo"></a>
 </p>
 <p align="center">
-  <img src="assets/badge-preview.svg" alt="Early preview">
-  <img src="assets/badge-react.svg" alt="React 18 and 19">
-  <a href="LICENSE"><img src="assets/badge-license.svg" alt="MIT license"></a>
-  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/"><img src="assets/badge-examples.svg" alt="Live examples"></a>
+  <img src="https://img.shields.io/badge/status-early%20preview-A25916?style=flat" alt="Early preview">
+  <img src="https://img.shields.io/badge/React-18%20%2B%2019-087EA4?logo=react&amp;logoColor=white&amp;style=flat" alt="React 18 and 19">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-29764E?style=flat" alt="MIT license"></a>
+  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/"><img src="https://img.shields.io/badge/examples-live-62418C?style=flat" alt="Live examples"></a>
 </p>
 
 <p align="center">
-  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/#docking"><img src="assets/pill-docking.svg" alt="Try Docking Workspace"></a>
-  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/#spreadsheet-viewport"><img src="assets/pill-spreadsheet-viewport.svg" alt="Try Spreadsheet Viewport"></a>
-  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/#org-chart"><img src="assets/pill-org-chart.svg" alt="Try Organization Chart"></a>
-  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/#glass-panel"><img src="assets/pill-glass-panel.svg" alt="Try Glass Panel"></a>
+  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/#docking"><img src="https://img.shields.io/badge/demo-docking-315782?style=flat" alt="Try Docking Workspace"></a>
+  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/#spreadsheet-viewport"><img src="https://img.shields.io/badge/demo-spreadsheet-286451?style=flat" alt="Try Spreadsheet Viewport"></a>
+  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/#org-chart"><img src="https://img.shields.io/badge/demo-org%20chart-62418C?style=flat" alt="Try Organization Chart"></a>
+  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/#glass-panel"><img src="https://img.shields.io/badge/demo-glass%20panel-3F4E85?style=flat" alt="Try Glass Panel"></a>
 </p>
 
 # Dear ImReact
