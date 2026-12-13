@@ -50,6 +50,7 @@ function DemoWindow({id,app,value,onAction,active,onFocus,children}){
   }
   function stop(event){
    if(drag?.id!==event.pointerId)return;
+   if(event.type==="pointerup")move(event);
    drag=null;setMoving(false);
   }
   view.addEventListener("pointermove",move);
