@@ -2,6 +2,7 @@
 <p align="center">
   <img src="https://img.shields.io/github/last-commit/Patrick-W-McMahon/dear-imreact/main?style=flat" alt="Latest commit on main">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FPatrick-W-McMahon%2Fdear-imreact%2Fmain%2Fpackage.json&amp;query=%24.peerDependencies.react&amp;label=React&amp;logo=react&amp;logoColor=white&amp;color=087EA4&amp;style=flat" alt="Supported React versions">
+  <a href="#install-with-npm"><img src="https://img.shields.io/badge/npm-compatible-CB3837?logo=npm&amp;logoColor=white&amp;style=flat" alt="npm compatible: install from GitHub or a local package"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Patrick-W-McMahon/dear-imreact?color=29764E&amp;style=flat" alt="GitHub repository license"></a>
 </p>
 <p align="center">
