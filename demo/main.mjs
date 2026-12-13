@@ -1,3 +1,4 @@
+import {catalogRelease} from "./catalog-release.mjs";
 import MediaGalleryDemo,{StorefrontMediaGalleryDemo} from "./examples/media-gallery.jsx";
 import mediaGallerySource from "./examples/media-gallery.jsx?source";
 import VerticalBarDemo,{HorizontalBarDemo,GroupedBarDemo,StackedBarDemo,SeriesLineDemo,AreaDemo} from "./examples/basic-chart.jsx";
@@ -253,8 +254,52 @@ function Example({item,index,catalogTheme}){
      h(CodeView,{value:source,label:"Source for "+title,language:"JSX"}))
    )));
 }
+function useCatalogUpdate(){
+ const [release,setRelease]=React.useState(null);
+ React.useEffect(()=>{
+   if(!/^https?:$/.test(window.location.protocol))return;
+   const current=catalogRelease(document,window.location.href);
+   if(!current)return;
+   const abort=new AbortController();
+   let pending=false,lastCheck=0;
+   const check=async()=>{
+    if(document.visibilityState!=="visible"||pending||Date.now()-lastCheck<1000)return;
+    lastCheck=Date.now();pending=true;
+    try{
+     const url=new URL(".",window.location.href);
+     url.searchParams.set("catalog-check",String(lastCheck));
+     const response=await fetch(url,{cache:"no-store",redirect:"error",signal:abort.signal});
+     if(!response.ok)return;
+     const next=catalogRelease(new DOMParser().parseFromString(await response.text(),"text/html"),url.href);
+     if(next&&next!==current&&!abort.signal.aborted)setRelease(next);
+    }catch{/* Offline and blocked checks leave the current demo alone. */}
+    finally{pending=false;}
+   };
+   const restore=e=>{if(e.persisted)void check();};
+   document.addEventListener("visibilitychange",check);
+   window.addEventListener("hashchange",check);
+   window.addEventListener("pageshow",restore);
+   return ()=>{
+    abort.abort();
+    document.removeEventListener("visibilitychange",check);
+    window.removeEventListener("hashchange",check);
+    window.removeEventListener("pageshow",restore);
+   };
+ },[]);
+ return release;
+}
+function CatalogUpdate({release}){
+ return h("div",{className:"catalog-update",hidden:!release},
+  h("span",{role:"status"},release?"Catalog update available. Reloading resets demo changes.":""),
+  release?h("button",{type:"button",onClick:()=>{
+   const url=new URL(window.location.href);
+   url.searchParams.set("catalog-update",release);
+   window.location.replace(url.href);
+  }},"Reload catalog"):null);
+}
 function App(){
  const [widget,setWidget]=React.useState(getRoute);
+ const update=useCatalogUpdate();
  const [dark,setDark]=React.useState(()=>{
   try {return localStorage.getItem("dear-imreact-catalog-theme")==="dark";}
   catch {return false;}
@@ -306,6 +351,7 @@ function App(){
     h("div",{className:"eyebrow"},"Component / "+widget.tag),
     h("h1",{id:"component-heading",tabIndex:-1,ref:heading},widget.name),
     h("p",null,widget.summary),
+    h(CatalogUpdate,{release:update}),
     h("div",{className:"example-guide"},"Imports shown for the open-source preview. Include the library stylesheet "," ",h("code",null,'import "dear-imreact/style.css";')," once in your app.")),
    h(WidgetExamples,{key:widget.id,widget,catalogTheme:dark?"dark":"light"})));
 }
