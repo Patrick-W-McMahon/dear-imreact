@@ -812,3 +812,16 @@
 .di-taskbar__icon,.di-taskbar__icon svg{width:var(--di-taskbar-icon-size,18px);height:var(--di-taskbar-icon-size,18px)}
 .di-taskbar__icon svg{display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .di-taskbar__label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--di-taskbar-label-size,.78rem)}
+
+/* Code View: application-owned text, with native read and edit surfaces. */
+.di-code-view{min-width:0;display:grid;gap:.65rem;color:var(--di-code-view-ink,CanvasText);background:var(--di-code-view-background,Canvas);border:1px solid var(--di-code-view-border,GrayText);border-radius:var(--di-code-view-radius,.5rem);padding:var(--di-code-view-padding,.75rem)}
+.di-code-view-header{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .8rem}
+.di-code-view-label{font-weight:650}
+.di-code-view-language,.di-code-view-status{color:var(--di-code-view-muted,currentColor);font-size:.8rem}
+.di-code-view-copy{margin-inline-start:auto;padding:.25rem .6rem;border:1px solid var(--di-code-view-border,GrayText);border-radius:.35rem;background:var(--di-code-view-control,Canvas);color:inherit;cursor:pointer;font:inherit;font-size:.82rem}
+.di-code-view-copy:hover{background:var(--di-code-view-hover,ButtonFace)}
+.di-code-view-text{box-sizing:border-box;width:100%;min-width:0;margin:0;padding:.45rem .55rem;border:1px solid transparent;border-radius:.3rem;overflow:auto;tab-size:2;color:inherit;background:var(--di-code-view-editor,transparent);font:var(--di-code-view-font, .85rem/1.55 ui-monospace,Consolas,monospace)}
+.di-code-view[data-wrap=true] pre{white-space:pre-wrap;overflow-wrap:anywhere}
+textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-border,GrayText)}
+.di-code-view :is(button,pre,textarea):focus-visible{outline:2px solid var(--di-code-view-focus,Highlight);outline-offset:2px}
+.di-code-view-status:empty{height:0;margin-top:-.65rem}
