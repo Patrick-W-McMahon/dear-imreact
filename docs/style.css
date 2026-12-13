@@ -789,7 +789,7 @@
 .di-floating-picker-trigger:disabled{opacity:.55;cursor:default}
 .di-floating-picker-copy{min-width:0;flex:1;display:grid;gap:2px;overflow-wrap:anywhere}
 .di-floating-picker-copy small,.di-floating-picker-copy > span{color:var(--difp-muted)}
-.di-floating-picker-art{display:grid;place-items:center;flex:0 0 42px;max-width:42px;max-height:42px;overflow:hidden}
+.di-floating-picker-art{display:grid;place-items:center;flex:0 0 42px;max-width:42px;height:42px;overflow:hidden}
 .di-floating-picker-art > *{max-width:100%;max-height:42px;object-fit:contain}
 .di-floating-picker-caret{margin-inline-start:auto}
 .di-floating-picker-panel{
