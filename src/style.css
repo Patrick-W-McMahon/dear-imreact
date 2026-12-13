@@ -893,8 +893,10 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
 .di-toast-progress[data-style=line]{block-size:2px;}
 .di-toast-progress > span{display:block;block-size:100%;transform-origin:left center;background:var(--di-toast-progress-fill,var(--dit-severity));}
 :dir(rtl) .di-toast-progress > span {transform-origin:right center;}
-.di-toast-progress[data-style=segments] > span{mask-image:repeating-linear-gradient(to right,#000 0 8px,transparent 8px 11px);}
-@media(prefers-reduced-motion:reduce){.di-toast-progress > span{transform:none !important;}}
+/* The mask never scales: the countdown clips whole fixed-width segments. */
+.di-toast-progress[data-style=segments] > span{mask-image:linear-gradient(to right,#000 72%,transparent 72%);mask-size:5% 100%;mask-repeat:repeat-x;}
+:dir(rtl) .di-toast-progress[data-style=segments] > span{mask-image:linear-gradient(to left,#000 72%,transparent 72%);}
+@media(prefers-reduced-motion:reduce){.di-toast-progress > span{transform:none !important;clip-path:none !important;}}
 
 /* Optional CodeView navigation; the default code sample remains plain. */
 .di-code-view-body{display:flex;position:relative;min-inline-size:0;max-inline-size:100%;align-items:stretch;gap:.3em}
