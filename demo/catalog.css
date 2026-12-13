@@ -426,9 +426,34 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
 @media(prefers-reduced-motion:reduce){.demo-item-media-art[data-avatar-motion]::after{display:none;animation:none}}
 .demo-item-media-status { min-block-size:1.5em; margin-block-start:8px!important; color:var(--muted); }
 
-.demo-media-landscape { gap:0; }
-.demo-media-landscape .demo-media-storefront-summary { border-inline-start:1px solid var(--line); }
-@media(max-width:780px){.demo-media-landscape .demo-media-storefront-summary{border-inline-start:0;border-block-start:1px solid var(--line)}}
+.demo-media-landscape {
+  --landscape-paper:#f1e7d2;--landscape-ink:#382d22;--landscape-muted:#665341;--landscape-rule:#b8a183;
+  display:grid;grid-template-columns:minmax(11rem,1fr) minmax(0,3fr);grid-template-areas:"inspector gallery";
+  gap:0;min-width:0;background:var(--subsurface);
+}
+[data-preview-theme=dark] .demo-media-landscape {
+  --landscape-paper:#302922;--landscape-ink:#fae8cf;--landscape-muted:#dec4a6;--landscape-rule:#75624d;
+}
+.demo-media-landscape>.di-media-gallery { grid-area:gallery; }
+.demo-landscape-inspector {
+  grid-area:inspector;min-width:0;padding:16px;background:var(--landscape-paper);color:var(--landscape-ink);
+  overflow-wrap:anywhere;border-inline-end:1px solid var(--landscape-rule);
+}
+.demo-landscape-inspector .demo-landscape-kicker {
+  margin:0 0 12px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--landscape-muted);
+}
+.demo-landscape-inspector h3 { margin:0;font:600 clamp(1.2rem,2vw,1.55rem)/1.18 Georgia,serif; }
+.demo-landscape-description { margin:10px 0 14px;color:var(--landscape-muted); }
+.demo-landscape-inspector dl {
+  margin:0;padding-top:10px;border-top:1px solid var(--landscape-rule);display:grid;
+  grid-template-columns:auto minmax(0,1fr);gap:4px 8px;font-size:.82rem;
+}
+.demo-landscape-inspector dt { color:var(--landscape-muted); }
+.demo-landscape-inspector dd { margin:0;font-variant-numeric:tabular-nums; }
+@media(max-width:780px){
+  .demo-media-landscape{grid-template-columns:minmax(0,1fr);grid-template-areas:"gallery" "inspector"}
+  .demo-landscape-inspector{border-inline-end:0;border-block-start:1px solid var(--landscape-rule)}
+}
 
 .catalog-update:not([hidden]){
  display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;width:max-content;max-width:100%;
