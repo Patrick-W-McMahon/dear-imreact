@@ -1106,3 +1106,12 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
 .di-chart-sheet .di-spreadsheet-cell{cursor:default}
 .di-chart-sheet:focus-within{outline:2px solid var(--dibc-accent);outline-offset:2px}
 .di-chart-sheet [role=grid]:focus{outline:none}
+
+/* Optional selected artwork and caller-owned contextual actions, outside chooser buttons. */
+.di-item-picker-context { display:grid; min-width:0; gap:8px; }
+.di-floating-picker>.di-item-picker-context { margin-block-start:8px; }
+.di-item-picker-selected-preview { display:grid; place-items:center; min-width:0; overflow:hidden; }
+.di-item-picker-selected-preview>* { min-width:0; max-inline-size:100%; }
+.di-item-picker-preview-media { inline-size:100%; max-block-size:var(--di-item-picker-preview-height,200px); object-fit:contain; display:block; }
+.di-item-picker-context-actions { display:flex; flex-wrap:wrap; gap:6px 10px; }
+.di-item-picker-context-actions button { font:inherit; }

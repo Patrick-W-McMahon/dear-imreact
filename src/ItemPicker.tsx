@@ -8,13 +8,61 @@ export interface PickerItem<T extends PickerValue> {
 }
 export interface PickerSection<T extends PickerValue> {id:string;label?:string;items:readonly PickerItem<T>[];empty?:ReactNode;}
 export interface ItemPickerHandle {focusSelected():void;}
+export interface ItemPickerPreviewContext { readonly motionAllowed:boolean }
+export interface ItemPickerContextAction<T extends PickerValue> {
+ readonly id:string; readonly label:string; readonly disabled?:boolean;
+ readonly onAction:(selected:PickerItem<T>|undefined)=>void;
+}
 export interface ItemPickerProps<T extends PickerValue> {
  value:T|null; label:string; sections:readonly PickerSection<T>[]; onPick:(next:T,item:PickerItem<T>)=>void;
  onPreviewChange?:(next:T|null)=>void; variant?:"cards"|"rows"; searchable?:boolean; disabled?:boolean; className?:string;
+ /** Only the committed selection receives an active preview, never hovered or focused candidates. */
+ renderSelectedPreview?:(item:PickerItem<T>,context:ItemPickerPreviewContext)=>ReactNode;
+ /** The caller owns each action, availability check, and any permission or I/O. */
+ contextActions?:readonly ItemPickerContextAction<T>[];
  slots?:{before?:ReactNode;after?:ReactNode;empty?:ReactNode}; pickerRef?:Ref<ItemPickerHandle>;
 }
 const key=(x:PickerValue)=>typeof x+":"+String(x);
-export function ItemPicker<T extends PickerValue>({value,label,sections,onPick,onPreviewChange,variant="cards",searchable=false,disabled=false,className,slots,pickerRef}:ItemPickerProps<T>){
+function selectedItem<T extends PickerValue>(value:T|null,sections:readonly PickerSection<T>[]) {
+ return value===null?undefined:sections.flatMap(s=>s.items).find(item=>key(item.value)===key(value));
+}
+function PickerContext<T extends PickerValue>({selected,label,disabled,renderSelectedPreview,contextActions}:{
+ selected:PickerItem<T>|undefined; label:string; disabled?:boolean;
+ renderSelectedPreview?:ItemPickerProps<T>["renderSelectedPreview"]; contextActions?:ItemPickerProps<T>["contextActions"];
+}) {
+ const [motion,setMotion]=useState(false);
+ useEffect(()=>{
+  if(!renderSelectedPreview||typeof window.matchMedia!=="function")return;
+  const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
+  const sync=()=>setMotion(!preference.matches);
+  sync();preference.addEventListener?.("change",sync);
+  return()=>preference.removeEventListener?.("change",sync);
+ },[!!renderSelectedPreview]);
+ const preview=selected&&renderSelectedPreview?.(selected,{motionAllowed:motion&&!disabled&&!selected.disabled});
+ if(preview==null&&!contextActions?.length)return null;
+ return <div className="di-item-picker-context">
+  {preview!=null&&<div className="di-item-picker-selected-preview" role="group" aria-label={label+" selected preview"} key={key(selected!.value)}>{preview}</div>}
+  {!!contextActions?.length&&<div className="di-item-picker-context-actions" role="group" aria-label={label+" actions"}>
+   {contextActions.map(action=><button type="button" key={action.id} disabled={disabled||action.disabled}
+     onClick={()=>{if(!disabled&&!action.disabled)action.onAction(selected);}}>{action.label}</button>)}
+  </div>}
+ </div>;
+}
+export interface ItemPickerPreviewVideoProps {
+ readonly src:string; readonly label:string; readonly poster?:string;
+ readonly motionAllowed:boolean; readonly loop?:boolean;
+}
+/** Optional muted, selected-only preview; the host supplies the media and any still image. */
+export function ItemPickerPreviewVideo({src,label,poster,motionAllowed,loop=true}:ItemPickerPreviewVideoProps){
+ const ref=useRef<HTMLVideoElement>(null);
+ useEffect(()=>{const video=ref.current;return()=>video?.pause();},[src,motionAllowed]);
+ if(!motionAllowed||!src.trim())return poster?.trim()
+  ? <img className="di-item-picker-preview-media" src={poster} alt={label}/>
+  : <span className="di-item-empty">{label}: still preview unavailable.</span>;
+ return <video className="di-item-picker-preview-media" ref={ref} src={src} poster={poster?.trim()||undefined}
+  aria-label={label} muted autoPlay loop={loop} playsInline preload="metadata"/>;
+}
+export function ItemPicker<T extends PickerValue>({value,label,sections,onPick,onPreviewChange,variant="cards",searchable=false,disabled=false,className,slots,pickerRef,renderSelectedPreview,contextActions}:ItemPickerProps<T>){
  const id=useId();
  const [query,setQuery]=useState(""),[active,setActive]=useState<string|null>(null);
  const input=useRef<HTMLInputElement>(null),buttons=useRef(new Map<string,HTMLButtonElement>());
@@ -38,6 +86,8 @@ export function ItemPicker<T extends PickerValue>({value,label,sections,onPick,o
  useEffect(()=>()=>{onPreviewChange?.(null);},[onPreviewChange]);
  return <section className={["di-item-picker",className].filter(Boolean).join(" ")} data-variant={variant} aria-label={label}>
   {slots?.before}
+  {(renderSelectedPreview||contextActions?.length)?<PickerContext selected={selectedItem(value,sections)} label={label} disabled={disabled}
+    renderSelectedPreview={renderSelectedPreview} contextActions={contextActions}/>:null}
   {searchable&&<input ref={input} type="search" aria-label={"Search "+label} className="di-item-search" value={query} disabled={disabled} onChange={e=>{setQuery(e.currentTarget.value);setActive(null);onPreviewChange?.(null);}} />}
   {!visible.length&&(slots?.empty??<p role="status" className="di-item-empty">{needle?"No matching items.":"No items available."}</p>)}
   {rows.map((s,i)=><div key={s.id} role={s.label?"group":undefined} aria-labelledby={s.label?id+"-section-"+i:undefined} className="di-item-section">
@@ -67,9 +117,9 @@ export function ItemPicker<T extends PickerValue>({value,label,sections,onPick,o
 export interface FloatingItemPickerProps<T extends PickerValue> extends Omit<ItemPickerProps<T>,"pickerRef"> {
  placeholder?:string;
 }
-export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose an item",...props}:FloatingItemPickerProps<T>){
+export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose an item",renderSelectedPreview,contextActions,...props}:FloatingItemPickerProps<T>){
  const {value,label,sections,disabled,onPick}=props;
- const selected=value===null?undefined:sections.flatMap(s=>s.items).find(item=>key(item.value)===key(value));
+ const selected=selectedItem(value,sections);
  const id=useId(),trigger=useRef<HTMLButtonElement>(null),panel=useRef<HTMLDivElement>(null),picker=useRef<ItemPickerHandle>(null);
  const [open,setOpen]=useState(false);
  const close=(restore:boolean)=>{
@@ -128,6 +178,8 @@ export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose a
     <span className="di-floating-picker-copy"><small>{label}</small><strong>{selected?.label??placeholder}</strong>
     {selected?.description&&<span>{selected.description}</span>}</span><span aria-hidden="true" className="di-floating-picker-caret">⌄</span>
   </button>
+  {(renderSelectedPreview||contextActions?.length)?<PickerContext selected={selected} label={label} disabled={disabled}
+    renderSelectedPreview={renderSelectedPreview} contextActions={contextActions}/>:null}
   {open&&!disabled&&<div ref={panel} id={id} role="dialog" aria-label={label} tabIndex={-1}
     className="di-floating-picker-panel" onKeyDown={e=>{
      if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close(true);}
