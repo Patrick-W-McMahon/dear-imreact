@@ -21,3 +21,9 @@ test("every catalog route has paired source and an executable React preview",asy
  assert.ok(demo.includes("Back to GitHub repo"));
  assert.match(await read("demo/index.html"),/catalog\.css/);
 });
+
+test("catalog examples collapse source by default using the shared widgets",async()=>{
+ const demo=await read("demo/main.mjs");
+ assert.match(demo,/h\(CollapsiblePanel,\{title:"React example",defaultOpen:false,/);
+ assert.match(demo,/h\(CodeView,\{value:source,label:"Source for "\+title,language:"JSX"\}\)/);
+});

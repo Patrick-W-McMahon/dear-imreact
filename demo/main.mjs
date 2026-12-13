@@ -123,7 +123,7 @@ import splitButtonCode from "./examples/split-button.jsx?source";
 import ToastDemo from "./examples/toast-demo.jsx";
 import toastCode from "./examples/toast-demo.jsx?source";
 
-import {CodeView} from "dear-imreact";
+import {CodeView,CollapsiblePanel} from "dear-imreact";
 import CodeViewDemo from "./examples/code-view.jsx";
 import codeViewSource from "./examples/code-view.jsx?source";
 
@@ -222,8 +222,9 @@ function Example({item,index,catalogTheme}){
       ...[["light","Light"],["dark","Dark"]].map(([value,label])=>
        h("button",{key:value,type:"button","aria-pressed":theme===value,onClick:()=>setThemeOverride(value)},label)))),
     h("div",{className:"preview-content"},h(Preview))),
-   h("section",{className:"code","data-preview-theme":theme,"aria-label":title+" source code"},
-    h(CodeView,{value:source,label:"React example for "+title,language:"JSX"})
+   h("section",{className:"code catalog-source","data-preview-theme":theme,"aria-label":title+" source code"},
+    h(CollapsiblePanel,{title:"React example",defaultOpen:false,headingLevel:3,className:"catalog-source-panel"},
+     h(CodeView,{value:source,label:"Source for "+title,language:"JSX"}))
    )));
 }
 function App(){
