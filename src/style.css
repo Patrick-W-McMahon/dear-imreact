@@ -824,3 +824,16 @@
 textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-border,GrayText)}
 .di-code-view :is(button,pre,textarea):focus-visible{outline:2px solid var(--di-code-view-focus,Highlight);outline-offset:2px}
 .di-code-view-status:empty{height:0;margin-top:-.65rem}
+
+/* SplitButton: two native buttons, one bounded portal menu. */
+.di-split-button{display:inline-flex;max-inline-size:100%;vertical-align:middle}
+.di-split-button>button,.di-split-menu>button{font:inherit;color:var(--di-split-text,var(--di-text,#edf5ff));cursor:pointer}
+.di-split-button>button{box-sizing:border-box;min-block-size:var(--di-split-height,38px);border:1px solid var(--di-split-border,var(--di-border,#657589));background:var(--di-split-bg,var(--di-surface,#283447))}
+.di-split-primary{min-inline-size:0;overflow-wrap:anywhere;padding:.4em .95em;border-start-start-radius:var(--di-split-radius,999px);border-end-start-radius:var(--di-split-radius,999px)}
+.di-split-button>.di-split-trigger{display:grid;place-items:center;flex:none;inline-size:var(--di-split-trigger-width,38px);padding:0;border-inline-start:0;border-start-end-radius:var(--di-split-radius,999px);border-end-end-radius:var(--di-split-radius,999px)}
+.di-split-button>button:hover:not(:disabled),.di-split-menu>button:hover:not(:disabled){background:var(--di-split-hover,color-mix(in srgb,currentColor 12%,transparent))}
+.di-split-button>button:disabled,.di-split-menu>button:disabled{cursor:default;opacity:.65}
+.di-split-button>button:focus-visible,.di-split-menu>button:focus-visible{outline:2px solid var(--di-split-focus,var(--di-accent,#8dc8ff));outline-offset:-3px}
+.di-split-menu{visibility:hidden;position:fixed;inset:0 auto auto 0;z-index:var(--di-split-menu-z,10000);box-sizing:border-box;min-inline-size:min(10rem,calc(100vw - 12px));max-inline-size:calc(100vw - 12px);overflow:auto;overscroll-behavior:contain;padding:4px;border:1px solid var(--di-split-border,var(--di-border,#657589));border-radius:var(--di-split-menu-radius,9px);background:var(--di-split-menu-bg,var(--di-surface,#283447));box-shadow:0 6px 18px #0004}
+.di-split-menu>button{display:block;inline-size:100%;text-align:start;overflow-wrap:anywhere;min-block-size:34px;padding:.4em .65em;border:0;border-radius:5px;background:none;color:var(--di-split-menu-text,var(--di-split-text,var(--di-text,#edf5ff)))}
+@media(forced-colors:active){.di-split-button>button,.di-split-menu{border-color:ButtonText}.di-split-button>button:focus-visible,.di-split-menu>button:focus-visible{outline-color:Highlight}}

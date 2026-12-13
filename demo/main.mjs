@@ -112,6 +112,8 @@ import windowTaskbarCode from "./examples/window-taskbar.jsx?source";
 import windowCode from "./examples/window-chrome.jsx?source";
 import ToggleDemo from "./examples/toggle-controls.jsx";
 import toggleCode from "./examples/toggle-controls.jsx?source";
+import SplitButtonDemo from "./examples/split-button.jsx";
+import splitButtonCode from "./examples/split-button.jsx?source";
 import ToastDemo from "./examples/toast-demo.jsx";
 import toastCode from "./examples/toast-demo.jsx?source";
 
@@ -123,7 +125,7 @@ const widgets=[
  {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",CodeViewDemo,codeViewSource]]},
  {id:"item-picker",name:"Item Picker",tag:"Controls",symbol:"+",summary:"Show the current choice on a large button, then choose from a floating picker with search and keyboard navigation.",examples:[["Palette choices","Open the palette picker. Use arrows to preview, Enter to choose, or Escape to keep the current palette.",ItemPickerDemo,itemPickerCode]]},
  {id:"window-chrome",name:"Window Chrome",tag:"Overlay",symbol:"□",summary:"Reuse floating window controls or put a matching caption on a native dialog.",examples:[["Floating title bar","Minimize, maximize, or close; the demo owns window state.",WindowChromeDemo,windowCode],["Native modal caption","Try the optional maximize/restore control; dialog focus still follows native Modal.",CaptionDemo,windowCode],["Taskbar windows","Launch Notes and Counter, then minimize, restore or close them without losing their app state.",WindowTaskbarDemo,windowTaskbarCode]]},
- {id:"toggle-controls",name:"Switch and Button Group",tag:"Controls",symbol:"↔",summary:"Toggle a setting, choose one mode, or independently enable several overlays.",examples:[["View controls","Toggle the grid and use arrows to skip the unavailable split layout.",ToggleDemo,toggleCode]]},
+ {id:"toggle-controls",name:"Switch and Button Group",tag:"Controls",symbol:"↔",summary:"Toggle a setting, choose one mode, or independently enable several overlays.",examples:[["View controls","Toggle the grid and use arrows to skip the unavailable split layout.",ToggleDemo,toggleCode],["Split button","A primary action and a separate menu trigger.",SplitButtonDemo,splitButtonCode]]},
  {id:"toast",name:"Toast Notifications",tag:"Feedback",symbol:"!",summary:"Display a timed or sticky announcement in one of six controlled positions.",examples:[["Notifications and positions","Place a notification in a corner, then dismiss it or wait for the timed one.",ToastDemo,toastCode]]},
 
  {id:"menu-bar",name:"Menu Bar",tag:"Commands",symbol:"≡",
