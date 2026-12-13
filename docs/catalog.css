@@ -381,3 +381,28 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
 }
 
 .demo-breakdown { display:grid;gap:12px;padding:10px;--di-breakdown-text:var(--text);--di-breakdown-muted:var(--muted);--di-breakdown-outline:var(--line);--di-breakdown-track:var(--subsurface); }
+
+/* Compact Charts catalog previews only; library components keep their defaults. */
+.preview-content > :is(.di-series-chart,.di-composition-chart,.di-candlestick-chart){
+  max-inline-size:490px;gap:8px;margin-inline:auto;
+}
+.preview-content > :is(.di-series-chart,.di-composition-chart,.di-candlestick-chart) .di-basic-chart-plot > svg{
+  min-inline-size:414px;max-block-size:none;
+}
+.preview-content > :is(.di-series-chart,.di-composition-chart,.di-candlestick-chart) svg text{
+  font-size:18px;
+}
+.preview-content > :is(.di-series-chart,.di-composition-chart,.di-candlestick-chart) .di-chart-legend{
+  gap:3px 10px;
+}
+.preview-content > .di-series-chart[data-orientation=horizontal]{max-inline-size:460px;}
+.preview-content > .di-composition-chart:is([data-kind=pie],[data-kind=donut]){
+  max-inline-size:390px;
+}
+.preview-content > .di-composition-chart:is([data-kind=pie],[data-kind=donut]) .di-basic-chart-plot > svg{
+  min-inline-size:0;max-inline-size:290px;margin-inline:auto;
+}
+.preview-content > .di-composition-chart[data-kind=donut] .di-donut-label{
+  font-size:21px;
+}
+.demo-breakdown-controls { display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px; }
