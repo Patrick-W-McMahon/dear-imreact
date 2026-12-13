@@ -977,3 +977,30 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
 .di-tree-row[data-leaf] .di-tree-guide-cell:last-child::after{inset-inline-end:calc(-2 * var(--di-tree-gap) - var(--di-tree-icon-size))}
 .di-tree[data-guides=branches] .di-tree-row[aria-expanded=true]{position:relative}
 .di-tree[data-guides=branches] .di-tree-row[aria-expanded=true]::after{position:absolute;content:"";pointer-events:none;inset-block:calc(50% + var(--di-tree-icon-size) / 2) 0;inset-inline-start:calc(5px + var(--di-tree-depth) * var(--di-tree-indent) + min(var(--di-tree-indent),var(--di-tree-gap) + var(--di-tree-icon-size) / 2));border-inline-start:1px solid var(--di-tree-guide)}
+
+/* Candlestick shape conveys direction without relying on its color. */
+.di-candlestick-chart{
+ --dicandle-up:var(--di-candle-up,#298b72);
+ --dicandle-down:var(--di-candle-down,#ce6475);
+ --dicandle-flat:var(--di-candle-flat,var(--dibc-text));
+}
+.di-candlestick-chart .di-basic-chart-plot>svg{min-inline-size:400px;max-block-size:none;}
+.di-candlestick-stage{position:relative;min-inline-size:0;}
+.di-candle-axis{font-weight:650;fill:var(--dibc-text)!important;}
+.di-candlestick-chart [data-direction=up]{--dicandle-color:var(--dicandle-up);}
+.di-candlestick-chart [data-direction=down]{--dicandle-color:var(--dicandle-down);}
+.di-candlestick-chart [data-direction=flat]{--dicandle-color:var(--dicandle-flat);}
+.di-candle-key{width:10px;height:10px;box-sizing:border-box;border:2px solid var(--dicandle-color);flex:none;}
+.di-candle-key[data-direction=down]{background:var(--dicandle-color);}
+.di-candle-key[data-direction=flat]{height:0;border-width:2px 0 0;}
+.di-candle-wick,.di-candle-flat,.di-candle-body{stroke:var(--dicandle-color);stroke-width:2;}
+.di-candle-body{fill:var(--dibc-surface);}
+[data-direction=down] .di-candle-body{fill:var(--dicandle-color);}
+.di-candle-active{fill:var(--dibc-accent);opacity:.11;}
+.di-candle-hit{fill:transparent;cursor:pointer;}
+.di-candle-tooltip{
+ position:absolute;inset-inline:8px;inset-block-end:8px;max-inline-size:420px;margin-inline:auto;padding:6px 9px;
+ background:var(--dibc-surface);color:var(--dibc-text);border:1px solid var(--dibc-grid);border-radius:6px;
+ font-size:.85em;box-shadow:0 3px 10px #0003;pointer-events:none;
+}
+.di-candlestick-chart table caption{text-align:start;padding-block:4px;font-weight:650;}
