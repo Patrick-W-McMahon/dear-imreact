@@ -21,6 +21,8 @@ export type MediaGalleryProps = {
   onImageActivate?: (item: MediaGalleryImage) => void;
   label?: string;
   emptyText?: string;
+  /** Flush preview and strip, with an accessible but visually hidden caption. */
+  presentation?: "standard" | "storefront";
   className?: string;
 };
 
@@ -42,7 +44,7 @@ function GalleryImage({item, onActivate}: {item: MediaGalleryImage; onActivate?:
     aria-disabled={state !== "loaded"} onClick={() => { if (state === "loaded") onActivate(item); }}>{image}</button> : image;
 }
 /** Controlled image and video preview with a keyboard-navigable thumbnail strip. */
-export function MediaGallery({items, selectedId, onSelectionChange, onImageActivate, label = "Media gallery", emptyText = "No media to display.", className}: MediaGalleryProps) {
+export function MediaGallery({items, selectedId, onSelectionChange, onImageActivate, label = "Media gallery", emptyText = "No media to display.", presentation = "standard", className}: MediaGalleryProps) {
   const previewId = useId();
   const strip = useRef<HTMLDivElement>(null);
   const [focusedId, setFocusedId] = useState<string | null>(null);
@@ -80,7 +82,7 @@ export function MediaGallery({items, selectedId, onSelectionChange, onImageActiv
     }
   }
 
-  return <section aria-label={label} className={["di-media-gallery", className].filter(Boolean).join(" ")}>
+  return <section aria-label={label} data-presentation={presentation === "storefront" ? presentation : undefined} className={["di-media-gallery", className].filter(Boolean).join(" ")}>
     {!active ? <p className="di-media-empty">{emptyText}</p> : <>
       <figure className="di-media-preview" id={previewId}>
         <div className="di-media-stage">
@@ -99,7 +101,7 @@ export function MediaGallery({items, selectedId, onSelectionChange, onImageActiv
             </button>;
           })}
         </div>
-        <figcaption aria-live="polite" aria-atomic="true">{active.label} <span>{activeIndex + 1} / {items.length}</span></figcaption>
+        <figcaption role={presentation === "storefront" ? "status" : undefined} aria-live="polite" aria-atomic="true">{active.label} <span>{activeIndex + 1} / {items.length}</span></figcaption>
       </figure>
       <div className="di-media-strip" role="group" aria-label="Thumbnails: use arrow keys to browse, Enter to select" ref={strip} onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocusedId(null);

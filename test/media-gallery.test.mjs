@@ -47,3 +47,15 @@ test("only an opted-in host gets an image activation button; it starts guarded u
   assert.doesNotMatch(render(),/Open image/);
   assert.match(render({onImageActivate:()=>{}}),/aria-label="Open image: Second landscape" aria-disabled="true"/);
 });
+
+test("storefront opts in without changing the default and keeps a live caption", () => {
+  const standard=render();
+  assert.doesNotMatch(standard,/data-presentation/);
+  assert.match(standard,/<figcaption aria-live="polite"/);
+  const storefront=render({presentation:"storefront"});
+  assert.match(storefront,/data-presentation="storefront"/);
+  assert.match(storefront,/<figcaption role="status" aria-live="polite" aria-atomic="true">Second landscape <span>2 \/ 2/);
+  assert.match(storefront,/alt="A copper mountain"/);
+  assert.match(storefront,/aria-label="Previous media"/);
+  assert.match(storefront,/aria-label="Second landscape" aria-current="true" tabindex="0"/);
+});
