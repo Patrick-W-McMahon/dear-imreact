@@ -799,6 +799,18 @@
  --dip-bg:var(--difp-bg);--dip-text:var(--difp-ink);--dip-muted:var(--difp-muted);--dip-border:var(--difp-line);--dip-accent:var(--difp-accent);
 }
 
+/* Opt-in picker layout; leave the standard picker presentation unchanged. */
+.di-item-picker[data-layout=split]{container:di-item-picker-split / inline-size}
+.di-item-picker-split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--di-item-picker-split-gap,12px);align-items:start}
+.di-item-picker-split-browser{min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr);align-content:start}
+.di-item-picker-split-browser:only-child{grid-column:1/-1}
+.di-item-picker-split-preview{min-width:0;min-height:var(--di-item-picker-split-preview-min,128px)}
+.di-item-picker-split-preview .di-item-picker-selected-preview{min-height:96px;aspect-ratio:16/9;display:grid;place-items:center}
+.di-item-picker-split-results{min-width:0;max-height:var(--di-item-picker-split-results-max,min(46vh,320px));padding:2px;overflow:auto;overscroll-behavior:contain}
+.di-floating-picker-dismiss{display:flex;justify-content:flex-end;margin-block-end:8px}
+.di-floating-picker-dismiss button{width:30px;height:30px;font:inherit;font-size:20px;line-height:1;color:inherit;background:transparent;border:1px solid var(--difp-line);border-radius:var(--radius,6px);cursor:pointer}
+.di-floating-picker-dismiss button:focus-visible{outline:2px solid var(--difp-accent);outline-offset:2px}
+@container di-item-picker-split (max-width:500px){.di-item-picker-split{grid-template-columns:minmax(0,1fr)}.di-item-picker-split-preview{min-height:0}}
 /* WorkspaceTaskbar: presentation only, scoped to its owning workspace. */
 .di-taskbar{--_taskbar-accent:var(--di-taskbar-accent,var(--accent,Highlight));box-sizing:border-box;display:flex;align-items:stretch;gap:var(--di-taskbar-gap,5px);min-width:0;min-height:var(--di-taskbar-height,46px);overflow-x:auto;padding:var(--di-taskbar-padding,5px 8px);border-block-start:var(--di-taskbar-border-width,1px) solid var(--di-taskbar-border,var(--line,GrayText));background:var(--di-taskbar-background,var(--panel,Canvas));color:var(--di-taskbar-color,var(--ink,CanvasText));font-family:var(--di-taskbar-font,inherit)}
 .di-taskbar__app{position:relative;flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--di-taskbar-app-gap,6px);min-height:var(--di-taskbar-app-height,34px);max-width:var(--di-taskbar-app-max-width,11rem);padding:var(--di-taskbar-app-padding,3px 8px 5px);border:1px solid transparent;border-radius:var(--di-taskbar-radius,.42rem);background:transparent;color:inherit;cursor:pointer;font:inherit}

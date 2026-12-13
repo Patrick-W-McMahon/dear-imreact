@@ -39,7 +39,23 @@ function DemoMediaCard({kind,title}){
   <p role="status" className="demo-item-media-status">{notice}</p>
  </section>;
 }
+const splitChoices=Array.from({length:20},(_,index)=>{
+ const label=index===1?"No thumbnail":"Scene "+(index+1),src=index===1?undefined:[dunes,lake,moon][index%3];
+ return {value:index,label,src,description:"Sample scene",preview:src?<img src={src} alt=""/>:undefined};
+});
+function SplitPickerDemo(){
+ const [value,setValue]=useState(0),[commits,setCommits]=useState(0);
+ return <section className="demo-item-media-card demo-item-media-split" aria-label="Split picker example">
+  <h3>Keep open while choosing</h3>
+  <p>Compare sample scenes without reopening the picker. The paired media pickers above close after a choice.</p>
+  <FloatingItemPicker label="Scene library" value={value} sections={[{id:"scenes",items:splitChoices}]} searchable
+   layout="split" closeOnSelect={false}
+   onPick={id=>{setValue(id);setCommits(count=>count+1);}}
+   renderSelectedPreview={item=>item.src?<img className="di-item-picker-preview-media" src={item.src} alt={item.label}/>:null}/>
+  <p role="status">Selected {splitChoices[value].label}. Choices made: {commits}.</p>
+ </section>;
+}
 export default function MediaItemPickerDemo(){
  return <div className="demo-item-media"><DemoMediaCard kind="avatar" title="Avatar"/><DemoMediaCard kind="background" title="Background"/>
-  <p>Sample media only. Browse and Upload illustrate host actions without accessing files.</p></div>;
+  <SplitPickerDemo/>\n  <p>Sample media only. Browse and Upload illustrate host actions without accessing files.</p></div>;
 }
