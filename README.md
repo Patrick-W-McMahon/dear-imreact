@@ -1,8 +1,8 @@
 <p align="center"><img src="assets/banner.svg" alt="Dear ImReact: reusable widgets for React"></p>
 <p align="center">
-  <img src="https://img.shields.io/badge/status-early%20preview-A25916?style=flat" alt="Early preview">
-  <img src="https://img.shields.io/badge/React-18%20%2B%2019-087EA4?logo=react&amp;logoColor=white&amp;style=flat" alt="React 18 and 19">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-29764E?style=flat" alt="MIT license"></a>
+  <img src="https://img.shields.io/github/last-commit/Patrick-W-McMahon/dear-imreact/main?style=flat" alt="Latest commit on main">
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FPatrick-W-McMahon%2Fdear-imreact%2Fmain%2Fpackage.json&amp;query=%24.peerDependencies.react&amp;label=React&amp;logo=react&amp;logoColor=white&amp;color=087EA4&amp;style=flat" alt="Supported React versions">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Patrick-W-McMahon/dear-imreact?color=29764E&amp;style=flat" alt="GitHub repository license"></a>
 </p>
 <p align="center">
   <a href="https://patrick-w-mcmahon.github.io/dear-imreact/"><img src="assets/live-demo.svg" alt="Open the live Dear ImReact demo" width="177" height="37"></a>
