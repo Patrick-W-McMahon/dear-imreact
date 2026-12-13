@@ -38,3 +38,5 @@ export * from "./GlassPanel.js";
 export * from "./WorkspaceTaskbar.js";
 
 export * from "./CodeView.js";
+
+export * from "./SplitButton.js";
