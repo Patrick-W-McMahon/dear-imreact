@@ -43,29 +43,37 @@ function DemoWindow({id,app,value,onAction,active,onFocus,children}){
      place(p.x+delta[0]*step,p.y+delta[1]*step,p);
     }
   });
+  function cancelDrag(){
+   if(!drag)return;
+   drag=null;setMoving(false);
+  }
   function move(event){
    if(event.pointerId!==drag?.id)return;
+   if(event.type==="pointermove"&&event.pointerType==="mouse"&&!(event.buttons&1)){
+    cancelDrag();return;
+   }
    const p=placement();
    if(p)place(drag.p.x+event.clientX-drag.x,drag.p.y+event.clientY-drag.y,p);
   }
   function stop(event){
    if(drag?.id!==event.pointerId)return;
    if(event.type==="pointerup")move(event);
-   drag=null;setMoving(false);
+   cancelDrag();
   }
-  view.addEventListener("pointermove",move);
-  view.addEventListener("pointerup",stop);
-  view.addEventListener("pointercancel",stop);
-  c.header.addEventListener("lostpointercapture",stop);
+  // Keep tracking the pointer if capture drops while the primary button is held.
+  view.addEventListener("pointermove",move,true);
+  view.addEventListener("pointerup",stop,true);
+  view.addEventListener("pointercancel",stop,true);
+  view.addEventListener("blur",cancelDrag);
   const glyph=document.createElement("span");glyph.className="demo-taskbar-window-icon";
   // The caption uses platform-authored glyph nodes, never interpolated markup.
   glyph.textContent=app.id==="notes"?"✎":"＋";
   chrome.current={c,glyph};mountBody(c.body);
   return()=>{
-   view.removeEventListener("pointermove",move);
-   view.removeEventListener("pointerup",stop);
-   view.removeEventListener("pointercancel",stop);
-   c.header.removeEventListener("lostpointercapture",stop);
+   view.removeEventListener("pointermove",move,true);
+   view.removeEventListener("pointerup",stop,true);
+   view.removeEventListener("pointercancel",stop,true);
+   view.removeEventListener("blur",cancelDrag);
    el.replaceChildren();chrome.current=null;
   };
  },[app]);
