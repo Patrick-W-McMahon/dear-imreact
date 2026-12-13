@@ -32,7 +32,9 @@ import ControlledList from "./examples/editable-list-controlled.jsx";
 import controlledListCode from "./examples/editable-list-controlled.jsx?source";
 import EmptyList from "./examples/editable-list-empty.jsx";
 import emptyListCode from "./examples/editable-list-empty.jsx?source";
-import SpreadsheetExample from "./examples/spreadsheet.jsx";
+import SpreadsheetExample,{FreezeSpreadsheetExample,SelectSpreadsheetExample} from "./examples/spreadsheet.jsx";
+import SpreadsheetFormatting from "./examples/spreadsheet-formatting.jsx";
+import formattingCode from "./examples/spreadsheet-formatting.jsx?source";
 import spreadsheetCode from "./examples/spreadsheet.jsx?source";
 import GridDemo from "./examples/data-grid.jsx";
 import gridCode from "./examples/data-grid.jsx?source";
@@ -185,7 +187,10 @@ const widgets=[
   examples:[["Project checklist","Select a task to enable Remove, or add a new task with +.",EditableDemo,editableCode],["Tabbed controls","The plus and minus buttons share a slim tray attached to the lower edge.",TabbedList,tabbedListCode],["Tabbed controls with a curved join","The same tray with soft shoulders where it meets the list. The center seam stays straight.",CurvedList,curvedListCode],["Collapsible list with buttons","Click the header to collapse. The labeled Add and Remove buttons stay independent.",HeaderList,headerListCode],["Collapsible list without action buttons","The header and the external control open the same list; the app shows the selected ID.",ControlledList,controlledListCode],["Add-only empty state","Try a custom empty message and an Add action without Remove.",EmptyList,emptyListCode]]},
  {id:"spreadsheet-viewport",name:"Spreadsheet Viewport",tag:"Data entry",symbol:"▦",
   summary:"An Excel-style, virtualized sheet with coordinate headers, frozen panes and range selection.",
-  examples:[["Synthetic sales worksheet","1,200 generated rows. Scroll to see the frozen first row and column, or select a range and edit a cell.",SpreadsheetExample,spreadsheetCode]]},
+  examples:[["Synthetic sales worksheet","1,200 generated rows. Scroll to see the frozen first row and column, or select a range and edit a cell.",SpreadsheetExample,spreadsheetCode],
+    ["Frozen panes","Toggle the first data row and first data column independently, then scroll both axes to see what remains pinned.",FreezeSpreadsheetExample,spreadsheetCode],
+    ["Selecting areas","Use the headers for whole-row, whole-column and whole-sheet selection, or drag across cells. The range reports logical addresses.",SelectSpreadsheetExample,spreadsheetCode],
+    ["Formatting cells","Compare cell fills, font colors, a total border, currency, percentages and dates against the underlying values.",SpreadsheetFormatting,formattingCode]]},
  {id:"data-grid",name:"Data Grid",tag:"Data entry",symbol:"#",
   summary:"An accessible table with inline editors for selected columns.",
   examples:[["Studio inventory","Edit an asset name or quantity. Save commits the value; Cancel leaves it unchanged.",GridDemo,gridCode]]},

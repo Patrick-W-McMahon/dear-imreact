@@ -144,3 +144,14 @@ for an explicit host theme. Tokens such as --di-glass-solid, --di-glass-tint,
 are scoped to the surface. It defaults to an opaque value without blur
 support, in forced colors, or when reduced transparency is requested;
 translucent={false} also forces the opaque version.
+
+Spreadsheet Viewport supports opt-in whole-header selections. Supply
+onHeaderSelect(range, target, event) alongside the controlled selection;
+row and column indices are zero-based and the returned range uses inclusive
+logical coordinates, even for filtered or virtualized views.
+
+A cell can supply value and format instead of text. Built-in format metadata
+supports currency, percent, and Date display. The optional formatCell callback
+receives the raw value, metadata, and address; return undefined for the built-in
+formatter or raw display. Existing explicit text and per-cell style/className
+keep their behavior. Formatting does not write or calculate workbook values.
