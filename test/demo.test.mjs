@@ -27,3 +27,11 @@ test("catalog examples collapse source by default using the shared widgets",asyn
  assert.match(demo,/h\(CollapsiblePanel,\{title:"React example",defaultOpen:false,/);
  assert.match(demo,/h\(CodeView,\{value:source,label:"Source for "\+title,language:"JSX"\}\)/);
 });
+
+test("the README component catalog links every current demo exactly once",async()=>{
+ const demo=await read("demo/main.mjs"),readme=await read("README.md");
+ const routes=[...demo.matchAll(/^ \{id:"([^"]+)",name:"[^"]+"/gm)].map(x=>x[1]).sort();
+ const catalog=readme.split("## Component catalog")[1].split("## Run the catalog locally")[0];
+ const links=[...catalog.matchAll(/github\.io\/dear-imreact\/#([\w-]+)/g)].map(x=>x[1]).sort();
+ assert.deepEqual(links,routes);
+});
