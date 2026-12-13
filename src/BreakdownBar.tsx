@@ -13,6 +13,7 @@ export interface BreakdownBarProps {
   readonly showTotal?:boolean;
   /** Keep the segment and legend ordinals visible (default true). */
   readonly showSegmentNumbers?:boolean;
+  readonly size?:"thin"|"regular"|"thick";
   readonly totalLabel?:string;
   readonly emptyMessage?:string;
   readonly className?:string;
@@ -21,7 +22,7 @@ export interface BreakdownBarProps {
 const palette=["var(--di-breakdown-a,#3178bd)","var(--di-breakdown-b,#7954b4)","var(--di-breakdown-c,#198175)","var(--di-breakdown-d,#ac6929)","var(--di-breakdown-e,#a83c71)"];
 const defaultFormat=new Intl.NumberFormat(undefined,{maximumFractionDigits:6});
 /** A composition of measured values, not a progress indicator. */
-export function BreakdownBar({label,segments,formatValue=(n)=>defaultFormat.format(n),showTotal=true,showSegmentNumbers=true,totalLabel,
+export function BreakdownBar({label,segments,formatValue=(n)=>defaultFormat.format(n),showTotal=true,showSegmentNumbers=true,size="regular",totalLabel,
   emptyMessage="No measured amounts to display.",className}:BreakdownBarProps) {
   const heading=useId();
   const data=segments.map((s,i)=>({id:s.id,label:s.label,
@@ -32,7 +33,7 @@ export function BreakdownBar({label,segments,formatValue=(n)=>defaultFormat.form
   const relativeTotal=largest?data.reduce((a,s)=>a+(s.value??0)/largest,0):0;
   const total=data.reduce((a,s)=>a+(s.value??0),0);
   const measured=data.some(s=>s.value!==undefined);
-  return <figure className={["di-breakdown",className].filter(Boolean).join(" ")} aria-labelledby={heading}>
+  return <figure className={["di-breakdown",className].filter(Boolean).join(" ")} data-breakdown-size={size} aria-labelledby={heading}>
     <figcaption className="di-breakdown-title">
       <strong id={heading}>{label}</strong>
       {showTotal&&measured&&Number.isFinite(total)&&<span>{totalLabel??(data.some(s=>s.value===undefined)?"Measured total":"Total")}: <b>{formatValue(total)}</b></span>}
