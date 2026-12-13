@@ -35,6 +35,7 @@ async function run(){
    let n=0;const ok=async (e,label)=>{if(!await val(e))throw Error(width+': '+label);n++;};
    const click=async e=>{await val(e+'.click();true');await wait(60);};
    const drag=async(from,to)=>{
+    await val("T.root.scrollIntoView({block:'center',behavior:'instant'});true");await wait(55);
     const b=await val(`[...${from}.getClientRects()].map(r=>({x:r.x,y:r.y,w:r.width,h:r.height}))[0]`);
     const dest=await val(to);const x=Math.round(b.x+b.w/2),y=Math.round(b.y+b.h/2);
     const mouse=(type,x,y,button='none',buttons=0)=>send('Input.dispatchMouseEvent',{type,x,y,button,buttons,clickCount:1});
@@ -63,19 +64,37 @@ async function run(){
    await val("T.q('input').select();true");await send('Input.insertText',{text:'Still editable'});await wait(50);
    await click("T.lock()");
    await ok("!T.side().querySelector('header').hidden&&T.q('input').value==='Still editable'&&T.names()==='Preview,Editor'&&T.range()==='66'","unlock restores chrome, not layout or panel contents");
-   await click("T.f('Float Notes')");
-   await ok("!!T.q('.di-floating-panel')&&!!T.f('Dock Notes')",'unlocked Float control works');
+
+   await ok("T.all('.di-float-action').length===0","demo has no Float buttons");
+   const open="(()=>{const r=T.q('[data-dock-stack=editor]').getBoundingClientRect();return [Math.round(r.left+r.width*.40),Math.round(r.top+r.height*.51)]})()";
+   const workspaceOutside="(()=>{const r=T.q('[data-dear-workspace]').getBoundingClientRect();return [Math.round(r.left+r.width*.50),Math.round(r.bottom+12)]})()";
+   await drag("T.tab('Preview')",workspaceOutside);
+   await ok("!T.q('.di-floating-panel')&&T.names()==='Preview,Editor'",'release outside workspace cancels');
+   await drag("T.tab('Preview')",open);
+   await ok("T.q('.di-floating-panel strong').textContent==='Preview'&&!T.tab('Preview')",'plain trusted pointer release into center detaches tab');
    const origin=await val("T.q('.di-floating-panel').style.left");
-   await val("T.q('.di-floating-header').focus();true");await key('ArrowRight',39);
-   await ok("T.q('.di-floating-panel').style.left!=="+JSON.stringify(origin),'unlocked floating keyboard movement');
+   const move="(()=>{const r=T.q('[data-dock-stack=editor]').getBoundingClientRect();return [Math.round(r.left+r.width*.55),Math.round(r.top+r.height*.63)]})()";
+   await drag("T.q('.di-floating-header')",move);
+   await ok("T.q('.di-floating-panel').style.left!=="+JSON.stringify(origin),'trusted pointer moves detached window within workspace');
    await click("T.lock()");
    const position=await val("T.q('.di-floating-panel').style.left");
    await val("T.q('.di-floating-header').focus();true");await key('ArrowRight',39);
-   await ok("T.q('.di-floating-panel').style.left==="+JSON.stringify(position)+"&&T.f('Dock Notes')===null",'locked existing float cannot move or dock');
+   await ok("T.q('.di-floating-panel').style.left==="+JSON.stringify(position)+"&&T.f('Dock Preview')===null",'locked floating panel cannot move or dock');
    await click("T.lock()");
+   const dock="(()=>{const r=T.tab('Editor').getBoundingClientRect();return [Math.round(r.left+r.width*.5),Math.round(r.top+r.height*.5)]})()";
+   await drag("T.q('.di-floating-header')",dock);
+   await ok("!T.q('.di-floating-panel')&&T.names().split(',').includes('Preview')",'trusted title drag docks into target tab strip');
+   await drag("T.side().querySelector('.di-grip')",open);
+   await ok("T.q('.di-floating-panel strong').textContent==='Notes'&&T.q('input').value==='Still editable'",'singleton header grip tears off and app-owned note survives');
    await click("T.f('Dock Notes')");
+   await ok("!T.q('.di-floating-panel')&&!!T.tab('Notes')",'Dock button remains as return alternative');
+   await val("T.tab('Preview').focus();true");
+   await send('Input.dispatchKeyEvent',{type:'keyDown',key:'F',code:'KeyF',windowsVirtualKeyCode:70,modifiers:9});
+   await send('Input.dispatchKeyEvent',{type:'keyUp',key:'F',code:'KeyF',windowsVirtualKeyCode:70,modifiers:9});await wait(100);
+   await ok("T.q('.di-floating-panel strong').textContent==='Preview'",'Alt+Shift+F remains a keyboard alternative');
+   await click("T.f('Dock Preview')");
    await click("T.f('Close Preview')");
-   await ok("!T.q('.di-floating-panel')&&!T.tab('Preview')",'unlock restores both dock and close');
+   await ok("!T.q('.di-floating-panel')&&!T.tab('Preview')",'normal close continues working');
    console.log(width+' PASS '+n);
   }
   if(errors.length)throw Error(errors.join('\n'));

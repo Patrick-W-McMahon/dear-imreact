@@ -26,7 +26,7 @@ export interface WorkspaceProps {
   showSingleTabsWhenLocked?: boolean;
   /** Enables the Float action and Alt-drag for docked tabs. */
   allowFloating?: boolean;
-  /** Drop a tab in open workspace space to float it without a modifier. Requires allowFloating. */
+  /** Drop a tab or a one-panel stack header in open workspace space to float it without a modifier. Requires allowFloating. */
   floatOnDrop?: boolean;
   floatingPanels?: readonly FloatingPanel[];
   onFloatingPanelsChange?: (panels: readonly FloatingPanel[]) => void;
@@ -142,24 +142,6 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
           floatingDrag.current={tab:panel.tab,pointer:e.pointerId,start:{x:e.clientX,y:e.clientY},origin:{x:box.left-space.left,y:box.top-space.top}};
           setFrontFloating(panel.tab);
         }}
-        onPointerMove={e=>{
-          const active=floatingDrag.current;
-          if(active?.pointer!==e.pointerId||active.tab!==panel.tab)return;
-          const dx=e.clientX-active.start.x,dy=e.clientY-active.start.y;
-          if(Math.hypot(dx,dy)<4)return;
-          const candidate=floatingDockTarget(e.clientX,e.clientY);
-          setTarget(old=>candidate?.stack===old?.stack&&candidate?.edge===old?.edge?old:candidate);
-          moveFloating(panel,active.origin.x+dx,active.origin.y+dy);
-        }}
-        onPointerUp={e=>{
-          const active=floatingDrag.current;
-          if(active?.pointer!==e.pointerId||active.tab!==panel.tab)return;
-          floatingDrag.current=null;
-          setTarget(null);
-          if(Math.hypot(e.clientX-active.start.x,e.clientY-active.start.y)<4)return;
-          const candidate=floatingDockTarget(e.clientX,e.clientY);
-          if(candidate)dockTab(panel,candidate.stack,candidate.edge);
-        }}
         onLostPointerCapture={()=>{if(floatingDrag.current?.tab===panel.tab){floatingDrag.current=null;setTarget(null);}}}>
         <strong id={label}>{name}</strong>
         {!locked&&<button type="button" onPointerDown={e=>e.stopPropagation()} onClick={()=>dockTab(panel)}
@@ -213,6 +195,21 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
     return {x:p.x-box.left,y:p.y-box.top};
   }
   function onMove(e:React.PointerEvent<HTMLDivElement>) {
+    const detached = floatingDrag.current;
+    if (detached?.pointer === e.pointerId) {
+      if (locked || (e.pointerType === "mouse" && !(e.buttons & 1))) {
+        floatingDrag.current = null;
+        setTarget(null);
+        return;
+      }
+      const panel = floating.find(item => item.tab === detached.tab);
+      const dx = e.clientX - detached.start.x, dy = e.clientY - detached.start.y;
+      if (!panel || Math.hypot(dx,dy) < 4) return;
+      const candidate = floatingDockTarget(e.clientX,e.clientY);
+      setTarget(old=>candidate?.stack===old?.stack&&candidate?.edge===old?.edge?old:candidate);
+      moveFloating(panel,detached.origin.x+dx,detached.origin.y+dy);
+      return;
+    }
     const job=drag.current;
     if (!job || job.pointer!==e.pointerId) return;
     const last={x:e.clientX,y:e.clientY};
@@ -236,6 +233,16 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
     });
   }
   function onDrop(e:React.PointerEvent<HTMLDivElement>) {
+    const detached = floatingDrag.current;
+    if (detached?.pointer === e.pointerId) {
+      floatingDrag.current = null;
+      setTarget(null);
+      if (locked || Math.hypot(e.clientX-detached.start.x,e.clientY-detached.start.y)<4) return;
+      const panel = floating.find(item => item.tab === detached.tab);
+      const candidate = floatingDockTarget(e.clientX,e.clientY);
+      if (panel && candidate) dockTab(panel,candidate.stack,candidate.edge);
+      return;
+    }
     const job=drag.current;
     if (!job||job.pointer!==e.pointerId) return;
     const point={x:e.clientX,y:e.clientY};
@@ -285,8 +292,9 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
   }
   function renderStack(node:Stack) {
     const hideSingle = locked && !showSingleTabsWhenLocked && node.tabs.length === 1;
+    const headerTab = allowFloating && floatOnDrop && node.tabs.length === 1 ? node.active : undefined;
     return <section className="di-stack" data-dock-stack={node.id} data-single-tab-hidden={hideSingle||undefined}>
-      <header className="di-header" hidden={hideSingle} data-layout-locked={locked||undefined} onPointerDown={e=>begin(e,node)}
+      <header className="di-header" hidden={hideSingle} data-layout-locked={locked||undefined} onPointerDown={e=>begin(e,node,headerTab)}
         onLostPointerCapture={()=>{if(drag.current?.source===node.id)cancel();}}>
         <div className="di-tabs" role="tablist" aria-label="Docked panels">
         {node.tabs.map((id,index)=>{
@@ -322,7 +330,7 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
         {!locked&&allowFloating&&!floatOnDrop&&node.active&&<button type="button" className="di-float-action"
           aria-label={"Float "+(panels[node.active]?.title??node.active)}
           onPointerDown={e=>e.stopPropagation()} onClick={()=>floatTab(node.id,node.active)}>Float</button>}
-        {!locked&&<div className="di-grip" title="Drag the whole panel" aria-hidden="true"><span/></div>}
+        {!locked&&<div className="di-grip" title={headerTab === undefined ? "Drag the whole panel" : "Drag to move or float this panel"} aria-hidden="true"><span/></div>}
       </header>
       {node.tabs.length?<div className="di-content" role={hideSingle?"region":"tabpanel"} tabIndex={0}
         id={scope+"-tab-"+encodeURIComponent(node.active)+"-panel"}
@@ -371,7 +379,7 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
   },[locked,showSingleTabsWhenLocked,layout]);
   const render=(node:Layout):React.ReactNode=>node.kind==="stack"?renderStack(node):renderSplit(node);
   return <div ref={root} data-dear-workspace="" data-layout-locked={locked||undefined} data-floating={allowFloating||undefined} tabIndex={-1} className={["di-workspace",className].filter(Boolean).join(" ")} style={styles}
-    onPointerMove={onMove} onPointerUp={onDrop} onPointerCancel={cancel}>
+    onPointerMove={onMove} onPointerUp={onDrop} onPointerCancel={e=>{if(floatingDrag.current?.pointer===e.pointerId)floatingDrag.current=null;cancel();}}>
     {render(layout)}
     {allowFloating&&floating.map(renderFloating)}
     <div className="di-drag-ghost" ref={ghost} hidden aria-hidden="true"/>
