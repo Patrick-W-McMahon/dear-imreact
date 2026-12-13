@@ -31,3 +31,16 @@ export default function MediaGalleryDemo() {
   const [selectedId, setSelectedId] = useState(items[0].id);
   return <MediaGallery label="Landscape previews" items={items} selectedId={selectedId} onSelectionChange={setSelectedId}/>;
 }
+
+export function StorefrontMediaGalleryDemo() {
+  const [selectedId,setSelectedId]=useState(items[0].id);
+  return <div className="demo-media-storefront">
+    <MediaGallery label="Landscape Collection media" presentation="storefront" items={items}
+      selectedId={selectedId} onSelectionChange={setSelectedId}/>
+    <aside className="demo-media-storefront-summary" aria-label="Example package details">
+      <strong>Landscape Collection</strong>
+      <p>A sample package of illustrated landscapes and a short motion study.</p>
+      <dl><dt>Type</dt><dd>Media assets</dd><dt>Version</dt><dd>1.0</dd></dl>
+    </aside>
+  </div>;
+}
