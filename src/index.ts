@@ -43,3 +43,4 @@ export * from "./SplitButton.js";
 export * from "./BasicChart.js";
 export * from "./CompositionChart.js";
 export * from "./SeriesChart.js";
+export * from "./CandlestickChart.js";
