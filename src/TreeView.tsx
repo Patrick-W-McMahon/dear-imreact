@@ -28,13 +28,15 @@ export interface TreeViewProps<T> {
   renderToggle?:(expanded:boolean)=>React.ReactNode;
   renderLabel?:(node:TreeBranch<T>)=>React.ReactNode;
   showGuides?:boolean;
+  /** Explicit guide style; omit to retain the legacy showGuides behavior. */
+  guideStyle?:"lines"|"branches";
 }
 function defaultIcon(branch:boolean,open:boolean){
   if(branch)return <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.45"><path d={open?"M2 6v8h12l2-7H5M2 6V4h5l2 2h6v1":"M2 5h5l2 2h7v7H2z"}/></svg>;
   return <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.45"><path d="M5 2.5h6l3 3v10H5zM10.5 2.5V6H14M7 9h5m-5 3h5"/></svg>;
 }
 export function TreeView<T>({nodes,label="Navigation tree",className,theme,selectedId,defaultSelectedId=null,
-  expandedIds,defaultExpandedIds=[],onSelect,onExpandedChange,renderIcon,renderToggle,renderLabel,showGuides=false}:TreeViewProps<T>){
+  expandedIds,defaultExpandedIds=[],onSelect,onExpandedChange,renderIcon,renderToggle,renderLabel,showGuides=false,guideStyle}:TreeViewProps<T>){
   const [innerSelected,setSelected]=React.useState(defaultSelectedId);
   const [innerExpanded,setExpanded]=React.useState<readonly string[]>(defaultExpandedIds);
   const [focusId,setFocusId]=React.useState<string|null>(null);
@@ -42,6 +44,8 @@ export function TreeView<T>({nodes,label="Navigation tree",className,theme,selec
   const elements=React.useRef(new Map<string,HTMLDivElement>());
   const expanded=React.useMemo(()=>new Set(expandedIds??innerExpanded),[expandedIds,innerExpanded]);
   const rows=React.useMemo(()=>visibleTreeRows(nodes,expanded),[nodes,expanded]);
+  const branchGuides=guideStyle==="branches";
+  const rowsById=React.useMemo(()=>branchGuides?new Map(rows.map(row=>[row.node.id,row])):null,[rows,branchGuides]);
   const selected=selectedId===undefined?innerSelected:selectedId;
   const effective=rows.find(row=>row.node.id===focusId)?.node.id??rows.find(row=>row.node.id===selected)?.node.id??rows[0]?.node.id;
   const css=Object.fromEntries(Object.entries(theme??{}).map(([key,value])=>["--di-tree-"+tokens[key as keyof TreeTheme],value])) as React.CSSProperties;
@@ -78,20 +82,31 @@ export function TreeView<T>({nodes,label="Navigation tree",className,theme,selec
     const match=order.find(r=>r.node.label.toLocaleLowerCase().startsWith(query));
     if(match){event.preventDefault();focus(match.node.id);}
   }
-  return <div role="tree" aria-label={label} className={["di-tree",className].filter(Boolean).join(" ")} style={css} data-guides={showGuides?"on":undefined}>
+  return <div role="tree" aria-label={label} className={["di-tree",className].filter(Boolean).join(" ")} style={css} data-guides={branchGuides?"branches":guideStyle==="lines"||showGuides?"on":undefined}>
     {rows.length===0 && <div className="di-tree-empty" role="presentation">No items</div>}
     {rows.map(row=>{
       const {node}=row, branch=!!node.children?.length, open=expanded.has(node.id);
+      const guides:("through"|"stop"|undefined)[]=[];
+      if(rowsById&&row.parent!==null){
+        guides.push(row.position<row.siblings?"through":"stop");
+        let ancestor=rowsById.get(row.parent);
+        while(ancestor?.parent!=null){
+          guides.push(ancestor.position<ancestor.siblings?"through":undefined);
+          ancestor=rowsById.get(ancestor.parent);
+        }
+        guides.reverse();
+      }
       return <div key={node.id} role="treeitem" aria-label={node.label} aria-level={row.depth}
         aria-posinset={row.position} aria-setsize={row.siblings} aria-expanded={branch?open:undefined}
         aria-selected={selected===node.id} aria-disabled={node.disabled||undefined}
         ref={el=>{if(el)elements.current.set(node.id,el);else elements.current.delete(node.id);}}
-        className="di-tree-row" tabIndex={effective===node.id?0:-1}
+        className="di-tree-row" data-leaf={branchGuides&&!branch||undefined} tabIndex={effective===node.id?0:-1}
         style={{"--di-tree-depth":row.depth-1} as React.CSSProperties}
         onFocus={()=>setFocusId(node.id)}
         onKeyDown={e=>keyDown(e,row)}
         onClick={()=>{focus(node.id);select(row);}}>
-        <span className="di-tree-indent" aria-hidden="true"/>
+        <span className="di-tree-indent" aria-hidden="true">{guides.map((line,index)=>
+          <span className="di-tree-guide-cell" data-line={line} key={index}/>)}</span>
         <span className="di-tree-toggle" data-branch={branch?"yes":undefined} aria-hidden="true"
           onClick={branch?(e=>{e.stopPropagation();focus(node.id);if(!node.disabled)changeExpanded(node.id,!open);}):undefined}>
           {branch?(renderToggle?renderToggle(open):<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6"><path d={open?"m4 6 4 4 4-4":"m6 4 4 4-4 4"}/></svg>):null}

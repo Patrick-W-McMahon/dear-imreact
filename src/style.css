@@ -967,3 +967,13 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
 .di-series-chart circle[data-active=true]{stroke:var(--dibc-text);stroke-width:1.5;}
 .di-series-chart output{font-size:.94em;overflow-wrap:anywhere;}
 .di-series-chart table caption{text-align:start;margin-block-start:6px;font-weight:650;}
+
+/* Classic branch connectors stop at a last sibling and skip completed ancestor columns. */
+.di-tree[data-guides=branches] .di-tree-indent{display:flex}
+.di-tree-guide-cell{position:relative;flex:none;inline-size:var(--di-tree-indent);--di-tree-guide-axis:min(100%,calc(var(--di-tree-gap) + var(--di-tree-icon-size) / 2))}
+.di-tree-guide-cell[data-line]::before{position:absolute;content:"";inset-block:0;inset-inline-start:var(--di-tree-guide-axis);border-inline-start:1px solid var(--di-tree-guide)}
+.di-tree-guide-cell[data-line=stop]::before{inset-block-end:50%}
+.di-tree-guide-cell:last-child::after{position:absolute;content:"";inset-block-start:50%;inset-inline-start:var(--di-tree-guide-axis);inset-inline-end:calc(-1 * var(--di-tree-gap));border-block-start:1px solid var(--di-tree-guide)}
+.di-tree-row[data-leaf] .di-tree-guide-cell:last-child::after{inset-inline-end:calc(-2 * var(--di-tree-gap) - var(--di-tree-icon-size))}
+.di-tree[data-guides=branches] .di-tree-row[aria-expanded=true]{position:relative}
+.di-tree[data-guides=branches] .di-tree-row[aria-expanded=true]::after{position:absolute;content:"";pointer-events:none;inset-block:calc(50% + var(--di-tree-icon-size) / 2) 0;inset-inline-start:calc(5px + var(--di-tree-depth) * var(--di-tree-indent) + min(var(--di-tree-indent),var(--di-tree-gap) + var(--di-tree-icon-size) / 2));border-inline-start:1px solid var(--di-tree-guide)}
