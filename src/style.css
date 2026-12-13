@@ -800,3 +800,15 @@
 .di-floating-picker-panel .di-item-picker{
  --dip-bg:var(--difp-bg);--dip-text:var(--difp-ink);--dip-muted:var(--difp-muted);--dip-border:var(--difp-line);--dip-accent:var(--difp-accent);
 }
+
+/* WorkspaceTaskbar: presentation only, scoped to its owning workspace. */
+.di-taskbar{--_taskbar-accent:var(--di-taskbar-accent,var(--accent,Highlight));box-sizing:border-box;display:flex;align-items:stretch;gap:var(--di-taskbar-gap,5px);min-width:0;min-height:var(--di-taskbar-height,46px);overflow-x:auto;padding:var(--di-taskbar-padding,5px 8px);border-block-start:var(--di-taskbar-border-width,1px) solid var(--di-taskbar-border,var(--line,GrayText));background:var(--di-taskbar-background,var(--panel,Canvas));color:var(--di-taskbar-color,var(--ink,CanvasText));font-family:var(--di-taskbar-font,inherit)}
+.di-taskbar__app{position:relative;flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--di-taskbar-app-gap,6px);min-height:var(--di-taskbar-app-height,34px);max-width:var(--di-taskbar-app-max-width,11rem);padding:var(--di-taskbar-app-padding,3px 8px 5px);border:1px solid transparent;border-radius:var(--di-taskbar-radius,.42rem);background:transparent;color:inherit;cursor:pointer;font:inherit}
+.di-taskbar__app:hover,.di-taskbar__app[aria-current=true]{background:var(--di-taskbar-active-background,color-mix(in srgb,var(--_taskbar-accent) 15%, transparent))}
+.di-taskbar__app:focus-visible{outline:var(--di-taskbar-focus-width,2px) solid var(--di-taskbar-focus,var(--_taskbar-accent));outline-offset:-2px}
+.di-taskbar__app:disabled{opacity:.5;cursor:default}
+.di-taskbar__app:is([data-status=open],[data-status=minimized])::after{content:"";position:absolute;inset-block-end:2px;inset-inline-start:calc(50% - 5px);width:10px;height:2px;border-radius:4px;background:var(--_taskbar-accent)}
+.di-taskbar__app[data-status=minimized]::after{opacity:.5}
+.di-taskbar__icon,.di-taskbar__icon svg{width:var(--di-taskbar-icon-size,18px);height:var(--di-taskbar-icon-size,18px)}
+.di-taskbar__icon svg{display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.di-taskbar__label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--di-taskbar-label-size,.78rem)}
