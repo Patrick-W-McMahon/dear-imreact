@@ -1,3 +1,5 @@
+import MediaGalleryDemo from "./examples/media-gallery.jsx";
+import mediaGallerySource from "./examples/media-gallery.jsx?source";
 import VerticalBarDemo,{HorizontalBarDemo,GroupedBarDemo,StackedBarDemo,SeriesLineDemo,AreaDemo} from "./examples/basic-chart.jsx";
 import seriesChartCode from "./examples/basic-chart.jsx?source";
 import PieDemo,{DonutDemo,BubbleDemo} from "./examples/composition-charts.jsx";
@@ -144,6 +146,7 @@ import CodeViewDemo from "./examples/code-view.jsx";
 import codeViewSource from "./examples/code-view.jsx?source";
 
 const widgets=[
+ {id:"media-gallery",name:"Media Gallery",tag:"Controls",symbol:"▧",summary:"Browse images and video with a large preview and scrolling thumbnails.",examples:[["Landscape previews","Choose a thumbnail, use the preview edge buttons, or browse with arrow keys and Enter. Video plays only when you start it.",MediaGalleryDemo,mediaGallerySource]]},
  {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",CodeViewDemo,codeViewSource]]},
  {id:"item-picker",name:"Item Picker",tag:"Controls",symbol:"+",summary:"Show the current choice on a large button, then choose from a floating picker with search and keyboard navigation.",examples:[["Palette choices","Open the palette picker. Use arrows to preview, Enter to choose, or Escape to keep the current palette.",ItemPickerDemo,itemPickerCode],["Background choices","Choose an animated gradient, an illustration, or a pattern. The large preview respects reduced-motion settings.",BackgroundPickerDemo,backgroundPickerCode]]},
  {id:"window-dialogs",name:"Window Dialogs",tag:"Overlay",symbol:"▣",
