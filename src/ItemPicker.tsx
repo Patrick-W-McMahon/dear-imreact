@@ -20,15 +20,17 @@ export interface ItemPickerProps<T extends PickerValue> {
  renderSelectedPreview?:(item:PickerItem<T>,context:ItemPickerPreviewContext)=>ReactNode;
  /** The caller owns each action, availability check, and any permission or I/O. */
  contextActions?:readonly ItemPickerContextAction<T>[];
+ /** Opt into a committed preview beside a searchable, independently scrolling item list. */
+ layout?:"stack"|"split";
  slots?:{before?:ReactNode;after?:ReactNode;empty?:ReactNode}; pickerRef?:Ref<ItemPickerHandle>;
 }
 const key=(x:PickerValue)=>typeof x+":"+String(x);
 function selectedItem<T extends PickerValue>(value:T|null,sections:readonly PickerSection<T>[]) {
  return value===null?undefined:sections.flatMap(s=>s.items).find(item=>key(item.value)===key(value));
 }
-function PickerContext<T extends PickerValue>({selected,label,disabled,renderSelectedPreview,contextActions}:{
+function PickerContext<T extends PickerValue>({selected,label,disabled,renderSelectedPreview,contextActions,reservePreview=false}:{
  selected:PickerItem<T>|undefined; label:string; disabled?:boolean;
- renderSelectedPreview?:ItemPickerProps<T>["renderSelectedPreview"]; contextActions?:ItemPickerProps<T>["contextActions"];
+ renderSelectedPreview?:ItemPickerProps<T>["renderSelectedPreview"]; contextActions?:ItemPickerProps<T>["contextActions"]; reservePreview?:boolean;
 }) {
  const [motion,setMotion]=useState(false);
  useEffect(()=>{
@@ -39,9 +41,9 @@ function PickerContext<T extends PickerValue>({selected,label,disabled,renderSel
   return()=>preference.removeEventListener?.("change",sync);
  },[!!renderSelectedPreview]);
  const preview=selected&&renderSelectedPreview?.(selected,{motionAllowed:motion&&!disabled&&!selected.disabled});
- if(preview==null&&!contextActions?.length)return null;
+ if(preview==null&&!contextActions?.length&&!reservePreview)return null;
  return <div className="di-item-picker-context">
-  {preview!=null&&<div className="di-item-picker-selected-preview" role="group" aria-label={label+" selected preview"} key={key(selected!.value)}>{preview}</div>}
+  {(preview!=null||reservePreview)&&<div className="di-item-picker-selected-preview" role="group" aria-label={label+" selected preview"}>{preview!=null?<React.Fragment key={key(selected!.value)}>{preview}</React.Fragment>:<p className="di-item-empty">No preview available.</p>}</div>}
   {!!contextActions?.length&&<div className="di-item-picker-context-actions" role="group" aria-label={label+" actions"}>
    {contextActions.map(action=><button type="button" key={action.id} disabled={disabled||action.disabled}
      onClick={()=>{if(!disabled&&!action.disabled)action.onAction(selected);}}>{action.label}</button>)}
@@ -62,7 +64,7 @@ export function ItemPickerPreviewVideo({src,label,poster,motionAllowed,loop=true
  return <video className="di-item-picker-preview-media" ref={ref} src={src} poster={poster?.trim()||undefined}
   aria-label={label} muted autoPlay loop={loop} playsInline preload="metadata"/>;
 }
-export function ItemPicker<T extends PickerValue>({value,label,sections,onPick,onPreviewChange,variant="cards",searchable=false,disabled=false,className,slots,pickerRef,renderSelectedPreview,contextActions}:ItemPickerProps<T>){
+export function ItemPicker<T extends PickerValue>({value,label,sections,onPick,onPreviewChange,variant="cards",searchable=false,disabled=false,className,slots,pickerRef,renderSelectedPreview,contextActions,layout="stack"}:ItemPickerProps<T>){
  const id=useId();
  const [query,setQuery]=useState(""),[active,setActive]=useState<string|null>(null);
  const input=useRef<HTMLInputElement>(null),buttons=useRef(new Map<string,HTMLButtonElement>());
@@ -84,11 +86,10 @@ export function ItemPicker<T extends PickerValue>({value,label,sections,onPick,o
  };
  useImperativeHandle(pickerRef,()=>({focusSelected(){if(roving!==null)buttons.current.get(roving)?.focus();else input.current?.focus();}}),[roving]);
  useEffect(()=>()=>{onPreviewChange?.(null);},[onPreviewChange]);
- return <section className={["di-item-picker",className].filter(Boolean).join(" ")} data-variant={variant} aria-label={label}>
-  {slots?.before}
-  {(renderSelectedPreview||contextActions?.length)?<PickerContext selected={selectedItem(value,sections)} label={label} disabled={disabled}
-    renderSelectedPreview={renderSelectedPreview} contextActions={contextActions}/>:null}
-  {searchable&&<input ref={input} type="search" aria-label={"Search "+label} className="di-item-search" value={query} disabled={disabled} onChange={e=>{setQuery(e.currentTarget.value);setActive(null);onPreviewChange?.(null);}} />}
+ const context=(renderSelectedPreview||contextActions?.length)?<PickerContext selected={selectedItem(value,sections)} label={label} disabled={disabled}
+    renderSelectedPreview={renderSelectedPreview} contextActions={contextActions} reservePreview={layout==="split"&&!!renderSelectedPreview}/>:null;
+ const search=searchable&&<input ref={input} type="search" aria-label={"Search "+label} className="di-item-search" value={query} disabled={disabled} onChange={e=>{setQuery(e.currentTarget.value);setActive(null);onPreviewChange?.(null);}} />;
+ const results=<>
   {!visible.length&&(slots?.empty??<p role="status" className="di-item-empty">{needle?"No matching items.":"No items available."}</p>)}
   {rows.map((s,i)=><div key={s.id} role={s.label?"group":undefined} aria-labelledby={s.label?id+"-section-"+i:undefined} className="di-item-section">
    {s.label&&<div id={id+"-section-"+i} className="di-item-section-label">{s.label}</div>}
@@ -108,6 +109,18 @@ export function ItemPicker<T extends PickerValue>({value,label,sections,onPick,o
    })}</div>
    {!needle&&!s.items.length&&s.empty}
   </div>)}
+ </>;
+ return <section className={["di-item-picker",className].filter(Boolean).join(" ")} data-variant={variant} data-layout={layout==="split"?layout:undefined} aria-label={label}>
+  {slots?.before}
+  {layout==="split"?<div className="di-item-picker-split">
+   {(renderSelectedPreview||contextActions?.length)?<div className="di-item-picker-split-preview">
+    {context}
+   </div>:null}
+   <div className="di-item-picker-split-browser">
+    {search}
+    <div className="di-item-picker-split-results">{results}</div>
+   </div>
+  </div>:<>{context}{search}{results}</>}
   {slots?.after}
  </section>;
 }
@@ -116,15 +129,19 @@ export function ItemPicker<T extends PickerValue>({value,label,sections,onPick,o
 /** A controlled trigger and floating presentation of the same ItemPicker. */
 export interface FloatingItemPickerProps<T extends PickerValue> extends Omit<ItemPickerProps<T>,"pickerRef"> {
  placeholder?:string;
+ /** Keep a picker open during selection; an explicit close button appears when false. */
+ closeOnSelect?:boolean;
 }
-export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose an item",renderSelectedPreview,contextActions,...props}:FloatingItemPickerProps<T>){
+export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose an item",renderSelectedPreview,contextActions,closeOnSelect=true,...props}:FloatingItemPickerProps<T>){
  const {value,label,sections,disabled,onPick}=props;
  const selected=selectedItem(value,sections);
  const hasArtwork=selected?.preview!=null||sections.some(section=>section.items.some(item=>!item.disabled&&item.preview!=null));
  const id=useId(),trigger=useRef<HTMLButtonElement>(null),panel=useRef<HTMLDivElement>(null),picker=useRef<ItemPickerHandle>(null);
  const [open,setOpen]=useState(false);
  const acceptsPick=useRef(false);
- const openPanel=()=>{acceptsPick.current=true;setOpen(true);};
+ const pickedThisTurn=useRef(new Set<string>());
+ const split=props.layout==="split";
+ const openPanel=()=>{acceptsPick.current=true;pickedThisTurn.current=new Set();setOpen(true);};
  const close=(restore:boolean)=>{
   acceptsPick.current=false;
   setOpen(false);
@@ -138,7 +155,7 @@ export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose a
   if(supported){popup.setAttribute("popover","manual");popup.showPopover();}
   const place=()=>{
    const r=anchor.getBoundingClientRect(),margin=8,gap=6,vw=document.documentElement.clientWidth,vh=window.innerHeight;
-   const width=Math.max(0,Math.min(Math.max(r.width,320),vw-margin*2));
+   const width=Math.max(0,Math.min(Math.max(r.width,split?720:320),vw-margin*2));
    const spaceBelow=Math.max(0,vh-r.bottom-gap-margin),spaceAbove=Math.max(0,r.top-gap-margin);
    const below=spaceBelow>=Math.min(280,spaceAbove);
    const leading=getComputedStyle(anchor).direction==="rtl"?r.right-width:r.left;
@@ -155,7 +172,7 @@ export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose a
    if(!e.composedPath().includes(anchor)&&!e.composedPath().includes(popup))close(false);
   };
   const dismissFocus=(e:FocusEvent)=>{
-   if(!e.composedPath().includes(anchor)&&!e.composedPath().includes(popup))close(false);
+   if(closeOnSelect&&!e.composedPath().includes(anchor)&&!e.composedPath().includes(popup))close(false);
   };
   document.addEventListener("pointerdown",dismissPointer,true);
   document.addEventListener("focusin",dismissFocus,true);
@@ -170,7 +187,7 @@ export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose a
    window.removeEventListener("scroll",place,true);
    observer?.disconnect();
   };
- },[open,disabled]);
+ },[open,disabled,split,closeOnSelect]);
  useEffect(()=>{if(disabled)close(false);},[disabled]);
  return <div className="di-floating-picker">
   <button ref={trigger} type="button" className="di-floating-picker-trigger" disabled={disabled}
@@ -182,14 +199,24 @@ export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose a
     <span className="di-floating-picker-copy"><small>{label}</small><strong>{selected?.label??placeholder}</strong>
     {selected?.description&&<span>{selected.description}</span>}</span><span aria-hidden="true" className="di-floating-picker-caret">⌄</span>
   </button>
-  {(renderSelectedPreview||contextActions?.length)?<PickerContext selected={selected} label={label} disabled={disabled}
+  {!split&&(renderSelectedPreview||contextActions?.length)?<PickerContext selected={selected} label={label} disabled={disabled}
     renderSelectedPreview={renderSelectedPreview} contextActions={contextActions}/>:null}
   {open&&!disabled&&<div ref={panel} id={id} role="dialog" aria-label={label} tabIndex={-1}
     className="di-floating-picker-panel" onKeyDown={e=>{
      if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close(true);}
      if(e.key==="Tab"&&e.shiftKey&&e.target===e.currentTarget){e.preventDefault();close(true);}
     }}>
-    <ItemPicker {...props} pickerRef={picker} onPick={(next,item)=>{if(!acceptsPick.current)return;close(true);onPick(next,item);}}/>
+    {!closeOnSelect&&<div className="di-floating-picker-dismiss"><button type="button" aria-label={"Close "+label} title={"Close "+label} onClick={()=>close(true)}>&times;</button></div>}
+    <ItemPicker {...props} renderSelectedPreview={split?renderSelectedPreview:undefined} contextActions={split?contextActions:undefined} pickerRef={picker} onPick={(next,item)=>{
+     if(!acceptsPick.current)return;
+     if(closeOnSelect)close(true);
+     else {
+      const pending=pickedThisTurn.current,id=key(next);
+      if(pending.has(id))return;
+      pending.add(id);queueMicrotask(()=>pending.delete(id));
+     }
+     onPick(next,item);
+    }}/>
   </div>}
  </div>;
 }
