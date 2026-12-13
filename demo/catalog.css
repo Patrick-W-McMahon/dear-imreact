@@ -283,3 +283,21 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
  --di-code-view-ink:var(--text);--di-code-view-background:var(--surface);--di-code-view-border:var(--line);--di-code-view-muted:var(--muted);
  --di-code-view-control:var(--subsurface);--di-code-view-hover:var(--hover);--di-code-view-focus:var(--accent);--di-code-view-editor:var(--preview-bg)
 }
+
+/* The fixed Toast viewport remains a descendant of the individual preview. */
+.preview-content :is(.di-toast-viewport,.di-toast-position-picker) {
+  --di-toast-surface:var(--surface);
+  --di-toast-text:var(--text);
+  --di-toast-muted:var(--muted);
+  --di-toast-border:var(--line);
+  --di-toast-accent:var(--accent);
+  --di-toast-selection:color-mix(in srgb,var(--accent) 14%,var(--surface));
+  --ok:var(--di-toast-demo-success,#16643c);
+  --warn:var(--di-toast-demo-warning,#885311);
+  --bad:var(--di-toast-demo-error,#a62943);
+}
+[data-preview-theme=dark] .preview-content .di-toast-viewport {
+  --di-toast-demo-success:#71dda0;
+  --di-toast-demo-warning:#e9ba63;
+  --di-toast-demo-error:#fb8899;
+}
