@@ -29,6 +29,16 @@ async function run(){
     stage:document.querySelector('.demo-taskbar-stage'),
     bar:document.querySelector('.demo-taskbar-workspace .di-taskbar')
    };true`);
+   const mouse=async(type,x,y,button='none',buttons=0)=>send('Input.dispatchMouseEvent',{type,x,y,button,buttons,...(button==='left'?{clickCount:1}:{})});
+   const drag=async(dx,dy)=>{
+    const [x,y]=await val("(()=>{const r=T.app('notes').querySelector('header').getBoundingClientRect();return [Math.round(r.left+27),Math.round(r.top+r.height/2)]})()");
+    await mouse('mouseMoved',x,y);
+    await mouse('mousePressed',x,y,'left',1);
+    await mouse('mouseMoved',x+dx,y+dy,'none',1);
+    await wait(60);
+    await mouse('mouseReleased',x+dx,y+dy,'left');
+    await wait(60);
+   };
    let checks=0;const ok=async (e,label)=>{if(!await val(e))throw Error(width+': '+label);checks++;};
    await ok("T.bar.getAttribute('aria-label')==='Demo workspace apps'&&T.bar.querySelectorAll('button').length===2",'two scoped icons');
    await ok("T.app('notes').hidden&&T.app('counter').hidden&&T.btn('notes').getAttribute('aria-controls')===T.app('notes').id",'windows launch only by request');
@@ -37,6 +47,21 @@ async function run(){
    await key('Home',36);await ok("document.activeElement===T.btn('notes')",'Home selects first app control');
    await key('Enter',13,'\r');await wait(100);
    await ok("!T.app('notes').hidden&&T.btn('notes').getAttribute('aria-current')==='true'&&document.activeElement===T.app('notes').querySelector('header')",'Enter launches and focuses only local window');
+   await ok("(()=>{const n=T.app('notes'),a=getComputedStyle(n),b=getComputedStyle(n.querySelector('header'));return a.borderTopWidth==='1px'&&a.borderTopColor!==a.backgroundColor&&b.backgroundColor!==a.backgroundColor&&b.cursor==='grab'})()",'distinct frame, tinted title and grab affordance');
+   await val("T.stage.scrollIntoView({block:'center'});true");await wait(110);
+   await val("window.start=[T.app('notes').offsetLeft,T.app('notes').offsetTop]");
+   await drag(34,27);
+   await ok("(()=>{const n=T.app('notes');return n.offsetLeft>start[0]+15&&n.offsetTop>start[1]+12&&!n.classList.contains('di-window-moving')&&document.activeElement===n.querySelector('header')})()",'trusted title drag moves both axes, focuses and releases capture');
+   await val("window.beforeKeys=[T.app('notes').offsetLeft,T.app('notes').offsetTop]");
+   await key('ArrowLeft',37);await key('ArrowUp',38);
+   await ok("T.app('notes').offsetLeft===beforeKeys[0]-8&&T.app('notes').offsetTop===beforeKeys[1]-8",'title keyboard arrows move by one step');
+   const [dx,dy]=await val("(()=>{const h=T.app('notes').querySelector('header').getBoundingClientRect(),s=T.stage.getBoundingClientRect();return [Math.round(s.left-h.left-29),Math.round(s.top-h.top-h.height/2-2)]})()");
+   await drag(dx,dy);
+   await ok("T.app('notes').offsetLeft===0&&T.app('notes').offsetTop===0",'pointer capture clamps drag beyond stage edges');
+   await drag(32,23);
+   await val("window.restored=[T.app('notes').offsetLeft,T.app('notes').offsetTop]");
+   await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+   await ok("getComputedStyle(T.app('notes')).transitionDuration==='0s'&&T.app('notes').getBoundingClientRect().right<=T.stage.getBoundingClientRect().right+1",'reduced-motion window remains bounded without transitions');
    await val("const ta=T.app('notes').querySelector('textarea');ta.focus();ta.select();true");
    await send('Input.insertText',{text:'Fixture note survives'});await wait(60);
    await val("T.click('notes','maximize')");await wait(80);
@@ -46,7 +71,9 @@ async function run(){
    await key('Enter',13,'\r');await wait(80);
    await ok("T.app('notes').classList.contains('di-window-maximized')&&T.app('notes').querySelector('textarea').value==='Fixture note survives'",'restore preserves maximized layout and note');
    await val("T.click('notes','maximize')");await wait(80);
-   await ok("!T.app('notes').classList.contains('di-window-maximized')",'restore size uses caption control');
+   await ok("!T.app('notes').classList.contains('di-window-maximized')&&T.app('notes').offsetLeft===restored[0]&&T.app('notes').offsetTop===restored[1]",'restore size and minimize round trip preserve dragged position');
+   await val("document.querySelector('[data-preview-theme]').setAttribute('data-preview-theme','dark')");
+   await ok("(()=>{const n=T.app('notes'),a=getComputedStyle(n),b=getComputedStyle(n.querySelector('header'));return a.borderTopColor!==a.backgroundColor&&b.backgroundColor!==a.backgroundColor})()",'frame and title remain distinct with dark theme');
    await val("T.btn('counter').click()");await wait(80);
    await ok("!T.app('counter').hidden&&!T.app('notes').hidden&&T.btn('counter').getAttribute('aria-current')==='true'",'independent app windows and active indicator');
    await val("T.app('counter').querySelector('.demo-taskbar-app-content button').click()");await wait(80);

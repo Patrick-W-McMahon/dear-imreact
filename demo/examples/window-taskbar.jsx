@@ -8,24 +8,71 @@ const apps=[
 ];
 const defaults={notes:{status:"closed",maximized:false},counter:{status:"closed",maximized:false}};
 function DemoWindow({id,app,value,onAction,active,onFocus,children}){
- const host=useRef(null),chrome=useRef(null),callback=useRef(onAction),[body,mountBody]=useState(null);
- callback.current=onAction;
+ const host=useRef(null),chrome=useRef(null),current=useRef(null),[body,mountBody]=useState(null);
+ const [position,setPosition]=useState(null),[moving,setMoving]=useState(false);
+ current.current={value,onAction};
  useLayoutEffect(()=>{
   const el=host.current;
-  const c=createWindowChrome(el,{title:app.label,hidden:true},{variant:"floating-widget",resize:false,
-    onAction:action=>callback.current(action)});
-  c.header.tabIndex=-1;c.header.setAttribute("aria-label",app.label+" window");
+  let drag=null;
+  const view=el.ownerDocument.defaultView;
+  function placement(){
+   const stage=el.parentElement;
+   if(!stage||el.hidden||current.current.value.maximized)return null;
+   return {x:el.offsetLeft,y:el.offsetTop,maxX:Math.max(0,stage.clientWidth-el.offsetWidth),
+    maxY:Math.max(0,stage.clientHeight-el.offsetHeight)};
+  }
+  function place(x,y,p){setPosition({x:Math.min(p.maxX,Math.max(0,x)),y:Math.min(p.maxY,Math.max(0,y))});}
+  const c=createWindowChrome(el,{title:app.label,hidden:true},{variant:"floating-widget",resize:false,keyboardMove:true,
+    dragLabel:app.label+" window. Use arrow keys to move; hold Shift for larger steps.",
+    onAction:action=>current.current.onAction(action),
+    onTitlePointerDown:event=>{
+     const p=placement();
+     if(!p||event.button!==0||!event.isPrimary||drag)return;
+     c.header.focus({preventScroll:true});
+     c.header.setPointerCapture(event.pointerId);
+     drag={id:event.pointerId,x:event.clientX,y:event.clientY,p};
+     setMoving(true);event.preventDefault();
+    },
+    onTitleKeyDown:event=>{
+     if(event.altKey||event.ctrlKey||event.metaKey)return;
+     const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
+     const p=delta&&placement();
+     if(!p)return;
+     event.preventDefault();
+     const step=event.shiftKey?24:8;
+     place(p.x+delta[0]*step,p.y+delta[1]*step,p);
+    }
+  });
+  function move(event){
+   if(event.pointerId!==drag?.id)return;
+   const p=placement();
+   if(p)place(drag.p.x+event.clientX-drag.x,drag.p.y+event.clientY-drag.y,p);
+  }
+  function stop(event){
+   if(drag?.id!==event.pointerId)return;
+   drag=null;setMoving(false);
+  }
+  view.addEventListener("pointermove",move);
+  view.addEventListener("pointerup",stop);
+  view.addEventListener("pointercancel",stop);
+  c.header.addEventListener("lostpointercapture",stop);
   const glyph=document.createElement("span");glyph.className="demo-taskbar-window-icon";
   // The caption uses platform-authored glyph nodes, never interpolated markup.
   glyph.textContent=app.id==="notes"?"✎":"＋";
   chrome.current={c,glyph};mountBody(c.body);
-  return()=>{el.replaceChildren();chrome.current=null;};
+  return()=>{
+   view.removeEventListener("pointermove",move);
+   view.removeEventListener("pointerup",stop);
+   view.removeEventListener("pointercancel",stop);
+   c.header.removeEventListener("lostpointercapture",stop);
+   el.replaceChildren();chrome.current=null;
+  };
  },[app]);
  useLayoutEffect(()=>{
   const state=chrome.current;
-  state?.c.update({title:app.label,icon:state.glyph,hidden:value.status!=="open",maximized:value.maximized});
- },[app,value]);
- return <section id={id} className={"demo-taskbar-window "+(active?"demo-taskbar-active":"")} data-app={app.id} ref={host} onPointerDown={onFocus} onFocusCapture={onFocus}>{body&&createPortal(children,body)}</section>;
+  state?.c.update({title:app.label,icon:state.glyph,hidden:value.status!=="open",maximized:value.maximized,moving});
+ },[app,value,moving]);
+ return <section id={id} className={["demo-taskbar-window","di-window","di-window--floating-widget",active&&"demo-taskbar-active",moving&&"di-window-moving",value.maximized&&"di-window-maximized"].filter(Boolean).join(" ")} data-app={app.id} style={position?{"--demo-window-x":position.x+"px","--demo-window-y":position.y+"px"}:undefined} ref={host} onPointerDown={onFocus} onFocusCapture={onFocus}>{body&&createPortal(children,body)}</section>;
 }
 export default function TaskbarWindows(){
  const shell=useRef(null),uid=useId(),[windows,setWindows]=useState(defaults),[active,setActive]=useState("");
@@ -53,7 +100,7 @@ export default function TaskbarWindows(){
  }
  return <div ref={shell} className="demo-taskbar-workspace" aria-label="Taskbar workspace">
   <div className="demo-taskbar-stage">
-   <p className="demo-taskbar-hint">Launch Notes or Counter below. Minimize either to its app button, then restore it without losing your work.</p>
+   <p className="demo-taskbar-hint">Launch Notes or Counter below. Drag the title bar, or focus it and use the arrow keys. Minimize either app to the taskbar without losing your work.</p>
    {apps.map(a=><DemoWindow key={a.id} id={ids[a.id]} app={a} value={windows[a.id]} active={active===a.id}
     onAction={x=>act(a.id,x)} onFocus={()=>setActive(a.id)}>
      {a.id==="notes"?<label className="demo-taskbar-app-content">Notes<textarea aria-label="Workspace note" value={note} onChange={e=>setNote(e.target.value)}/></label>:
