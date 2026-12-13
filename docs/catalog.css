@@ -375,3 +375,9 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
 .demo-sheet-styles .demo-sheet-style-heading { font-weight:700; }
 .demo-sheet-styles .demo-sheet-format-viewport { height:225px; }
 @media(forced-colors:active){.demo-sheet-styles .di-spreadsheet .demo-sheet-style-cell{background:Canvas!important;color:CanvasText!important;border-bottom-color:CanvasText!important}}
+.preview-content .di-media-gallery {
+  --di-text: var(--text); --di-surface: var(--subsurface);
+  --di-border: var(--line); --di-accent: var(--accent);
+}
+
+.demo-breakdown { display:grid;gap:12px;padding:10px;--di-breakdown-text:var(--text);--di-breakdown-muted:var(--muted);--di-breakdown-outline:var(--line);--di-breakdown-track:var(--subsurface); }
