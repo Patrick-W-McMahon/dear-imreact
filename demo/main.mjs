@@ -124,6 +124,8 @@ import SplitButtonDemo from "./examples/split-button.jsx";
 import splitButtonCode from "./examples/split-button.jsx?source";
 import ToastDemo from "./examples/toast-demo.jsx";
 import toastCode from "./examples/toast-demo.jsx?source";
+import ToastRichDemo,{ToastProgressDemo} from "./examples/toast-rich-demo.jsx";
+import toastRichCode from "./examples/toast-rich-demo.jsx?source";
 
 import {CodeView,CollapsiblePanel} from "dear-imreact";
 import CodeViewDemo from "./examples/code-view.jsx";
@@ -144,7 +146,7 @@ const widgets=[
     ["Taskbar windows","Launch Notes and Counter, then minimize, restore or close them without losing their app state.",WindowTaskbarDemo,windowTaskbarCode]]}
   ]},
  {id:"toggle-controls",name:"Switch and Button Group",tag:"Controls",symbol:"↔",summary:"Toggle a setting, choose one mode, or independently enable several overlays.",examples:[["View controls","Toggle the grid and use arrows to skip the unavailable split layout.",ToggleDemo,toggleCode],["Split button","A primary action and a separate menu trigger.",SplitButtonDemo,splitButtonCode]]},
- {id:"toast",name:"Toast Notifications",tag:"Feedback",symbol:"!",summary:"Display a timed or sticky announcement in one of six controlled positions.",examples:[["Notifications and positions","Place a notification in a corner, then dismiss it or wait for the timed one.",ToastDemo,toastCode]]},
+ {id:"toast",name:"Toast Notifications",tag:"Feedback",symbol:"!",summary:"Display a timed or sticky announcement in one of six controlled positions.",examples:[["Notifications and positions","Place a notification in a corner, then dismiss it or wait for the timed one.",ToastDemo,toastCode],["Rich message and icon","Show a longer, scrollable message with a custom icon and a concise announcement.",ToastRichDemo,toastRichCode],["Countdown bar variants","Compare a top solid bar and a bottom segmented bar. Hover or focus the toast to pause it.",ToastProgressDemo,toastRichCode]]},
 
  {id:"menu-bar",name:"Menu Bar",tag:"Commands",symbol:"≡",
   summary:"Organize app commands into traditional dropdown menus.",

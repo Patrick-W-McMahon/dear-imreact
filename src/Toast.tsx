@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState,type FocusEvent,type KeyboardEvent} from "react";
+import {useEffect,useRef,useState,type FocusEvent,type KeyboardEvent,type ReactNode} from "react";
 
 export const toastPositions = [
  ["top-left","Top left"],["top-center","Top centre"],["top-right","Top right"],
@@ -6,7 +6,18 @@ export const toastPositions = [
 ] as const;
 export type ToastPosition = typeof toastPositions[number][0];
 export type ToastSeverity = "info"|"success"|"warning"|"error";
-export interface ToastItem {id:string; title:string; detail?:string; severity?:ToastSeverity; timeoutMs?:number}
+export type ToastProgress = {placement?:"top"|"bottom"; style?:"solid"|"segments"|"line"};
+export type ToastIcon = {kind:"severity"}|{kind:"custom";content:ReactNode};
+export interface ToastItem {
+  id:string; title:string; detail?:string; severity?:ToastSeverity; timeoutMs?:number;
+  /** Trusted React content; use announcement to summarize it in the live region. */
+  content?:ReactNode; announcement?:string;
+  /** Decorative; put essential information in the title or body. */
+  icon?:ToastIcon;
+  /** Visual remaining time; not rendered for sticky notifications. */
+  progress?:ToastProgress;
+}
+const severityIcon:Record<ToastSeverity,string>={info:"ℹ",success:"✓",warning:"!",error:"×"};
 export const normalizeToastPosition = (v:unknown):ToastPosition=>toastPositions.find(([code])=>code===v)?.[0]??"top-center";
 export const toastDuration = (ms?:number)=>ms===0?0:typeof ms==="number"&&Number.isFinite(ms)?Math.max(250,Math.min(120000,ms)):3500;
 
@@ -19,26 +30,54 @@ export interface ToastViewportProps {
 function Card({item,onDismiss}: {item:ToastItem;onDismiss:ToastViewportProps["onDismiss"]}) {
   const [hover,setHover]=useState(false), [focus,setFocus]=useState(false);
   const cb=useRef(onDismiss), time=toastDuration(item.timeoutMs);
-  const timer=useRef({id:item.id,left:time,done:false});
-  if(timer.current.id!==item.id)timer.current={id:item.id,left:time,done:false};
+  const fill=useRef<HTMLSpanElement>(null),stop=useRef<(()=>void)|null>(null);
+  const timer=useRef({id:item.id,left:time,total:time,done:false});
+  if(timer.current.id!==item.id)timer.current={id:item.id,left:time,total:time,done:false};
   useEffect(()=>{cb.current=onDismiss;},[onDismiss]);
+  const hasProgress=time!==0&&item.progress!=null;
   useEffect(()=>{
-    if(time===0||hover||focus||timer.current.done)return;
-    const saved=timer.current, started=performance.now();
-    const t=setTimeout(()=>{if(saved.done)return;saved.done=true;cb.current(item.id,"timeout");},Math.max(0,saved.left));
-    return ()=>{clearTimeout(t);saved.left=Math.max(0,saved.left-(performance.now()-started));};
-  },[item.id,time,hover,focus]);
+    const saved=timer.current,node=fill.current;
+    if(time===0||saved.done)return;
+    const amount=()=>Math.max(0,Math.min(1,saved.left/(saved.total||time)));
+    if(node)node.style.transform="scaleX("+amount()+")";
+    if(hover||focus)return;
+    const started=performance.now();
+    const animation=node?.animate?.(
+      [{transform:"scaleX("+amount()+")"},{transform:"scaleX(0)"}],
+      {duration:Math.max(0,saved.left),fill:"forwards",easing:"linear"}
+    );
+    const timeout=setTimeout(()=>{
+      if(saved.done)return;
+      saved.done=true;
+      if(node)node.style.transform="scaleX(0)";
+      animation?.cancel();
+      cb.current(item.id,"timeout");
+    },Math.max(0,saved.left));
+    let stopped=false;
+    const cleanup=()=>{
+      if(stopped)return;
+      stopped=true;
+      clearTimeout(timeout);
+      saved.left=Math.max(0,saved.left-(performance.now()-started));
+      if(node&&!saved.done)node.style.transform="scaleX("+amount()+")";
+      animation?.cancel();
+    };
+    stop.current=cleanup;
+    return ()=>{cleanup();if(stop.current===cleanup)stop.current=null;};
+  },[item.id,time,hover,focus,hasProgress]);
   function dismiss(){
     if(timer.current.done)return;
-    timer.current.done=true;cb.current(item.id,"manual");
+    stop.current?.();timer.current.done=true;cb.current(item.id,"manual");
   }
-  return <div className="di-toast-card" data-severity={item.severity||"info"}
+  const severity=item.severity||"info",position=item.progress?.placement==="top"?"top":"bottom";
+  return <div className="di-toast-card" data-severity={severity} data-progress={hasProgress?position:undefined} data-icon={item.icon?.kind}
     onPointerEnter={e=>{if(e.pointerType==="mouse")setHover(true);}}
     onPointerLeave={()=>setHover(false)} onFocus={()=>setFocus(true)}
     onBlur={(e:FocusEvent<HTMLDivElement>)=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(false);}}>
-    <i className="di-toast-dot" aria-hidden="true"/>
-    <div className="di-toast-copy"><b>{item.title}</b>{item.detail&&<small>{item.detail}</small>}</div>
+    {item.icon?<span className="di-toast-icon" aria-hidden="true">{item.icon.kind==="severity"?severityIcon[severity]:item.icon.content}</span>:<i className="di-toast-dot" aria-hidden="true"/>}
+    <div className="di-toast-copy"><b>{item.title}</b>{item.detail&&<small>{item.detail}</small>}{item.content!=null&&<div className="di-toast-content" tabIndex={0} role="group" aria-label={"Details: "+item.title}>{item.content}</div>}</div>
     <button type="button" className="di-toast-dismiss" aria-label={"Dismiss notification: "+item.title} onClick={dismiss}>×</button>
+    {hasProgress&&<span aria-hidden="true" className="di-toast-progress" data-placement={position} data-style={item.progress?.style||"solid"}><span ref={fill}/></span>}
   </div>;
 }
 export function ToastViewport({items,position="top-center",onDismiss,label="Notifications"}:ToastViewportProps) {
@@ -54,8 +93,8 @@ export function ToastViewport({items,position="top-center",onDismiss,label="Noti
   const order=normalizeToastPosition(position);
   const visual=order.startsWith("bottom")?[...unique].reverse():unique;
   return <section className="di-toast-viewport" data-position={order} aria-label={label}>
-    <div className="di-toast-sr" role="status" aria-atomic="true">{batch.filter(i=>i.severity!=="error").map(i=><span key={i.id}>{i.title}{i.detail?". "+i.detail:""}{" "}</span>)}</div>
-    <div className="di-toast-sr" role="alert" aria-atomic="true">{batch.filter(i=>i.severity==="error").map(i=><span key={i.id}>{i.title}{i.detail?". "+i.detail:""}{" "}</span>)}</div>
+    <div className="di-toast-sr" role="status" aria-atomic="true">{batch.filter(i=>i.severity!=="error").map(i=><span key={i.id}>{i.title}{(i.announcement??i.detail)?". "+(i.announcement??i.detail):""}{" "}</span>)}</div>
+    <div className="di-toast-sr" role="alert" aria-atomic="true">{batch.filter(i=>i.severity==="error").map(i=><span key={i.id}>{i.title}{(i.announcement??i.detail)?". "+(i.announcement??i.detail):""}{" "}</span>)}</div>
     {visual.map(item=><Card key={item.id} item={item} onDismiss={onDismiss}/>)}
   </section>;
 }

@@ -862,3 +862,37 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
 
 .di-stack[data-single-tab-hidden]{grid-template-rows:minmax(0,1fr)}
 .di-stack[data-single-tab-hidden]>.di-header{display:none}
+
+/* Optional rich Toast presentation; placement and lifetime stay controlled by ToastViewport. */
+.di-toast-viewport .di-toast-card[data-icon]{grid-template-columns:26px minmax(0,1fr) 28px;}
+.di-toast-viewport .di-toast-card[data-progress]{position:relative;}
+.di-toast-viewport .di-toast-card[data-progress=top]{padding-block-start:16px;}
+.di-toast-viewport .di-toast-card[data-progress=bottom]{padding-block-end:16px;}
+.di-toast-card{
+ --dit-accent:var(--di-toast-accent,var(--di-accent,var(--cyan,#69d4f4)));
+ --dit-severity:var(--dit-accent);
+}
+.di-toast-card[data-severity=success]{--dit-severity:var(--ok,#71dda0);}
+.di-toast-card[data-severity=warning]{--dit-severity:var(--warn,#e9ba63);}
+.di-toast-card[data-severity=error]{--dit-severity:var(--bad,#fb8899);}
+.di-toast-icon{
+ inline-size:26px;block-size:26px;display:grid;place-items:center;border-radius:6px;
+ color:var(--dit-severity);background:color-mix(in srgb,var(--dit-severity) 14%,transparent);font-size:16px;font-weight:700;
+}
+.di-toast-icon svg,.di-toast-icon img{inline-size:18px;block-size:18px;object-fit:contain;}
+.di-toast-content{margin-block-start:5px;max-block-size:min(13rem,34dvh);overflow:auto;overscroll-behavior:contain;}
+.di-toast-content:focus-visible{outline:2px solid var(--dit-accent);outline-offset:-2px;}
+.di-toast-content :is(ul,ol){padding-inline-start:1.25rem;}
+.di-toast-content > :first-child{margin-block-start:0;}
+.di-toast-content > :last-child{margin-block-end:0;}
+.di-toast-progress{
+ position:absolute;inset-inline:8px;block-size:var(--di-toast-progress-size,4px);border-radius:999px;
+ background:var(--di-toast-progress-track,color-mix(in srgb,var(--dit-accent) 18%,transparent));overflow:hidden;pointer-events:none;
+}
+.di-toast-progress[data-placement=top]{inset-block-start:6px;}
+.di-toast-progress[data-placement=bottom]{inset-block-end:6px;}
+.di-toast-progress[data-style=line]{block-size:2px;}
+.di-toast-progress > span{display:block;block-size:100%;transform-origin:left center;background:var(--di-toast-progress-fill,var(--dit-severity));}
+:dir(rtl) .di-toast-progress > span {transform-origin:right center;}
+.di-toast-progress[data-style=segments] > span{mask-image:repeating-linear-gradient(to right,#000 0 8px,transparent 8px 11px);}
+@media(prefers-reduced-motion:reduce){.di-toast-progress > span{transform:none !important;}}
