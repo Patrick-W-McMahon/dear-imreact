@@ -128,7 +128,17 @@ import codeViewSource from "./examples/code-view.jsx?source";
 const widgets=[
  {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",CodeViewDemo,codeViewSource]]},
  {id:"item-picker",name:"Item Picker",tag:"Controls",symbol:"+",summary:"Show the current choice on a large button, then choose from a floating picker with search and keyboard navigation.",examples:[["Palette choices","Open the palette picker. Use arrows to preview, Enter to choose, or Escape to keep the current palette.",ItemPickerDemo,itemPickerCode],["Background choices","Choose an animated gradient, an illustration, or a pattern. The large preview respects reduced-motion settings.",BackgroundPickerDemo,backgroundPickerCode]]},
- {id:"window-chrome",name:"Window Chrome",tag:"Overlay",symbol:"□",summary:"Reuse floating window controls or put a matching caption on a native dialog.",examples:[["Floating title bar","Minimize, maximize, or close; the demo owns window state.",WindowChromeDemo,windowCode],["Native modal caption","Try the optional maximize/restore control; dialog focus still follows native Modal.",CaptionDemo,windowCode],["Taskbar windows","Launch Notes and Counter, then minimize, restore or close them without losing their app state.",WindowTaskbarDemo,windowTaskbarCode]]},
+ {id:"window-dialogs",name:"Window Dialogs",tag:"Overlay",symbol:"▣",
+  summary:"Compare native modal dialogs with nonmodal window chrome. They can share a title-bar style, but only the modal moves focus into the dialog and blocks the page behind it.",
+  groups:[
+   {id:"native-modal-dialogs",title:"Native modal dialogs",summary:"Compare a compact confirmation, a settings form, and an optional window-caption style.",examples:[
+    ["Confirm a change","The safe action has initial focus. Escape closes without changing the preview.",ConfirmModal,confirmModalCode],
+    ["Settings window","Put a Schema Form in the dialog and close it without losing your values.",SettingsModal,settingsModalCode],
+    ["Native modal caption","Try optional maximize and restore. The caption changes the style, not the modal’s behavior.",CaptionDemo,windowCode]]},
+   {id:"floating-windows",title:"Floating windows",summary:"Leave the rest of the page usable. The app owns window visibility and can keep minimized windows in a taskbar.",examples:[
+    ["Floating title bar","Minimize, maximize, or close; the demo owns window state.",WindowChromeDemo,windowCode],
+    ["Taskbar windows","Launch Notes and Counter, then minimize, restore or close them without losing their app state.",WindowTaskbarDemo,windowTaskbarCode]]}
+  ]},
  {id:"toggle-controls",name:"Switch and Button Group",tag:"Controls",symbol:"↔",summary:"Toggle a setting, choose one mode, or independently enable several overlays.",examples:[["View controls","Toggle the grid and use arrows to skip the unavailable split layout.",ToggleDemo,toggleCode],["Split button","A primary action and a separate menu trigger.",SplitButtonDemo,splitButtonCode]]},
  {id:"toast",name:"Toast Notifications",tag:"Feedback",symbol:"!",summary:"Display a timed or sticky announcement in one of six controlled positions.",examples:[["Notifications and positions","Place a notification in a corner, then dismiss it or wait for the timed one.",ToastDemo,toastCode]]},
 
@@ -144,9 +154,6 @@ const widgets=[
  {id:"combobox",name:"Searchable Dropdown",tag:"Controls",symbol:"v",
   summary:"Search and select an option with the keyboard or pointer.",
   examples:[["Drink selector","Type to filter the choices. Arrow keys skip the unavailable flavor.",ComboboxDemo,comboboxCode],["Delivery form","Use a searchable city field in a Schema Form.",ComboboxFormDemo,comboboxFormCode]]},
- {id:"modal",name:"Modal Dialog",tag:"Overlay",symbol:"▣",
-  summary:"Open a native modal for a confirmation or any React content.",
-  examples:[["Confirm a change","The safe action has initial focus. Escape closes without changing the preview.",ConfirmModal,confirmModalCode],["Settings window","Put a Schema Form in the dialog and close it without losing your values.",SettingsModal,settingsModalCode]]},
  {id:"color-picker",name:"Color Picker",tag:"Controls",symbol:"#",
   summary:"Choose colors with a square swatch, color wheel, presets and optional saved colors.",
   examples:[["Accent swatch","Try the wheel, keyboard sliders, a preset, or hex, RGB, and HSL entry.",ColorPickerDemo,colorPickerCode],["Theme form","Use the same picker inside Schema Form with only HSL and HEX enabled.",ColorFormDemo,colorFormCode]]},
@@ -188,9 +195,11 @@ const widgets=[
   summary:"Show or hide a group of controls without resetting what’s inside.",
   examples:[["Display options","Change an option, close the group and reopen it.",Panel,panelCode],["Controlled light panel","Use either the header or the external button. Both update the same state.",LightPanel,lightPanelCode]]}
 ];
+const windowDialogAliases = {"modal":"native-modal-dialogs","window-chrome":"floating-windows"};
 function getRoute(){
  const hash=window.location.hash.slice(1);
- return widgets.find(widget=>widget.id===hash)??widgets.find(widget=>widget.id==="docking");
+ const id=Object.hasOwn(windowDialogAliases,hash)?"window-dialogs":hash;
+ return widgets.find(widget=>widget.id===id)??widgets.find(widget=>widget.id==="docking");
 }
 function Example({item,index,catalogTheme}){
  const [title,description,Preview,source]=item;
@@ -231,13 +240,23 @@ function App(){
    else if(a.top<bounds.top)nav.scrollTop+=a.top-bounds.top;
  },[widget]);
  React.useEffect(()=>{
-  function route(){
+  let frame;
+  function route(initial=false){
    setWidget(getRoute());
-   window.scrollTo(0,0);
-   requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}));
+   cancelAnimationFrame(frame);
+   if(!initial)window.scrollTo(0,0);
+   const hash=window.location.hash.slice(1);
+   const group=Object.hasOwn(windowDialogAliases,hash)?windowDialogAliases[hash]:null;
+   if(group||!initial)frame=requestAnimationFrame(()=>{
+    const target=group?document.getElementById(group):heading.current;
+    if(group)target?.scrollIntoView({block:"start"});
+    if(!initial)target?.focus({preventScroll:true});
+   });
   }
-  window.addEventListener("hashchange",route);
-  return ()=>window.removeEventListener("hashchange",route);
+  const change=()=>route();
+  route(true);
+  window.addEventListener("hashchange",change);
+  return ()=>{cancelAnimationFrame(frame);window.removeEventListener("hashchange",change);};
  },[]);
  return h(React.Fragment,null,
   h("a",{className:"skip",href:"#component-heading",onClick:e=>{e.preventDefault();heading.current?.focus();}},"Skip to component"),
@@ -256,6 +275,15 @@ function App(){
     h("h1",{id:"component-heading",tabIndex:-1,ref:heading},widget.name),
     h("p",null,widget.summary),
     h("div",{className:"example-guide"},"Imports shown for the open-source preview. Include the library stylesheet "," ",h("code",null,'import "dear-imreact/style.css";')," once in your app.")),
-   h("div",{className:"examples",key:widget.id},...widget.examples.map((item,index)=>h(Example,{key:item[0],item,index,catalogTheme:dark?"dark":"light"})))));
+   h(WidgetExamples,{key:widget.id,widget,catalogTheme:dark?"dark":"light"})));
+}
+function WidgetExamples({widget,catalogTheme}){
+ let index=0;
+ const examples=items=>items.map(item=>h(Example,{key:item[0],item,index:index++,catalogTheme}));
+ return widget.groups?h("div",{className:"examples"},...widget.groups.map(group=>
+  h("section",{key:group.id,id:group.id,className:"window-dialog-style",tabIndex:-1,"aria-label":group.title},
+   h("header",null,h("p",{className:"eyebrow"},group.title),h("p",null,group.summary)),
+   h("div",{className:"examples"},...examples(group.examples)))))
+  :h("div",{className:"examples"},...examples(widget.examples));
 }
 createRoot(document.getElementById("app")).render(h(App));

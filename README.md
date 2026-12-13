@@ -49,7 +49,7 @@ Every demo pairs a working preview with the React code that runs it.
 | [Ribbon](https://patrick-w-mcmahon.github.io/dear-imreact/#ribbon) | Switch tabs and use grouped tools. |
 | [Context Menu](https://patrick-w-mcmahon.github.io/dear-imreact/#context-menu) | Open item-specific actions with right-click or Shift+F10. |
 | [Item Picker](https://patrick-w-mcmahon.github.io/dear-imreact/#item-picker) | Open a floating picker from the current item’s display, or compare the inline variant. |
-| [Window Chrome and Taskbar](https://patrick-w-mcmahon.github.io/dear-imreact/#window-chrome) | Launch or restore a workspace window; compare floating chrome and a native modal caption. |
+| [Window Dialogs and Taskbar](https://patrick-w-mcmahon.github.io/dear-imreact/#window-dialogs) | Launch or restore a workspace window; compare floating chrome and a native modal caption. |
 | [Switch and Button Group](https://patrick-w-mcmahon.github.io/dear-imreact/#toggle-controls) | Try a switch, mutually exclusive choices, and independently selected buttons. |
 
 ## Run the catalog locally

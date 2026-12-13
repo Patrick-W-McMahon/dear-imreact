@@ -314,3 +314,9 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
 @keyframes demo-picker-drift {from{background-position:7% 0}to{background-position:93% 0}}
 .demo-picker-art[data-art=paper] {background:repeating-linear-gradient(0deg,transparent 0 11px,#6e9cb175 11px 12px),repeating-linear-gradient(90deg,#bed3d9 0 11px,#86aab8 11px 12px);}
 @media(prefers-reduced-motion:reduce){.demo-picker-art-scene[data-art=aurora]{animation:none;background-position:45% 0;}}
+
+/* Keep the modal and nonmodal demos visually distinct on the shared catalog page. */
+.window-dialog-style { min-width: 0; display: grid; gap: 12px; scroll-margin-block-start: 12px; }
+.window-dialog-style > header p { margin: 0; }
+.window-dialog-style > header p + p { margin-block-start: 4px; }
+.window-dialog-style:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
