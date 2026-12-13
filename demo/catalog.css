@@ -301,3 +301,16 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
   --di-toast-demo-warning:#e9ba63;
   --di-toast-demo-error:#fb8899;
 }
+
+/* Picker artwork has real dimensions, even when its content is decorative. */
+.di-floating-picker-art .demo-swatch {inline-size:40px;block-size:40px;border-radius:6px;box-sizing:border-box;border:1px solid var(--line);}
+.demo-background-picker {display:grid;gap:10px;}
+.demo-picker-art {display:block;position:relative;inline-size:100%;block-size:58px;overflow:hidden;border-radius:6px;}
+.di-floating-picker-art .demo-picker-art {inline-size:40px;block-size:40px;}
+.demo-picker-art-scene {block-size:auto;aspect-ratio:16/7;min-block-size:108px;border:1px solid var(--line);box-sizing:border-box;}
+.demo-picker-art > svg {display:block;width:100%;height:100%;}
+.demo-picker-art[data-art=aurora] {background:linear-gradient(115deg,#141239 4%,#2d387d 28%,#287773 54%,#64aca2 72%,#242653 94%);background-size:cover;}
+.demo-picker-art-scene[data-art=aurora] {background-size:220% 100%;animation:demo-picker-drift 7s ease-in-out infinite alternate;}
+@keyframes demo-picker-drift {from{background-position:7% 0}to{background-position:93% 0}}
+.demo-picker-art[data-art=paper] {background:repeating-linear-gradient(0deg,transparent 0 11px,#6e9cb175 11px 12px),repeating-linear-gradient(90deg,#bed3d9 0 11px,#86aab8 11px 12px);}
+@media(prefers-reduced-motion:reduce){.demo-picker-art-scene[data-art=aurora]{animation:none;background-position:45% 0;}}
