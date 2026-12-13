@@ -24,7 +24,7 @@ function BreakdownControls({numbered,onNumbers,size,onSize}){
 }
 export default function BreakdownExample(){
  const [measured,setMeasured]=useState(true);
- const [numbered,setNumbered]=useState(false),[size,setSize]=useState("regular");
+ const [numbered,setNumbered]=useState(false),[size,setSize]=useState("thin");
  return <div className="demo-breakdown">
   <label><input type="checkbox" checked={measured} onChange={e=>setMeasured(e.target.checked)}/> Measured package</label>
   <BreakdownControls numbered={numbered} onNumbers={setNumbered} size={size} onSize={setSize}/>
@@ -39,7 +39,7 @@ const languages=[
  {id:"css",label:"CSS",value:8,color:"#7954b4"},
 ];
 export function LanguageBreakdownExample(){
- const [numbered,setNumbered]=useState(false),[size,setSize]=useState("regular");
+ const [numbered,setNumbered]=useState(false),[size,setSize]=useState("thin");
  return <div className="demo-breakdown">
    <BreakdownControls numbered={numbered} onNumbers={setNumbered} size={size} onSize={setSize}/>
    <BreakdownBar size={size} showSegmentNumbers={numbered} label="Repository languages" segments={languages}
