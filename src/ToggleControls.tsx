@@ -95,7 +95,6 @@ export function ButtonGroup(props: ButtonGroupProps) {
           tabIndex={single ? (option.id === tabStop ? 0 : -1) : undefined}
           disabled={disabled || option.disabled} onFocus={() => { if (single) setFocused(option.id); }}
           onClick={() => choose(option.id)} onKeyDown={event => move(event, option.id)}>
-          <span className="di-button-segment-mark" aria-hidden="true" />
           <span className="di-button-segment-label">{option.content ?? option.label}</span>
         </button>
       )}
