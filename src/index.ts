@@ -40,3 +40,4 @@ export * from "./WorkspaceTaskbar.js";
 export * from "./CodeView.js";
 
 export * from "./SplitButton.js";
+export * from "./BasicChart.js";
