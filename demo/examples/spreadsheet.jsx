@@ -36,7 +36,7 @@ export default function SpreadsheetExample({example="sales"}={}){
       const next={row:target.kind==="row"?target.index:cell.row,column:target.kind==="column"?target.index:cell.column};
       setCell(next);setAnchor(next);setDraft(val(next.row,next.column));setHeaderRange(range);
     }}
-    onCellMouseDown={(c,e)=>{if(e.button!==0)return;e.preventDefault();pick(c,e.shiftKey);e.currentTarget.focus();}}
+    onCellMouseDown={(c,e)=>{if(e.button!==0)return;e.preventDefault();pick(c,e.shiftKey);e.currentTarget.focus({preventScroll:true});}}
     onCellDragExtend={c=>pick(c,true)}
     onCellDoubleClick={(c,e)=>{pick(c,false);e.currentTarget.closest("section").querySelector("input").focus();}}
     onKeyDown={e=>{
