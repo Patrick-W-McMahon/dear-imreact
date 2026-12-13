@@ -54,7 +54,7 @@ Each demo has an interactive preview and a **React example** panel you can expan
 
 | Component | What to try |
 | --- | --- |
-| [Spreadsheet Viewport](https://patrick-w-mcmahon.github.io/dear-imreact/#spreadsheet-viewport) | Freeze panes, select ranges or headers, and format typed values. |
+| [Spreadsheet Viewport](https://patrick-w-mcmahon.github.io/dear-imreact/#spreadsheet-viewport) | Freeze panes, select ranges or headers, format typed values, and style selected cells with fills, borders, and fonts. |
 | [Data Grid](https://patrick-w-mcmahon.github.io/dear-imreact/#data-grid) | Edit cells in a conventional data table. |
 | [Editable List](https://patrick-w-mcmahon.github.io/dear-imreact/#editable-list) | Add, remove, and edit items inline. |
 | [Schema Form](https://patrick-w-mcmahon.github.io/dear-imreact/#schema-form) | Build forms with grouped fields and reusable controls. |
