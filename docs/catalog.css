@@ -406,3 +406,11 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
   font-size:21px;
 }
 .demo-breakdown-controls { display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px; }
+
+.demo-media-storefront { display:grid; grid-template-columns:minmax(0,3fr) minmax(11rem,1fr); gap:12px; min-width:0; background:var(--subsurface); color:var(--text); }
+.demo-media-storefront-summary { min-width:0; margin:0; padding:12px; }
+.demo-media-storefront-summary p { color:var(--muted); }
+.demo-media-storefront-summary dl { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; }
+.demo-media-storefront-summary dt { color:var(--muted); }
+.demo-media-storefront-summary dd { margin:0; }
+@media(max-width:780px){.demo-media-storefront{grid-template-columns:minmax(0,1fr)}}
