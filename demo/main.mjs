@@ -108,6 +108,8 @@ import ribbonMixedCode from "./examples/ribbon-mixed.jsx?source";
 
 import ItemPickerDemo from "./examples/item-picker.jsx";
 import itemPickerCode from "./examples/item-picker.jsx?source";
+import BackgroundPickerDemo from "./examples/background-picker.jsx";
+import backgroundPickerCode from "./examples/background-picker.jsx?source";
 import WindowChromeDemo,{CaptionDemo} from "./examples/window-chrome.jsx";
 import WindowTaskbarDemo from "./examples/window-taskbar.jsx";
 import windowTaskbarCode from "./examples/window-taskbar.jsx?source";
@@ -125,7 +127,7 @@ import codeViewSource from "./examples/code-view.jsx?source";
 
 const widgets=[
  {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",CodeViewDemo,codeViewSource]]},
- {id:"item-picker",name:"Item Picker",tag:"Controls",symbol:"+",summary:"Show the current choice on a large button, then choose from a floating picker with search and keyboard navigation.",examples:[["Palette choices","Open the palette picker. Use arrows to preview, Enter to choose, or Escape to keep the current palette.",ItemPickerDemo,itemPickerCode]]},
+ {id:"item-picker",name:"Item Picker",tag:"Controls",symbol:"+",summary:"Show the current choice on a large button, then choose from a floating picker with search and keyboard navigation.",examples:[["Palette choices","Open the palette picker. Use arrows to preview, Enter to choose, or Escape to keep the current palette.",ItemPickerDemo,itemPickerCode],["Background choices","Choose an animated gradient, an illustration, or a pattern. The large preview respects reduced-motion settings.",BackgroundPickerDemo,backgroundPickerCode]]},
  {id:"window-chrome",name:"Window Chrome",tag:"Overlay",symbol:"□",summary:"Reuse floating window controls or put a matching caption on a native dialog.",examples:[["Floating title bar","Minimize, maximize, or close; the demo owns window state.",WindowChromeDemo,windowCode],["Native modal caption","Try the optional maximize/restore control; dialog focus still follows native Modal.",CaptionDemo,windowCode],["Taskbar windows","Launch Notes and Counter, then minimize, restore or close them without losing their app state.",WindowTaskbarDemo,windowTaskbarCode]]},
  {id:"toggle-controls",name:"Switch and Button Group",tag:"Controls",symbol:"↔",summary:"Toggle a setting, choose one mode, or independently enable several overlays.",examples:[["View controls","Toggle the grid and use arrows to skip the unavailable split layout.",ToggleDemo,toggleCode],["Split button","A primary action and a separate menu trigger.",SplitButtonDemo,splitButtonCode]]},
  {id:"toast",name:"Toast Notifications",tag:"Feedback",symbol:"!",summary:"Display a timed or sticky announcement in one of six controlled positions.",examples:[["Notifications and positions","Place a notification in a corner, then dismiss it or wait for the timed one.",ToastDemo,toastCode]]},
