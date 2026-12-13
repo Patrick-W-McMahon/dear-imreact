@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 export interface MenuBarCommand {
   id: string;
@@ -26,6 +26,33 @@ export interface MenuBarProps {
   className?: string;
 }
 type Edge = "first" | "last";
+const useMenuLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+function positionMenu(trigger: HTMLButtonElement, popup: HTMLElement) {
+  const document = trigger.ownerDocument;
+  const view = document.defaultView;
+  if (!view) return;
+  const viewport = view.visualViewport;
+  const left = viewport?.offsetLeft ?? 0;
+  const width = viewport?.width || document.documentElement.clientWidth;
+  const gutter = Math.min(4, width / 2);
+  const min = left + gutter;
+  const max = left + width - gutter;
+  popup.style.setProperty("--di-menu-available-width", `${Math.max(0, max - min)}px`);
+  popup.style.removeProperty("--di-menu-shift");
+  const anchor = trigger.getBoundingClientRect();
+  const menu = popup.getBoundingClientRect();
+  const rtl = view.getComputedStyle(trigger).direction === "rtl";
+  const preferred = rtl ? anchor.right - menu.width : anchor.left;
+  const alternate = rtl ? anchor.left : anchor.right - menu.width;
+  const fits = (x: number) => x >= min && x + menu.width <= max;
+  const start = Math.min(Math.max(min, max - menu.width),
+    Math.max(min, fits(preferred) || !fits(alternate) ? preferred : alternate));
+  const scale = popup.offsetWidth ? menu.width / popup.offsetWidth : 1;
+  if (scale > 0 && Math.abs(start - menu.left) > 0.25) {
+    popup.style.setProperty("--di-menu-shift", `${(start - menu.left) / scale}px`);
+  }
+}
 
 /** One-level command menus with a single tab stop and arrow-key navigation. */
 export function MenuBar({sections, label = "Application menu", className}: MenuBarProps) {
@@ -50,6 +77,32 @@ export function MenuBar({sections, label = "Application menu", className}: MenuB
     const list = entries(sectionId);
     (edge === "first" ? list[0] : list.at(-1))?.focus();
   }
+  useMenuLayoutEffect(() => {
+    if (!opened) return;
+    const button = trigger(opened);
+    const popup = button?.nextElementSibling as HTMLElement | null | undefined;
+    const view = button?.ownerDocument.defaultView;
+    if (!button || !popup || !view) return;
+    const update = () => positionMenu(button, popup);
+    update();
+    const viewport = view.visualViewport;
+    const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(update);
+    observer?.observe(button);
+    observer?.observe(popup);
+    if (root.current) observer?.observe(root.current);
+    view.addEventListener("resize", update);
+    view.addEventListener("scroll", update, true);
+    viewport?.addEventListener("resize", update);
+    viewport?.addEventListener("scroll", update);
+    return () => {
+      observer?.disconnect();
+      view.removeEventListener("resize", update);
+      view.removeEventListener("scroll", update, true);
+      viewport?.removeEventListener("resize", update);
+      viewport?.removeEventListener("scroll", update);
+    };
+  }, [opened]);
+
   useEffect(() => {
     if (!opened || !nextFocus.current) return;
     const edge = nextFocus.current;
