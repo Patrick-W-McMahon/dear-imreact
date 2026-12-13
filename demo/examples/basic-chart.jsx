@@ -1,16 +1,44 @@
 import React from "react";
-import {BasicChart} from "dear-imreact";
+import {SeriesChart} from "dear-imreact";
 
-const demoWeeks=[
- {label:"Week 1",value:12},{label:"Week 2",value:19},{label:"Week 3",value:-3},
- {label:"Week 4",value:16},{label:"Week 5",value:null},{label:"Week 6",value:24},
- {label:"Week 7",value:18}
+const weeks=["Week 1","Week 2","Week 3","Week 4","Week 5","Week 6","Week 7"];
+const totals=[{id:"net",label:"Net change",values:[12,19,-3,16,null,24,18]}];
+const regions=["North","Coastal","Metro","Mountain","Central"];
+const hours=[
+ {id:"delivery",label:"Delivery",values:[12,9,15,8,10]},
+ {id:"research",label:"Research",values:[6,17,10,5,14]},
+];
+const intake=[
+ {id:"standard",label:"Standard",values:[9,13,8,14,11,16,15]},
+ {id:"priority",label:"Priority",values:[6,4,8,2,7,10,8]},
+ {id:"returns",label:"Reopened",values:[-4,-2,-3,-2,-4,-3,-5]},
+];
+const trend=[
+ {id:"completed",label:"Completed",values:[12,19,14,16,null,24,18]},
+ {id:"planned",label:"Planned",values:[10,16,14,20,null,20,21]},
 ];
 
-export default function BarDemo(){
- return <BasicChart kind="bar" title="Weekly net change" description="Bars extend below zero for a negative result. Week 5 was not measured." unit="items" data={demoWeeks}/>;
+export default function VerticalBarDemo(){
+ return <SeriesChart kind="bar" title="Weekly net change" description="Negative results run below zero. Week 5 was not measured."
+  categoryLabel="Week" valueLabel="Items" categories={weeks} series={totals}/>;
 }
-
-export function LineDemo(){
- return <BasicChart kind="line" title="Weekly trend" description="The line has a gap where no value was measured. Use Inspect point to examine the underlying values." unit="items" data={demoWeeks}/>;
+export function HorizontalBarDemo(){
+ return <SeriesChart kind="bar" orientation="horizontal" title="Hours across regions" description="Regional labels read left to right. Color distinguishes departments."
+  categoryLabel="Region" valueLabel="Hours" categories={regions} series={hours}/>;
+}
+export function GroupedBarDemo(){
+ return <SeriesChart kind="bar" arrangement="grouped" title="Planned vs. completed" description="Side-by-side bars make each series easy to compare within a week."
+  categoryLabel="Week" valueLabel="Items" categories={weeks} series={trend}/>;
+}
+export function StackedBarDemo(){
+ return <SeriesChart kind="bar" arrangement="stacked" title="Request intake and reopenings" description="Standard and priority requests add above zero; reopened requests stack separately below zero."
+  categoryLabel="Week" valueLabel="Requests" categories={weeks} series={intake}/>;
+}
+export function SeriesLineDemo(){
+ return <SeriesChart kind="line" title="Backlog trend" description="Separate lines show two series. Week 5 is left blank rather than interpolated."
+  categoryLabel="Week" valueLabel="Items" categories={weeks} series={trend}/>;
+}
+export function AreaDemo(){
+ return <SeriesChart kind="area" title="Net activity over time" description="The shaded area runs from the signed value to zero, with a gap for the missing week."
+  categoryLabel="Week" valueLabel="Items" categories={weeks} series={totals}/>;
 }
