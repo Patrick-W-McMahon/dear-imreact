@@ -32,8 +32,9 @@ export function RelationshipGraph({label,nodes,edges,columns=[],geometry,selecte
     onSelect?.(id);onActivate?.(id);return true;
   };
   const clip=(s:string,n:number)=>s.length>n?s.slice(0,n-2)+"…":s;
-  return <PanZoomViewport label={label} value={viewport} onChange={onViewportChange} className="di-relationship">
-    <svg viewBox={`0 0 ${graph.width} ${graph.height}`} width={fit?"100%":graph.width} role="group" aria-label={label}>
+  return <PanZoomViewport label={label} value={viewport} onChange={onViewportChange} className={fit?"di-relationship di-relationship-fit":"di-relationship"}>
+    <svg viewBox={`0 0 ${graph.width} ${graph.height}`} width={graph.width} height={graph.height}
+      style={fit?{width:`clamp(${graph.width*.9}px, 100%, ${graph.width}px)`,height:"auto"}:undefined} role="group" aria-label={label}>
     {columns.slice(0,13).map((title,i)=><text key={i} x={16+i*graph.step} y={16} className="di-relationship-column">{title}</text>)}
     {graph.curves.map(e=><path key={e.to} d={e.path} className="di-relationship-edge" data-hot={e.from===hot||e.to===hot||undefined} aria-hidden="true"/>)}
     {graph.nodes.map(n=><g key={n.id} role={interactive?"button":"group"} tabIndex={interactive?0:undefined}
