@@ -269,3 +269,54 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
 .demo-taskbar-app-content textarea{box-sizing:border-box;width:100%;min-height:68px;resize:vertical;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line)}
 .demo-taskbar-app-content output{font-size:1.7rem;font-variant-numeric:tabular-nums}
 .demo-taskbar-window .di-window-head{cursor:default;touch-action:auto}
+
+/* Catalog examples consume the same Code View users can import. */
+.code[data-preview-theme] .di-code-view{
+ --di-code-view-padding:0;--di-code-view-ink:currentColor;--di-code-view-background:transparent;--di-code-view-border:var(--code-button-border);
+ --di-code-view-muted:var(--code-label);--di-code-view-control:var(--code-button-bg);--di-code-view-hover:var(--code-button-hover);--di-code-view-focus:var(--code-focus);border:0;
+}
+.demo-code-view{display:grid;gap:.55rem;min-width:0}
+.demo-code-view p{margin:0;font-size:.85rem;color:var(--muted)}
+.demo-code-view-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+.demo-code-view-actions>button{border:1px solid var(--line);border-radius:6px;padding:.3rem .55rem;background:var(--surface);color:var(--text);cursor:pointer}
+.demo-code-view .di-code-view{
+ --di-code-view-ink:var(--text);--di-code-view-background:var(--surface);--di-code-view-border:var(--line);--di-code-view-muted:var(--muted);
+ --di-code-view-control:var(--subsurface);--di-code-view-hover:var(--hover);--di-code-view-focus:var(--accent);--di-code-view-editor:var(--preview-bg)
+}
+
+/* The fixed Toast viewport remains a descendant of the individual preview. */
+.preview-content :is(.di-toast-viewport,.di-toast-position-picker) {
+  --di-toast-surface:var(--surface);
+  --di-toast-text:var(--text);
+  --di-toast-muted:var(--muted);
+  --di-toast-border:var(--line);
+  --di-toast-accent:var(--accent);
+  --di-toast-selection:color-mix(in srgb,var(--accent) 14%,var(--surface));
+  --ok:var(--di-toast-demo-success,#16643c);
+  --warn:var(--di-toast-demo-warning,#885311);
+  --bad:var(--di-toast-demo-error,#a62943);
+}
+[data-preview-theme=dark] .preview-content .di-toast-viewport {
+  --di-toast-demo-success:#71dda0;
+  --di-toast-demo-warning:#e9ba63;
+  --di-toast-demo-error:#fb8899;
+}
+
+/* Picker artwork has real dimensions, even when its content is decorative. */
+.di-floating-picker-art .demo-swatch {inline-size:40px;block-size:40px;border-radius:6px;box-sizing:border-box;border:1px solid var(--line);}
+.demo-background-picker {display:grid;gap:10px;}
+.demo-picker-art {display:block;position:relative;inline-size:100%;block-size:58px;overflow:hidden;border-radius:6px;}
+.di-floating-picker-art .demo-picker-art {inline-size:40px;block-size:40px;}
+.demo-picker-art-scene {block-size:auto;aspect-ratio:16/7;min-block-size:108px;border:1px solid var(--line);box-sizing:border-box;}
+.demo-picker-art > svg {display:block;width:100%;height:100%;}
+.demo-picker-art[data-art=aurora] {background:linear-gradient(115deg,#141239 4%,#2d387d 28%,#287773 54%,#64aca2 72%,#242653 94%);background-size:cover;}
+.demo-picker-art-scene[data-art=aurora] {background-size:220% 100%;animation:demo-picker-drift 7s ease-in-out infinite alternate;}
+@keyframes demo-picker-drift {from{background-position:7% 0}to{background-position:93% 0}}
+.demo-picker-art[data-art=paper] {background:repeating-linear-gradient(0deg,transparent 0 11px,#6e9cb175 11px 12px),repeating-linear-gradient(90deg,#bed3d9 0 11px,#86aab8 11px 12px);}
+@media(prefers-reduced-motion:reduce){.demo-picker-art-scene[data-art=aurora]{animation:none;background-position:45% 0;}}
+
+/* Keep the modal and nonmodal demos visually distinct on the shared catalog page. */
+.window-dialog-style { min-width: 0; display: grid; gap: 12px; scroll-margin-block-start: 12px; }
+.window-dialog-style > header p { margin: 0; }
+.window-dialog-style > header p + p { margin-block-start: 4px; }
+.window-dialog-style:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
