@@ -58,7 +58,7 @@ Each demo has an interactive preview and a **React example** panel you can expan
 | [Data Grid](https://patrick-w-mcmahon.github.io/dear-imreact/#data-grid) | Edit cells in a conventional data table. |
 | [Editable List](https://patrick-w-mcmahon.github.io/dear-imreact/#editable-list) | Add, remove, and edit items inline. |
 | [Schema Form](https://patrick-w-mcmahon.github.io/dear-imreact/#schema-form) | Build forms with grouped fields and reusable controls. |
-| [Bar and Line Charts](https://patrick-w-mcmahon.github.io/dear-imreact/#basic-charts) | Explore bar and line charts with keyboard inspection and data tables. |
+| [Charts](https://patrick-w-mcmahon.github.io/dear-imreact/#basic-charts) | Explore bar, line, pie, donut, and bubble charts with keyboard inspection and data tables. |
 | [Relationship Graph](https://patrick-w-mcmahon.github.io/dear-imreact/#relationship-graph) | Read, pan, zoom, and select nodes in a connected graph. |
 | [Organization Chart](https://patrick-w-mcmahon.github.io/dear-imreact/#org-chart) | Collapse branches and inspect a reporting hierarchy. |
 | [Code View](https://patrick-w-mcmahon.github.io/dear-imreact/#code-view) | View and edit text with optional line numbers, a minimap, and Copy. |
