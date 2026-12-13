@@ -115,7 +115,12 @@ import toggleCode from "./examples/toggle-controls.jsx?source";
 import ToastDemo from "./examples/toast-demo.jsx";
 import toastCode from "./examples/toast-demo.jsx?source";
 
+import {CodeView} from "dear-imreact";
+import CodeViewDemo from "./examples/code-view.jsx";
+import codeViewSource from "./examples/code-view.jsx?source";
+
 const widgets=[
+ {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",CodeViewDemo,codeViewSource]]},
  {id:"item-picker",name:"Item Picker",tag:"Controls",symbol:"+",summary:"Show the current choice on a large button, then choose from a floating picker with search and keyboard navigation.",examples:[["Palette choices","Open the palette picker. Use arrows to preview, Enter to choose, or Escape to keep the current palette.",ItemPickerDemo,itemPickerCode]]},
  {id:"window-chrome",name:"Window Chrome",tag:"Overlay",symbol:"□",summary:"Reuse floating window controls or put a matching caption on a native dialog.",examples:[["Floating title bar","Minimize, maximize, or close; the demo owns window state.",WindowChromeDemo,windowCode],["Native modal caption","Try the optional maximize/restore control; dialog focus still follows native Modal.",CaptionDemo,windowCode],["Taskbar windows","Launch Notes and Counter, then minimize, restore or close them without losing their app state.",WindowTaskbarDemo,windowTaskbarCode]]},
  {id:"toggle-controls",name:"Switch and Button Group",tag:"Controls",symbol:"↔",summary:"Toggle a setting, choose one mode, or independently enable several overlays.",examples:[["View controls","Toggle the grid and use arrows to skip the unavailable split layout.",ToggleDemo,toggleCode]]},
@@ -183,13 +188,10 @@ function getRoute(){
 }
 function Example({item,index,catalogTheme}){
  const [title,description,Preview,source]=item;
- const [copied,setCopied]=React.useState("");
+
  const [themeOverride,setThemeOverride]=React.useState(null);
  const theme=themeOverride??catalogTheme;
- async function copy(){
-  try {await navigator.clipboard.writeText(source);setCopied("Copied");}
-  catch {setCopied("Select the code to copy");}
- }
+
  return h("article",{className:"example","aria-labelledby":"example-"+index},
   h("div",{className:"example-head"},h("h2",{id:"example-"+index},title),h("p",null,description)),
   h("div",{className:"example-body"},
@@ -201,8 +203,7 @@ function Example({item,index,catalogTheme}){
        h("button",{key:value,type:"button","aria-pressed":theme===value,onClick:()=>setThemeOverride(value)},label)))),
     h("div",{className:"preview-content"},h(Preview))),
    h("section",{className:"code","data-preview-theme":theme,"aria-label":title+" source code"},
-    h("div",{className:"code-header"},h("div",{className:"example-label"},"React example"),h("button",{type:"button",onClick:copy,"aria-label":"Copy code for "+title},copied||"Copy")),
-    h("pre",{tabIndex:0},h("code",null,source))
+    h(CodeView,{value:source,label:"React example for "+title,language:"JSX"})
    )));
 }
 function App(){

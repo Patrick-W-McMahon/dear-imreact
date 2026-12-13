@@ -269,3 +269,17 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
 .demo-taskbar-app-content textarea{box-sizing:border-box;width:100%;min-height:68px;resize:vertical;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line)}
 .demo-taskbar-app-content output{font-size:1.7rem;font-variant-numeric:tabular-nums}
 .demo-taskbar-window .di-window-head{cursor:default;touch-action:auto}
+
+/* Catalog examples consume the same Code View users can import. */
+.code[data-preview-theme] .di-code-view{
+ --di-code-view-padding:0;--di-code-view-ink:currentColor;--di-code-view-background:transparent;--di-code-view-border:var(--code-button-border);
+ --di-code-view-muted:var(--code-label);--di-code-view-control:var(--code-button-bg);--di-code-view-hover:var(--code-button-hover);--di-code-view-focus:var(--code-focus);border:0;
+}
+.demo-code-view{display:grid;gap:.55rem;min-width:0}
+.demo-code-view p{margin:0;font-size:.85rem;color:var(--muted)}
+.demo-code-view-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+.demo-code-view-actions>button{border:1px solid var(--line);border-radius:6px;padding:.3rem .55rem;background:var(--surface);color:var(--text);cursor:pointer}
+.demo-code-view .di-code-view{
+ --di-code-view-ink:var(--text);--di-code-view-background:var(--surface);--di-code-view-border:var(--line);--di-code-view-muted:var(--muted);
+ --di-code-view-control:var(--subsurface);--di-code-view-hover:var(--hover);--di-code-view-focus:var(--accent);--di-code-view-editor:var(--preview-bg)
+}
