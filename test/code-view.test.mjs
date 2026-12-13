@@ -19,3 +19,30 @@ test("Code View edit mode uses a labeled editor and respects controlled read-onl
  assert.doesNotMatch(writable,/readonly/);
  assert.match(writable,/>draft<\/textarea>/);
 });
+
+test("Code View navigation is strictly optional and keeps the source literal",()=>{
+ const source="first\r\n\tsecond\n";
+ const base=renderToStaticMarkup(e(CodeView,{value:source}));
+ assert.doesNotMatch(base,/di-code-view-gutter|di-code-view-minimap/);
+ const aided=renderToStaticMarkup(e(CodeView,{value:source,label:"Draft",lineNumbers:true,minimap:true,wrap:false}));
+ assert.ok(aided.includes("<code>"+source+"</code>"));
+ assert.match(aided,/class="di-code-view-gutter" aria-hidden="true"/);
+ assert.match(aided,/role="slider"[^>]*aria-label="Draft scroll position"[^>]*aria-orientation="vertical"/);
+ assert.match(aided,/aria-valuemin="0" aria-valuemax="100"/);
+});
+test("large wrapped source gets a genuine no-wrap hint and only one editing surface",()=>{
+ const value="x".repeat(250001);
+ const aided=renderToStaticMarkup(e(CodeView,{value,mode:"edit",minimap:true,lineNumbers:true,wrap:true}));
+ assert.doesNotMatch(aided,/di-code-view-mirror|di-code-view-gutter"/);
+ assert.match(aided,/Turn off wrapping to show line numbers/);
+ assert.equal((aided.match(/<textarea/g)||[]).length,1);
+ assert.ok(aided.length<value.length+3000);
+});
+test("the minimap work and markup are bounded independently of source line count",async()=>{
+ const {lineStarts,minimapPath,MAX_MINIMAP_SAMPLES}=await import("../dist/codeNavigation.js");
+ assert.deepEqual(lineStarts("a\r\nb\rc\n"),[0,3,5,7]);
+ const value="code example\n".repeat(35000),starts=lineStarts(value),path=minimapPath(value,starts);
+ assert.equal(starts.length,35001);
+ assert.ok((path.match(/M/g)||[]).length<=MAX_MINIMAP_SAMPLES);
+ assert.ok(path.length<3000);
+});
