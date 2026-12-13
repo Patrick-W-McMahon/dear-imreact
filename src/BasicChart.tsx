@@ -1,3 +1,4 @@
+import {ChartDataViewport} from "./ChartDataViewport.js";
 import {useId,useState} from "react";
 
 export type BasicChartKind="bar"|"line";
@@ -70,9 +71,8 @@ export function BasicChart({data,kind,title,description,unit,formatValue=formatN
     <output aria-live="polite">{data[index].label}: {text(values[index])}</output>
    </div>
   </>}
-  {data.length>0&&<details><summary>Data table ({data.length} {data.length===1?"point":"points"})</summary>
-   <table><thead><tr><th scope="col">Category</th><th scope="col">{unit?"Value ("+unit+")":"Value"}</th></tr></thead>
-    <tbody>{data.map(({label},i)=><tr key={i}><th scope="row">{label}</th><td>{values[i]===null?"No data":formatValue(values[i] as number)}</td></tr>)}</tbody></table>
-  </details>}
+  {data.length>0&&<ChartDataViewport label={title+" data"} categoryHeader="Category"
+   headers={[unit?"Value ("+unit+")":"Value"]} rowCount={data.length} rowLabel={i=>data[i].label}
+   displayValue={i=>values[i]===null?"No data":formatValue(values[i] as number)}/>}
  </figure>;
 }

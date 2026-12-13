@@ -30,6 +30,7 @@ export interface SpreadsheetModel {
   readonly rowHeaderWidth?: number;
   readonly overscan?: number;
   readonly selection?: SpreadsheetRange;
+  /** Use column -1 for the active row header when rowHeaderLabel is supplied. */
   readonly active?: SpreadsheetAddress;
   readonly merges?: readonly SpreadsheetRange[];
   readonly getCell: (row: number, column: number) => SpreadsheetCell;
@@ -37,6 +38,8 @@ export interface SpreadsheetModel {
   readonly formatCell?: SpreadsheetValueFormatter;
   readonly columnName?: (column: number) => string;
   readonly rowName?: (row: number) => string;
+  /** Visible label for the row-heading column (defaults to row numbers). */
+  readonly rowHeaderLabel?: string;
 }
 export type SpreadsheetHeaderTarget = {readonly kind:"sheet"} | {readonly kind:"row"|"column";readonly index:number};
 export type SpreadsheetHeaderSelect = (range:SpreadsheetRange,target:SpreadsheetHeaderTarget,event:React.MouseEvent<HTMLButtonElement>)=>void;
@@ -160,7 +163,9 @@ export function SpreadsheetTableSections(props: SpreadsheetTableProps) {
         data-frozen={fixed||undefined} rowSpan={rowSpan} colSpan={colspan} style={style}>{spreadsheetDisplayCell(data,{row:merge?.firstRow??row,column},props.formatCell)}</td>);
     }
     const highlighted=selection&&row>=selection.firstRow&&row<=selection.lastRow;
-    return <tr key={row} aria-rowindex={row+2}><td className={"rh"+(highlighted?" hl":"")} data-row={row} role="rowheader"
+    const activeHeader=!!props.rowHeaderLabel&&props.active?.row===row&&props.active.column===-1;
+    return <tr key={row} aria-rowindex={row+2}><td className={"rh"+(highlighted?" hl":"")+(activeHeader?" cur":"")} data-row={row} role="rowheader" aria-colindex={props.rowHeaderLabel?1:undefined}
+      id={props.rowHeaderLabel&&props.idPrefix?props.idPrefix+"-"+row+"--1":undefined} title={props.rowHeaderLabel?labelRow(row):undefined}
       style={{...sticky(0,frozen?top:undefined,frozen?7:4),height:rowHeight}}>{header({kind:"row",index:row},"Select row "+labelRow(row),labelRow(row))}</td>{cells}</tr>;
   };
   const spacer=(n:number,key:string)=>n>0?<tr key={key} aria-hidden="true" style={{height:n*rowHeight}}>
@@ -168,8 +173,8 @@ export function SpreadsheetTableSections(props: SpreadsheetTableProps) {
   return <>
     <colgroup><col style={{width:rowWidth}}/>{Array.from({length:cols},(_,c)=><col key={c} style={{width:colWidth}}/>)}</colgroup>
     <thead><tr aria-rowindex={1}>
-      <th className="rh" aria-label={props.onHeaderSelect?undefined:"Row number"} style={{...sticky(0,0,9),height:rowHeight}}>
-        {header({kind:"sheet"},"Select entire sheet",<span className="di-sheet-corner-mark" aria-hidden="true"/>)}</th>
+      <th className="rh" aria-label={props.onHeaderSelect||props.rowHeaderLabel?undefined:"Row number"} style={{...sticky(0,0,9),height:rowHeight}}>
+        {header({kind:"sheet"},"Select entire sheet",props.rowHeaderLabel??<span className="di-sheet-corner-mark" aria-hidden="true"/>)}</th>
       {Array.from({length:cols},(_,c)=><th key={c} data-col={c} aria-colindex={c+2} scope="col"
         className={selection&&c>=selection.firstColumn&&c<=selection.lastColumn?"hl":""}
         style={sticky(c<freezeCols?rowWidth+c*colWidth:undefined,0,c<freezeCols?8:6)}>{header({kind:"column",index:c},"Select column "+colName(c),colName(c))}</th>)}
@@ -179,6 +184,8 @@ export function SpreadsheetTableSections(props: SpreadsheetTableProps) {
 }
 export interface SpreadsheetViewportProps extends SpreadsheetModel {
   readonly ariaLabel?: string;
+  /** Focus the semantic grid directly and expose the host-controlled active address. */
+  readonly readOnly?: boolean;
   readonly className?: string;
   readonly onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>;
   readonly onHeaderSelect?: SpreadsheetHeaderSelect;
@@ -188,7 +195,7 @@ export interface SpreadsheetViewportProps extends SpreadsheetModel {
   readonly onCellDoubleClick?: (cell:SpreadsheetAddress,event:React.MouseEvent<HTMLDivElement>)=>void;
 }
 /** Supply calculated display values and controlled selection. Workbook state and editing stay in the app. */
-export function SpreadsheetViewport({ariaLabel="Spreadsheet",className,onKeyDown,onHeaderSelect,onCellMouseDown,onCellDragExtend,onCellDoubleClick,...model}:SpreadsheetViewportProps) {
+export function SpreadsheetViewport({ariaLabel="Spreadsheet",readOnly=false,className,onKeyDown,onHeaderSelect,onCellMouseDown,onCellDragExtend,onCellDoubleClick,...model}:SpreadsheetViewportProps) {
   const ref=useRef<HTMLDivElement>(null), idPrefix=useId();
   const drag=useRef<{id:number; last:SpreadsheetAddress}|null>(null);
   const [size,setSize]=useState({scrollTop:0,viewportHeight:400});
@@ -199,7 +206,7 @@ export function SpreadsheetViewport({ariaLabel="Spreadsheet",className,onKeyDown
     if(!cell||!host.contains(cell)||cell.closest("table")?.parentElement!==host)return null;
     return {row:Number(cell.dataset.r),column:Number(cell.dataset.c)};
   };
-  return <div ref={ref} className={["di-spreadsheet-viewport",className].filter(Boolean).join(" ")} tabIndex={0} onScroll={read}
+  return <div ref={ref} className={["di-spreadsheet-viewport",className].filter(Boolean).join(" ")} tabIndex={readOnly?undefined:0} onScroll={read}
     onKeyDown={e=>{
       if(e.target instanceof Element&&e.target.closest("[data-sheet-header]")){
         if(e.key==="Escape"){e.preventDefault();e.currentTarget.focus({preventScroll:true});}
@@ -229,7 +236,8 @@ export function SpreadsheetViewport({ariaLabel="Spreadsheet",className,onKeyDown
     onLostPointerCapture={event=>{if(drag.current?.id===event.pointerId)drag.current=null;}}
     onDoubleClick={event=>{const cell=address(event.target,event.currentTarget);if(cell)onCellDoubleClick?.(cell,event);}}>
     <table className="di-spreadsheet" role="grid" aria-label={ariaLabel} aria-rowcount={model.rowCount+1} aria-colcount={model.columnCount+1}
-      aria-multiselectable={true} style={{width:(model.rowHeaderWidth??46)+model.columnCount*(model.columnWidth??104)}}>
+      aria-multiselectable={readOnly?undefined:true} aria-readonly={readOnly||undefined} tabIndex={readOnly?0:undefined}
+      aria-activedescendant={readOnly&&model.active?idPrefix+"-"+model.active.row+"-"+model.active.column:undefined} style={{width:(model.rowHeaderWidth??46)+model.columnCount*(model.columnWidth??104)}}>
       <SpreadsheetTableSections {...model} {...size} idPrefix={idPrefix}
         onHeaderSelect={onHeaderSelect?(range,target,event)=>{
           onHeaderSelect(range,target,event);

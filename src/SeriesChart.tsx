@@ -1,3 +1,4 @@
+import {ChartDataViewport} from "./ChartDataViewport.js";
 import {useId,useState} from "react";
 
 export type SeriesChartKind="bar"|"line"|"area";
@@ -115,13 +116,9 @@ export function SeriesChart({kind,title,description,categories,series,categoryLa
     </select>
     <output aria-live="polite">{categories[index]}: {series.map((item,i)=>item.label+" "+display(values[i][index])).join("; ")||"No data"}</output>
    </div>
-   <details><summary>Data table ({categories.length} {categories.length===1?"point":"points"})</summary>
-    <div className="di-chart-table-scroll"><table>
-     <caption>{valueLabel} by {categoryLabel.toLocaleLowerCase()}</caption>
-     <thead><tr><th scope="col">{categoryLabel}</th>{series.map(item=><th key={item.id} scope="col">{item.label}</th>)}</tr></thead>
-     <tbody>{categories.map((name,i)=><tr key={i}><th scope="row">{name}</th>{series.map((item,j)=><td key={item.id}>{display(values[j][i])}</td>)}</tr>)}</tbody>
-    </table></div>
-   </details>
+   <ChartDataViewport label={title+" data"} caption={valueLabel+" by "+categoryLabel.toLocaleLowerCase()}
+    categoryHeader={categoryLabel} headers={series.map(item=>item.label)} rowCount={categories.length}
+    rowLabel={i=>categories[i]} displayValue={(i,j)=>display(values[j][i])}/>
   </>}
  </figure>;
 }
