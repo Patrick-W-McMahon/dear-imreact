@@ -379,3 +379,5 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
   --di-text: var(--text); --di-surface: var(--subsurface);
   --di-border: var(--line); --di-accent: var(--accent);
 }
+
+.demo-breakdown { display:grid;gap:12px;padding:10px;--di-breakdown-text:var(--text);--di-breakdown-muted:var(--muted);--di-breakdown-outline:var(--line);--di-breakdown-track:var(--subsurface); }

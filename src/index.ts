@@ -45,3 +45,5 @@ export * from "./CompositionChart.js";
 export * from "./SeriesChart.js";
 export * from "./CandlestickChart.js";
 export * from "./MediaGallery.js";
+
+export * from "./BreakdownBar.js";
