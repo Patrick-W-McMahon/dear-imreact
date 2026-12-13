@@ -34,3 +34,5 @@ export * from "./orgChartLayout.js";
 export * from "./OrgChart.js";
 
 export * from "./GlassPanel.js";
+
+export * from "./WorkspaceTaskbar.js";
