@@ -30,3 +30,15 @@ test("diagonal tab skins are optional and decorative",()=>{
  assert.match(html,/class="di-tab-skin" aria-hidden="true"/);
  assert.match(html,/aria-label="Close A"/);
 });
+
+test("a locked single panel is a named region but a multi-tab stack remains a tab list",()=>{
+ const layout={kind:"split",id:"demo",axis:"horizontal",ratio:.5,first:stack("a",["one"]),second:stack("b",["two","three"])};
+ const panels={one:{title:"Notes",content:"Editable"},two:{title:"Editor",content:"Editor body"},three:{title:"Preview",content:"Preview body"}};
+ const render=extra=>renderToStaticMarkup(React.createElement(Workspace,{layout,panels,locked:true,onLayoutChange(){},...extra}));
+ const markup=render({});
+ assert.match(markup,/data-single-tab-hidden="true"/);
+ assert.match(markup,/role="region"[^>]+aria-label="Notes">Editable/);
+ assert.equal((markup.match(/role="tabpanel"/g)||[]).length,1);
+ assert.doesNotMatch(render({showSingleTabsWhenLocked:true}),/data-single-tab-hidden|role="region"/);
+ assert.doesNotMatch(render({locked:false}),/data-single-tab-hidden|role="region"/);
+});

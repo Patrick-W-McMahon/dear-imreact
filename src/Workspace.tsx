@@ -22,6 +22,8 @@ export interface FloatingPanel { readonly tab: string; readonly group: string; r
 export interface WorkspaceProps {
   /** Keeps tab selection available while preventing layout changes by the user. */
   locked?: boolean;
+  /** Retain the tab strip of a one-panel stack while positions are locked. */
+  showSingleTabsWhenLocked?: boolean;
   /** Enables the Float action and Alt-drag for docked tabs. */
   allowFloating?: boolean;
   /** Drop a tab in open workspace space to float it without a modifier. Requires allowFloating. */
@@ -46,7 +48,7 @@ const edgeAt=(box:DOMRect,p:Point):Edge=>{
   const edge=Math.min(x,1-x,y,1-y);
   return edge >= .23 ? "center" : edge === x ? "left" : edge === 1-x ? "right" : edge === y ? "top" : "bottom";
 };
-export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape,locked=false,closableTabs=false,allowFloating=false,floatOnDrop=false,floatingPanels,onFloatingPanelsChange}:WorkspaceProps) {
+export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape,locked=false,showSingleTabsWhenLocked=false,closableTabs=false,allowFloating=false,floatOnDrop=false,floatingPanels,onFloatingPanelsChange}:WorkspaceProps) {
   const styles = Object.fromEntries(Object.entries(theme??{}).map(([key,value])=>
     ["--di-"+tokenNames[key as keyof WorkspaceTheme],value])) as React.CSSProperties;
   const scope=React.useId();
@@ -282,8 +284,9 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
     });
   }
   function renderStack(node:Stack) {
-    return <section className="di-stack" data-dock-stack={node.id}>
-      <header className="di-header" data-layout-locked={locked||undefined} onPointerDown={e=>begin(e,node)}
+    const hideSingle = locked && !showSingleTabsWhenLocked && node.tabs.length === 1;
+    return <section className="di-stack" data-dock-stack={node.id} data-single-tab-hidden={hideSingle||undefined}>
+      <header className="di-header" hidden={hideSingle} data-layout-locked={locked||undefined} onPointerDown={e=>begin(e,node)}
         onLostPointerCapture={()=>{if(drag.current?.source===node.id)cancel();}}>
         <div className="di-tabs" role="tablist" aria-label="Docked panels">
         {node.tabs.map((id,index)=>{
@@ -321,9 +324,10 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
           onPointerDown={e=>e.stopPropagation()} onClick={()=>floatTab(node.id,node.active)}>Float</button>}
         {!locked&&<div className="di-grip" title="Drag the whole panel" aria-hidden="true"><span/></div>}
       </header>
-      {node.tabs.length?<div className="di-content" role="tabpanel" tabIndex={0}
+      {node.tabs.length?<div className="di-content" role={hideSingle?"region":"tabpanel"} tabIndex={0}
         id={scope+"-tab-"+encodeURIComponent(node.active)+"-panel"}
-        aria-labelledby={scope+"-tab-"+encodeURIComponent(node.active)}>{panels[node.active]?.content}</div>
+        aria-labelledby={hideSingle?undefined:scope+"-tab-"+encodeURIComponent(node.active)}
+        aria-label={hideSingle?(panels[node.active]?.title??node.active):undefined}>{panels[node.active]?.content}</div>
         :<div className="di-content di-empty">No panels open.</div>}
       {target?.stack===node.id && !target.anchor && <div className={"di-dock-preview di-dock-"+target.edge} aria-hidden="true"/>}
     </section>;
@@ -358,6 +362,13 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
   React.useLayoutEffect(()=>{
     if(locked){floatingDrag.current=null;cancel();skipClick.current=false;}
   },[locked]);
+  React.useLayoutEffect(()=>{
+    const focused = root.current?.ownerDocument.activeElement;
+    const hiddenHeader = focused?.closest(".di-header[hidden]");
+    if (hiddenHeader && root.current?.contains(hiddenHeader)) {
+      (hiddenHeader.nextElementSibling as HTMLElement | null)?.focus({preventScroll:true});
+    }
+  },[locked,showSingleTabsWhenLocked,layout]);
   const render=(node:Layout):React.ReactNode=>node.kind==="stack"?renderStack(node):renderSplit(node);
   return <div ref={root} data-dear-workspace="" data-layout-locked={locked||undefined} data-floating={allowFloating||undefined} tabIndex={-1} className={["di-workspace",className].filter(Boolean).join(" ")} style={styles}
     onPointerMove={onMove} onPointerUp={onDrop} onPointerCancel={cancel}>
