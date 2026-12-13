@@ -320,3 +320,10 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
 .window-dialog-style > header p { margin: 0; }
 .window-dialog-style > header p + p { margin-block-start: 4px; }
 .window-dialog-style:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.demo-sheet-format-viewport{height:210px;margin-top:8px}
+.demo-sheet-formatting{--sheet-format-fill:#dce9fc;--sheet-format-text:#193c6c;--sheet-format-alert:#8a3a20;--sheet-format-total:#4574a8}
+[data-preview-theme=dark] .demo-sheet-formatting{--sheet-format-fill:#273e62;--sheet-format-text:#e3eeff;--sheet-format-alert:#ffd0a8;--sheet-format-total:#92b7e7}
+.demo-sheet-formatting .di-spreadsheet .demo-sheet-format-head{background:var(--sheet-format-fill)!important;color:var(--sheet-format-text);font-weight:650}
+.demo-sheet-formatting .di-spreadsheet .demo-sheet-format-total{border-top:2px solid var(--sheet-format-total);font-weight:650}
+.demo-sheet-formatting .di-spreadsheet .demo-sheet-format-alert{color:var(--sheet-format-alert);font-weight:650}

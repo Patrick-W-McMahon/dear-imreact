@@ -851,3 +851,11 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
 .di-ribbon-command[data-size=large]{min-inline-size:var(--di-ribbon-primary-width,4.5em);min-block-size:var(--di-ribbon-primary-height,56px)}
 .di-ribbon-command[data-size=large] .di-ribbon-icon{font-size:var(--di-ribbon-primary-icon-size,1.6em)}
 .di-ribbon-commands[data-layout=grid] .di-ribbon-command[data-size=large]{grid-row:span var(--di-ribbon-rows)}
+
+/* Header buttons are present only when the sheet owner enables header selection. */
+.di-spreadsheet :is(th,td):has(>.di-sheet-header-button){padding:0}
+.di-sheet-header-button{display:block;inline-size:100%;block-size:100%;min-height:20px;padding:0 3px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;overflow:hidden;text-overflow:ellipsis}
+.di-sheet-header-button:hover,.di-sheet-header-button[aria-pressed=true]{background:var(--di-sheet-selection,color-mix(in srgb,var(--di-sheet-accent,var(--accent,#89c5ff)) 18%,transparent))}
+.di-sheet-header-button:focus-visible{outline:2px solid var(--di-sheet-accent,var(--accent,#89c5ff));outline-offset:-2px}
+.di-sheet-header-button:disabled{opacity:.55;cursor:default}
+.di-sheet-corner-mark{display:inline-block;width:12px;height:12px;background:currentColor;clip-path:polygon(100% 0,100% 100%,0 100%);vertical-align:middle}
