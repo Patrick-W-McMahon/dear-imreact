@@ -66,6 +66,23 @@ Each demo has an interactive preview and a **React example** panel you can expan
 | [Toast Notifications](https://patrick-w-mcmahon.github.io/dear-imreact/#toast) | Try position pickers, rich bodies, icons, and timed countdown bars. |
 | [Countdown Display](https://patrick-w-mcmahon.github.io/dear-imreact/#countdown) | Try timers with caller-controlled behavior or custom readouts. |
 
+## Install with npm
+
+Dear ImReact is not published to the npm registry yet. To use the current preview in a React project, install it from GitHub:
+
+~~~sh
+npm install "git+https://github.com/Patrick-W-McMahon/dear-imreact.git#main"
+~~~
+
+For a reproducible installation, replace `main` with the commit you want to use. The package expects React and React DOM 18.2+ or 19.
+
+~~~tsx
+import { Workspace, stack } from "dear-imreact";
+import "dear-imreact/style.css";
+~~~
+
+For a local build, run `npm install` and then `npm pack` in a checkout. Install the resulting `.tgz` file in your React project with `npm install /path/to/the-package.tgz`. The tarball already contains the JavaScript, types, and stylesheet.
+
 ## Run the catalog locally
 
 You’ll need Node.js, npm, and Git.
