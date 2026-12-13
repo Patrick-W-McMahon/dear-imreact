@@ -53,6 +53,19 @@ export function MediaGallery({items, selectedId, onSelectionChange, onImageActiv
   const active = items[activeIndex];
   const rovingId = items.some((item) => item.id === focusedId) ? focusedId : active?.id;
 
+  function revealThumbnail(index: number) {
+    const rail=strip.current, button=rail?.querySelectorAll<HTMLButtonElement>(".di-media-thumbnail")[index];
+    if (!rail || !button) return;
+    const viewport=rail.getBoundingClientRect(), target=button.getBoundingClientRect();
+    const left=viewport.left+rail.clientLeft, right=left+rail.clientWidth;
+    // Physical distances work with both LTR and RTL scroll origins. Never scroll the page.
+    const delta=target.left<left?target.left-left-4:target.right>right?target.right-right+4:0;
+    if(delta)rail.scrollBy({left:delta,behavior:"instant"});
+  }
+  useEffect(() => {
+    if (active) revealThumbnail(activeIndex);
+  }, [active?.id, activeIndex]);
+
   function select(index: number) {
     const item = items[index];
     if (item && item.id !== selectedId) onSelectionChange(item.id);
@@ -72,14 +85,9 @@ export function MediaGallery({items, selectedId, onSelectionChange, onImageActiv
     }
     event.preventDefault();
     next = Math.min(last, Math.max(0, next));
-    const button = strip.current?.querySelectorAll("button")[next];
+    const button = strip.current?.querySelectorAll<HTMLButtonElement>(".di-media-thumbnail")[next];
     button?.focus({preventScroll: true});
-    if (button && strip.current) {
-      const track = strip.current.getBoundingClientRect();
-      const bounds = button.getBoundingClientRect();
-      if (bounds.left < track.left) strip.current.scrollBy({left: bounds.left - track.left - 4});
-      else if (bounds.right > track.right) strip.current.scrollBy({left: bounds.right - track.right + 4});
-    }
+    revealThumbnail(next);
   }
 
   return <section aria-label={label} data-presentation={presentation === "storefront" ? presentation : undefined} className={["di-media-gallery", className].filter(Boolean).join(" ")}>
@@ -108,7 +116,7 @@ export function MediaGallery({items, selectedId, onSelectionChange, onImageActiv
       }}>
         {items.map((item, index) => <button type="button" className="di-media-thumbnail" key={item.id}
           aria-controls={previewId} aria-label={item.label} aria-current={index === activeIndex ? "true" : undefined}
-          tabIndex={item.id === rovingId ? 0 : -1} onFocus={() => setFocusedId(item.id)}
+          tabIndex={item.id === rovingId ? 0 : -1} onFocus={() => {setFocusedId(item.id);revealThumbnail(index);}}
           onClick={() => select(index)}
           onKeyDown={(event) => navigate(event, index)}>
           {(() => {
