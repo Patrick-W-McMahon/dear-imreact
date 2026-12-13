@@ -18,8 +18,8 @@ const scenes = [
   ["Indigo plain", "#3e4777", "#9aaaf1", "#292352"],
   ["Twilight coast", "#34416b", "#ffbdb0", "#3a3353"],
 ];
-const landscapes = scenes.map(([label, sky, sun, ground], index) => ({
-  id: "scene-" + index, label, alt: label + ", a stylized landscape with layered ridges and a round sun",
+const makeLandscape = ([label, sky, sun, ground], index, prefix = "scene") => ({
+  id: prefix + "-" + index, label, alt: label + ", a stylized landscape with layered ridges and a round sun",
   src: "data:image/svg+xml," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">' +
     '<path fill="' + sky + '" d="M0 0h640v360H0z"/><circle fill="' + sun +
@@ -27,17 +27,37 @@ const landscapes = scenes.map(([label, sky, sun, ground], index) => ({
     '" opacity=".37" d="M0 220 130 144 237 207 337 132 505 224 640 158v202H0z"/>' +
     '<path fill="' + ground + '" d="M0 273 110 205 204 254 383 185 502 261 640 203v157H0z"/>' +
     '<path fill="#111827" opacity=".4" d="M0 322 161 273 344 313 493 254 640 297v63H0z"/></svg>'),
-}));
+});
+const landscapes = scenes.map((scene,index)=>makeLandscape(scene,index));
+const fieldPlates = [
+  ["Morning headland", "#244655", "#c4e7dd", "#233448"],
+  ["High meadow", "#3d6664", "#ffe3aa", "#2b4753"],
+  ["Salt marsh", "#355975", "#b8eddd", "#263b59"],
+  ["Apricot valley", "#a45146", "#ffe0ae", "#69434f"],
+  ["Clouded summit", "#535272", "#ffe4e6", "#2d3454"],
+  ["Reed shore", "#3b675d", "#dcebb1", "#29444c"],
+  ["Starfall basin", "#343365", "#e6ccfb", "#252c53"],
+].map((scene,index)=>makeLandscape(scene,index+2,"field-plate"));
 
 const items = [landscapes[0], {
   id: "motion", kind: "video", label: "Motion study", src: motionSample,
   poster: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90"><path fill="#292948" d="M0 0h160v90H0z"/><circle fill="#f39360" cx="80" cy="45" r="27"/><path fill="#fff" d="m74 32 22 13-22 13z"/></svg>'),
 }, ...landscapes.slice(1,7)];
 const storefrontItems = [...items,...landscapes.slice(7)];
+const landscapeItems = [...items,...fieldPlates];
 
 export default function MediaGalleryDemo() {
-  const [selectedId, setSelectedId] = useState(items[0].id);
-  return <MediaGallery label="Landscape previews" items={items} selectedId={selectedId} onSelectionChange={setSelectedId}/>;
+  const [selectedId, setSelectedId] = useState(landscapeItems[0].id);
+  const selected=landscapeItems.find(item=>item.id===selectedId);
+  return <div className="demo-media-storefront demo-media-landscape">
+    <MediaGallery label="Landscape previews" presentation="storefront" items={landscapeItems}
+      selectedId={selectedId} onSelectionChange={setSelectedId}/>
+    <aside className="demo-media-storefront-summary" aria-label="Landscape gallery information">
+      <strong>Landscape field studies</strong>
+      <p>Illustrated studies of ridges, lakes, and coasts, plus a short motion study.</p>
+      <dl><dt>Now showing</dt><dd>{selected?.label}</dd><dt>Media</dt><dd>Illustrations and video</dd></dl>
+    </aside>
+  </div>;
 }
 
 export function StorefrontMediaGalleryDemo() {
