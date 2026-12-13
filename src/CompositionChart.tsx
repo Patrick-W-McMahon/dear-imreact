@@ -1,3 +1,4 @@
+import {ChartDataViewport} from "./ChartDataViewport.js";
 import {useId,useState,type ReactNode} from "react";
 import {chartGeometry,type ChartDatum} from "./BasicChart.js";
 
@@ -46,14 +47,6 @@ function Inspect({id,index,labels,children,onInspect}:{id:string;index:number;la
   </select><output aria-live="polite">{children}</output>
  </div>;
 }
-function Table({headers,rows}:{headers:readonly string[];rows:readonly (readonly string[])[]}){
- return <details><summary>Data table ({rows.length} {rows.length===1?"point":"points"})</summary>
-  <div className="di-chart-table-scroll"><table>
-   <thead><tr>{headers.map((header,i)=><th scope="col" key={i}>{header}</th>)}</tr></thead>
-   <tbody>{rows.map(([label,...cells],i)=><tr key={i}><th scope="row">{label}</th>{cells.map((cell,j)=><td key={j}>{cell}</td>)}</tr>)}</tbody>
-  </table></div>
- </details>;
-}
 export function CompositionChart({kind,title,description,data,unit}:CompositionChartProps){
  const {id,index,setInspected}=useInspection(data.length);
  const shares=compositionShares(data), valid=shares.some(v=>v>0);
@@ -78,7 +71,9 @@ export function CompositionChart({kind,title,description,data,unit}:CompositionC
    <Inspect id={id+"-inspect"} labels={data.map(d=>d.label)} index={index} onInspect={setInspected}>
     {data[index].label}: {value(data[index].value)}{shares[index]>0?" ("+percent.format(shares[index])+")":" (not plotted)"}
    </Inspect>
-   <Table headers={["Category",unit?"Value ("+unit+")":"Value","Share"]} rows={data.map(({label,value:v},i)=>[label,value(v),shares[i]>0?percent.format(shares[i]):"Not plotted"])}/>
+   <ChartDataViewport label={title+" data"} categoryHeader="Category" headers={[unit?"Value ("+unit+")":"Value","Share"]}
+    rowCount={data.length} rowLabel={i=>data[i].label}
+    displayValue={(i,j)=>j===0?value(data[i].value):shares[i]>0?percent.format(shares[i]):"Not plotted"}/>
   </>}
  </figure>;
 }
@@ -119,7 +114,12 @@ export function BubbleChart({title,description,data,xLabel,yLabel,sizeLabel}:Bub
    <Inspect id={id+"-inspect"} index={index} labels={data.map(d=>d.label)} onInspect={setInspected}>
     {data[index].label}: {xLabel} {numeric(data[index].x)}, {yLabel} {numeric(data[index].y)}, {sizeLabel} {numeric(data[index].size)}{data[index].category?", "+data[index].category:""}{!drawable[index]?" (not plotted)":""}
    </Inspect>
-   <Table headers={["Point",xLabel,yLabel,sizeLabel,"Category","Plot"]} rows={data.map((d,i)=>[d.label,numeric(d.x),numeric(d.y),numeric(d.size),d.category||"Uncategorized",drawable[i]?"Shown":"Not plotted"])}/>
+   <ChartDataViewport label={title+" data"} categoryHeader="Point" headers={[xLabel,yLabel,sizeLabel,"Category","Plot"]}
+    rowCount={data.length} rowLabel={i=>data[i].label}
+    displayValue={(i,j)=>{
+     const d=data[i];
+     return j===0?numeric(d.x):j===1?numeric(d.y):j===2?numeric(d.size):j===3?d.category||"Uncategorized":drawable[i]?"Shown":"Not plotted";
+    }}/>
   </>}
  </figure>;
 }

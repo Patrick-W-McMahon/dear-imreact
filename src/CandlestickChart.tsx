@@ -1,3 +1,4 @@
+import {ChartDataViewport} from "./ChartDataViewport.js";
 import {useId,useState} from "react";
 
 export interface OhlcValues {open:number;high:number;low:number;close:number}
@@ -88,16 +89,14 @@ export function CandlestickChart({data,title,description,categoryLabel="Period",
     </select>
     <output aria-live="polite">{describe(index)}</output>
    </div>
-   <details><summary>Data table ({rows.length} {rows.length===1?"point":"points"})</summary>
-    <div className="di-chart-table-scroll"><table>
-     <caption>{valueLabel} by {categoryLabel.toLowerCase()}</caption>
-     <thead><tr><th scope="col">{categoryLabel}</th>{["Open","High","Low","Close","Result"].map(v=><th key={v} scope="col">{v}</th>)}</tr></thead>
-     <tbody>{rows.map(({label,ohlc,direction},i)=><tr key={i}><th scope="row">{label}</th>
-      {(["open","high","low","close"] as const).map(key=><td key={key}>{ohlc&&Number.isFinite(ohlc[key])?formatValue(ohlc[key]):"—"}</td>)}
-      <td>{labels[direction]}</td>
-     </tr>)}</tbody>
-    </table></div>
-   </details>
+   <ChartDataViewport label={title+" data"} caption={valueLabel+" by "+categoryLabel.toLowerCase()}
+    categoryHeader={categoryLabel} headers={["Open","High","Low","Close","Result"]} rowCount={rows.length}
+    rowLabel={i=>rows[i].label} displayValue={(i,j)=>{
+     const {ohlc,direction}=rows[i];
+     if(j===4)return labels[direction];
+     const key=(["open","high","low","close"] as const)[j];
+     return ohlc&&Number.isFinite(ohlc[key])?formatValue(ohlc[key]):"—";
+    }}/>
   </>}
  </figure>;
 }
