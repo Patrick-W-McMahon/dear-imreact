@@ -14,16 +14,21 @@ const unknown=[
 ];
 const formatBytes=bytes=>bytes>=mib?(bytes/mib).toFixed(2)+" MiB":bytes>=1024?(bytes/1024).toFixed(0)+" KiB":bytes+" B";
 
-function SegmentNumbersOption({checked,onChange}){
- return <label><input type="checkbox" checked={checked} onChange={e=>onChange(e.target.checked)}/> Show segment numbers</label>;
+function BreakdownControls({numbered,onNumbers,size,onSize}){
+ return <div className="demo-breakdown-controls">
+  <label><input type="checkbox" checked={numbered} onChange={e=>onNumbers(e.target.checked)}/> Show segment numbers</label>
+  <label>Bar height <select value={size} onChange={e=>onSize(e.target.value)}>
+   <option value="thin">Thin</option><option value="regular">Regular</option><option value="thick">Thick</option>
+  </select></label>
+ </div>;
 }
 export default function BreakdownExample(){
  const [measured,setMeasured]=useState(true);
- const [numbered,setNumbered]=useState(false);
+ const [numbered,setNumbered]=useState(false),[size,setSize]=useState("regular");
  return <div className="demo-breakdown">
   <label><input type="checkbox" checked={measured} onChange={e=>setMeasured(e.target.checked)}/> Measured package</label>
-  <SegmentNumbersOption checked={numbered} onChange={setNumbered}/>
-  <BreakdownBar showSegmentNumbers={numbered} label="Size and contents" segments={measured?sizes:unknown} formatValue={formatBytes} totalLabel="Measured total"/>
+  <BreakdownControls numbered={numbered} onNumbers={setNumbered} size={size} onSize={setSize}/>
+  <BreakdownBar size={size} showSegmentNumbers={numbered} label="Size and contents" segments={measured?sizes:unknown} formatValue={formatBytes} totalLabel="Measured total"/>
  </div>;
 }
 
@@ -34,9 +39,9 @@ const languages=[
  {id:"css",label:"CSS",value:8,color:"#7954b4"},
 ];
 export function LanguageBreakdownExample(){
- const [numbered,setNumbered]=useState(false);
+ const [numbered,setNumbered]=useState(false),[size,setSize]=useState("regular");
  return <div className="demo-breakdown">
-   <SegmentNumbersOption checked={numbered} onChange={setNumbered}/>
-   <BreakdownBar showSegmentNumbers={numbered} label="Repository languages" segments={languages}
+   <BreakdownControls numbered={numbered} onNumbers={setNumbered} size={size} onSize={setSize}/>
+   <BreakdownBar size={size} showSegmentNumbers={numbered} label="Repository languages" segments={languages}
    formatValue={value=>value+"%"} showTotal={false}/></div>;
 }

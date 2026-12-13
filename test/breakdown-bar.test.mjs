@@ -38,3 +38,8 @@ test("segment numbers are optional while breakdown values remain",()=>{
  assert.match(plain,/>Code<\/span><b[^>]*>1 B/);
  assert.match(plain,/>Image<\/span><b[^>]*>3 B/);
 });
+
+test("bar size defaults to regular and allows three height presets",()=>{
+ assert.match(view([s("A",1)]),/data-breakdown-size="regular"/);
+ for(const size of ["thin","thick"])assert.match(view([s("A",1)],{size}),new RegExp('data-breakdown-size="'+size+'"'));
+});

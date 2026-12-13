@@ -405,3 +405,4 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
 .preview-content > .di-composition-chart[data-kind=donut] .di-donut-label{
   font-size:21px;
 }
+.demo-breakdown-controls { display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px; }
