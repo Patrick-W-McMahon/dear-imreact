@@ -88,6 +88,8 @@ import colorFormCode from "./examples/color-form.jsx?source";
 
 import FloatDock from "./examples/dock-floating.jsx";
 import floatDockCode from "./examples/dock-floating.jsx?source";
+import LockDock from "./examples/dock-position-lock.jsx";
+import lockDockCode from "./examples/dock-position-lock.jsx?source";
 
 import ConfirmModal from "./examples/modal-confirm.jsx";
 import confirmModalCode from "./examples/modal-confirm.jsx?source";
@@ -178,7 +180,7 @@ const widgets=[
   examples:[["Shared value","Try any of the four controls and watch the others update.",NumbersDemo,numbersCode]]},
  {id:"docking",name:"Docking Workspace",tag:"Layout",symbol:"▥",
   summary:"Arrange editor panels with tab groups, docking previews and resizable splits.",
-  examples:[["Editor workspace","Drag a tab before or after another; Preview is closable, while Editor stays. Reset brings the original tabs back.",Dock,dockCode],["Light inspector","Reorder six tabs across two groups. Tools and Inspector stay open; the others can close. Reset brings them back.",LightDock,lightDockCode],["Floating panels","Drag a tab into open space to float it, or focus the tab and press Alt+Shift+F. Drag the floating title bar to a panel edge to split, or onto a tab strip to join.",FloatDock,floatDockCode],["Rounded tabs","Rounded top corners, set with tabRadius: 10px.",RoundDock,roundDockCode],["Square tabs","The same workspace with square corners, set with tabRadius: 0px.",SquareDock,squareDockCode],["Soft-rounded tabs","A larger 16px radius softens the same top corners.",SoftRoundDock,softRoundCode],["Left-cut tabs","The leading edge is diagonal and the trailing edge stays square.",LeftCutDock,leftCutCode],["Right-cut tabs","The trailing edge is diagonal, with room for the close button.",RightCutDock,rightCutCode]]},
+  examples:[["Editor workspace","Drag a tab before or after another; Preview is closable, while Editor stays. Reset brings the original tabs back.",Dock,dockCode],["Position lock","Move or resize panels, then lock the layout. Lone tabs disappear while multi-tab groups remain selectable.",LockDock,lockDockCode],["Light inspector","Reorder six tabs across two groups. Tools and Inspector stay open; the others can close. Reset brings them back.",LightDock,lightDockCode],["Floating panels","Drag a tab into open space to float it, or focus the tab and press Alt+Shift+F. Drag the floating title bar to a panel edge to split, or onto a tab strip to join.",FloatDock,floatDockCode],["Rounded tabs","Rounded top corners, set with tabRadius: 10px.",RoundDock,roundDockCode],["Square tabs","The same workspace with square corners, set with tabRadius: 0px.",SquareDock,squareDockCode],["Soft-rounded tabs","A larger 16px radius softens the same top corners.",SoftRoundDock,softRoundCode],["Left-cut tabs","The leading edge is diagonal and the trailing edge stays square.",LeftCutDock,leftCutCode],["Right-cut tabs","The trailing edge is diagonal, with room for the close button.",RightCutDock,rightCutCode]]},
  {id:"tree-view",name:"Tree View",tag:"Navigation",symbol:"⌘",
   summary:"Explore nested content with mouse controls, arrow keys and type-ahead.",
   examples:[["Documentation tree","Expand API reference, then select a child to update the label.",Tree,treeCode],["Searchable tree","Filter by name. Matching branches open automatically, and clearing the search restores your prior expansion.",SearchTree,searchCode],["Terminal folders","Compact rows, a green palette, and alternate icons.",TerminalTree,terminalCode]]},

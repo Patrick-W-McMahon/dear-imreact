@@ -859,3 +859,6 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
 .di-sheet-header-button:focus-visible{outline:2px solid var(--di-sheet-accent,var(--accent,#89c5ff));outline-offset:-2px}
 .di-sheet-header-button:disabled{opacity:.55;cursor:default}
 .di-sheet-corner-mark{display:inline-block;width:12px;height:12px;background:currentColor;clip-path:polygon(100% 0,100% 100%,0 100%);vertical-align:middle}
+
+.di-stack[data-single-tab-hidden]{grid-template-rows:minmax(0,1fr)}
+.di-stack[data-single-tab-hidden]>.di-header{display:none}
