@@ -48,14 +48,19 @@ const landscapeItems = [...items,...fieldPlates];
 
 export default function MediaGalleryDemo() {
   const [selectedId, setSelectedId] = useState(landscapeItems[0].id);
-  const selected=landscapeItems.find(item=>item.id===selectedId);
-  return <div className="demo-media-storefront demo-media-landscape">
+  const selectedIndex=Math.max(0,landscapeItems.findIndex(item=>item.id===selectedId));
+  const selected=landscapeItems[selectedIndex], motion=selected.kind==="video";
+  return <div className="demo-media-landscape">
     <MediaGallery label="Landscape previews" presentation="storefront" items={landscapeItems}
       selectedId={selectedId} onSelectionChange={setSelectedId}/>
-    <aside className="demo-media-storefront-summary" aria-label="Landscape gallery information">
-      <strong>Landscape field studies</strong>
-      <p>Illustrated studies of ridges, lakes, and coasts, plus a short motion study.</p>
-      <dl><dt>Now showing</dt><dd>{selected?.label}</dd><dt>Media</dt><dd>Illustrations and video</dd></dl>
+    <aside className="demo-landscape-inspector" aria-label="Landscape scene inspector">
+      <p className="demo-landscape-kicker">Landscape field notes</p>
+      <h3>{selected.label}</h3>
+      <p className="demo-landscape-description">{motion?"Short motion study. Use the player controls to start playback.":selected.alt}</p>
+      <dl>
+        <dt>{motion?"Clip":"Plate"}</dt><dd>{String(selectedIndex+1).padStart(2,"0")} of {landscapeItems.length}</dd>
+        <dt>Medium</dt><dd>{motion?"Video":"Digital illustration"}</dd>
+      </dl>
     </aside>
   </div>;
 }
