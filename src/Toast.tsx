@@ -27,6 +27,10 @@ export interface ToastViewportProps {
   onDismiss:(id:string,reason:"manual"|"timeout")=>void;
   label?:string;
 }
+const toastSegmentCount=20;
+function segmentClip(removed:number,rtl:boolean){
+  return rtl?"inset(0 0 0 "+removed+"%)":"inset(0 "+removed+"% 0 0)";
+}
 function Card({item,onDismiss}: {item:ToastItem;onDismiss:ToastViewportProps["onDismiss"]}) {
   const [hover,setHover]=useState(false), [focus,setFocus]=useState(false);
   const cb=useRef(onDismiss), time=toastDuration(item.timeoutMs);
@@ -35,21 +39,34 @@ function Card({item,onDismiss}: {item:ToastItem;onDismiss:ToastViewportProps["on
   if(timer.current.id!==item.id)timer.current={id:item.id,left:time,total:time,done:false};
   useEffect(()=>{cb.current=onDismiss;},[onDismiss]);
   const hasProgress=time!==0&&item.progress!=null;
+  const segmented=item.progress?.style==="segments";
   useEffect(()=>{
     const saved=timer.current,node=fill.current;
     if(time===0||saved.done)return;
-    const amount=()=>Math.max(0,Math.min(1,saved.left/(saved.total||time)));
-    if(node)node.style.transform="scaleX("+amount()+")";
+    const total=saved.total||time;
+    const amount=()=>Math.max(0,Math.min(1,saved.left/total));
+    const rtl=node?.matches(":dir(rtl)")??false;
+    const paint=(remaining:number)=>{
+      if(!node)return;
+      node.style.transform=segmented?"":"scaleX("+remaining+")";
+      const removed=Math.floor((1-remaining)*toastSegmentCount+1e-9)*100/toastSegmentCount;
+      node.style.clipPath=segmented?segmentClip(removed,rtl):"";
+    };
+    paint(amount());
     if(hover||focus)return;
     const started=performance.now();
-    const animation=node?.animate?.(
+    const animation=segmented?node?.animate?.(
+      [{clipPath:segmentClip(0,rtl)},{clipPath:segmentClip(100,rtl)}],
+      {duration:total,fill:"forwards",easing:"steps("+toastSegmentCount+",end)"}
+    ):node?.animate?.(
       [{transform:"scaleX("+amount()+")"},{transform:"scaleX(0)"}],
       {duration:Math.max(0,saved.left),fill:"forwards",easing:"linear"}
     );
+    if(segmented&&animation)animation.currentTime=total-saved.left;
     const timeout=setTimeout(()=>{
       if(saved.done)return;
       saved.done=true;
-      if(node)node.style.transform="scaleX(0)";
+      paint(0);
       animation?.cancel();
       cb.current(item.id,"timeout");
     },Math.max(0,saved.left));
@@ -59,12 +76,12 @@ function Card({item,onDismiss}: {item:ToastItem;onDismiss:ToastViewportProps["on
       stopped=true;
       clearTimeout(timeout);
       saved.left=Math.max(0,saved.left-(performance.now()-started));
-      if(node&&!saved.done)node.style.transform="scaleX("+amount()+")";
+      if(!saved.done)paint(amount());
       animation?.cancel();
     };
     stop.current=cleanup;
     return ()=>{cleanup();if(stop.current===cleanup)stop.current=null;};
-  },[item.id,time,hover,focus,hasProgress]);
+  },[item.id,time,hover,focus,hasProgress,segmented]);
   function dismiss(){
     if(timer.current.done)return;
     stop.current?.();timer.current.done=true;cb.current(item.id,"manual");
