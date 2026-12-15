@@ -6,11 +6,14 @@ export default function Example() {
   const [saved, setSaved] = useState(["#2563eb", "#f97316"]);
   return (
     <div className="demo-palette">
-      <div>
-        <ColorPicker label="Accent color" value={color} onChange={setColor}
-          savedColors={saved} onSavedColorsChange={setSaved} />
-        <output>{color}</output>
-      </div>
+      {["wheel", "spectrum", "square", "compact"].map(layout => (
+        <div key={layout}>
+          <span>{layout[0].toUpperCase() + layout.slice(1)}</span>
+          <ColorPicker label={layout + " accent color"} layout={layout} value={color} onChange={setColor}
+            savedColors={saved} onSavedColorsChange={setSaved} />
+        </div>
+      ))}
+      <output>{color}</output>
       <p style={{ borderInlineStart: "5px solid " + color, paddingInlineStart: 12 }}>
         The app controls the selected color and saved palette.
       </p>

@@ -17,6 +17,10 @@ Dear ImReact is a React component library for editors, admin tools, and desktop-
 
 **Project status:** Early preview. The [interactive catalog](https://patrick-w-mcmahon.github.io/dear-imreact/) is public, but there is no npm release yet. Component APIs may change as the library develops.
 
+### Color picker layouts
+
+Set `layout` on `ColorPicker` (or a `SchemaForm` color field): `"wheel"` is the original default, `"spectrum"` uses a wide hue/saturation plane with a separate lightness slider, `"square"` pairs a saturation/brightness square with a hue slider, and `"compact"` keeps the sliders and swatches but omits the color surface. All layouts retain color entry, presets, and saved colors.
+
 ## Component catalog
 
 Each demo has an interactive preview and a **React example** panel you can expand to read or copy the source.
@@ -44,7 +48,7 @@ Each demo has an interactive preview and a **React example** panel you can expan
 | [Searchable Palette](https://patrick-w-mcmahon.github.io/dear-imreact/#searchable-palette) | Filter grouped commands or widgets by words or keywords and activate one with the keyboard. |
 | [Item Picker](https://patrick-w-mcmahon.github.io/dear-imreact/#item-picker) | Pick palettes, images, or animated backgrounds with a floating chooser. |
 | [Before / After Viewer](https://patrick-w-mcmahon.github.io/dear-imreact/#before-after-viewer) | Compare two aligned views by dragging a divider or using the keyboard. |
-| [Color Picker](https://patrick-w-mcmahon.github.io/dear-imreact/#color-picker) | Explore a color wheel, formats, and presets. |
+| [Color Picker](https://patrick-w-mcmahon.github.io/dear-imreact/#color-picker) | Choose a wheel, spectrum, square, or compact layout with shared formats and presets. |
 | [Filter Bar](https://patrick-w-mcmahon.github.io/dear-imreact/#filter-bar) | Try related filters, a searchable option list, and a live result count. |
 | [Switch and Button Group](https://patrick-w-mcmahon.github.io/dear-imreact/#toggle-controls) | Try switches, highlighted segments, and a split button. |
 | [Number Controls](https://patrick-w-mcmahon.github.io/dear-imreact/#number-controls) | Edit a number with inputs, sliders, scrub fields, or dials. |

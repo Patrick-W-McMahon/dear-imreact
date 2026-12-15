@@ -8,7 +8,11 @@ const useBrowserLayoutEffect = typeof document === 'undefined' ? useEffect : use
 const basePalette = ["#0f172a","#334155","#94a3b8","#f8fafc","#dc2626","#ea580c","#eab308","#16a34a",
   "#0d9488","#0284c7","#2563eb","#7c3aed","#c026d3","#db2777","#92400e","#f97316"] as const;
 
+export type ColorPickerLayout = "wheel" | "spectrum" | "square" | "compact";
+
 export interface ColorPickerProps {
+  /** Pop-out layout; defaults to the original wheel. */
+  layout?: ColorPickerLayout;
   id?: string;
   label?: string;
   value: string;
@@ -25,7 +29,7 @@ export interface ColorPickerProps {
 
 export function ColorPicker({
   id, label = "Color", value, onChange, formats = ["hex","rgb","hsl"], defaultFormat = "hex",
-  presets = basePalette, savedColors, onSavedColorsChange, disabled, "aria-describedby": describedBy,
+  layout = "wheel", presets = basePalette, savedColors, onSavedColorsChange, disabled, "aria-describedby": describedBy,
 }: ColorPickerProps) {
   const panelId = useId();
   const trigger = useRef<HTMLButtonElement>(null);
@@ -79,7 +83,7 @@ export function ColorPicker({
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(place);
     if (panel.current) observer?.observe(panel.current);
     return () => {observer?.disconnect(); removeEventListener("resize",place); removeEventListener("scroll",place,true);};
-  },[open]);
+  },[open,layout]);
   useEffect(() => {
     if (!open) return;
     panel.current?.focus({preventScroll:true});
@@ -102,6 +106,18 @@ export function ColorPicker({
 
   function point(event: PointerEvent<HTMLDivElement>) {
     const target = event.currentTarget, rect = target.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    if (layout === "spectrum" || layout === "square") {
+      const x = Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
+      const y = 1-Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height));
+      if (layout === "spectrum") select({h:Math.min(359.999,x*360),s:y*100,l:color.l});
+      else {
+        const l = y*(1-x/2);
+        const s = l===0 || l===1 ? 0 : (y-l)/Math.min(l,1-l);
+        select({h:color.h,s:Math.min(1,s)*100,l:l*100});
+      }
+      return;
+    }
     const x = (event.clientX-rect.left-rect.width/2)/(rect.width/2), y = (event.clientY-rect.top-rect.height/2)/(rect.height/2);
     const s = Math.min(1,Math.hypot(x,y));
     const h = s < .01 ? color.h : (Math.atan2(y,x)*180/Math.PI+360)%360;
@@ -121,26 +137,37 @@ export function ColorPicker({
     </div>;
   }
   const theta = color.h*Math.PI/180;
+  const l = color.l/100;
+  const brightness = l+(color.s/100)*Math.min(l,1-l);
+  const squareX = brightness===0 ? 0 : 200*(brightness-l)/brightness;
+  const light = `${color.l}%`;
+  const neutral = `hsl(0 0% ${light})`;
+  const spectrum = `linear-gradient(to top,${neutral},transparent),linear-gradient(to right,${[0,60,120,180,240,300,360].map(h=>`hsl(${h} 100% ${light})`).join(",")})`;
+  const square = `linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,hsl(${color.h} 100% 50%))`;
+  const marker = layout==="square" ? {left:squareX+"%",top:(1-brightness)*100+"%"}
+    : layout==="spectrum" ? {left:color.h/3.6+"%",top:100-color.s+"%"}
+    : {left:50+Math.cos(theta)*color.s/2+"%",top:50+Math.sin(theta)*color.s/2+"%"};
   const currentSaved = saved.find(entry => {
     const match=parsePickerColor(entry);
     return match && formatColor(match,"hex")===hex;
   });
   return <>
-    <button id={id} ref={trigger} type="button" className="di-color-trigger" disabled={disabled}
+    <button id={id} ref={trigger} type="button" className="di-color-trigger" data-layout={layout} disabled={disabled}
       aria-label={label+": "+text} aria-describedby={describedBy} aria-haspopup="dialog" aria-expanded={open}
       aria-controls={open?panelId:undefined} title={text} style={{background:hex}}
       onClick={()=>{if(open)close(); else setOpened(true);}} />
     {open && createPortal(
       <div ref={panel} id={panelId} className="di-color-popover" role="dialog" tabIndex={-1}
-        aria-label={"Choose "+label.toLowerCase()} data-placement={position.side}
+        aria-label={"Choose "+label.toLowerCase()} data-placement={position.side} data-layout={layout}
         style={{left:position.left,top:position.top,maxHeight:position.maxHeight}}>
         <div className="di-color-head"><strong>{label}</strong><button type="button" onClick={()=>close(true)}>Done</button></div>
-        <div className="di-color-wheel" aria-hidden="true"
+        {layout!=="compact" && <div className={layout==="wheel" ? "di-color-wheel" : "di-color-plane di-color-"+layout} aria-hidden="true"
+          style={layout==="wheel" ? undefined : {backgroundImage:layout==="square" ? square : spectrum}}
           onPointerDown={event=>{if(event.button!==0 || wheelPointer.current!==null)return; event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); wheelPointer.current=event.pointerId; point(event);}}
           onPointerMove={event=>{if(wheelPointer.current===event.pointerId)point(event);}}
           onLostPointerCapture={()=>{wheelPointer.current=null;}}>
-          <span style={{left:50+Math.cos(theta)*color.s/2+"%",top:50+Math.sin(theta)*color.s/2+"%",background:hex}} />
-        </div>
+          <span style={{...marker,background:hex}} />
+        </div>}
         {(["h","s","l"] as const).map((key,index)=>{
           const fieldLabel = ["Hue","Saturation","Lightness"][index];
           return <div className="di-color-channel" key={key}><label htmlFor={panelId+key}>{fieldLabel}</label>

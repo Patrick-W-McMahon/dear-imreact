@@ -10,7 +10,7 @@ type KeysOf<T, V> = {[K in keyof T]-?: T[K] extends V ? K : never}[keyof T] & st
 export type SchemaField<T extends object> = FieldBase & (
   | {type: "text"; name: KeysOf<T, string>; control?: "input" | "textarea"}
   | ({type: "text"; name: KeysOf<T, string>; control: "color"} & Pick<ColorPickerProps,
-      "formats" | "defaultFormat" | "presets" | "savedColors" | "onSavedColorsChange">)
+      "layout" | "formats" | "defaultFormat" | "presets" | "savedColors" | "onSavedColorsChange">)
   | {type: "text"; name: KeysOf<T, string>; control: "combobox"; options: readonly ComboboxOption[];
       placeholder?: string}
   | {type: "checkbox"; name: KeysOf<T, boolean>}
@@ -86,7 +86,7 @@ export function SchemaForm<T extends object>({
             placeholder={field.placeholder} onChange={update} />
         : field.control === "color"
         ? <ColorPicker {...props} label={field.label} value={value} onChange={update} formats={field.formats}
-            defaultFormat={field.defaultFormat} presets={field.presets} savedColors={field.savedColors}
+            layout={field.layout} defaultFormat={field.defaultFormat} presets={field.presets} savedColors={field.savedColors}
             onSavedColorsChange={field.onSavedColorsChange} />
         : field.control === "textarea"
         ? <textarea {...props} value={value} onChange={event => update(event.currentTarget.value)} />

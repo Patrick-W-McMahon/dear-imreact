@@ -403,7 +403,14 @@
   background:radial-gradient(circle closest-side,#fff,transparent),
     conic-gradient(from 90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);
 }
-.di-color-wheel span {
+.di-color-plane {
+  position:relative;margin:.1rem auto;inline-size:100%;aspect-ratio:2;box-sizing:border-box;
+  border:1px solid var(--di-color-line,var(--line,GrayText));border-radius:.3rem;
+  touch-action:none;cursor:crosshair;
+}
+.di-color-square {inline-size:min(100%,10rem);aspect-ratio:1;}
+.di-color-popover[data-layout="compact"] {width:min(17rem,calc(100% - 16px));gap:.4rem;}
+.di-color-wheel span,.di-color-plane span {
   position:absolute;inline-size:.7rem;block-size:.7rem;transform:translate(-50%,-50%);pointer-events:none;
   border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #152033;
 }
