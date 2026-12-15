@@ -43,6 +43,7 @@ Each demo has an interactive preview and a **React example** panel you can expan
 | [Searchable Dropdown](https://patrick-w-mcmahon.github.io/dear-imreact/#combobox) | Search and select from a dropdown. |
 | [Searchable Palette](https://patrick-w-mcmahon.github.io/dear-imreact/#searchable-palette) | Filter grouped commands or widgets by words or keywords and activate one with the keyboard. |
 | [Item Picker](https://patrick-w-mcmahon.github.io/dear-imreact/#item-picker) | Pick palettes, images, or animated backgrounds with a floating chooser. |
+| [Before / After Viewer](https://patrick-w-mcmahon.github.io/dear-imreact/#before-after-viewer) | Compare two aligned views by dragging a divider or using the keyboard. |
 | [Color Picker](https://patrick-w-mcmahon.github.io/dear-imreact/#color-picker) | Explore a color wheel, formats, and presets. |
 | [Switch and Button Group](https://patrick-w-mcmahon.github.io/dear-imreact/#toggle-controls) | Try switches, highlighted segments, and a split button. |
 | [Number Controls](https://patrick-w-mcmahon.github.io/dear-imreact/#number-controls) | Edit a number with inputs, sliders, scrub fields, or dials. |
@@ -196,3 +197,9 @@ Ribbon layout defaults to wrapping. Set "overflow=menu" on the Ribbon to keep wh
 ### Searchable Palette
 
 Pass stable group and item IDs, labels, optional keywords and an `onActivate(id)` callback. The palette filters and navigates the supplied items; the host decides what the ID does. It can stay inline or mount inside an existing dialog. Escape clears a nonempty query by default; pass `onEscape` to let the host close a dialog and restore focus.
+
+### Before / After Viewer
+
+Pass two presentational React layers to `BeforeAfterViewer`. The same responsive box is used for both, so layers should use matching dimensions, pan and zoom. The widget clips the before layer and does not alter either layer. For images, supply appropriate alt text or use empty alt text for decoration. Keep interactive controls outside the comparison.
+
+`position` and `onPositionChange` let the host control the percentage visible on the left; omit `position` for internal state, with `defaultPosition` optionally overriding the midpoint. The divider is keyboard accessible as a native range input. Customize labels and `aspectRatio` for the subject matter.
