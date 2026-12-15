@@ -53,3 +53,4 @@ export {FilePicker, type FilePickerProps, type FilePickerEntry, type FilePickerF
 export {SearchablePalette, filterSearchablePalette, type SearchablePaletteProps, type SearchablePaletteItem, type SearchablePaletteGroup} from "./SearchablePalette.js";
 export {BeforeAfterViewer, type BeforeAfterViewerProps} from "./BeforeAfterViewer.js";
 export * from "./FilterBar.js";
+export * from "./Telemetry.js";

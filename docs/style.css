@@ -1341,3 +1341,46 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
 .di-speedo-rim{fill:none;stroke:var(--di-vu-rim);stroke-width:2}
 .di-volume-meter svg .di-speedo-label{font-weight:700;letter-spacing:2px}
 @media(prefers-reduced-motion:reduce){.di-tuner-marker{transition:none}}
+
+
+/* Presentation-only telemetry and capability surfaces. */
+:is(.di-telemetry-gauge,.di-model-capability-card){
+ --ditm-surface:var(--di-telemetry-surface,var(--di-surface,var(--surface,Canvas)));
+ --ditm-text:var(--di-telemetry-text,var(--di-text,var(--text,CanvasText)));
+ --ditm-muted:var(--di-muted,var(--muted,currentColor));
+ --ditm-line:var(--di-border,var(--line,#627085));
+ --ditm-accent:var(--di-telemetry-accent,var(--di-accent,var(--accent,#2d71af)));
+ color:var(--ditm-text);background:var(--ditm-surface);border:1px solid var(--ditm-line);
+ border-radius:10px;margin:0;padding:12px;min-inline-size:0;overflow-wrap:anywhere;
+}
+.di-telemetry-gauge{text-align:center;max-inline-size:18rem;}
+.di-telemetry-gauge[data-status=warning]{--ditm-accent:var(--di-telemetry-warning,#b86616);}
+.di-telemetry-gauge[data-status=critical]{--ditm-accent:var(--di-telemetry-critical,#c65270);}
+.di-telemetry-gauge figcaption,.di-model-capability-card header strong{font-weight:750;}
+.di-telemetry-face{position:relative;max-inline-size:200px;margin-inline:auto;}
+.di-telemetry-face svg{display:block;width:100%;overflow:visible;}
+.di-telemetry-face path{fill:none;stroke-width:11;stroke-linecap:round;}
+.di-gauge-track{stroke:color-mix(in srgb,var(--ditm-line) 55%,transparent);}
+.di-gauge-mark{stroke:var(--ditm-accent);}
+.di-telemetry-face strong{position:absolute;inset-inline:0;inset-block-end:12%;font-size:clamp(.92rem,2vw,1.27rem);}
+.di-telemetry-gauge p,.di-model-capability-card p{margin:5px 0;color:var(--ditm-muted);}
+.di-gauge-status,.di-model-placement,.di-model-feature-state{font-size:.88em;color:var(--ditm-muted);}
+.di-model-capability-card{max-inline-size:32rem;}
+.di-model-capability-card header,.di-model-capability-card li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;}
+.di-model-capability-card header small{display:block;color:var(--ditm-muted);}
+.di-model-capability-card ul{list-style:none;margin:10px 0 0;padding:0;}
+.di-model-capability-card li{padding:6px 0;border-block-start:1px solid var(--ditm-line);}
+.di-model-feature-state i{font-style:normal;font-weight:750;color:var(--ditm-accent);}
+.di-model-capability-card footer{margin-block-start:10px;}
+
+.di-telemetry-gauge[data-variant=radial] .di-telemetry-face{max-inline-size:9rem}
+.di-telemetry-gauge[data-variant=radial] .di-telemetry-face circle{fill:none;stroke-width:7;stroke-linecap:round}
+.di-telemetry-gauge[data-variant=radial] .di-telemetry-face strong{inset-block-end:50%;transform:translateY(50%)}
+.di-telemetry-gauge:is([data-variant=bar],[data-variant=segmented]){text-align:start;max-inline-size:none}
+.di-telemetry-gauge:is([data-variant=bar],[data-variant=segmented]) .di-telemetry-face{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;align-items:center;max-inline-size:none;margin:0 0 .25rem}
+.di-telemetry-gauge:is([data-variant=bar],[data-variant=segmented]) .di-telemetry-face strong{position:static;overflow-wrap:anywhere}
+.di-gauge-bar,.di-gauge-segments>span{min-inline-size:0;block-size:.55rem;border-radius:999px;background:var(--di-telemetry-track,GrayText);overflow:hidden;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 14%,transparent)}
+.di-gauge-bar i,.di-gauge-segments i{display:block;block-size:100%;background:var(--ditm-accent)}
+.di-gauge-segments{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(1px,.35vw,4px)}
+.di-gauge-segments>span{border-radius:2px}
+@media (forced-colors:active){.di-gauge-bar,.di-gauge-segments>span{forced-color-adjust:none;background:GrayText}.di-gauge-bar i,.di-gauge-segments i{background:Highlight}}
