@@ -45,6 +45,7 @@ Each demo has an interactive preview and a **React example** panel you can expan
 | [Item Picker](https://patrick-w-mcmahon.github.io/dear-imreact/#item-picker) | Pick palettes, images, or animated backgrounds with a floating chooser. |
 | [Before / After Viewer](https://patrick-w-mcmahon.github.io/dear-imreact/#before-after-viewer) | Compare two aligned views by dragging a divider or using the keyboard. |
 | [Color Picker](https://patrick-w-mcmahon.github.io/dear-imreact/#color-picker) | Explore a color wheel, formats, and presets. |
+| [Filter Bar](https://patrick-w-mcmahon.github.io/dear-imreact/#filter-bar) | Try related filters, a searchable option list, and a live result count. |
 | [Switch and Button Group](https://patrick-w-mcmahon.github.io/dear-imreact/#toggle-controls) | Try switches, highlighted segments, and a split button. |
 | [Number Controls](https://patrick-w-mcmahon.github.io/dear-imreact/#number-controls) | Edit a number with inputs, sliders, scrub fields, or dials. |
 | [Quick Actions](https://patrick-w-mcmahon.github.io/dear-imreact/#quick-actions) | Attach a compact action rail to content. |
@@ -203,3 +204,7 @@ Pass stable group and item IDs, labels, optional keywords and an `onActivate(id)
 Pass two presentational React layers to `BeforeAfterViewer`. The same responsive box is used for both, so layers should use matching dimensions, pan and zoom. The widget clips the before layer and does not alter either layer. For images, supply appropriate alt text or use empty alt text for decoration. Keep interactive controls outside the comparison.
 
 `position` and `onPositionChange` let the host control the percentage visible on the left; omit `position` for internal state, with `defaultPosition` optionally overriding the midpoint. The divider is keyboard accessible as a native range input. Customize labels and `aspectRatio` for the subject matter.
+
+### Filter Bar
+
+Use `FilterBar` with host-owned `facets`, `values`, and a live matching and total count. Handle `onChange(facetId, value)` and `onClear` in the host; `null` means the facet is cleared. When a parent filter changes, the host can supply new options and clear any dependent values in the same update. Set `searchable: true` on longer option lists to reuse the accessible Combobox, and use `formatCount` to localize the announcement.

@@ -161,6 +161,9 @@ import codeViewSource from "./examples/code-view.jsx?source";
 import BeforeAfterDemo from "./examples/before-after.jsx";
 import beforeAfterCode from "./examples/before-after.jsx?source";
 
+import FilterBarDemo from "./examples/filter-bar.jsx";
+import filterBarSource from "./examples/filter-bar.jsx?source";
+
 const widgets=[
  {id:"before-after-viewer",name:"Before / After Viewer",tag:"Controls",symbol:"◧",summary:"Compare two layers in one frame with a draggable divider and keyboard controls.",examples:[["Compare color treatments","Reveal the original or a warm edit of the same landscape.",BeforeAfterDemo,beforeAfterCode]]},
  {id:"media-gallery",name:"Media Gallery",tag:"Controls",symbol:"▧",summary:"Browse images and video with a large preview and scrolling thumbnails.",examples:[["Landscape previews","Explore illustrated field studies with a scene inspector that follows the selected image or video. Use the arrows or thumbnail strip to browse.",MediaGalleryDemo,mediaGallerySource],["Storefront layout","A flush package preview with thumbnails directly below. Media labels and position announcements remain available to assistive technology.",StorefrontMediaGalleryDemo,mediaGallerySource]]},
@@ -182,6 +185,7 @@ const widgets=[
     ["Floating title bar","Minimize, maximize, or close; the demo owns window state.",WindowChromeDemo,windowCode],
     ["Taskbar windows","Launch Notes and Counter, then minimize, restore or close them without losing their app state.",WindowTaskbarDemo,windowTaskbarCode]]}
   ]},
+ {id:"filter-bar",name:"Filter Bar",tag:"Controls",symbol:"≡",summary:"Group dependent filters and announce how many rows match.",examples:[["Filter a list of assignments","Pick a workspace to narrow the project options, then refine by status. The example owns its filters and result count.",FilterBarDemo,filterBarSource]]},
  {id:"toggle-controls",name:"Switch and Button Group",tag:"Controls",symbol:"↔",summary:"Toggle a setting, choose one mode, or independently enable several overlays.",examples:[["View controls","Toggle the grid and use arrows to skip the unavailable split layout.",ToggleDemo,toggleCode],["Split button","A primary action and a separate menu trigger.",SplitButtonDemo,splitButtonCode]]},
  {id:"toast",name:"Toast Notifications",tag:"Feedback",symbol:"!",summary:"Display a timed or sticky announcement in one of six controlled positions.",examples:[["Notifications and positions","Place a notification in a corner, then dismiss it or wait for the timed one.",ToastDemo,toastCode],["Rich message and icon","Show a longer, scrollable message with a custom icon and a concise announcement.",ToastRichDemo,toastRichCode],["Countdown bar variants","Compare a top solid bar and a bottom segmented bar. Hover or focus the toast to pause it.",ToastProgressDemo,toastRichCode]]},
 
