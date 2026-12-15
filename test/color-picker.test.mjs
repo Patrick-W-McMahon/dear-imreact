@@ -21,7 +21,7 @@ test("standalone color trigger is accessible and initially closed", () => {
 });
 
 test("each opt-in picker layout retains the same controlled trigger", () => {
-  for (const layout of ["spectrum","square","compact"]) {
+  for (const layout of ["spectrum","square","triangle","compact"]) {
     const html = renderToStaticMarkup(createElement(ColorPicker,{layout,value:"#00f",label:"Accent",disabled:true,onChange(){}}));
     assert.ok(html.includes(`data-layout="${layout}"`));
     assert.match(html, /aria-label="Accent: #0000ff"/);

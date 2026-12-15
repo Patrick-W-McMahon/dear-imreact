@@ -408,7 +408,13 @@
   border:1px solid var(--di-color-line,var(--line,GrayText));border-radius:.3rem;
   touch-action:none;cursor:crosshair;
 }
-.di-color-square {inline-size:min(100%,10rem);aspect-ratio:1;}
+.di-color-side-layout {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.45rem;}
+.di-color-square,.di-color-triangle {inline-size:min(100%,10rem);aspect-ratio:1;}
+.di-color-triangle {border:0;}
+.di-color-triangle-surface {display:block;width:100%;height:100%;isolation:isolate;pointer-events:none;}
+.di-color-verticals {display:flex;align-self:stretch;gap:.3rem;}
+.di-color-verticals label {display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:.75em;}
+.di-color-verticals input {writing-mode:vertical-lr;direction:rtl;inline-size:min(6rem,16vh);margin:0;cursor:pointer;}
 .di-color-popover[data-layout="compact"] {width:min(17rem,calc(100% - 16px));gap:.4rem;}
 .di-color-wheel span,.di-color-plane span {
   position:absolute;inline-size:.7rem;block-size:.7rem;transform:translate(-50%,-50%);pointer-events:none;

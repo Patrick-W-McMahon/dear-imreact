@@ -8,7 +8,7 @@ const useBrowserLayoutEffect = typeof document === 'undefined' ? useEffect : use
 const basePalette = ["#0f172a","#334155","#94a3b8","#f8fafc","#dc2626","#ea580c","#eab308","#16a34a",
   "#0d9488","#0284c7","#2563eb","#7c3aed","#c026d3","#db2777","#92400e","#f97316"] as const;
 
-export type ColorPickerLayout = "wheel" | "spectrum" | "square" | "compact";
+export type ColorPickerLayout = "wheel" | "spectrum" | "square" | "triangle" | "compact";
 
 export interface ColorPickerProps {
   /** Pop-out layout; defaults to the original wheel. */
@@ -104,18 +104,23 @@ export function ColorPicker({
     };
   },[open]);
 
+  function selectHsv(h: number, saturation: number, brightness: number) {
+    const l = brightness*(1-saturation/2);
+    const s = l===0 || l===1 ? 0 : (brightness-l)/Math.min(l,1-l);
+    select({h,s:Math.min(1,s)*100,l:l*100});
+  }
   function point(event: PointerEvent<HTMLDivElement>) {
     const target = event.currentTarget, rect = target.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    if (layout === "spectrum" || layout === "square") {
+    if (layout === "spectrum" || layout === "square" || layout === "triangle") {
       const x = Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
       const y = 1-Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height));
       if (layout === "spectrum") select({h:Math.min(359.999,x*360),s:y*100,l:color.l});
-      else {
-        const l = y*(1-x/2);
-        const s = l===0 || l===1 ? 0 : (y-l)/Math.min(l,1-l);
-        select({h:color.h,s:Math.min(1,s)*100,l:l*100});
-      }
+      else if (layout === "triangle") {
+        const black = Math.max(0,Math.min(1-y,x-y/2));
+        const brightness = 1-black;
+        selectHsv(color.h,brightness===0 ? 0 : y/brightness,brightness);
+      } else selectHsv(color.h,x,y);
       return;
     }
     const x = (event.clientX-rect.left-rect.width/2)/(rect.width/2), y = (event.clientY-rect.top-rect.height/2)/(rect.height/2);
@@ -139,12 +144,16 @@ export function ColorPicker({
   const theta = color.h*Math.PI/180;
   const l = color.l/100;
   const brightness = l+(color.s/100)*Math.min(l,1-l);
-  const squareX = brightness===0 ? 0 : 200*(brightness-l)/brightness;
+  const hsvSaturation = brightness===0 ? 0 : Math.min(1,2*(brightness-l)/brightness);
+  const hasVerticalControls = layout==="square" || layout==="triangle";
+  const pureHue = `hsl(${color.h} 100% 50%)`;
   const light = `${color.l}%`;
   const neutral = `hsl(0 0% ${light})`;
   const spectrum = `linear-gradient(to top,${neutral},transparent),linear-gradient(to right,${[0,60,120,180,240,300,360].map(h=>`hsl(${h} 100% ${light})`).join(",")})`;
   const square = `linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,hsl(${color.h} 100% 50%))`;
-  const marker = layout==="square" ? {left:squareX+"%",top:(1-brightness)*100+"%"}
+  const hueWeight = brightness*hsvSaturation;
+  const marker = layout==="square" ? {left:hsvSaturation*100+"%",top:(1-brightness)*100+"%"}
+    : layout==="triangle" ? {left:(1-brightness+hueWeight/2)*100+"%",top:(1-hueWeight)*100+"%"}
     : layout==="spectrum" ? {left:color.h/3.6+"%",top:100-color.s+"%"}
     : {left:50+Math.cos(theta)*color.s/2+"%",top:50+Math.sin(theta)*color.s/2+"%"};
   const currentSaved = saved.find(entry => {
@@ -161,14 +170,39 @@ export function ColorPicker({
         aria-label={"Choose "+label.toLowerCase()} data-placement={position.side} data-layout={layout}
         style={{left:position.left,top:position.top,maxHeight:position.maxHeight}}>
         <div className="di-color-head"><strong>{label}</strong><button type="button" onClick={()=>close(true)}>Done</button></div>
+        <div className={hasVerticalControls ? "di-color-side-layout" : undefined} style={hasVerticalControls ? undefined : {display:"contents"}}>
         {layout!=="compact" && <div className={layout==="wheel" ? "di-color-wheel" : "di-color-plane di-color-"+layout} aria-hidden="true"
-          style={layout==="wheel" ? undefined : {backgroundImage:layout==="square" ? square : spectrum}}
+          style={layout==="square" || layout==="spectrum" ? {backgroundImage:layout==="square" ? square : spectrum} : undefined}
           onPointerDown={event=>{if(event.button!==0 || wheelPointer.current!==null)return; event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); wheelPointer.current=event.pointerId; point(event);}}
           onPointerMove={event=>{if(wheelPointer.current===event.pointerId)point(event);}}
           onLostPointerCapture={()=>{wheelPointer.current=null;}}>
+          {layout==="triangle" && <svg className="di-color-triangle-surface" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+            <defs>
+              <linearGradient id={panelId+"hue-fill"} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">
+                <stop stopColor={pureHue}/><stop offset="1" stopColor={pureHue} stopOpacity="0"/>
+              </linearGradient>
+              <linearGradient id={panelId+"white-fill"} gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="80" y2="60">
+                <stop stopColor="#fff"/><stop offset="1" stopColor="#fff" stopOpacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M50 0 100 100H0Z" fill="#000"/>
+            <path d="M50 0 100 100H0Z" fill={`url(#${panelId}hue-fill)`}/>
+            <path d="M50 0 100 100H0Z" fill={`url(#${panelId}white-fill)`} style={{mixBlendMode:"plus-lighter"}}/>
+          </svg>}
           <span style={{...marker,background:hex}} />
         </div>}
-        {(["h","s","l"] as const).map((key,index)=>{
+        {hasVerticalControls && <div className="di-color-verticals">
+          <label>Hue<input type="range" min={0} max={359} value={Math.min(359,Math.round(color.h))}
+            aria-orientation="vertical" onChange={event=>selectHsv(event.currentTarget.valueAsNumber,hsvSaturation,brightness)} /></label>
+          <label>Brightness<input type="range" min={0} max={100} value={Math.round(brightness*100)}
+            aria-orientation="vertical" onChange={event=>selectHsv(color.h,hsvSaturation,event.currentTarget.valueAsNumber/100)} /></label>
+        </div>}
+        </div>
+        {hasVerticalControls ? <div className="di-color-channel">
+          <label htmlFor={panelId+"s"}>Saturation</label>
+          <NumberSlider id={panelId+"s"} min={0} max={100} value={Math.round(hsvSaturation*100)}
+            onChange={next=>selectHsv(color.h,next/100,brightness)} />
+        </div> : (["h","s","l"] as const).map((key,index)=>{
           const fieldLabel = ["Hue","Saturation","Lightness"][index];
           return <div className="di-color-channel" key={key}><label htmlFor={panelId+key}>{fieldLabel}</label>
             <NumberSlider id={panelId+key} min={0} max={key==="h"?359:100} value={key==="h" ? Math.min(359,Math.round(color.h)) : Math.round(color[key])}
