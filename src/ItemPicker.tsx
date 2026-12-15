@@ -15,6 +15,8 @@ export interface ItemPickerContextAction<T extends PickerValue> {
 }
 export interface ItemPickerProps<T extends PickerValue> {
  value:T|null; label:string; sections:readonly PickerSection<T>[]; onPick:(next:T,item:PickerItem<T>)=>void;
+ /** Show the loading state while retaining any items already available. */
+ loading?:boolean;
  onPreviewChange?:(next:T|null)=>void; variant?:"cards"|"rows"; searchable?:boolean; disabled?:boolean; className?:string;
  /** Only the committed selection receives an active preview, never hovered or focused candidates. */
  renderSelectedPreview?:(item:PickerItem<T>,context:ItemPickerPreviewContext)=>ReactNode;
@@ -43,7 +45,7 @@ function PickerContext<T extends PickerValue>({selected,label,disabled,renderSel
  const preview=selected&&renderSelectedPreview?.(selected,{motionAllowed:motion&&!disabled&&!selected.disabled});
  if(preview==null&&!contextActions?.length&&!reservePreview)return null;
  return <div className="di-item-picker-context">
-  {(preview!=null||reservePreview)&&<div className="di-item-picker-selected-preview" role="group" aria-label={label+" selected preview"}>{preview!=null?<React.Fragment key={key(selected!.value)}>{preview}</React.Fragment>:<p className="di-item-empty">No preview available.</p>}</div>}
+  {(preview!=null||reservePreview)&&<div className="di-item-picker-selected-preview" role="group" aria-label={label+" selected preview"}>{preview!=null?<React.Fragment key={key(selected!.value)}>{preview}</React.Fragment>:<p className="di-item-empty" data-state="preview">{selected?"No preview available.":"Select an item to preview it."}</p>}</div>}
   {!!contextActions?.length&&<div className="di-item-picker-context-actions" role="group" aria-label={label+" actions"}>
    {contextActions.map(action=><button type="button" key={action.id} disabled={disabled||action.disabled}
      onClick={()=>{if(!disabled&&!action.disabled)action.onAction(selected);}}>{action.label}</button>)}
@@ -55,16 +57,25 @@ export interface ItemPickerPreviewVideoProps {
  readonly motionAllowed:boolean; readonly loop?:boolean;
 }
 /** Optional muted, selected-only preview; the host supplies the media and any still image. */
-export function ItemPickerPreviewVideo({src,label,poster,motionAllowed,loop=true}:ItemPickerPreviewVideoProps){
- const ref=useRef<HTMLVideoElement>(null);
- useEffect(()=>{const video=ref.current;return()=>video?.pause();},[src,motionAllowed]);
- if(!motionAllowed||!src.trim())return poster?.trim()
-  ? <img className="di-item-picker-preview-media" src={poster} alt={label}/>
-  : <span className="di-item-empty">{label}: still preview unavailable.</span>;
- return <video className="di-item-picker-preview-media" ref={ref} src={src} poster={poster?.trim()||undefined}
-  aria-label={label} muted autoPlay loop={loop} playsInline preload="metadata"/>;
+export function ItemPickerPreviewVideo(props:ItemPickerPreviewVideoProps){
+ return <PickerMediaFrame key={JSON.stringify([props.src,props.poster,props.motionAllowed])} {...props}/>;
 }
-export function ItemPicker<T extends PickerValue>({value,label,sections,onPick,onPreviewChange,variant="cards",searchable=false,disabled=false,className,slots,pickerRef,renderSelectedPreview,contextActions,layout="stack"}:ItemPickerProps<T>){
+function PickerMediaFrame({src,label,poster,motionAllowed,loop=true}:ItemPickerPreviewVideoProps){
+ const ref=useRef<HTMLVideoElement>(null),[videoFailed,setVideoFailed]=useState(false),[posterFailed,setPosterFailed]=useState(false);
+ const [ready,setReady]=useState(false);
+ const active=motionAllowed&&!!src.trim()&&!videoFailed;
+ const still=!!poster?.trim()&&!posterFailed;
+ useEffect(()=>{const video=ref.current;return()=>video?.pause();},[active]);
+ return <div className="di-item-picker-media-frame">
+  {active?<video className="di-item-picker-preview-media" ref={ref} src={src} poster={still?poster:undefined}
+    aria-label={label} muted autoPlay loop={loop} playsInline preload="metadata"
+    onLoadedData={()=>setReady(true)} onError={()=>setVideoFailed(true)}/>
+    :still?<img className="di-item-picker-preview-media" src={poster} alt={label} onError={()=>setPosterFailed(true)}/>
+    :<span className="di-item-empty" data-state="preview">{label}: preview unavailable.</span>}
+  {active&&!ready&&<span className="di-item-picker-media-status" role="status">Loading preview…</span>}
+ </div>;
+}
+export function ItemPicker<T extends PickerValue>({value,label,sections,onPick,onPreviewChange,variant="cards",searchable=false,disabled=false,loading=false,className,slots,pickerRef,renderSelectedPreview,contextActions,layout="stack"}:ItemPickerProps<T>){
  const id=useId();
  const [query,setQuery]=useState(""),[active,setActive]=useState<string|null>(null);
  const input=useRef<HTMLInputElement>(null),buttons=useRef(new Map<string,HTMLButtonElement>());
@@ -88,10 +99,23 @@ export function ItemPicker<T extends PickerValue>({value,label,sections,onPick,o
  useEffect(()=>()=>{onPreviewChange?.(null);},[onPreviewChange]);
  const context=(renderSelectedPreview||contextActions?.length)?<PickerContext selected={selectedItem(value,sections)} label={label} disabled={disabled}
     renderSelectedPreview={renderSelectedPreview} contextActions={contextActions} reservePreview={layout==="split"&&!!renderSelectedPreview}/>:null;
- const search=searchable&&<input ref={input} type="search" aria-label={"Search "+label} className="di-item-search" value={query} disabled={disabled} onChange={e=>{setQuery(e.currentTarget.value);setActive(null);onPreviewChange?.(null);}} />;
+ const changeQuery=(value:string)=>{setQuery(value);setActive(null);onPreviewChange?.(null);};
+ const search=searchable&&<div className="di-item-search-shell">
+  <input ref={input} type="search" aria-label={"Search "+label} placeholder="Search items" className="di-item-search"
+   value={query} disabled={disabled} onChange={e=>changeQuery(e.currentTarget.value)}
+   onKeyDown={e=>{
+    if((e.key!=="ArrowDown"&&e.key!=="ArrowUp")||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!enabled.length)return;
+    e.preventDefault();const next=key(enabled[e.key==="ArrowDown"?0:enabled.length-1].value);
+    setActive(next);buttons.current.get(next)?.focus();
+   }}/>
+  {query&&<button type="button" disabled={disabled} className="di-item-clear-search" aria-label={"Clear search for "+label}
+    onClick={()=>{changeQuery("");input.current?.focus();}}>×</button>}
+ </div>;
  const results=<>
-  {!visible.length&&(slots?.empty??<p role="status" className="di-item-empty">{needle?"No matching items.":"No items available."}</p>)}
-  {rows.map((s,i)=><div key={s.id} role={s.label?"group":undefined} aria-labelledby={s.label?id+"-section-"+i:undefined} className="di-item-section">
+  {loading&&<p className="di-item-empty" data-state="loading" role="status">{visible.length?"Refreshing items…":"Loading items…"}</p>}
+  {!loading&&!visible.length&&(slots?.empty??<p role="status" className="di-item-empty" data-state={needle?"no-matches":"empty"}>
+    {needle?"No matches. Try a different search.":"No items available."}</p>)}
+  {rows.map((s,i)=>(s.items.length||(!needle&&!loading&&s.empty))&&<div key={s.id} role={s.label?"group":undefined} aria-labelledby={s.label?id+"-section-"+i:undefined} className="di-item-section">
    {s.label&&<div id={id+"-section-"+i} className="di-item-section-label">{s.label}</div>}
    <div className="di-item-list">{s.items.map(o=>{
     const k=key(o.value),isDisabled=disabled||!!o.disabled;
@@ -101,7 +125,7 @@ export function ItemPicker<T extends PickerValue>({value,label,sections,onPick,o
       onFocus={()=>{setActive(k);if(!isDisabled)onPreviewChange?.(o.value);}} onBlur={()=>onPreviewChange?.(null)}
       onPointerEnter={()=>{if(!isDisabled)onPreviewChange?.(o.value);}} onPointerLeave={()=>onPreviewChange?.(null)}
       onKeyDown={e=>move(k,e)} onClick={()=>{if(!isDisabled)onPick(o.value,o);}}>
-      {o.preview!=null&&<span aria-hidden="true" className="di-item-preview">{o.preview}</span>}
+      <span aria-hidden="true" className="di-item-preview" data-empty={o.preview==null||undefined}>{o.preview}</span>
       <span className="di-item-copy"><b>{o.label}</b>{o.description&&<small>{o.description}</small>}{o.note&&<small>{o.note}</small>}</span>
      </button>
      {!isDisabled&&o.actions!=null&&<div className="di-item-actions">{o.actions}</div>}
@@ -195,7 +219,7 @@ export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose a
     aria-label={label+": "+(selected?.label??placeholder)}
     onClick={()=>open?close(true):openPanel()}
     onKeyDown={e=>{if(e.key==="ArrowDown"&&!open){e.preventDefault();openPanel();}else if(e.key==="Escape"&&open){e.preventDefault();e.stopPropagation();close(true);}}}>
-    {hasArtwork&&<span className="di-floating-picker-art" aria-hidden="true">{selected?.preview}</span>}
+    {hasArtwork&&<span className="di-floating-picker-art" data-empty={selected?.preview==null||undefined} aria-hidden="true">{selected?.preview}</span>}
     <span className="di-floating-picker-copy"><small>{label}</small><strong>{selected?.label??placeholder}</strong>
     {selected?.description&&<span>{selected.description}</span>}</span><span aria-hidden="true" className="di-floating-picker-caret">⌄</span>
   </button>

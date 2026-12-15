@@ -25,3 +25,20 @@ test("muted preview video accepts only supplied media and uses a still with moti
  assert.match(active,/<video[^>]*src="\/clip.webm"[^>]*muted=""[^>]*autoplay=""/i);
  assert.doesNotMatch(renderToStaticMarkup(h(ItemPickerPreviewVideo,{src:"",label:"Missing",motionAllowed:true})),/src=|<video/);
 });
+
+test("loading states distinguish first load, refresh and empty results",()=>{
+ const props={label:"Avatar",value:null,sections:[],onPick(){},searchable:true};
+ const render=overrides=>renderToStaticMarkup(h(ItemPicker,{...props,...overrides}));
+ assert.match(render({loading:true}),/data-state="loading" role="status">Loading items/);
+ const refresh=render({loading:true,sections:[{id:"demo",items:[{value:"a",label:"Available item"}]}]});
+ assert.match(refresh,/Refreshing items/);
+ assert.match(refresh,/Available item/);
+ assert.match(render({}),/data-state="empty"[^>]*>No items available/);
+ assert.match(render({}),/placeholder="Search items"/);
+});
+
+test("a media frame without a playable source or poster shows the fallback",()=>{
+ const html=renderToStaticMarkup(h(ItemPickerPreviewVideo,{src:"",poster:"",label:"Missing",motionAllowed:true}));
+ assert.match(html,/data-state="preview">Missing: preview unavailable/);
+ assert.doesNotMatch(html,/<video|<img|Loading preview/);
+});
