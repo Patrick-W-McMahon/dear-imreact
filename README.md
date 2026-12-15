@@ -62,7 +62,7 @@ Each demo has an interactive preview and a **React example** panel you can expan
 | [Charts](https://patrick-w-mcmahon.github.io/dear-imreact/#basic-charts) | Compare vertical, horizontal, grouped, and stacked bars; line, area, pie, donut, bubble, and candlestick charts; and package and language breakdowns. |
 | [Relationship Graph](https://patrick-w-mcmahon.github.io/dear-imreact/#relationship-graph) | Read, pan, zoom, and select nodes in a connected graph. |
 | [Organization Chart](https://patrick-w-mcmahon.github.io/dear-imreact/#org-chart) | Collapse branches and inspect a reporting hierarchy. |
-| [Code View](https://patrick-w-mcmahon.github.io/dear-imreact/#code-view) | View and edit text with optional line numbers, a minimap, and Copy. |
+| [Code View](https://patrick-w-mcmahon.github.io/dear-imreact/#code-view) | View syntax-colored JavaScript, TypeScript, JSX, Python, or JSON; customize token colors with [syntaxColors](docs/code-view.md). Plain-text editing, line numbers, minimap, and Copy. |
 
 ### Windows and feedback
 

@@ -1265,3 +1265,11 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
 .di-filter-bar-fields>button:disabled,.di-filter-bar-field>select:disabled{opacity:.64;cursor:not-allowed}
 .di-filter-bar-field>select:focus-visible,.di-filter-bar-fields>button:focus-visible{outline:2px solid var(--di-filter-accent);outline-offset:2px}
 .di-filter-bar-count{margin:.65rem 0 0;color:var(--di-filter-muted);font-weight:650}
+/* Code View syntax tones follow the surrounding color scheme. */
+.di-code-token[data-token=comment]{color:var(--di-code-syntax-comment,light-dark(#52647b,#a3b4cb))}
+.di-code-token[data-token=keyword]{color:var(--di-code-syntax-keyword,light-dark(#75409a,#d8affe))}
+.di-code-token[data-token=string]{color:var(--di-code-syntax-string,light-dark(#20683f,#97e0af))}
+.di-code-token[data-token=number]{color:var(--di-code-syntax-number,light-dark(#8d4818,#f4bd86))}
+.di-code-token[data-token=literal]{color:var(--di-code-syntax-literal,light-dark(#8a3a66,#f7a9cf))}
+.di-code-token[data-token=name]{color:var(--di-code-syntax-name,light-dark(#235d91,#9dc7f8))}
+@media(forced-colors:active){.di-code-token[data-token]{color:CanvasText}}

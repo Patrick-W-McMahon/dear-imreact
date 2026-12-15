@@ -7,7 +7,7 @@ import {CodeView} from "../dist/index.js";
 const e=React.createElement;
 test("Code View renders markup literally as selectable, read-only text",()=>{
  const html=renderToStaticMarkup(e(CodeView,{value:"<script>alert(1)</script>",label:"Example",language:"JavaScript"}));
- assert.match(html,/<pre[^>]*tabindex="0"[^>]*><code>&lt;script&gt;alert\(1\)&lt;\/script&gt;<\/code>/);
+ assert.match(html.replace(/<span class="di-code-token" data-token="[^"]+">([^<]*)<\/span>/g,"$1"),/<pre[^>]*tabindex="0"[^>]*><code>&lt;script&gt;alert\(1\)&lt;\/script&gt;<\/code>/);
  assert.doesNotMatch(html,/<script|<textarea/);
  assert.match(html,/aria-label="Copy Example"/);
 });
@@ -45,4 +45,18 @@ test("the minimap work and markup are bounded independently of source line count
  assert.equal(starts.length,35001);
  assert.ok((path.match(/M/g)||[]).length<=MAX_MINIMAP_SAMPLES);
  assert.ok(path.length<3000);
+});
+
+test("Code View highlights supported languages and preserves every character",async()=>{
+ const {tokenizeCode}=await import("../dist/codeSyntax.js");
+ for(const [language,text,kind] of [["TypeScript","const x: number = 3;","keyword"],["Python","# sample\nreturn None","comment"],["JSON",'{"enabled":true}',"name"]]){
+  const tokens=tokenizeCode(text,language);
+  assert.equal(tokens.map(x=>x.text).join(""),text);
+  assert.ok(tokens.some(x=>x.kind===kind));
+ }
+ assert.equal(tokenizeCode("const x = 3","plain"),null);
+ assert.equal(tokenizeCode("true ".repeat(15000),"JSON"),null);
+ const html=renderToStaticMarkup(e(CodeView,{value:"return None",language:"Python",syntaxColors:{keyword:"#773399"}}));
+ assert.match(html,/--di-code-syntax-keyword:#773399/);
+ assert.match(html,/data-token="keyword">return/);
 });

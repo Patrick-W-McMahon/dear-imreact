@@ -1,12 +1,18 @@
 import {useEffect,useMemo,useRef,useState,type CSSProperties} from "react";
 import {clampUnit,lineStarts,minimapPath} from "./codeNavigation.js";
 
+import {tokenizeCode,type CodeSyntaxColors} from "./codeSyntax.js";
+export type {CodeSyntaxColors,CodeTokenKind} from "./codeSyntax.js";
+
 export interface CodeViewProps {
  value:string;
  mode?:"view"|"edit";
  onChange?:(value:string)=>void;
  label?:string;
+ /** Used to choose readable syntax tones for supported languages. */
  language?:string;
+ /** Per-token colors; omitted entries follow the current color scheme. */
+ syntaxColors?:CodeSyntaxColors;
  wrap?:boolean;
  rows?:number;
  showCopy?:boolean;
@@ -22,7 +28,7 @@ const MAX_VISIBLE_NUMBERS=160;
 type GutterRow={line:number;top:number;lineHeight:number};
 
 /** Treats code as text. The caller owns the document, mode, and any execution. */
-export function CodeView({value,mode="view",onChange,label="Code",language,wrap=true,rows=9,showCopy=true,lineNumbers=false,minimap=false,className}:CodeViewProps){
+export function CodeView({value,mode="view",onChange,label="Code",language,syntaxColors,wrap=true,rows=9,showCopy=true,lineNumbers=false,minimap=false,className}:CodeViewProps){
  const code=useRef<HTMLElement>(null),viewer=useRef<HTMLPreElement>(null),editor=useRef<HTMLTextAreaElement>(null);
  const mirror=useRef<HTMLDivElement>(null),rail=useRef<HTMLDivElement>(null),marker=useRef<HTMLSpanElement>(null);
  const drag=useRef<number|null>(null),lastRows=useRef("");
@@ -33,6 +39,8 @@ export function CodeView({value,mode="view",onChange,label="Code",language,wrap=
  const measuredSource=useMemo(()=>showNumbers&&wrap&&mode==="edit"?value.replace(/\r\n?/g,"\n"):value,[mode,showNumbers,value,wrap]);
  const offsets=useMemo(()=>aids?lineStarts(measuredSource):[0],[aids,measuredSource]);
  const outline=useMemo(()=>minimap?minimapPath(measuredSource,offsets):"",[measuredSource,minimap,offsets]);
+ const tokens=useMemo(()=>mode==="view"?tokenizeCode(value,language):null,[mode,value,language]);
+ const palette=syntaxColors?Object.fromEntries(Object.entries(syntaxColors).map(([key,color])=>["--di-code-syntax-"+key,color])) as CSSProperties:undefined;
  const scrollElement=()=>mode==="edit"?editor.current:viewer.current;
 
  useEffect(()=>{version.current++;setStatus("");},[value,mode]);
@@ -58,15 +66,22 @@ export function CodeView({value,mode="view",onChange,label="Code",language,wrap=
    const probe=mode==="edit"?mirror.current:code.current;
    if(wrap&&probe){
     if(mode==="edit")probe.style.inlineSize=element.clientWidth+"px";
-    const text=probe.firstChild;
-    if(text?.nodeType===3){
-     const total=text.textContent?.length??0, origin=element.getBoundingClientRect().top;
+    const nodes:Array<{text:Text;start:number}>=[];
+    const walk=element.ownerDocument.createTreeWalker(probe,4); // SHOW_TEXT
+    let total=0;
+    for(let node=walk.nextNode();node;node=walk.nextNode()){
+     const text=node as Text;if(text.length){nodes.push({text,start:total});total+=text.length;}
+    }
+    if(total){
+     const origin=element.getBoundingClientRect().top;
      const range=element.ownerDocument.createRange(), shift=mode==="edit"?element.clientTop-scroll:0;
-     if(total)top=(i:number)=>{
+     top=(i:number)=>{
       const start=Math.min(offsets[i]!,total-1);
-      range.setStart(text,start);range.setEnd(text,start+1);
+      let low=0,high=nodes.length;
+      while(low+1<high){const middle=(low+high)>>1;if(nodes[middle]!.start<=start)low=middle;else high=middle;}
+      const row=nodes[low]!,local=start-row.start;
+      range.setStart(row.text,local);range.setEnd(row.text,local+1);
       const rect=range.getBoundingClientRect();
-      // Center the glyph-sized DOM rect inside the gutter's line-height box.
       return rect.top-origin+shift+(rect.height-lineHeight)/2+(offsets[i]!>=total?lineHeight:0);
      };
     }
@@ -98,7 +113,7 @@ export function CodeView({value,mode="view",onChange,label="Code",language,wrap=
    element.removeEventListener("scroll",schedule);track?.removeEventListener("wheel",wheel);
    observer?.disconnect();if(frame)win.cancelAnimationFrame(frame);
   };
- },[aids,minimap,mode,offsets,showNumbers,wrap]);
+ },[aids,minimap,mode,offsets,showNumbers,tokens,wrap]);
 
  function jump(clientY:number){
   const target=scrollElement(),track=rail.current?.getBoundingClientRect();
@@ -127,8 +142,8 @@ export function CodeView({value,mode="view",onChange,label="Code",language,wrap=
  const text=mode==="edit"?
    <textarea className="di-code-view-text" ref={editor} aria-label={label+" editor"} value={value} onChange={e=>onChange?.(e.currentTarget.value)}
     rows={rows} wrap={wrap?"soft":"off"} readOnly={!onChange} spellCheck={false} autoComplete="off" autoCapitalize="off"/>:
-   <pre className="di-code-view-text" ref={viewer} aria-label={label+" text"} tabIndex={0}><code ref={code}>{value}</code></pre>;
- return <section className={["di-code-view",className].filter(Boolean).join(" ")} aria-label={label} data-mode={mode} data-wrap={wrap}>
+   <pre className="di-code-view-text" ref={viewer} aria-label={label+" text"} tabIndex={0}><code ref={code}>{tokens?tokens.map(({kind,text},i)=>kind?<span key={i} className="di-code-token" data-token={kind}>{text}</span>:text):value}</code></pre>;
+ return <section className={["di-code-view",className].filter(Boolean).join(" ")} aria-label={label} style={palette} data-mode={mode} data-wrap={wrap}>
   <div className="di-code-view-header">
    <span className="di-code-view-label">{label}</span>
    {language&&<span className="di-code-view-language">{language}</span>}
