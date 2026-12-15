@@ -19,3 +19,9 @@ test("all three variants reflect the same level without requiring an input sourc
  assert.equal((segments.match(/data-active="true"/g)||[]).length,8);
  assert.match(segments,/aria-valuenow="50"/);
 });
+test("radio tuner and speedometer reflect the same semantic level and accept appearance overrides",()=>{
+ const tuner=render({variant:"tuner",level:.75,theme:"light"}),speedo=render({variant:"speedometer",level:.75,theme:"dark"});
+ assert.match(tuner,/data-volume-theme="light".*aria-valuenow="75".*inset-inline-start:75%/s);
+ assert.match(speedo,/data-volume-theme="dark".*aria-valuenow="75".*rotate\(67.5deg\)/s);
+ assert.doesNotMatch(render({variant:"tuner",level:null}),/di-tuner-marker/);
+});

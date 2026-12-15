@@ -1,12 +1,14 @@
 import {useId,type CSSProperties} from "react";
 
 
-export type VolumeMeterVariant="needle"|"bar"|"segments";
+export type VolumeMeterVariant="needle"|"bar"|"segments"|"tuner"|"speedometer";
+export type VolumeMeterTheme="inherit"|"light"|"dark";
 export interface VolumeMeterProps {
   /** A presentation-only level between 0 and 1. Null means unavailable, not silence. */
   level:number|null;
   label?:string;
   variant?:VolumeMeterVariant;
+  theme?:VolumeMeterTheme;
   showReading?:boolean;
   className?:string;
   style?:CSSProperties;
@@ -17,15 +19,32 @@ const mark=(radius:number,ratio:number)=>{
 };
 const arcStart=mark(84,0),arcEnd=mark(84,1);
 const arc=`M${arcStart.x} ${arcStart.y} A84 84 0 0 1 ${arcEnd.x} ${arcEnd.y}`;
-export function VolumeMeter({level,label="Voice level",variant="needle",showReading=true,className,style}:VolumeMeterProps){
+export function VolumeMeter({level,label="Voice level",variant="needle",theme="inherit",showReading=true,className,style}:VolumeMeterProps){
   const id=useId(), reading=typeof level==="number"&&Number.isFinite(level)?{fraction:Math.max(0,Math.min(1,level))}:null, percent=reading?Math.round(reading.fraction*100):null;
-  return <figure className={["di-volume-meter",className].filter(Boolean).join(" ")} style={style} data-variant={variant}>
+  return <figure className={["di-volume-meter",className].filter(Boolean).join(" ")} style={style} data-variant={variant} data-volume-theme={theme}>
     <figcaption id={id}>{label}</figcaption>
     <div className="di-volume-meter-face" role={reading?"meter":undefined} aria-labelledby={reading?id:undefined}
       aria-valuemin={reading?0:undefined} aria-valuemax={reading?100:undefined} aria-valuenow={percent??undefined}
       aria-valuetext={reading?`${percent}%`:undefined}>
       {variant==="bar"?<span className="di-volume-bar" aria-hidden="true"><i style={{inlineSize:(percent??0)+"%"}}/></span>
       :variant==="segments"?<span className="di-volume-segments" aria-hidden="true">{Array.from({length:16},(_,i)=><i key={i} data-active={Math.floor((reading?.fraction??0)*16)>=i+1} data-peak={i>=13}/>)}</span>
+      :variant==="tuner"?<div className="di-volume-tuner" aria-hidden="true">
+        <div className="di-tuner-track">{Array.from({length:21},(_,i)=><span key={i} data-major={i%5===0}>{i%5===0?<small>{i*5}</small>:null}</span>)}
+          {reading&&<i className="di-tuner-marker" style={{insetInlineStart:(percent??0)+"%"}}/>}
+        </div>
+      </div>
+      :variant==="speedometer"?<svg viewBox="0 0 220 180" className="di-volume-speedometer" aria-hidden="true" focusable="false">
+        <circle className="di-speedo-rim" cx="110" cy="90" r="86"/>
+        <path className="di-volume-track" d="M54.85 145.15 A78 78 0 1 1 165.15 145.15"/>
+        {Array.from({length:21},(_,i)=>{
+          const angle=(-225+270*i/20)*Math.PI/180,major=i%5===0,x=(r:number)=>110+r*Math.cos(angle),y=(r:number)=>90+r*Math.sin(angle);
+          return <g key={i} data-peak={i>=17||undefined}><line x1={x(major?69:73)} y1={y(major?69:73)} x2={x(78)} y2={y(78)}/>
+            {major&&<text x={x(57)} y={y(57)} textAnchor="middle" dominantBaseline="central">{i*5}</text>}</g>;
+        })}
+        {reading&&<line className="di-volume-needle di-speedo-needle" x1="110" y1="90" x2="110" y2="23" style={{transform:`rotate(${-135+reading.fraction*270}deg)`}}/>}
+        <circle className="di-volume-hub" cx="110" cy="90" r="6"/>
+        <text className="di-speedo-label" x="110" y="148" textAnchor="middle">LEVEL</text>
+      </svg>
       :<svg viewBox="0 0 220 119" aria-hidden="true" focusable="false">
         <path className="di-volume-track" d={arc}/>
         {Array.from({length:21},(_,i)=>{

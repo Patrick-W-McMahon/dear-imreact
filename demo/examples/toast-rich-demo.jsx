@@ -30,8 +30,9 @@ export function ToastProgressDemo(){
  }
  return <div className="demo-toggle-stack">
    <div><button type="button" onClick={()=>show("top","solid")}>Show top solid countdown</button>
-   {" "}<button type="button" onClick={()=>show("bottom","segments")}>Show bottom segmented countdown</button></div>
-   <p role="status">{events.length?"Dismissal history: "+events.join(", "):"Each timed example is shown for 3.6 seconds."}</p>
+   {" "}<button type="button" onClick={()=>show("bottom","segments")}>Show bottom segmented countdown</button>
+   {" "}<button type="button" onClick={()=>show("bottom","numeric")}>Show numeric countdown</button></div>
+   <p role="status">{events.length?"Dismissal history: "+events.join(", "):"Try a solid bar, whole segments, or a seconds badge that reaches 0s."}</p>
    <ToastViewport label="Countdown demo notification" items={items} position="bottom-right" onDismiss={(id,reason)=>{setEvents(v=>[...v.slice(-3),reason]);setItems(v=>v.filter(x=>x.id!==id));}}/>
  </div>;
 }

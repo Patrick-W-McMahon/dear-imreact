@@ -6,7 +6,7 @@ export const toastPositions = [
 ] as const;
 export type ToastPosition = typeof toastPositions[number][0];
 export type ToastSeverity = "info"|"success"|"warning"|"error";
-export type ToastProgress = {placement?:"top"|"bottom"; style?:"solid"|"segments"|"line"};
+export type ToastProgress = {placement?:"top"|"bottom"; style?:"solid"|"segments"|"line"|"numeric"};
 export type ToastIcon = {kind:"severity"}|{kind:"custom";content:ReactNode};
 export interface ToastItem {
   id:string; title:string; detail?:string; severity?:ToastSeverity; timeoutMs?:number;
@@ -28,18 +28,27 @@ export interface ToastViewportProps {
   label?:string;
 }
 const toastSegmentCount=20;
+const toastZeroHoldMs=140; // let the number reach zero before removing the toast
 function segmentClip(removed:number,rtl:boolean){
   return rtl?"inset(0 0 0 "+removed+"%)":"inset(0 "+removed+"% 0 0)";
 }
 function Card({item,onDismiss}: {item:ToastItem;onDismiss:ToastViewportProps["onDismiss"]}) {
   const [hover,setHover]=useState(false), [focus,setFocus]=useState(false);
+  const [hidden,setHidden]=useState(()=>typeof document!=="undefined"&&document.hidden);
   const cb=useRef(onDismiss), time=toastDuration(item.timeoutMs);
-  const fill=useRef<HTMLSpanElement>(null),stop=useRef<(()=>void)|null>(null);
+  const fill=useRef<HTMLSpanElement>(null),readout=useRef<HTMLSpanElement>(null),stop=useRef<(()=>void)|null>(null);
   const timer=useRef({id:item.id,left:time,total:time,done:false});
   if(timer.current.id!==item.id)timer.current={id:item.id,left:time,total:time,done:false};
   useEffect(()=>{cb.current=onDismiss;},[onDismiss]);
-  const hasProgress=time!==0&&item.progress!=null;
+  const hasNumber=time!==0&&item.progress?.style==="numeric";
+  const hasProgress=time!==0&&item.progress!=null&&!hasNumber;
   const segmented=item.progress?.style==="segments";
+  useEffect(()=>{
+    if(typeof document==="undefined"||time===0)return;
+    const visibility=()=>{if(document.hidden)stop.current?.();setHidden(document.hidden);};
+    document.addEventListener("visibilitychange",visibility);visibility();
+    return ()=>document.removeEventListener("visibilitychange",visibility);
+  },[time]);
   useEffect(()=>{
     const saved=timer.current,node=fill.current;
     if(time===0||saved.done)return;
@@ -52,8 +61,14 @@ function Card({item,onDismiss}: {item:ToastItem;onDismiss:ToastViewportProps["on
       const removed=Math.floor((1-remaining)*toastSegmentCount+1e-9)*100/toastSegmentCount;
       node.style.clipPath=segmented?segmentClip(removed,rtl):"";
     };
-    paint(amount());
-    if(hover||focus)return;
+    const number=readout.current;
+    const paintNumber=(ms:number)=>{
+      if(!number)return;
+      const label=String(Math.ceil(Math.max(0,ms)/1000));
+      if(number.textContent!==label)number.textContent=label;
+    };
+    paint(amount());paintNumber(saved.left);
+    if(hover||focus||hidden||document.hidden)return;
     const started=performance.now();
     const animation=segmented?node?.animate?.(
       [{clipPath:segmentClip(0,rtl)},{clipPath:segmentClip(100,rtl)}],
@@ -63,36 +78,47 @@ function Card({item,onDismiss}: {item:ToastItem;onDismiss:ToastViewportProps["on
       {duration:Math.max(0,saved.left),fill:"forwards",easing:"linear"}
     );
     if(segmented&&animation)animation.currentTime=total-saved.left;
+    const remaining=()=>Math.max(0,saved.left-(performance.now()-started));
+    let numberTick:ReturnType<typeof setTimeout>|undefined,doneTick:ReturnType<typeof setTimeout>|undefined;
+    const tickNumber=()=>{
+      if(document.hidden||saved.done)return;
+      const left=remaining();paintNumber(left);
+      if(left>0)numberTick=setTimeout(tickNumber,Math.max(8,left%1000||1000));
+    };
+    if(number)tickNumber();
     const timeout=setTimeout(()=>{
-      if(saved.done)return;
-      saved.done=true;
-      paint(0);
-      animation?.cancel();
-      cb.current(item.id,"timeout");
+      if(document.hidden||saved.done)return;
+      paint(0);paintNumber(0);animation?.cancel();
+      const finish=()=>{
+        if(document.hidden||saved.done)return;
+        saved.done=true;cb.current(item.id,"timeout");
+      };
+      if(number)doneTick=setTimeout(finish,toastZeroHoldMs);else finish();
     },Math.max(0,saved.left));
     let stopped=false;
     const cleanup=()=>{
       if(stopped)return;
       stopped=true;
-      clearTimeout(timeout);
-      saved.left=Math.max(0,saved.left-(performance.now()-started));
-      if(!saved.done)paint(amount());
+      clearTimeout(timeout);clearTimeout(numberTick);clearTimeout(doneTick);
+      saved.left=remaining();
+      if(!saved.done){paint(amount());paintNumber(saved.left);}
       animation?.cancel();
     };
     stop.current=cleanup;
     return ()=>{cleanup();if(stop.current===cleanup)stop.current=null;};
-  },[item.id,time,hover,focus,hasProgress,segmented]);
+  },[item.id,time,hover,focus,hidden,hasProgress,hasNumber,segmented]);
   function dismiss(){
     if(timer.current.done)return;
     stop.current?.();timer.current.done=true;cb.current(item.id,"manual");
   }
   const severity=item.severity||"info",position=item.progress?.placement==="top"?"top":"bottom";
-  return <div className="di-toast-card" data-severity={severity} data-progress={hasProgress?position:undefined} data-icon={item.icon?.kind}
-    onPointerEnter={e=>{if(e.pointerType==="mouse")setHover(true);}}
-    onPointerLeave={()=>setHover(false)} onFocus={()=>setFocus(true)}
+  return <div className="di-toast-card" data-severity={severity} data-progress={hasProgress?position:undefined} data-countdown={hasNumber||undefined} data-icon={item.icon?.kind}
+    onPointerEnter={e=>{if(e.pointerType==="mouse"){stop.current?.();setHover(true);}}}
+    onPointerLeave={()=>setHover(false)} onFocus={(e)=>{if(!e.currentTarget.contains(e.relatedTarget)){stop.current?.();setFocus(true);}}}
     onBlur={(e:FocusEvent<HTMLDivElement>)=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(false);}}>
     {item.icon?<span className="di-toast-icon" aria-hidden="true">{item.icon.kind==="severity"?severityIcon[severity]:item.icon.content}</span>:<i className="di-toast-dot" aria-hidden="true"/>}
     <div className="di-toast-copy"><b>{item.title}</b>{item.detail&&<small>{item.detail}</small>}{item.content!=null&&<div className="di-toast-content" tabIndex={0} role="group" aria-label={"Details: "+item.title}>{item.content}</div>}</div>
+    {hasNumber&&<span className="di-toast-countdown" aria-hidden="true"><span ref={readout}>{Math.ceil(time/1000)}</span>s</span>}
     <button type="button" className="di-toast-dismiss" aria-label={"Dismiss notification: "+item.title} onClick={dismiss}>×</button>
     {hasProgress&&<span aria-hidden="true" className="di-toast-progress" data-placement={position} data-style={item.progress?.style||"solid"}><span ref={fill}/></span>}
   </div>;
