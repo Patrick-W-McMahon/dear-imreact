@@ -1160,3 +1160,14 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
 .di-menu-icon{display:inline-flex;align-items:center;gap:6px}
 .di-menu-icon svg{inline-size:1em;block-size:1em}
 .di-menu-separator[data-labeled]{font-size:.82em;color:var(--di-command-muted);padding-block-start:3px}
+.di-file-picker { display: grid; gap: .75rem; min-inline-size: 0; }
+.di-file-picker nav { display: flex; flex-wrap: wrap; gap: .3rem; }
+.di-file-picker h3, .di-file-picker p { margin: 0; overflow-wrap: anywhere; }
+.di-file-picker label { display: grid; gap: .3rem; }
+.di-file-picker input, .di-file-picker select { min-inline-size: 0; font: inherit; }
+.di-file-picker ul { list-style: none; margin: 0; padding: .15rem; max-block-size: min(19rem, 38vh); overflow: auto; }
+.di-file-picker li + li { margin-block-start: .25rem; }
+.di-file-picker li button { inline-size: 100%; text-align: start; overflow-wrap: anywhere; }
+.di-file-picker button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -2px; }
+.di-file-picker button:focus-visible { outline: 2px solid currentColor; }
+.di-file-picker-type { font-size: .8em; opacity: .75; }
