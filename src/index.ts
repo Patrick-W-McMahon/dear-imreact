@@ -50,3 +50,4 @@ export * from "./BreakdownBar.js";
 
 export * from "./VolumeMeter.js";
 export {FilePicker, type FilePickerProps, type FilePickerEntry, type FilePickerFilter, type FilePickerChoice} from "./FilePicker.js";
+export {SearchablePalette, filterSearchablePalette, type SearchablePaletteProps, type SearchablePaletteItem, type SearchablePaletteGroup} from "./SearchablePalette.js";
