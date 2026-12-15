@@ -110,6 +110,8 @@ import lockDockCode from "./examples/dock-position-lock.jsx?source";
 import ComplexDock from "./examples/dock-complex.jsx";
 import complexDockCode from "./examples/dock-complex.jsx?source";
 
+import CommandPaletteDemo,{WidgetPaletteDemo} from "./examples/searchable-palette.jsx";
+import paletteCode from "./examples/searchable-palette.jsx?source";
 import FilePickerDemo from "./examples/file-picker.jsx";
 import filePickerCode from "./examples/file-picker.jsx?source";
 import ConfirmModal from "./examples/modal-confirm.jsx";
@@ -161,6 +163,9 @@ const widgets=[
  {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",CodeViewDemo,codeViewSource]]},
  {id:"item-picker",name:"Item Picker",tag:"Controls",symbol:"+",summary:"Show the current choice on a large button, then choose from a floating picker with search and keyboard navigation.",examples:[["Palette choices","Open the palette picker. Use arrows to preview, Enter to choose, or Escape to keep the current palette.",ItemPickerDemo,itemPickerCode],["Background choices","Choose an animated gradient, an illustration, or a pattern. The large preview respects reduced-motion settings.",BackgroundPickerDemo,backgroundPickerCode],
     ["Avatar and Background","Preview committed artwork or sample video, and try mock browse and upload actions. Candidate thumbnails stay still.",MediaItemPickerDemo,mediaItemPickerSource]]},
+ {id:"searchable-palette",name:"Searchable Palette",tag:"Controls",symbol:"⌕",summary:"Find actions or objects in an accessible grouped list, with the host deciding what selection does.",examples:[
+    ["Find a command","Try ‘jump’, then press Enter. Empty and disabled options never run an action.",CommandPaletteDemo,paletteCode],
+    ["Find a widget","Search ‘trend’ or ‘data chart’. Only the synthetic host receives the selected ID.",WidgetPaletteDemo,paletteCode]]},
  {id:"window-dialogs",name:"Window Dialogs",tag:"Overlay",symbol:"▣",
   summary:"Compare native modal dialogs with nonmodal window chrome. They can share a title-bar style, but only the modal moves focus into the dialog and blocks the page behind it.",
   groups:[
