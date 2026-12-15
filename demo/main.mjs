@@ -158,7 +158,11 @@ import {CodeView,CollapsiblePanel} from "dear-imreact";
 import CodeViewDemo from "./examples/code-view.jsx";
 import codeViewSource from "./examples/code-view.jsx?source";
 
+import BeforeAfterDemo from "./examples/before-after.jsx";
+import beforeAfterCode from "./examples/before-after.jsx?source";
+
 const widgets=[
+ {id:"before-after-viewer",name:"Before / After Viewer",tag:"Controls",symbol:"◧",summary:"Compare two layers in one frame with a draggable divider and keyboard controls.",examples:[["Compare color treatments","Reveal the original or a warm edit of the same landscape.",BeforeAfterDemo,beforeAfterCode]]},
  {id:"media-gallery",name:"Media Gallery",tag:"Controls",symbol:"▧",summary:"Browse images and video with a large preview and scrolling thumbnails.",examples:[["Landscape previews","Explore illustrated field studies with a scene inspector that follows the selected image or video. Use the arrows or thumbnail strip to browse.",MediaGalleryDemo,mediaGallerySource],["Storefront layout","A flush package preview with thumbnails directly below. Media labels and position announcements remain available to assistive technology.",StorefrontMediaGalleryDemo,mediaGallerySource]]},
  {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",CodeViewDemo,codeViewSource]]},
  {id:"item-picker",name:"Item Picker",tag:"Controls",symbol:"+",summary:"Show the current choice on a large button, then choose from a floating picker with search and keyboard navigation.",examples:[["Palette choices","Open the palette picker. Use arrows to preview, Enter to choose, or Escape to keep the current palette.",ItemPickerDemo,itemPickerCode],["Background choices","Choose an animated gradient, an illustration, or a pattern. The large preview respects reduced-motion settings.",BackgroundPickerDemo,backgroundPickerCode],
