@@ -1,5 +1,7 @@
 import {useEffect, useId, useRef, useState, type KeyboardEvent} from "react";
 
+import {normalizeSearchText} from "./searchText.js";
+
 export interface ComboboxOption {
   /** Unique submitted value. Use nonempty strings; the empty string means no selection. */
   value: string;
@@ -19,12 +21,10 @@ export interface ComboboxProps {
   "aria-describedby"?: string;
 }
 
-const normalize = (value: string) => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-
 /** Filters option labels while preserving their source order. */
 export function filterComboboxOptions(options: readonly ComboboxOption[], query: string) {
-  const search = normalize(query.trim());
-  return search ? options.filter(option => normalize(option.label).includes(search)) : options;
+  const search = normalizeSearchText(query.trim());
+  return search ? options.filter(option => normalizeSearchText(option.label).includes(search)) : options;
 }
 
 /** A controlled single-select dropdown. Typing filters; it does not commit an arbitrary value. */

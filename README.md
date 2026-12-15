@@ -41,6 +41,7 @@ Each demo has an interactive preview and a **React example** panel you can expan
 | [Ribbon](https://patrick-w-mcmahon.github.io/dear-imreact/#ribbon) | Compare wrapping, scrolling, and a responsive More menu for command groups. |
 | [Context Menu](https://patrick-w-mcmahon.github.io/dear-imreact/#context-menu) | Open item actions by right-click or Shift+F10. |
 | [Searchable Dropdown](https://patrick-w-mcmahon.github.io/dear-imreact/#combobox) | Search and select from a dropdown. |
+| [Searchable Palette](https://patrick-w-mcmahon.github.io/dear-imreact/#searchable-palette) | Filter grouped commands or widgets by words or keywords and activate one with the keyboard. |
 | [Item Picker](https://patrick-w-mcmahon.github.io/dear-imreact/#item-picker) | Pick palettes, images, or animated backgrounds with a floating chooser. |
 | [Color Picker](https://patrick-w-mcmahon.github.io/dear-imreact/#color-picker) | Explore a color wheel, formats, and presets. |
 | [Switch and Button Group](https://patrick-w-mcmahon.github.io/dear-imreact/#toggle-controls) | Try switches, highlighted segments, and a split button. |
@@ -191,3 +192,7 @@ formatter or raw display. Existing explicit text and per-cell style/className
 keep their behavior. Formatting does not write or calculate workbook values.
 
 Ribbon layout defaults to wrapping. Set "overflow=menu" on the Ribbon to keep whole trailing groups in a keyboard-accessible More menu at narrow widths. Use "overflow=scroll" to preserve the existing horizontal rail.
+
+### Searchable Palette
+
+Pass stable group and item IDs, labels, optional keywords and an `onActivate(id)` callback. The palette filters and navigates the supplied items; the host decides what the ID does. It can stay inline or mount inside an existing dialog. Escape clears a nonempty query by default; pass `onEscape` to let the host close a dialog and restore focus.
