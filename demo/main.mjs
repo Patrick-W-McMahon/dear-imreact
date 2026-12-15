@@ -110,6 +110,8 @@ import lockDockCode from "./examples/dock-position-lock.jsx?source";
 import ComplexDock from "./examples/dock-complex.jsx";
 import complexDockCode from "./examples/dock-complex.jsx?source";
 
+import FilePickerDemo from "./examples/file-picker.jsx";
+import filePickerCode from "./examples/file-picker.jsx?source";
 import ConfirmModal from "./examples/modal-confirm.jsx";
 import confirmModalCode from "./examples/modal-confirm.jsx?source";
 import SettingsModal from "./examples/modal-settings.jsx";
@@ -164,6 +166,7 @@ const widgets=[
   groups:[
    {id:"native-modal-dialogs",title:"Native modal dialogs",summary:"Compare a compact confirmation, a settings form, and an optional window-caption style.",examples:[
     ["Confirm a change","The safe action has initial focus. Escape closes without changing the preview.",ConfirmModal,confirmModalCode],
+    ["Pick a file or Save As","Browse synthetic folders, filter by extension and validate a save name. The host owns storage.",FilePickerDemo,filePickerCode],
     ["Settings window","Put a Schema Form in the dialog and close it without losing your values.",SettingsModal,settingsModalCode],
     ["Native modal caption","Try optional maximize and restore. The caption changes the style, not the modal’s behavior.",CaptionDemo,windowCode]]},
    {id:"floating-windows",title:"Floating windows",summary:"Leave the rest of the page usable. The app owns window visibility and can keep minimized windows in a taskbar.",examples:[
