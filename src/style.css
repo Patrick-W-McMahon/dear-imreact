@@ -647,6 +647,16 @@
 .di-switch-track{position:relative}
 .di-switch[aria-checked=true] .di-switch-track{border-color:var(--di-switch-on,var(--di-accent,#76baff))}
 .di-switch[aria-checked=true] .di-switch-knob{background:var(--di-switch-knob-on,#142f4e)}
+.di-switch[data-animation=slide] .di-switch-knob{
+ position:absolute;inset-inline-start:2px;inset-block-start:50%;translate:0 -50%;
+}
+.di-switch[data-animation=slide][aria-checked=true] .di-switch-knob{
+ inset-inline-start:calc(100% - var(--di-switch-knob-size,14px) - 2px);
+}
+@media(prefers-reduced-motion:no-preference){
+ .di-switch[data-animation=slide] .di-switch-knob{transition:inset-inline-start 170ms ease,background-color 170ms ease}
+ .di-switch[data-animation=slide] .di-switch-track{transition:background-color 170ms ease,border-color 170ms ease}
+}
 .di-button-segment{display:inline-flex;align-items:center;justify-content:center;gap:.4em;line-height:1.35}
 .di-button-segment:focus-visible,.di-switch:focus-visible{position:relative;z-index:1}
 .di-button-group[data-orientation=horizontal]>.di-button-segment{flex:1 1 auto}

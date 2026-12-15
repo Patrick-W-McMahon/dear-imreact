@@ -31,3 +31,9 @@ test("multiple selections use button pressed semantics and retain a disabled sel
  assert.match(html,/aria-label="Cards" aria-pressed="false"/);
  assert.doesNotMatch(html,/tabindex|role="radio"|<input|di-button-segment-mark/);
 });
+
+test("sliding is opt-in and preserves switch semantics",()=>{
+ const props={label:"Example",checked:true,onCheckedChange(){}};
+ assert.doesNotMatch(render(Switch,props),/data-animation/);
+ assert.match(render(Switch,{...props,animation:"slide"}),/data-animation="slide" role="switch" aria-checked="true"/);
+});

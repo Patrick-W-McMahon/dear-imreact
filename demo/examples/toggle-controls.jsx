@@ -6,16 +6,17 @@ const overlays=[{id:"labels",label:"Labels"},{id:"guides",label:"Guides"},{id:"s
 
 export default function ToggleDemo(){
  const prefix=useId();
- const [grid,setGrid]=useState(false),[mode,setMode]=useState("list"),[layers,setLayers]=useState(["labels"]);
+ const [grid,setGrid]=useState(false),[slide,setSlide]=useState(false),[mode,setMode]=useState("list"),[layers,setLayers]=useState(["labels"]);
  return <div className="demo-toggle-stack">
    <section aria-label="Switch states">
      <strong>Switches</strong>
      <div style={{display:"flex",flexWrap:"wrap",gap:"0.25rem 1rem"}}>
-       <Switch label="Show grid" checked={grid} onCheckedChange={setGrid} aria-describedby={prefix+"-switch"}/>
+       <Switch label="Standard switch" checked={grid} onCheckedChange={setGrid} aria-describedby={prefix+"-switch"}/>
+       <Switch label="Sliding switch" animation="slide" checked={slide} onCheckedChange={setSlide} aria-describedby={prefix+"-switch"}/>
        <Switch label="Workspace sync" checked disabled onCheckedChange={()=>{}}/>
        <Switch label="Guest editing" checked={false} disabled onCheckedChange={()=>{}}/>
      </div>
-     <small id={prefix+"-switch"}>Use Space or Enter to toggle. Workspace sync and guest editing are locked.</small>
+     <small id={prefix+"-switch"}>Try immediate and sliding switches with Space, Enter, or a click. Sliding respects reduced motion. Workspace sync and guest editing are locked.</small>
    </section>
    <section aria-label="Single selection">
      <strong>Choose one layout</strong>
@@ -27,6 +28,6 @@ export default function ToggleDemo(){
      <p style={{margin:"0.25rem 0"}}><small id={prefix+"-overlays"}>Tab between buttons, then use Space or Enter. Snap is unavailable.</small></p>
      <ButtonGroup label="Overlays" aria-describedby={prefix+"-overlays"} mode="multiple" options={overlays} value={layers} onValueChange={setLayers}/>
    </section>
-   <p role="status">Grid {grid?"on":"off"} · {views.find(view=>view.id===mode)?.label} layout · {overlays.filter(option=>layers.includes(option.id)).map(option=>option.label).join(", ")||"No overlays"}</p>
+   <p role="status">Standard {grid?"on":"off"} · Sliding {slide?"on":"off"} · {views.find(view=>view.id===mode)?.label} layout · {overlays.filter(option=>layers.includes(option.id)).map(option=>option.label).join(", ")||"No overlays"}</p>
  </div>;
 }

@@ -4,6 +4,8 @@ export interface SwitchProps {
   /** A stable, nonempty visible and accessible name. */
   label: string;
   checked: boolean;
+  /** Immediate by default. Slide respects the reduced-motion preference. */
+  animation?: "none" | "slide";
   onCheckedChange: (checked: boolean) => void;
   disabled?: boolean;
   id?: string;
@@ -12,10 +14,10 @@ export interface SwitchProps {
   "aria-describedby"?: string;
 }
 
-export function Switch({label, checked, onCheckedChange, disabled, id, className, style, "aria-describedby": description}: SwitchProps) {
+export function Switch({label, checked, onCheckedChange, disabled, id, className, style, animation = "none", "aria-describedby": description}: SwitchProps) {
   return (
     <button id={id} type="button" className={["di-switch", className].filter(Boolean).join(" ")}
-      style={style} role="switch" aria-checked={checked} aria-describedby={description} disabled={disabled}
+      style={style} data-animation={animation === "slide" ? "slide" : undefined} role="switch" aria-checked={checked} aria-describedby={description} disabled={disabled}
       onClick={() => onCheckedChange(!checked)}>
       <span className="di-switch-track" aria-hidden="true"><span className="di-switch-knob" /></span>
       <span className="di-switch-label">{label}</span>
