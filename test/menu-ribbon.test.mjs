@@ -3,7 +3,7 @@ import {renderToStaticMarkup} from "react-dom/server";
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {MenuBar} from "../dist/MenuBar.js";
-import {Ribbon} from "../dist/Ribbon.js";
+import {Ribbon, fitRibbonGroups} from "../dist/Ribbon.js";
 
 const h = React.createElement;
 const action = () => {};
@@ -41,4 +41,13 @@ test("ribbon selects its initial tab and uses native commands and named groups",
   assert.match(html,/role="group" aria-label="Objects"/);
   assert.match(html,/<button type="button" class="di-ribbon-command" aria-pressed="false"/);
   assert.match(html,/<button type="button" class="di-ribbon-command" disabled=""/);
+});
+
+test("responsive ribbon reserves More only after the complete rail would overflow", () => {
+  assert.equal(fitRibbonGroups(312,[100,100,100],6,48),3);
+  assert.equal(fitRibbonGroups(311,[100,100,100],6,48),2);
+  assert.equal(fitRibbonGroups(160,[100,100,100],6,48),1);
+  assert.equal(fitRibbonGroups(152,[100,100,100],6,48),0);
+  assert.equal(fitRibbonGroups(112,[140,30],6,48),0,"keep contiguous groups in declaration order");
+  assert.equal(fitRibbonGroups(0,[],6,48),0);
 });

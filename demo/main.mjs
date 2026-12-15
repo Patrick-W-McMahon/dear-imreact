@@ -128,6 +128,8 @@ import RibbonDemo from "./examples/ribbon.jsx";
 import ribbonCode from "./examples/ribbon.jsx?source";
 import RibbonMixedDemo from "./examples/ribbon-mixed.jsx";
 import ribbonMixedCode from "./examples/ribbon-mixed.jsx?source";
+import RibbonResponsiveDemo from "./examples/ribbon-responsive.jsx";
+import ribbonResponsiveCode from "./examples/ribbon-responsive.jsx?source";
 
 import ItemPickerDemo from "./examples/item-picker.jsx";
 import itemPickerCode from "./examples/item-picker.jsx?source";
@@ -176,7 +178,7 @@ const widgets=[
   examples:[["Editor menu bar","Open a menu and run a command with the mouse or keyboard.",MenuBarDemo,menuBarCode]]},
  {id:"ribbon",name:"Ribbon",tag:"Commands",symbol:"▤",
   summary:"Present grouped tools under tabs in an app-wide ribbon.",
-  examples:[["Tabbed ribbon","Switch tabs and try the command groups.",RibbonDemo,ribbonCode],["Studio ribbon: mixed grids","Try the File menu, full-height primary tools, and two- and three-row groups.",RibbonMixedDemo,ribbonMixedCode]]},
+  examples:[["Tabbed ribbon","Switch tabs and try the command groups.",RibbonDemo,ribbonCode],["Studio ribbon: mixed grids","Try the File menu, full-height primary tools, and two- and three-row groups.",RibbonMixedDemo,ribbonMixedCode],["Responsive More menu","Shrink or expand the command rail to move whole groups into More.",RibbonResponsiveDemo,ribbonResponsiveCode]]},
  {id:"context-menu",name:"Context Menu",tag:"Commands",symbol:"⋯",
   summary:"Attach commands to any surface with a right-click or keyboard gesture.",
   examples:[["Item actions","Right-click the item, or focus it and press Shift+F10.",ContextMenuDemo,contextMenuCode]]},

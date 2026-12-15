@@ -1150,3 +1150,13 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
 .di-volume-segments i[data-active=true]{background:var(--di-vu-signal)}
 .di-volume-segments i[data-active=true][data-peak=true]{background:var(--di-vu-high)}
 @media(prefers-reduced-motion:reduce){.di-volume-bar i{transition:none}}
+
+/* Responsive ribbon: off-rail groups retain intrinsic size for measurement but are not interactive. */
+.di-ribbon-panel[data-overflow=menu]{position:relative;flex-wrap:nowrap;min-inline-size:0}
+.di-ribbon-panel[data-overflow=menu] > .di-ribbon-group,.di-ribbon-more{flex:none;inline-size:max-content}
+.di-ribbon-panel[data-overflow=menu] > [data-ribbon-overflow-hidden]{position:absolute;inset-block-start:0;inset-inline-start:0;visibility:hidden;pointer-events:none}
+.di-ribbon-more{align-self:flex-start;max-inline-size:100%}
+.di-ribbon-more .di-menu-popup{z-index:15;max-block-size:min(70vh,30rem);overflow:auto}
+.di-menu-icon{display:inline-flex;align-items:center;gap:6px}
+.di-menu-icon svg{inline-size:1em;block-size:1em}
+.di-menu-separator[data-labeled]{font-size:.82em;color:var(--di-command-muted);padding-block-start:3px}
