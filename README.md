@@ -38,7 +38,7 @@ Each demo has an interactive preview and a **React example** panel you can expan
 | Component | What to try |
 | --- | --- |
 | [Menu Bar](https://patrick-w-mcmahon.github.io/dear-imreact/#menu-bar) | Open anchored dropdown menus with mouse or keyboard. |
-| [Ribbon](https://patrick-w-mcmahon.github.io/dear-imreact/#ribbon) | Compare a simple ribbon with mixed command grids and overflow. |
+| [Ribbon](https://patrick-w-mcmahon.github.io/dear-imreact/#ribbon) | Compare wrapping, scrolling, and a responsive More menu for command groups. |
 | [Context Menu](https://patrick-w-mcmahon.github.io/dear-imreact/#context-menu) | Open item actions by right-click or Shift+F10. |
 | [Searchable Dropdown](https://patrick-w-mcmahon.github.io/dear-imreact/#combobox) | Search and select from a dropdown. |
 | [Item Picker](https://patrick-w-mcmahon.github.io/dear-imreact/#item-picker) | Pick palettes, images, or animated backgrounds with a floating chooser. |
@@ -189,3 +189,5 @@ supports currency, percent, and Date display. The optional formatCell callback
 receives the raw value, metadata, and address; return undefined for the built-in
 formatter or raw display. Existing explicit text and per-cell style/className
 keep their behavior. Formatting does not write or calculate workbook values.
+
+Ribbon layout defaults to wrapping. Set "overflow=menu" on the Ribbon to keep whole trailing groups in a keyboard-accessible More menu at narrow widths. Use "overflow=scroll" to preserve the existing horizontal rail.

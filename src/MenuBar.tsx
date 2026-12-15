@@ -6,12 +6,14 @@ export interface MenuBarCommand {
   onAction: () => void;
   disabled?: boolean;
   checked?: boolean;
+  icon?: React.ReactNode;
   /** Display hint only. The host application owns global shortcuts. */
   shortcut?: string;
 }
 export interface MenuBarSeparator {
   id: string;
   kind: "separator";
+  label?: string;
 }
 export type MenuBarEntry = MenuBarCommand | MenuBarSeparator;
 export interface MenuBarSection {
@@ -209,10 +211,10 @@ export function MenuBar({sections, label = "Application menu", className}: MenuB
                 entry.onAction();
               }}>
               <span aria-hidden="true">{entry.checked ? "✓" : ""}</span>
-              <span>{entry.label}</span>
+              <span className={entry.icon === undefined ? undefined : "di-menu-icon"}>{entry.icon !== undefined && <span aria-hidden="true">{entry.icon}</span>}{entry.label}</span>
               {entry.shortcut && <kbd>{entry.shortcut}</kbd>}
             </button>
-            : <div key={entry.id} role="separator" className="di-menu-separator" />)}
+            : <div key={entry.id} role="separator" aria-label={entry.label} data-labeled={!!entry.label || undefined} className="di-menu-separator">{entry.label}</div>)}
         </div>
       </div>;
     })}
