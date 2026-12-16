@@ -1384,3 +1384,8 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
 .di-gauge-segments{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(1px,.35vw,4px)}
 .di-gauge-segments>span{border-radius:2px}
 @media (forced-colors:active){.di-gauge-bar,.di-gauge-segments>span{forced-color-adjust:none;background:GrayText}.di-gauge-bar i,.di-gauge-segments i{background:Highlight}}
+
+/* App identity sits outside menu and tab keyboard scopes. */
+.di-menubar-heading{display:flex;align-items:flex-start;gap:4px;min-inline-size:0}
+.di-menubar-heading>.di-menubar{flex:1 1 auto}
+.di-navigation-title{display:block;flex:0 1 auto;min-inline-size:0;max-inline-size:min(45%,18rem);padding:8px 10px;color:var(--di-command-text,var(--di-text,#eef5ff));font:var(--di-command-font,14px/1.4 system-ui,sans-serif);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

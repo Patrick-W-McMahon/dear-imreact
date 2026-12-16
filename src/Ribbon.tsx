@@ -1,6 +1,8 @@
 import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { MenuBar, type MenuBarSection } from "./MenuBar.js";
 
+import { NavigationTitle } from "./NavigationTitle.js";
+
 export interface RibbonCommand {
   id: string;
   label: string;
@@ -27,6 +29,8 @@ export interface RibbonTab {
 }
 export interface RibbonProps {
   tabs: readonly RibbonTab[];
+  /** Optional display title before the first menu or tab. */
+  title?: string;
   /** Initially selected tab ID. Falls back to the first enabled tab. */
   defaultTab?: string;
   label?: string;
@@ -126,7 +130,7 @@ function RibbonGroupView({group, measured, hidden}: {group: RibbonGroup; measure
 }
 
 /** Command ribbon with a roving tab list and labeled groups of native buttons. */
-export function Ribbon({tabs, defaultTab, label = "Application ribbon", className, menuSections, overflow}: RibbonProps) {
+export function Ribbon({tabs, defaultTab, title, label = "Application ribbon", className, menuSections, overflow}: RibbonProps) {
   const id = useId();
   const buttons = useRef(new Map<string, HTMLButtonElement>());
   const [selected, setSelected] = useState(defaultTab);
@@ -134,7 +138,8 @@ export function Ribbon({tabs, defaultTab, label = "Application ribbon", classNam
   const active = enabled.find(tab => tab.id === selected)?.id ?? enabled[0]?.id;
 
   return <div className={["di-ribbon", className].filter(Boolean).join(" ")}>
-    <div className={menuSections?.length ? "di-ribbon-header" : undefined} style={!menuSections?.length ? {display:"contents"} : undefined}>
+    <div className={title?.trim() || menuSections?.length ? "di-ribbon-header" : undefined} style={!title?.trim() && !menuSections?.length ? {display:"contents"} : undefined}>
+    <NavigationTitle title={title} />
     {!!menuSections?.length && <MenuBar sections={menuSections} className="di-ribbon-menu" label={label + " menu"} />}
     <div className="di-ribbon-tabs" role="tablist" aria-label={label}>
       {tabs.map((tab, index) => <button key={tab.id} type="button"

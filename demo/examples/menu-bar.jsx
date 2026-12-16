@@ -7,6 +7,7 @@ export default function Example() {
   return (
     <>
       <MenuBar
+        title="Document Editor"
         label="Editor menu"
         sections={[
           { id: "file", label: "File", items: [

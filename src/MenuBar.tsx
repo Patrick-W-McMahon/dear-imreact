@@ -1,5 +1,7 @@
 import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
+import { NavigationTitle } from "./NavigationTitle.js";
+
 export interface MenuBarCommand {
   id: string;
   label: string;
@@ -24,6 +26,8 @@ export interface MenuBarSection {
 }
 export interface MenuBarProps {
   sections: readonly MenuBarSection[];
+  /** Optional display title before the first menu. */
+  title?: string;
   label?: string;
   className?: string;
 }
@@ -57,7 +61,7 @@ function positionMenu(trigger: HTMLButtonElement, popup: HTMLElement) {
 }
 
 /** One-level command menus with a single tab stop and arrow-key navigation. */
-export function MenuBar({sections, label = "Application menu", className}: MenuBarProps) {
+export function MenuBar({sections, title, label = "Application menu", className}: MenuBarProps) {
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
   const nextFocus = useRef<Edge | null>(null);
@@ -151,7 +155,7 @@ export function MenuBar({sections, label = "Application menu", className}: MenuB
     }
   }
 
-  return <div ref={root} className={["di-menubar", className].filter(Boolean).join(" ")}
+  const menu = <div ref={root} className={["di-menubar", className].filter(Boolean).join(" ")}
     role="menubar" aria-label={label} onBlur={event => {
       if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
     }}>
@@ -219,4 +223,5 @@ export function MenuBar({sections, label = "Application menu", className}: MenuB
       </div>;
     })}
   </div>;
+  return title?.trim() ? <div className="di-menubar-heading"><NavigationTitle title={title} />{menu}</div> : menu;
 }

@@ -213,3 +213,7 @@ Pass two presentational React layers to `BeforeAfterViewer`. The same responsive
 ### Filter Bar
 
 Use `FilterBar` with host-owned `facets`, `values`, and a live matching and total count. Handle `onChange(facetId, value)` and `onClear` in the host; `null` means the facet is cleared. When a parent filter changes, the host can supply new options and clear any dependent values in the same update. Set `searchable: true` on longer option lists to reuse the accessible Combobox, and use `formatCount` to localize the announcement.
+
+### Optional navigation title
+
+Pass `title="Document Editor"` to either `MenuBar` or `Ribbon` to display plain text before the first menu or ribbon tab. Omit it (or pass blank text) to keep the original layout. The title is not a command and never becomes a keyboard stop.

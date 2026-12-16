@@ -7,6 +7,7 @@ export default function Example() {
   return (
     <>
       <Ribbon
+        title="Document Editor"
         label="Document ribbon"
         defaultTab="home"
         tabs={[

@@ -51,3 +51,20 @@ test("responsive ribbon reserves More only after the complete rail would overflo
   assert.equal(fitRibbonGroups(112,[140,30],6,48),0,"keep contiguous groups in declaration order");
   assert.equal(fitRibbonGroups(0,[],6,48),0);
 });
+
+test("navigation titles are optional, escaped and outside command keyboard scopes", () => {
+  const sections=[{id:"file",label:"File",items:[{id:"open",label:"Open",onAction:action}]}];
+  const tabs=[{id:"home",label:"Home",groups:[]}];
+  const title="<Project>";
+  const menu=renderToStaticMarkup(h(MenuBar,{title,sections}));
+  const ribbon=renderToStaticMarkup(h(Ribbon,{title,tabs,menuSections:sections}));
+  const tabsOnly=renderToStaticMarkup(h(Ribbon,{title,tabs}));
+  assert.match(menu,/di-navigation-title[^>]*>&lt;Project&gt;<\/span><div[^>]*role="menubar"/);
+  assert.ok(ribbon.indexOf('di-navigation-title')<ribbon.indexOf('role="menubar"'));
+  assert.ok(ribbon.indexOf('role="menubar"')<ribbon.indexOf('role="tablist"'));
+  assert.ok(tabsOnly.indexOf('di-navigation-title')<tabsOnly.indexOf('role="tablist"'));
+  assert.equal((ribbon.match(/di-navigation-title/g)??[]).length,1);
+  assert.equal((menu.match(/tabindex="0"/g)??[]).length,1);
+  assert.doesNotMatch(renderToStaticMarkup(h(MenuBar,{title:" ",sections})),/di-navigation-title/);
+  assert.doesNotMatch(renderToStaticMarkup(h(Ribbon,{tabs})),/di-navigation-title/);
+});
