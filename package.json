@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Composable, accessible docking workspaces for React.",
-  "license": "MIT",
+  "license": "MIT AND Apache-2.0",
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test",
@@ -28,6 +28,12 @@
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
+    "./docking": {
+      "types": "./dist/docking/index.d.ts",
+      "import": "./dist/docking/index.js",
+      "default": "./dist/docking/index.js"
+    },
+    "./docking.css": "./src/docking/style.css",
     "./style.css": {
       "types": "./src/style.css.d.ts",
       "default": "./src/style.css"
@@ -36,6 +42,10 @@
   "files": [
     "dist/*.js",
     "dist/*.d.ts",
+    "dist/docking/*.js",
+    "dist/docking/*.d.ts",
+    "src/docking/style.css",
+    "LICENSE.docking",
     "src/style.css",
     "src/style.css.d.ts"
   ],

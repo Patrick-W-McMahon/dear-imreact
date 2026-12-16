@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="title desc">
+  <title id="title">Dear ImReact</title>
+  <desc id="desc">Dear ImReact: a Dear ImGui-style UI toolkit for React. Illustration of docked editor panels with tabs, splits and a floating window.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1017"/>
+      <stop offset="0.55" stop-color="#141a26"/>
+      <stop offset="1" stop-color="#1a2236"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4f8cff"/>
+      <stop offset="1" stop-color="#61dafb"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#4f8cff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#4f8cff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect width="1280" height="320" fill="url(#grid)"/>
+  <rect width="1280" height="320" fill="url(#glow)"/>
+
+  <!-- Title -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+    <text x="72" y="150" font-size="76" font-weight="800" fill="#eef1f7" letter-spacing="-1.5">Dear <tspan fill="url(#accent)">ImReact</tspan></text>
+    <text x="76" y="200" font-size="26" font-weight="500" fill="#a9b3c7">Dear ImGui-style UI toolkit for React</text>
+    <g font-size="16" font-weight="600" fill="#cfd7e6">
+      <rect x="76" y="232" width="142" height="32" rx="16" fill="#4f8cff" fill-opacity="0.16" stroke="#4f8cff" stroke-opacity="0.45"/>
+      <text x="147" y="253" text-anchor="middle">Docking panels</text>
+      <rect x="230" y="232" width="112" height="32" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.16"/>
+      <text x="286" y="253" text-anchor="middle">Tree menus</text>
+      <rect x="354" y="232" width="138" height="32" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.16"/>
+      <text x="423" y="253" text-anchor="middle">Editor widgets</text>
+    </g>
+  </g>
+
+  <!-- Docked workspace illustration -->
+  <g transform="translate(700 46)" filter="url(#shadow)">
+    <rect width="520" height="232" rx="10" fill="#161b24" stroke="#2c3442"/>
+    <!-- left column -->
+    <rect x="8" y="8" width="140" height="22" rx="4" fill="#1d2430"/>
+    <rect x="12" y="11" width="62" height="16" rx="3" fill="#2a3446"/>
+    <rect x="12" y="27" width="62" height="2" fill="#4f8cff"/>
+    <rect x="80" y="11" width="54" height="16" rx="3" fill="#1d2430"/>
+    <rect x="8" y="30" width="140" height="194" fill="#12161e"/>
+    <g fill="#2f394a">
+      <rect x="20" y="46" width="96" height="7" rx="3"/>
+      <rect x="32" y="64" width="84" height="7" rx="3"/>
+      <rect x="32" y="82" width="70" height="7" rx="3" fill="#4f8cff" fill-opacity="0.6"/>
+      <rect x="44" y="100" width="64" height="7" rx="3"/>
+      <rect x="44" y="118" width="80" height="7" rx="3"/>
+      <rect x="20" y="136" width="90" height="7" rx="3"/>
+      <rect x="32" y="154" width="60" height="7" rx="3"/>
+    </g>
+    <!-- vertical divider -->
+    <rect x="150" y="8" width="3" height="216" rx="1.5" fill="#2c3442"/>
+    <!-- center top: scene -->
+    <rect x="156" y="8" width="230" height="22" rx="4" fill="#1d2430"/>
+    <rect x="160" y="11" width="58" height="16" rx="3" fill="#2a3446"/>
+    <rect x="160" y="27" width="58" height="2" fill="#61dafb"/>
+    <rect x="224" y="11" width="64" height="16" rx="3" fill="#1d2430"/>
+    <rect x="156" y="30" width="230" height="118" fill="#0f131a"/>
+    <circle cx="232" cy="86" r="22" fill="#4f8cff" fill-opacity="0.85"/>
+    <circle cx="292" cy="104" r="14" fill="#61dafb" fill-opacity="0.8"/>
+    <circle cx="336" cy="70" r="10" fill="#8f7bff" fill-opacity="0.85"/>
+    <!-- horizontal divider -->
+    <rect x="156" y="150" width="230" height="3" rx="1.5" fill="#2c3442"/>
+    <!-- center bottom: log -->
+    <rect x="156" y="156" width="230" height="22" rx="4" fill="#1d2430"/>
+    <rect x="160" y="159" width="46" height="16" rx="3" fill="#2a3446"/>
+    <rect x="160" y="175" width="46" height="2" fill="#4f8cff"/>
+    <rect x="156" y="178" width="230" height="46" fill="#12161e"/>
+    <g fill="#2f394a">
+      <rect x="166" y="188" width="150" height="6" rx="3"/>
+      <rect x="166" y="204" width="110" height="6" rx="3"/>
+    </g>
+    <!-- vertical divider -->
+    <rect x="388" y="8" width="3" height="216" rx="1.5" fill="#2c3442"/>
+    <!-- right column: inspector -->
+    <rect x="394" y="8" width="118" height="22" rx="4" fill="#1d2430"/>
+    <rect x="398" y="11" width="70" height="16" rx="3" fill="#2a3446"/>
+    <rect x="398" y="27" width="70" height="2" fill="#4f8cff"/>
+    <rect x="394" y="30" width="118" height="194" fill="#12161e"/>
+    <g fill="#2f394a">
+      <rect x="404" y="44" width="60" height="7" rx="3" fill="#a9b3c7" fill-opacity="0.5"/>
+      <rect x="404" y="62" width="36" height="7" rx="3"/>
+      <rect x="446" y="58" width="56" height="15" rx="3" fill="#1d2430" stroke="#2f394a"/>
+      <rect x="404" y="84" width="36" height="7" rx="3"/>
+      <rect x="446" y="80" width="56" height="15" rx="3" fill="#1d2430" stroke="#2f394a"/>
+      <rect x="404" y="106" width="36" height="7" rx="3"/>
+      <rect x="446" y="102" width="56" height="15" rx="3" fill="#1d2430" stroke="#2f394a"/>
+      <rect x="404" y="132" width="98" height="4" rx="2"/>
+      <rect x="404" y="132" width="58" height="4" rx="2" fill="#4f8cff"/>
+      <circle cx="462" cy="134" r="6" fill="#cfd7e6"/>
+    </g>
+  </g>
+
+  <!-- Floating window being dragged, with dock guide -->
+  <g transform="translate(1004 150)">
+    <g filter="url(#shadow)">
+      <rect width="178" height="112" rx="8" fill="#1b2130" stroke="#4f8cff" stroke-opacity="0.7"/>
+      <rect x="1" y="1" width="176" height="24" rx="7" fill="#232b3c"/>
+      <rect x="8" y="5" width="66" height="16" rx="3" fill="#2f3a50"/>
+      <rect x="8" y="21" width="66" height="2" fill="#61dafb"/>
+      <g fill="#33405a">
+        <rect x="14" y="40" width="120" height="7" rx="3"/>
+        <rect x="14" y="58" width="96" height="7" rx="3"/>
+        <rect x="14" y="76" width="132" height="7" rx="3"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(856 82)" opacity="0.95">
+    <rect x="-4" y="-4" width="56" height="56" rx="10" fill="#0d1017" fill-opacity="0.7"/>
+    <rect x="16" y="0" width="16" height="14" rx="3" fill="#4f8cff" fill-opacity="0.35" stroke="#4f8cff"/>
+    <rect x="0" y="16" width="14" height="16" rx="3" fill="#4f8cff" fill-opacity="0.35" stroke="#4f8cff"/>
+    <rect x="16" y="16" width="16" height="16" rx="3" fill="#61dafb" fill-opacity="0.75" stroke="#61dafb"/>
+    <rect x="34" y="16" width="14" height="16" rx="3" fill="#4f8cff" fill-opacity="0.35" stroke="#4f8cff"/>
+    <rect x="16" y="34" width="16" height="14" rx="3" fill="#4f8cff" fill-opacity="0.35" stroke="#4f8cff"/>
+  </g>
+</svg>

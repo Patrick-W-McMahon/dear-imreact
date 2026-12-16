@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.svg" alt="Dear ImReact: reusable widgets for React"></p>
+<p align="center"><img src=".github/banner.svg" alt="Dear ImReact: reusable widgets for React"></p>
 <p align="center">
   <img src="https://img.shields.io/github/last-commit/Patrick-W-McMahon/dear-imreact/main?style=flat" alt="Latest commit on main">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FPatrick-W-McMahon%2Fdear-imreact%2Fmain%2Fpackage.json&amp;query=%24.peerDependencies.react&amp;label=React&amp;logo=react&amp;logoColor=white&amp;color=087EA4&amp;style=flat" alt="Supported React versions">
@@ -30,6 +30,7 @@ Each demo has an interactive preview and a **React example** panel you can expan
 | Component | What to try |
 | --- | --- |
 | [Docking Workspace](https://patrick-w-mcmahon.github.io/dear-imreact/#docking) | Try complex layouts, drag panels out and back, and lock their positions. |
+| [DockArea](https://patrick-w-mcmahon.github.io/dear-imreact/#dock-area) | Try the optional docking API and save or restore a layout. |
 | [Tree View](https://patrick-w-mcmahon.github.io/dear-imreact/#tree-view) | Browse and search folders, or try classic connector lines and square expand controls. |
 | [Collapsible Panel](https://patrick-w-mcmahon.github.io/dear-imreact/#collapsible-panel) | Collapse content without losing its state. |
 | [Pan and Zoom Viewport](https://patrick-w-mcmahon.github.io/dear-imreact/#pan-zoom) | Pan and zoom a canvas or diagram. |
@@ -217,3 +218,15 @@ Use `FilterBar` with host-owned `facets`, `values`, and a live matching and tota
 ### Optional navigation title
 
 Pass `title="Document Editor"` to either `MenuBar` or `Ribbon` to display plain text before the first menu or ribbon tab. Omit it (or pass blank text) to keep the original layout. The title is not a command and never becomes a keyboard stop.
+
+## Optional DockArea API
+
+The existing Workspace API and saved layouts are unchanged. Import DockArea
+from dear-imreact/docking and its stylesheet from dear-imreact/docking.css
+to opt into the separate docking model for new layouts. Workspace and DockArea
+layout formats are not interchangeable. Save DockArea layouts with
+serializeLayout and restore them with parseLayout.
+
+The DockArea sources under src/docking, their stylesheet, and the banner
+were carried over from the docking-panel prototype. They retain its
+Apache-2.0 license (see LICENSE.docking). The rest of this project remains MIT.

@@ -1,0 +1,310 @@
+/* Dear ImReact: docking panels.
+ * Every color and size is a CSS custom property, so a theme is just a set of
+ * overrides on .imr-dock (or any ancestor). */
+
+.imr-dock {
+  --imr-font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --imr-bg: #15171c;
+  --imr-panel-bg: #1e2128;
+  --imr-text: #e6e8ee;
+  --imr-text-muted: #9aa1b1;
+  --imr-border: #2c313c;
+  --imr-focus-border: #4f8cff;
+  --imr-tab-bg: #191c22;
+  --imr-tab-hover-bg: #262a33;
+  --imr-tab-active-bg: #1e2128;
+  --imr-tab-active-accent: #4f8cff;
+  --imr-tab-height: 28px;
+  --imr-divider-size: 4px;
+  --imr-divider-hover: #4f8cff;
+  --imr-window-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --imr-preview-bg: rgba(79, 140, 255, 0.22);
+  --imr-preview-border: #4f8cff;
+  --imr-compass-bg: rgba(30, 33, 40, 0.92);
+  --imr-compass-hot: #4f8cff;
+  --imr-radius: 6px;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: var(--imr-bg);
+  color: var(--imr-text);
+  font: var(--imr-font);
+  isolation: isolate;
+}
+
+.imr-dock *,
+.imr-dock *::before,
+.imr-dock *::after {
+  box-sizing: border-box;
+}
+
+.imr-theme-light {
+  --imr-bg: #e9ebf0;
+  --imr-panel-bg: #ffffff;
+  --imr-text: #1d2130;
+  --imr-text-muted: #5c6477;
+  --imr-border: #cfd4de;
+  --imr-tab-bg: #e2e5ec;
+  --imr-tab-hover-bg: #d6dae3;
+  --imr-tab-active-bg: #ffffff;
+  --imr-compass-bg: rgba(255, 255, 255, 0.95);
+  --imr-window-shadow: 0 10px 30px rgba(20, 30, 60, 0.22);
+}
+
+.imr-dock-root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.imr-dock-root > .imr-group,
+.imr-dock-root > .imr-split,
+.imr-dock-root > .imr-empty {
+  flex: 1 1 auto;
+}
+
+.imr-empty {
+  display: grid;
+  place-items: center;
+  color: var(--imr-text-muted);
+}
+
+/* Splits */
+.imr-split {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.imr-split-row { flex-direction: row; }
+.imr-split-column { flex-direction: column; }
+
+.imr-split-child {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.imr-divider {
+  flex: 0 0 var(--imr-divider-size);
+  background: var(--imr-bg);
+  touch-action: none;
+  outline: none;
+  transition: background-color 120ms;
+}
+.imr-split-row > .imr-divider { cursor: col-resize; }
+.imr-split-column > .imr-divider { cursor: row-resize; }
+.imr-divider:hover,
+.imr-divider:focus-visible,
+.imr-divider:active {
+  background: var(--imr-divider-hover);
+}
+
+/* Tab groups */
+.imr-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: var(--imr-panel-bg);
+  border: 1px solid var(--imr-border);
+}
+.imr-group-focused {
+  border-color: var(--imr-focus-border);
+}
+
+.imr-tabbar {
+  display: flex;
+  flex: 0 0 var(--imr-tab-height);
+  align-items: stretch;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--imr-tab-bg);
+  scrollbar-width: thin;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.imr-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  padding: 0 6px 0 10px;
+  color: var(--imr-text-muted);
+  border-right: 1px solid var(--imr-border);
+  border-top: 2px solid transparent;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+.imr-tab:hover { background: var(--imr-tab-hover-bg); color: var(--imr-text); }
+.imr-tab:focus-visible { box-shadow: inset 0 0 0 1px var(--imr-focus-border); }
+.imr-tab-active {
+  background: var(--imr-tab-active-bg);
+  color: var(--imr-text);
+  border-top-color: var(--imr-tab-active-accent);
+}
+.imr-tab-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.imr-tab-icon { display: inline-flex; }
+.imr-tab-close {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  opacity: 0;
+  cursor: pointer;
+}
+.imr-tab:hover .imr-tab-close,
+.imr-tab-active .imr-tab-close,
+.imr-tab:focus-visible .imr-tab-close { opacity: 0.75; }
+.imr-tab-close:hover { opacity: 1; background: var(--imr-tab-hover-bg); }
+
+.imr-group-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.imr-panel-host {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+}
+.imr-panel-host[hidden] { display: none; }
+
+.imr-missing {
+  padding: 12px;
+  color: var(--imr-text-muted);
+}
+
+/* Floating windows */
+.imr-window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--imr-radius);
+  box-shadow: var(--imr-window-shadow);
+  background: var(--imr-panel-bg);
+}
+.imr-window-content {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: var(--imr-radius);
+  overflow: hidden;
+}
+.imr-window-grip {
+  flex: 0 0 8px;
+  background: var(--imr-tab-bg);
+  border-radius: var(--imr-radius) var(--imr-radius) 0 0;
+  cursor: grab;
+  touch-action: none;
+}
+.imr-window .imr-group { border-radius: var(--imr-radius); }
+.imr-window-top .imr-group { border-color: var(--imr-border); }
+
+.imr-resize {
+  position: absolute;
+  z-index: 2;
+  touch-action: none;
+}
+.imr-resize-n, .imr-resize-s { left: 8px; right: 8px; height: 8px; cursor: ns-resize; }
+.imr-resize-e, .imr-resize-w { top: 8px; bottom: 8px; width: 8px; cursor: ew-resize; }
+.imr-resize-n { top: -4px; }
+.imr-resize-s { bottom: -4px; }
+.imr-resize-e { right: -4px; }
+.imr-resize-w { left: -4px; }
+.imr-resize-ne, .imr-resize-nw, .imr-resize-se, .imr-resize-sw { width: 14px; height: 14px; }
+.imr-resize-ne { top: -5px; right: -5px; cursor: nesw-resize; }
+.imr-resize-sw { bottom: -5px; left: -5px; cursor: nesw-resize; }
+.imr-resize-nw { top: -5px; left: -5px; cursor: nwse-resize; }
+.imr-resize-se { bottom: -5px; right: -5px; cursor: nwse-resize; }
+
+/* Drag feedback */
+.imr-dragging,
+.imr-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+.imr-dragging iframe { pointer-events: none; }
+
+.imr-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+.imr-preview {
+  position: absolute;
+  border: 2px solid var(--imr-preview-border);
+  border-radius: 4px;
+  background: var(--imr-preview-bg);
+  transition: left 90ms ease-out, top 90ms ease-out, width 90ms ease-out, height 90ms ease-out;
+}
+.imr-preview-float {
+  border-style: dashed;
+  transition: none;
+}
+.imr-insert-marker {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--imr-preview-border);
+}
+.imr-compass {
+  position: absolute;
+  border: 1px solid var(--imr-preview-border);
+  border-radius: 5px;
+  background: var(--imr-compass-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.imr-compass::after {
+  content: "";
+  position: absolute;
+  background: var(--imr-preview-border);
+  opacity: 0.55;
+  border-radius: 2px;
+}
+.imr-compass-center::after { inset: 6px; }
+.imr-compass-left::after { inset: 6px 50% 6px 6px; }
+.imr-compass-right::after { inset: 6px 6px 6px 50%; }
+.imr-compass-top::after { inset: 6px 6px 50% 6px; }
+.imr-compass-bottom::after { inset: 50% 6px 6px 6px; }
+.imr-compass-hot { background: var(--imr-compass-hot); }
+.imr-compass-hot::after { background: #fff; opacity: 0.9; }
+.imr-drag-chip {
+  position: absolute;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--imr-tab-active-accent);
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imr-preview,
+  .imr-divider { transition: none; }
+}
