@@ -21,6 +21,9 @@ export interface ColorPickerProps {
   formats?: readonly ColorFormat[];
   defaultFormat?: ColorFormat;
   presets?: readonly string[];
+  /** Optional semantic presets such as inheriting a host-controlled color. */
+  quickPresets?: readonly {id:string;label:string;selected?:boolean;onSelect:()=>void}[];
+  valueLabel?: string;
   savedColors?: readonly string[];
   onSavedColorsChange?: (colors: string[]) => void;
   disabled?: boolean;
@@ -29,7 +32,7 @@ export interface ColorPickerProps {
 
 export function ColorPicker({
   id, label = "Color", value, onChange, formats = ["hex","rgb","hsl"], defaultFormat = "hex",
-  layout = "wheel", presets = basePalette, savedColors, onSavedColorsChange, disabled, "aria-describedby": describedBy,
+  layout = "wheel", presets = basePalette, quickPresets, valueLabel, savedColors, onSavedColorsChange, disabled, "aria-describedby": describedBy,
 }: ColorPickerProps) {
   const panelId = useId();
   const trigger = useRef<HTMLButtonElement>(null);
@@ -175,14 +178,18 @@ export function ColorPicker({
   });
   return <>
     <button id={id} ref={trigger} type="button" className="di-color-trigger" data-layout={layout} disabled={disabled}
-      aria-label={label+": "+text} aria-describedby={describedBy} aria-haspopup="dialog" aria-expanded={open}
-      aria-controls={open?panelId:undefined} title={text} style={{background:hex}}
+      aria-label={label+": "+(valueLabel ?? text)} aria-describedby={describedBy} aria-haspopup="dialog" aria-expanded={open}
+      aria-controls={open?panelId:undefined} title={valueLabel ?? text} style={{background:valueLabel ? undefined : hex}}
       onClick={()=>{if(open)close(); else {dismissing.current = false;setOpened(true);}}} />
     {open && createPortal(
       <div ref={panel} id={panelId} className="di-color-popover" role="dialog" tabIndex={-1}
         aria-label={"Choose "+label.toLowerCase()} data-placement={position.side} data-layout={layout}
         style={{left:position.left,top:position.top,maxHeight:position.maxHeight}}>
         <div className="di-color-head"><strong>{label}</strong><button type="button" onClick={()=>close(true)}>Done</button></div>
+        {!!quickPresets?.length && <div className="di-color-quick-presets" role="group" aria-label="Background color presets">
+          {quickPresets.map(preset=><button key={preset.id} type="button" aria-pressed={!!preset.selected}
+            onClick={()=>{preset.onSelect();close(true);}}>{preset.label}</button>)}
+        </div>}
         <div className={hasVerticalControls ? "di-color-side-layout" : undefined} style={hasVerticalControls ? undefined : {display:"contents"}}>
         {layout!=="compact" && <div className={layout==="wheel" ? "di-color-wheel" : "di-color-plane di-color-"+layout} aria-hidden="true"
           style={layout==="square" || layout==="spectrum" ? {backgroundImage:layout==="square" ? square : spectrum} : undefined}
