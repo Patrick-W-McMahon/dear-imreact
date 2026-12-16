@@ -19,8 +19,6 @@ Dear ImReact is a UI toolkit for React, inspired by [Dear ImGui](https://github.
 
 The first piece is a **docking panel system**: drag tabs to rearrange them, split panels side by side, tear them out into floating windows, and save the layout so it comes back next time.
 
-**Try it in your browser: [the live demo](https://patrick-w-mcmahon.github.io/dear-imreact/).**
-
 ## Highlights
 
 - **Drag and dock:** drop a tab on another tab bar, on a guide button, or near any edge to split. Drop it anywhere else to float it.
