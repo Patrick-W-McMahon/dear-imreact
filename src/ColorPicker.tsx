@@ -35,6 +35,7 @@ export function ColorPicker({
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const wheelPointer = useRef<number | null>(null);
+  const dismissing = useRef(false);
   const [opened,setOpened] = useState(false);
   const [stored,setStored] = useState<string[]>([]);
   const [selectedFormat,setSelectedFormat] = useState(defaultFormat);
@@ -57,6 +58,13 @@ export function ColorPicker({
     onChange(formatColor(next,format));
   }
   function close(restore = false) {
+    dismissing.current = true;
+    // Hide the portal synchronously: the host can hide or move the trigger
+    // before React commits the close, and pending layout events must not move it.
+    if (panel.current) {
+      panel.current.style.visibility = "hidden";
+      panel.current.style.pointerEvents = "none";
+    }
     setOpened(false);
     setEditing(null);
     setInvalid(false);
@@ -66,7 +74,11 @@ export function ColorPicker({
     if (!open) return;
     function place() {
       const button = trigger.current, pop = panel.current;
-      if (!button || !pop) return;
+      if (dismissing.current || !pop) return;
+      if (!button?.isConnected || !button.getClientRects().length || getComputedStyle(button).visibility !== "visible") {
+        close();
+        return;
+      }
       const rect = button.getBoundingClientRect(), gap = 8, edge = 8;
       const below = innerHeight - rect.bottom - edge - gap;
       const above = rect.top - edge - gap;
@@ -82,6 +94,7 @@ export function ColorPicker({
     addEventListener("scroll",place,true);
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(place);
     if (panel.current) observer?.observe(panel.current);
+    if (trigger.current) observer?.observe(trigger.current);
     return () => {observer?.disconnect(); removeEventListener("resize",place); removeEventListener("scroll",place,true);};
   },[open,layout]);
   useEffect(() => {
@@ -164,7 +177,7 @@ export function ColorPicker({
     <button id={id} ref={trigger} type="button" className="di-color-trigger" data-layout={layout} disabled={disabled}
       aria-label={label+": "+text} aria-describedby={describedBy} aria-haspopup="dialog" aria-expanded={open}
       aria-controls={open?panelId:undefined} title={text} style={{background:hex}}
-      onClick={()=>{if(open)close(); else setOpened(true);}} />
+      onClick={()=>{if(open)close(); else {dismissing.current = false;setOpened(true);}}} />
     {open && createPortal(
       <div ref={panel} id={panelId} className="di-color-popover" role="dialog" tabIndex={-1}
         aria-label={"Choose "+label.toLowerCase()} data-placement={position.side} data-layout={layout}
