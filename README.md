@@ -230,3 +230,24 @@ serializeLayout and restore them with parseLayout.
 The DockArea sources under src/docking, their stylesheet, and the banner
 were carried over from the docking-panel prototype. They retain its
 Apache-2.0 license (see LICENSE.docking). The rest of this project remains MIT.
+
+### Live artwork in the item picker
+
+Use `presentation="media"` on `FloatingItemPicker` for a full-width selected preview and large captioned tiles. The same option works on the card variant of `ItemPicker`. Existing choices keep their standard layout unless you opt in.
+
+```jsx
+<FloatingItemPicker
+  label="Background Animation"
+  presentation="media"
+  searchable
+  value={background}
+  sections={sections}
+  onPick={setBackground}
+  renderItemPreview={(item, { motionAllowed }) =>
+    item.value === "none" ? null :
+      <BackgroundArtwork item={item} animate={motionAllowed} />
+  }
+/>
+```
+
+Supply a still or pause the renderer when `motionAllowed` is false. The picker allows tile motion only while the tile is visible, the document is visible, and reduced motion is off. Closing the floating panel unmounts its tiles. The selected trigger reuses `renderItemPreview` unless you supply `renderTriggerPreview`; it pauses while the panel is open. Renderers are decorative and should not contain interactive controls. To offer no animation, include a regular choice labeled **None**.

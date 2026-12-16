@@ -1389,3 +1389,30 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
 .di-menubar-heading{display:flex;align-items:flex-start;gap:4px;min-inline-size:0}
 .di-menubar-heading>.di-menubar{flex:1 1 auto}
 .di-navigation-title{display:block;flex:0 1 auto;min-inline-size:0;max-inline-size:min(45%,18rem);padding:8px 10px;color:var(--di-command-text,var(--di-text,#eef5ff));font:var(--di-command-font,14px/1.4 system-ui,sans-serif);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+
+/* Wide preview cards, opt-in for collections where the artwork is the choice. */
+.di-floating-picker[data-presentation=media] .di-floating-picker-label{display:block;font-weight:600;margin-block-end:6px}
+.di-floating-picker[data-presentation=media] .di-floating-picker-trigger{
+ max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;padding:0;overflow:hidden;
+}
+.di-floating-picker[data-presentation=media] .di-floating-picker-art,
+.di-item-picker[data-presentation=media] .di-item-preview{
+ grid-column:1/-1;display:grid;place-items:stretch;inline-size:100%;max-inline-size:none;block-size:auto;aspect-ratio:var(--di-item-picker-media-ratio,16/9);
+ overflow:hidden;background:var(--di-item-picker-media-backdrop,#141d2d);color:var(--di-item-picker-media-ink,#e5edf8);
+}
+.di-floating-picker[data-presentation=media] .di-floating-picker-art{max-width:none;border:0;border-radius:0}
+.di-floating-picker[data-presentation=media] .di-floating-picker-art>*,
+.di-item-picker[data-presentation=media] .di-item-preview>*{max-width:none;max-height:none;inline-size:100%;block-size:100%;pointer-events:none}
+.di-floating-picker[data-presentation=media] .di-floating-picker-art :is(img,video,canvas,svg),
+.di-item-picker[data-presentation=media] .di-item-preview :is(img,video,canvas,svg){
+ display:block;inline-size:100%;block-size:100%;max-block-size:none;object-fit:cover;
+}
+.di-floating-picker[data-presentation=media] .di-floating-picker-copy{padding:8px 10px}
+.di-floating-picker[data-presentation=media] .di-floating-picker-caret{padding-inline-end:10px}
+.di-item-picker[data-presentation=media] .di-item-list{
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--di-item-picker-media-tile-min,11rem)),1fr));
+}
+.di-item-picker[data-presentation=media] .di-item-option{padding:0;gap:0;overflow:hidden}
+.di-item-picker[data-presentation=media] .di-item-copy{padding:7px 9px}
+.di-item-preview-empty{display:grid;place-items:center;font-size:.85em}

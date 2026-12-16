@@ -143,6 +143,8 @@ import ItemPickerDemo from "./examples/item-picker.jsx";
 import itemPickerCode from "./examples/item-picker.jsx?source";
 import MediaItemPickerDemo from "./examples/media-item-picker.jsx";
 import mediaItemPickerSource from "./examples/media-item-picker.jsx?source";
+import AnimatedBackgroundPickerDemo from "./examples/animated-background-picker.jsx";
+import animatedBackgroundPickerSource from "./examples/animated-background-picker.jsx?source";
 import BackgroundPickerDemo from "./examples/background-picker.jsx";
 import backgroundPickerCode from "./examples/background-picker.jsx?source";
 import WindowChromeDemo,{CaptionDemo} from "./examples/window-chrome.jsx";
@@ -173,7 +175,8 @@ const widgets=[
  {id:"media-gallery",name:"Media Gallery",tag:"Controls",symbol:"▧",summary:"Browse images and video with a large preview and scrolling thumbnails.",examples:[["Landscape previews","Explore illustrated field studies with a scene inspector that follows the selected image or video. Use the arrows or thumbnail strip to browse.",MediaGalleryDemo,mediaGallerySource],["Storefront layout","A flush package preview with thumbnails directly below. Media labels and position announcements remain available to assistive technology.",StorefrontMediaGalleryDemo,mediaGallerySource]]},
  {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",CodeViewDemo,codeViewSource]]},
  {id:"item-picker",name:"Item Picker",tag:"Controls",symbol:"+",summary:"Show the current choice on a large button, then choose from a floating picker with search and keyboard navigation.",examples:[["Palette choices","Open the palette picker. Use arrows to preview, Enter to choose, or Escape to keep the current palette.",ItemPickerDemo,itemPickerCode],["Background choices","Choose an animated gradient, an illustration, or a pattern. The large preview respects reduced-motion settings.",BackgroundPickerDemo,backgroundPickerCode],
-    ["Avatar and Background","Preview committed artwork or sample video, and try mock browse and upload actions. Candidate thumbnails stay still.",MediaItemPickerDemo,mediaItemPickerSource]]},
+    ["Avatar and Background","Preview committed artwork or sample video, and try mock browse and upload actions. Candidate thumbnails stay still.",MediaItemPickerDemo,mediaItemPickerSource],
+    ["Animated Background Picker","A large live selection opens a grid of animated previews. Choose None to clear the animation.",AnimatedBackgroundPickerDemo,animatedBackgroundPickerSource]]},
  {id:"searchable-palette",name:"Searchable Palette",tag:"Controls",symbol:"⌕",summary:"Find actions or objects in an accessible grouped list, with the host deciding what selection does.",examples:[
     ["Find a command","Try ‘jump’, then press Enter. Empty and disabled options never run an action.",CommandPaletteDemo,paletteCode],
     ["Find a widget","Search ‘trend’ or ‘data chart’. Only the synthetic host receives the selected ID.",WidgetPaletteDemo,paletteCode]]},
