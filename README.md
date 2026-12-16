@@ -3,20 +3,14 @@
 </p>
 
 <p align="center">
-  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/"><b>Live demo</b></a>
-  ·
-  <a href="#quick-start">Quick start</a>
-  ·
-  <a href="#docking-panels">Docking panels</a>
-  ·
-  <a href="CONTRIBUTING.md">Contributing</a>
-</p>
-
-<p align="center">
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-blue.svg"></a>
   <img alt="React 18+" src="https://img.shields.io/badge/react-18%2B-61dafb.svg">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6.svg">
   <img alt="Status: early development" src="https://img.shields.io/badge/status-early%20development-orange.svg">
+</p>
+
+<p align="center">
+  <a href="https://patrick-w-mcmahon.github.io/dear-imreact/"><img src="https://raw.githubusercontent.com/Patrick-W-McMahon/dear-imreact/3527a0b4709a4983469540059122cad26fd7319d/assets/live-demo.svg" alt="Open the live Dear ImReact demo" width="177" height="37"></a>
 </p>
 
 # Dear ImReact
