@@ -265,6 +265,11 @@ export function hitTest(input: HitTestInput): HitResult {
     if (dist < edgeFraction) zone = side;
   }
 
+  // An undirected drop in a panel body should tear the tab out, not
+  // silently redock it. Tab strips, guide buttons, and edge snaps still dock.
+  if (source.kind === "panel" && !button && (zone === "center" || aloneInOwnGroup)) {
+    return { ...base, zone: "float", group, compass };
+  }
   if (aloneInOwnGroup) return { ...base, group, compass };
 
   if (zone === "center") {

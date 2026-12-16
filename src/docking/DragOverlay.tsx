@@ -26,7 +26,7 @@ export function DragOverlay({ store }: { store: DragStore }) {
         />
       ))}
       {hit.preview ? <div className={`imr-preview imr-preview-${hit.zone}`} style={boxStyle(hit.preview)} /> : null}
-      {!hit.target && v.floatPreview ? <div className="imr-preview imr-preview-float" style={boxStyle(v.floatPreview)} /> : null}
+      {hit.zone === "float" && v.floatPreview ? <div className="imr-preview imr-preview-float" style={boxStyle(v.floatPreview)} /> : null}
       {hit.insertMarker ? (
         <div
           className="imr-insert-marker"
@@ -34,7 +34,7 @@ export function DragOverlay({ store }: { store: DragStore }) {
         />
       ) : null}
       <div className="imr-drag-chip" style={{ left: v.pointer.x + 12, top: v.pointer.y + 12 }}>
-        {v.label}
+        {hit.zone === "float" ? v.label + " · Float" : v.label}
       </div>
     </div>
   );
