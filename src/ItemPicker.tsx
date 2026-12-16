@@ -153,13 +153,24 @@ export function ItemPicker<T extends PickerValue>({value,label,sections,onPick,o
 /** A controlled trigger and floating presentation of the same ItemPicker. */
 export interface FloatingItemPickerProps<T extends PickerValue> extends Omit<ItemPickerProps<T>,"pickerRef"> {
  placeholder?:string;
+ /** Optional live artwork for the selected item on the trigger only, not on cards. */
+ renderTriggerPreview?:(item:PickerItem<T>,context:ItemPickerPreviewContext)=>ReactNode;
  /** Keep a picker open during selection; an explicit close button appears when false. */
  closeOnSelect?:boolean;
 }
-export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose an item",renderSelectedPreview,contextActions,closeOnSelect=true,...props}:FloatingItemPickerProps<T>){
+export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose an item",renderSelectedPreview,renderTriggerPreview,contextActions,closeOnSelect=true,...props}:FloatingItemPickerProps<T>){
  const {value,label,sections,disabled,onPick}=props;
  const selected=selectedItem(value,sections);
- const hasArtwork=selected?.preview!=null||sections.some(section=>section.items.some(item=>!item.disabled&&item.preview!=null));
+ const [motion,setMotion]=useState(false);
+ useEffect(()=>{
+  if(!renderTriggerPreview||typeof window.matchMedia!=="function")return;
+  const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
+  const sync=()=>setMotion(!preference.matches);
+  sync();preference.addEventListener?.("change",sync);
+  return()=>preference.removeEventListener?.("change",sync);
+ },[!!renderTriggerPreview]);
+ const artwork=selected&&(renderTriggerPreview?.(selected,{motionAllowed:motion&&!disabled&&!selected.disabled})??selected.preview);
+ const hasArtwork=artwork!=null||sections.some(section=>section.items.some(item=>!item.disabled&&item.preview!=null));
  const id=useId(),trigger=useRef<HTMLButtonElement>(null),panel=useRef<HTMLDivElement>(null),picker=useRef<ItemPickerHandle>(null);
  const [open,setOpen]=useState(false);
  const acceptsPick=useRef(false);
@@ -219,7 +230,7 @@ export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose a
     aria-label={label+": "+(selected?.label??placeholder)}
     onClick={()=>open?close(true):openPanel()}
     onKeyDown={e=>{if(e.key==="ArrowDown"&&!open){e.preventDefault();openPanel();}else if(e.key==="Escape"&&open){e.preventDefault();e.stopPropagation();close(true);}}}>
-    {hasArtwork&&<span className="di-floating-picker-art" data-empty={selected?.preview==null||undefined} aria-hidden="true">{selected?.preview}</span>}
+    {hasArtwork&&<span className="di-floating-picker-art" data-empty={artwork==null||undefined} aria-hidden="true">{artwork}</span>}
     <span className="di-floating-picker-copy"><small>{label}</small><strong>{selected?.label??placeholder}</strong>
     {selected?.description&&<span>{selected.description}</span>}</span><span aria-hidden="true" className="di-floating-picker-caret">⌄</span>
   </button>
