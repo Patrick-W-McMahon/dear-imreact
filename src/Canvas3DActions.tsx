@@ -25,13 +25,22 @@ export function nextCanvas3DClip(ids: readonly string[], current: string, mode: 
   return ids[(at+1)%ids.length] ?? null;
 }
 
+function RepeatIcon({mode}:{mode:Canvas3DRepeat}) {
+  return <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none"
+    stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <path d="m17 3 4 4-4 4m4-4H7a4 4 0 0 0-4 4v1m4 9-4-4 4-4m-4 4h14a4 4 0 0 0 4-4v-1"/>
+    {mode==="none"&&<path d="M4 3l16 18"/>}
+    {mode==="once"&&<path d="m10 11 2-1v5"/>}
+  </svg>;
+}
+
 export function Canvas3DActions({clips,idle,value,onChange,onReplay}:Canvas3DActionsProps) {
   const [open,setOpen]=useState(false);
   const [local,setLocal]=useState(defaultCanvas3DAction);
   const state=value??local;
   const panel=useId();
   const trigger=useRef<HTMLButtonElement>(null);
-  const select=useRef<HTMLSelectElement>(null);
+  const list=useRef<HTMLDivElement>(null);
   const available=clips.filter((clip,i)=>clip.id && clips.findIndex(x=>x.id===clip.id)===i);
   const action=state.action;
   const selected=action.kind==="clip" && available.some(c=>c.id===action.id) ? "clip:"+action.id :
@@ -47,23 +56,23 @@ export function Canvas3DActions({clips,idle,value,onChange,onReplay}:Canvas3DAct
     if(open&&e.key==="Escape"){e.preventDefault();e.stopPropagation();close();}
   }}>
     <button type="button" ref={trigger} aria-expanded={open} aria-controls={panel}
-      onClick={()=>{if(open)close();else{setOpen(true);requestAnimationFrame(()=>select.current?.focus());}}}>Actions</button>
+      onClick={()=>{if(open)close();else{setOpen(true);requestAnimationFrame(()=>list.current?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus());}}}>Actions</button>
     <div id={panel} className="di-canvas3d-action-panel" role="group" aria-label="Animation playback" hidden={!open}>
-      <label>Action <select ref={select} value={selected} onChange={e=>{
-        const v=e.target.value;
-        patch({action:v==="idle"?{kind:"idle"}:v==="static"?{kind:"static"}:{kind:"clip",id:v.slice(5)}});
-      }}>
-        <option value="static">Static Pose</option>
-        {idle && <option value="idle">Idle</option>}
-        {available.map(c=><option key={c.id} value={"clip:"+c.id}>{c.label}</option>)}
-      </select></label>
-      <label>Speed <select value={state.speed} disabled={selected==="static"} onChange={e=>patch({speed:Number(e.target.value) as Canvas3DActionSpeed})}>
-        {canvas3DActionSpeeds.map(speed=><option value={speed} key={speed}>{speed}×</option>)}
-      </select></label>
-      <label>Repeat <select value={state.repeat} disabled={!selected.startsWith("clip:")}
-        onChange={e=>patch({repeat:e.target.value as Canvas3DRepeat})}>
-        <option value="none">No repeat</option><option value="once">Repeat once</option><option value="all">Repeat all</option>
-      </select></label>
+      <div className="di-canvas3d-action-strip" role="group" aria-label="Repeat">
+        {([["none","No repeat"],["once","Repeat once"],["all","Repeat all"]] as const).map(([mode,label])=>
+          <button type="button" key={mode} aria-pressed={state.repeat===mode} disabled={!available.length}
+            title={label} aria-label={label} onClick={()=>patch({repeat:mode})}><RepeatIcon mode={mode}/></button>)}
+      </div>
+      <div className="di-canvas3d-action-strip" role="group" aria-label="Playback speed">
+        {canvas3DActionSpeeds.map(speed=><button type="button" key={speed} aria-pressed={state.speed===speed}
+          disabled={!available.length} onClick={()=>patch({speed})}>{speed}x</button>)}
+      </div>
+      <div ref={list} className="di-canvas3d-action-list" role="group" aria-label="Available actions">
+        <button type="button" aria-pressed={selected==="static"} onClick={()=>patch({action:{kind:"static"}})}>Static Pose</button>
+        {idle&&<button type="button" aria-pressed={selected==="idle"} onClick={()=>patch({action:{kind:"idle"}})}>Idle</button>}
+        {available.map(clip=><button type="button" key={clip.id} title={clip.label} aria-pressed={selected==="clip:"+clip.id}
+          onClick={()=>patch({action:{kind:"clip",id:clip.id}})}>{clip.label}</button>)}
+      </div>
       {onReplay && <button type="button" disabled={!selected.startsWith("clip:")} onClick={()=>onReplay(state)}>Restart clip</button>}
     </div>
   </div>;

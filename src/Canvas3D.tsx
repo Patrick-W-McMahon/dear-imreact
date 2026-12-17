@@ -13,7 +13,7 @@ export const defaultCanvas3DView: Readonly<Canvas3DView> = {
   spin: 0, light: 1, lightAngle: 30, quality: "auto",
 };
 export type Canvas3DFeature = "orbit" | "pan" | "zoom" | "fly" | "grid" | "spin" | "lighting" |
-  "reset" | "fullscreen" | "theater" | "vr" | "settings" | "help" | "inspector" | "annotations" | "animation" | "transport";
+  "reset" | "fullscreen" | "theater" | "vr" | "settings" | "help" | "inspector" | "annotations" | "animation" | "transport" | "gizmo" | "playButton" | "nextButton" | "actionsButton" | "seekBar" | "toolMenu";
 export type Canvas3DFeatures = Partial<Record<Canvas3DFeature, boolean>>;
 type Vec3 = readonly [number, number, number];
 const rad = Math.PI / 180;
@@ -65,6 +65,7 @@ export interface Canvas3DRenderer {
 }
 export type Canvas3DLayout = "viewer" | "fill";
 export type Canvas3DControls = "full" | "compact" | "hidden";
+export type Canvas3DToolbarStyle = "bordered" | "borderless";
 export interface Canvas3DCommands {
   getView(): Canvas3DView;
   setView(view: Partial<Canvas3DView>): void;
@@ -99,12 +100,59 @@ export interface Canvas3DProps {
   layout?: Canvas3DLayout;
   /** Compact controls open in a menu; hidden keeps viewport input but removes the toolbar. */
   controls?: Canvas3DControls;
+  /** Border treatment for the in-canvas icon buttons. */
+  toolbarStyle?: Canvas3DToolbarStyle;
+  /** Use off to keep normal page scrolling while retaining host zoom commands. */
+  wheelZoom?: "hover" | "focus" | "off";
   className?: string;
   style?: CSSProperties;
 }
+const axes = [
+  {name:"X", color:"#ff777d", view:{yaw:90,pitch:0}, label:"Right view"},
+  {name:"Y", color:"#9fe771", view:{yaw:0,pitch:-89}, label:"Top view"},
+  {name:"Z", color:"#8cbcff", view:{yaw:0,pitch:0}, label:"Front view"},
+] as const;
+function Canvas3DGizmo({view,onSnap}:{view:Canvas3DView;onSnap:(next:Partial<Canvas3DView>)=>void}) {
+  const yaw=view.yaw*rad,pitch=view.pitch*rad;
+  const c=Math.cos(yaw),s=Math.sin(yaw),p=Math.sin(pitch),q=Math.cos(pitch);
+  // Project the world axes onto the orbit camera's right/up basis, then paint far axes first.
+  const tips=[[c,p*s,q*s],[0,q,-p],[-s,p*c,q*c]];
+  const points=axes.map((axis,i)=>({axis,x:34+22*tips[i][0],y:34-22*tips[i][1],depth:tips[i][2]})).sort((a,b)=>a.depth-b.depth);
+  return <div className="di-canvas3d-gizmo" role="group" aria-label="Camera axes"
+      onPointerDown={e=>e.stopPropagation()} onKeyDown={e=>e.stopPropagation()}>
+    <svg viewBox="0 0 68 68" aria-hidden="true">
+      {points.map(({axis,x,y,depth})=><line key={axis.name} x1="34" y1="34" x2={x} y2={y}
+        stroke={axis.color} strokeWidth="2" strokeLinecap="round" opacity={depth<-.05?.65:1}/>)}
+      <circle cx="34" cy="34" r="2" fill="currentColor"/>
+    </svg>
+    {points.map(({axis,x,y})=><button key={axis.name} type="button" aria-label={axis.label+" ("+axis.name+")"}
+      title={axis.label} style={{left:x/68*100+"%",top:y/68*100+"%",color:axis.color}}
+      onClick={()=>onSnap({...axis.view,spin:0})}>{axis.name}</button>)}
+  </div>;
+}
+
+const overlayIcons = {
+  settings: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2",
+  help: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 2.8c-1 .5-1 1.2-1 2.2m0 3h.01",
+  inspector: "m12 2 9 5v10l-9 5-9-5V7zm0 10 9-5M12 12 3 7m9 5v10",
+  theater: "M3 5h18v14H3zM3 8h18M3 16h18",
+  fullscreen: "M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6",
+  vr: "M2 8h20v11H15l-3-3-3 3H2zm5 5h.01m10 0h.01",
+} as const;
+function Canvas3DIcon({name}:{name:keyof typeof overlayIcons}) {
+  return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={overlayIcons[name]}/></svg>;
+}
+function Canvas3DPopup({name,label,children}:{name:keyof typeof overlayIcons;label:string;children:ReactNode}) {
+  return <details className="di-canvas3d-popup" onKeyDown={e=>{
+    if(e.key==="Escape"&&e.currentTarget.open){e.preventDefault();e.stopPropagation();e.currentTarget.open=false;e.currentTarget.querySelector("summary")?.focus();}
+  }}><summary title={label} aria-label={label}><Canvas3DIcon name={name}/></summary>
+    <div className="di-canvas3d-popup-panel" role="group" aria-label={label}>{children}</div>
+  </details>;
+}
+
 export function Canvas3D({label, createRenderer, features, defaultView, view, onViewChange, onError,
-  inspector, annotations, animation, actions, transport, avatarSignals, commandsRef, onEnterVR, layout = "viewer", controls = layout === "fill" ? "compact" : "full", className, style}: Canvas3DProps) {
-  const root = useRef<HTMLElement>(null), surface = useRef<HTMLDivElement>(null);
+  inspector, annotations, animation, actions, transport, avatarSignals, commandsRef, onEnterVR, layout = "viewer", controls = layout === "fill" ? "compact" : "full", toolbarStyle = "bordered", wheelZoom = layout === "fill" ? "focus" : "hover", className, style}: Canvas3DProps) {
+  const root = useRef<HTMLElement>(null), surface = useRef<HTMLDivElement>(null), stage = useRef<HTMLDivElement>(null);
   const [local, setLocal] = useState(() => canvas3DView(defaultView));
   const [theater, setTheater] = useState(false);
   const [localAction,setLocalAction]=useState(defaultCanvas3DAction);
@@ -149,6 +197,21 @@ export function Canvas3D({label, createRenderer, features, defaultView, view, on
     return () => { update.current = null; observer?.disconnect(); renderer?.dispose(); };
   }, [createRenderer]);
   useEffect(() => { update.current?.(); });
+  const wheelChange=useRef(change);wheelChange.current=change;
+  const wheelEnabled=enabled("zoom")&&wheelZoom!=="off";
+  useEffect(()=>{
+    const el=stage.current;
+    if(!el||!wheelEnabled)return;
+    const wheel=(event:WheelEvent)=>{
+      if(event.ctrlKey||event.metaKey||!event.deltaY||wheelZoom==="focus"&&document.activeElement!==el)return;
+      if(event.target instanceof Element&&event.target.closest("button,input,select,summary,a,.di-canvas3d-popup-panel,.di-canvas3d-action-panel,.di-canvas3d-transport,.di-canvas3d-gizmo"))return;
+      event.preventDefault();
+      const pixels=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?el.clientHeight:1);
+      wheelChange.current({zoom:latest.current.zoom*Math.exp(-pixels*.001)});
+    };
+    el.addEventListener("wheel",wheel,{passive:false});
+    return ()=>el.removeEventListener("wheel",wheel);
+  },[wheelEnabled,wheelZoom]);
   const reset = () => change(canvas3DView(defaultView));
   const setAction = (next:Canvas3DActionState) => {
     if(!actions || !enabled("animation") || !canvas3DActionSpeeds.includes(next.speed))return false;
@@ -170,6 +233,12 @@ export function Canvas3D({label, createRenderer, features, defaultView, view, on
     try{await onEnterVR();return true;}catch(e){error.current?.(e);return false;}
   };
   const canTransport=!!transport&&enabled("animation")&&enabled("transport");
+  const actionClips=actions?.clips.filter(c=>c.id)??[];
+  const nextAction=()=>{
+    const at=actionState.action.kind==="clip"?actionClips.findIndex(c=>actionState.action.kind==="clip"&&actionState.action.id===c.id):-1;
+    const clip=actionClips[(at+1)%actionClips.length];
+    if(clip)setAction({...actionState,action:{kind:"clip",id:clip.id}});
+  };
   useImperativeHandle(commandsRef,() => ({
     getView:()=>({...current}),setView:change,resetView:reset,setTheater,
     toggleFullscreen,enterVR,getAction:()=>actionState,setAction,
@@ -203,8 +272,47 @@ export function Canvas3D({label, createRenderer, features, defaultView, view, on
       </p></details>}
       {enabled("fullscreen") && <button type="button" onClick={()=>void toggleFullscreen()}>Fullscreen</button>}
   </div>;
+  const overlay = <div className="di-canvas3d-overlay" data-toolbar-style={toolbarStyle} role="group" aria-label={label+" controls"}
+      onPointerDown={e=>e.stopPropagation()} onKeyDown={e=>e.stopPropagation()}>
+    <div className="di-canvas3d-overlay-start">
+      {canTransport&&transport?
+        <Canvas3DTransport {...transport} timeline={{
+          showPlay:enabled("playButton"),showNext:enabled("nextButton"),showProgress:enabled("seekBar"),
+          actionsControl:enabled("actionsButton")&&actions&&<Canvas3DActions {...actions} value={actionState} onChange={setAction}/>,
+          onNextAction:actionClips.length?nextAction:undefined,canStart:actionClips.length>0,
+        }} onPlayChange={playing=>{
+          if(playing&&!(transport.duration>0)&&actionClips.length){nextAction();return;}
+          transport.onPlayChange(playing);
+        }}/>:
+        enabled("animation")&&enabled("actionsButton")&&actions&&<Canvas3DActions {...actions} value={actionState} onChange={setAction}/>}
+    </div>
+    <div className="di-canvas3d-overlay-end">
+      {enabled("inspector") && inspector && <Canvas3DPopup name="inspector" label="Model inspector">{inspector}</Canvas3DPopup>}
+      {enabled("toolMenu") && (enabled("settings") || enabled("reset") || enabled("zoom") || enabled("grid") || enabled("fly") || enabled("spin") || enabled("lighting")) &&
+       <Canvas3DPopup name="settings" label={enabled("settings") ? "Viewer settings" : "Camera tools"}>
+         {enabled("settings") && <label>Image quality <select value={effective.quality} onChange={e=>change({quality:e.target.value as Canvas3DQuality})}>
+           <option value="auto">Auto</option><option value="performance">Performance</option><option value="balanced">Balanced</option><option value="high">High</option>
+         </select></label>}
+         {enabled("reset") && <button type="button" onClick={reset}>Reset view</button>}
+         {enabled("zoom") && <><button type="button" onClick={()=>change({zoom:current.zoom*1.2})}>Zoom in</button><button type="button" onClick={()=>change({zoom:current.zoom/1.2})}>Zoom out</button></>}
+         {enabled("grid") && <button type="button" aria-pressed={effective.grid} onClick={()=>change({grid:!current.grid})}>Grid</button>}
+         {enabled("fly") && <button type="button" aria-pressed={effective.free} onClick={()=>change({free:!current.free})}>Free camera</button>}
+         {enabled("spin") && <button type="button" aria-pressed={!!effective.spin} onClick={()=>change({spin:current.spin?0:18})}>Turntable</button>}
+         {enabled("lighting") && <label>Light <input type="range" min={0} max={4} step={.05} value={current.light} onChange={e=>change({light:+e.target.value})}/></label>}
+       </Canvas3DPopup>}
+      {enabled("help") && <Canvas3DPopup name="help" label="Help"><p>
+        {enabled("orbit") && "Drag or use the arrow keys to orbit. "}
+        {enabled("pan") && "Right-drag or Shift-drag to pan. "}
+        {enabled("zoom") && (wheelZoom==="hover" ? "Scroll over the canvas to zoom, or use + and -. " : wheelZoom==="focus" ? "Focus the canvas and scroll or use + and - to zoom. " : "Use + and - to zoom. ")}
+        {enabled("fly") && "With Free camera on, use W A S D and Q E to move."}
+      </p></Canvas3DPopup>}
+      {enabled("theater") && <button type="button" title="Theater mode" aria-label="Theater mode" aria-pressed={theater} onClick={()=>setTheater(!theater)}><Canvas3DIcon name="theater"/></button>}
+      {enabled("vr") && onEnterVR && <button type="button" title="View in VR" aria-label="View in VR" onClick={()=>void enterVR()}><Canvas3DIcon name="vr"/></button>}
+      {enabled("fullscreen") && <button type="button" title="Fullscreen" aria-label="Fullscreen" onClick={()=>void toggleFullscreen()}><Canvas3DIcon name="fullscreen"/></button>}
+    </div>
+  </div>;
   return <section ref={root} className={["di-canvas3d",className].filter(Boolean).join(" ")} aria-label={label} data-layout={layout} data-controls={controls} data-theater={enabled("theater") && theater ? "true" : undefined} style={style}>
-    <div tabIndex={0} role="region" aria-label={label + " viewport"} className="di-canvas3d-stage"
+    <div ref={stage} tabIndex={0} role="region" aria-label={label + " viewport"} className="di-canvas3d-stage"
       onContextMenu={e => { if (enabled("pan")) e.preventDefault(); }}
       onPointerDown={e => {
         const pan = e.button === 2 || (e.button === 0 && e.shiftKey);
@@ -219,7 +327,6 @@ export function Canvas3D({label, createRenderer, features, defaultView, view, on
         else if (!d.pan && enabled("orbit")) change({yaw:d.view.yaw-x*.4,pitch:d.view.pitch+y*.4});
       }}
       onLostPointerCapture={() => { drag.current = null; }}
-      onWheel={e => { if (enabled("zoom") && document.activeElement === e.currentTarget) change({zoom:current.zoom*Math.exp(-e.deltaY*.001)}); }}
       onKeyDown={e => {
         const k=e.key.toLowerCase(), step=e.shiftKey?.18:.06;
         if (enabled("fly") && current.free && "wasdqe".includes(k) && k.length===1) {
@@ -234,12 +341,13 @@ export function Canvas3D({label, createRenderer, features, defaultView, view, on
       <div className="di-canvas3d-surface" ref={surface}/>
       {failed && <div className="di-canvas3d-error" role="status">3D preview unavailable.</div>}
       {controls !== "hidden" && enabled("annotations") && annotations && <div className="di-canvas3d-annotations" onPointerDown={e => e.stopPropagation()}>{annotations}</div>}
-      {controls !== "hidden" && enabled("animation") && actions && <Canvas3DActions {...actions} value={actionState} onChange={setAction}/> }
+      {controls === "compact" && enabled("animation") && enabled("actionsButton") && actions && <Canvas3DActions {...actions} value={actionState} onChange={setAction}/>}
+      {controls === "full" && overlay}
+      {controls !== "hidden" && features?.gizmo === true && <Canvas3DGizmo view={effective} onSnap={change}/>}
     </div>
-    {controls !== "hidden" && enabled("animation") && enabled("transport") && transport && <Canvas3DTransport {...transport}/>}
-    {controls === "full" && tools}
+    {controls === "compact" && canTransport && transport && <Canvas3DTransport {...transport}/>}
     {controls === "compact" && <details className="di-canvas3d-compact"><summary aria-label={label + " controls"}>Controls</summary>{tools}</details>}
-    {controls !== "hidden" && enabled("inspector") && inspector}
+    {controls === "compact" && enabled("inspector") && inspector}
     {controls !== "hidden" && enabled("animation") && animation}
   </section>;
 }

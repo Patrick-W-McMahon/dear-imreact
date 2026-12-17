@@ -36,7 +36,7 @@ test("quality is bounded by pixel count and hardware density",()=>{
 test("viewer tools opt out independently and VR requires a host capability",()=>{
   const p={label:"Example",createRenderer:()=>{throw Error("SSR");}};
   const base=renderToStaticMarkup(React.createElement(Canvas3D,p));
-  assert.match(base,/Theater mode.*Viewer settings.*Help/);
+  assert.match(base,/di-canvas3d-stage.*di-canvas3d-overlay.*Viewer settings.*Help.*Theater mode.*Fullscreen/);
   assert.doesNotMatch(base,/View in VR/);
   const vr=renderToStaticMarkup(React.createElement(Canvas3D,{...p,onEnterVR:()=>{}}));
   assert.match(vr,/View in VR/);
@@ -60,7 +60,7 @@ import {Canvas3DActions,nextCanvas3DClip} from "../dist/Canvas3DActions.js";
 test("actions list is model-supplied; speed and repeat modes match viewer controls",()=>{
   const actions={clips:[{id:"wave",label:"Wave"},{id:"wave",label:"Duplicate"}],idle:true,onChange:()=>{}};
   const html=renderToStaticMarkup(React.createElement(Canvas3DActions,actions));
-  assert.match(html,/aria-expanded="false".*Static Pose.*Idle.*Wave.*0.1×.*0.5×.*1×.*2×.*No repeat.*Repeat once.*Repeat all/);
+  assert.match(html,/aria-expanded="false".*No repeat.*Repeat once.*Repeat all.*0\.1x.*0\.5x.*1x.*2x.*Available actions.*Static Pose.*Idle.*Wave/);
   assert.doesNotMatch(html,/Duplicate/);
   const host=renderToStaticMarkup(React.createElement(Canvas3D,{label:"3D",actions,features:{animation:false},createRenderer(){throw Error("SSR");}}));
   assert.doesNotMatch(host,/Animation playback/);
@@ -103,4 +103,14 @@ test("live avatar placement suppresses every preview widget even if supplied",()
     createRenderer(){throw Error("SSR");}}));
   assert.match(markup,/Chat avatar viewport/);
   assert.doesNotMatch(markup,/Inspect mesh|Clip picker|Annotation marker|Theater mode|Animation transport|Animation playback/);
+});
+
+
+test("the optional camera gizmo is opt-in and stays out of hidden viewers", () => {
+  const props={label:"Example",createRenderer:()=>({update(){},dispose(){}})};
+  assert.doesNotMatch(renderToStaticMarkup(React.createElement(Canvas3D,props)),/di-canvas3d-gizmo/);
+  const shown=renderToStaticMarkup(React.createElement(Canvas3D,{...props,features:{gizmo:true}}));
+  assert.match(shown,/aria-label="Camera axes"/);
+  for(const axis of ["X","Y","Z"]) assert.ok(shown.includes("("+axis+")"));
+  assert.doesNotMatch(renderToStaticMarkup(React.createElement(Canvas3D,{...props,features:{gizmo:true},controls:"hidden"})),/di-canvas3d-gizmo/);
 });

@@ -4,6 +4,12 @@
 .di-canvas3d-stage{height:clamp(230px,50vh,470px);background:radial-gradient(#293a53,#101725 72%);border:1px solid #425574;border-radius:12px}
 button,select{padding:.4rem .6rem;color:inherit;background:#25324a;border:1px solid #647898;border-radius:5px}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.55rem}
+nav[aria-label="Canvas 3D previews"] a{padding:.45rem .7rem;border:1px solid #647898;border-radius:.4rem;text-decoration:none}
+nav[aria-label="Canvas 3D previews"] a[aria-current=page]{background:#314966;color:white}
+.demo-widget-toggles{margin:0 0 .65rem;display:flex;flex-wrap:wrap;gap:.2rem .8rem;border:1px solid #425574;border-radius:.4rem}
+.demo-widget-toggles label{display:inline-flex;align-items:center;gap:.25rem;font-size:.85rem;cursor:pointer}
+.demo-widget-toggles legend{font-size:.85rem;color:#c4d2e7;padding-inline:.3rem}
+.demo-external{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;padding:.65rem 0}
 a{color:#a6dcff}p{margin:.3rem 0}.note{font-size:.83rem;color:#c4d2e7}
 </style><main id="root"></main>
 <script>window.SkyNetAvatarHost={renderer(r){window.canvas3DSkyNetRenderer=r}};</script>

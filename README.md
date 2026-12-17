@@ -36,7 +36,7 @@ Each demo has an interactive preview and a **React example** panel you can expan
 | [Pan and Zoom Viewport](https://patrick-w-mcmahon.github.io/dear-imreact/#pan-zoom) | Pan and zoom a canvas or diagram. |
 | [Glass Panel](https://patrick-w-mcmahon.github.io/dear-imreact/#glass-panel) | Compare frosted and opaque surfaces. |
 | [Card Grid](https://patrick-w-mcmahon.github.io/dear-imreact/#card-grid) | Arrange responsive cards with optional action rails. |
-| [Canvas3D](https://patrick-w-mcmahon.github.io/dear-imreact/#canvas-3d) | Embed a 3D canvas with optional camera, actions, and playback controls or drive it from your own UI. |
+| [Canvas3D](https://patrick-w-mcmahon.github.io/dear-imreact/#canvas-3d) | Compare [in-canvas controls](https://patrick-w-mcmahon.github.io/dear-imreact/canvas3d-preview.html) with [external controls](https://patrick-w-mcmahon.github.io/dear-imreact/canvas3d-preview.html?controls=external) that drive the same viewer. |
 | [Media Gallery](https://patrick-w-mcmahon.github.io/dear-imreact/#media-gallery) | Browse images and video with thumbnails and preview arrows. Video never autoplays. |
 
 ### Controls and commands

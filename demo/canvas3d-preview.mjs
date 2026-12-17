@@ -1,7 +1,13 @@
 import React,{useEffect,useMemo,useRef,useState} from "react";
 import {createRoot} from "react-dom/client";
 import {Canvas3D,nextCanvas3DClip} from "dear-imreact";
+import {supportsCanvas3DVR,createCanvas3DXR} from "./canvas3d-xr.mjs";
 const h=React.createElement, path="./canvas3d-media/";
+const external=new URLSearchParams(location.search).get("controls")==="external";
+const widgetLabels=[
+  ["playButton","Play"],["nextButton","Next action"],["actionsButton","Actions"],["seekBar","Progress bar"],
+  ["toolMenu","Settings"],["help","Help"],["theater","Theater"],["fullscreen","Fullscreen"],["vr","VR"],["gizmo","Axis gizmo"],["wheelZoom","Wheel zoom"],["orbit","Left-drag orbit"],["pan","Right-drag pan"],
+];
 const models=[
   {id:"skull",name:"Talking Skull",file:"skull.glb",kind:"gltf",fit:"full"},
   {id:"robot",name:"Expressive Robot",file:"robot-expressive.glb",kind:"gltf",fit:"full",idle:"Idle"},
@@ -12,7 +18,16 @@ function Demo(){
   const [chosen,setChosen]=useState(models[0]),[info,setInfo]=useState(null),[speech,setSpeech]=useState(false);
   const [telemetry,update]=useState({playing:false,time:0,duration:0});
   const [error,setError]=useState("");
-  const live=useRef(null), serial=useRef(0);
+  const [widgets,setWidgets]=useState({});
+  const [toolbarStyle,setToolbarStyle]=useState("bordered"),[vrSupported,setVrSupported]=useState(false);
+  useEffect(()=>{
+    const xr=navigator.xr;
+    let alive=true;
+    const check=()=>supportsCanvas3DVR(xr).then(supported=>{if(alive)setVrSupported(supported);});
+    check();xr?.addEventListener("devicechange",check);
+    return ()=>{alive=false;xr?.removeEventListener("devicechange",check);};
+  },[]);
+  const live=useRef(null), serial=useRef(0), commands=useRef(null);
   const choose=m=>{if(m===chosen)return;setInfo(null);setError("");setSpeech(false);update({playing:false,time:0,duration:0});setChosen(m);};
   const createRenderer=useMemo(()=>stage=>{
     let alive=true,currentSize,currentSignals,frame,lastUpdate=0,as=null,completed=0,settings={};
@@ -42,8 +57,9 @@ function Demo(){
       const old=as;as=next;
       if(old&&JSON.stringify(old.action)===JSON.stringify(next.action)){if(renderer.current)renderer.current.timeScale=next.speed;return;}
       completed=0;
-      if(next.action.kind==="static"){renderer.mixer.stopAllAction();renderer.current=null;renderer.playing=false;report();}
+      if(next.action.kind==="static"){idle(); if(chosen.idle){renderer.mixer.stopAllAction();renderer.current=null;renderer.playing=false;report();}}
       else if(next.action.kind==="idle")idle();
+      else if(chosen.id==="skull"&&next.action.id==="jaw-open")renderer.expression({name:"jawOpen",weight:1});
       else play(next.action.id);
     };
     const finish=e=>{
@@ -51,26 +67,48 @@ function Demo(){
       const n=nextCanvas3DClip(Object.keys(renderer.clips),e.action.getClip().name,as.repeat,++completed);
       if(n)play(n); else report();
     };
-    renderer.loop=function(){
-      const tick=()=>{
-        if(!alive)return;
-        const dts=Math.min(.1,this.clock.getDelta()),t=this.clock.elapsedTime;
-        Object.assign(voice,currentSignals?.speech??{state:"idle",level:0});
-        if(voice.state==="speaking")voice.level*=.75+.22*Math.sin(t*13);
-        this.mixer.update(dts);
-        if(!this.playing&&as?.action.kind!=="static")this.breathe(t);
-        this.applyCamera(dts);this.applyFace(dts,t);if(this.vrm)this.vrm.update(dts);
-        this.renderer.render(this.scene,this.camera);
-        if(t-lastUpdate>.11){lastUpdate=t;report();}
+    let xrBridge=null, xrActive=false, rig=null, desktopPose=null, disposeTask=null;
+    function draw(){
+      if(!alive)return;
+      const dts=Math.min(.1,renderer.clock.getDelta()),t=renderer.clock.elapsedTime;
+      Object.assign(voice,currentSignals?.speech??{state:"idle",level:0});
+      if(voice.state==="speaking")voice.level*=.75+.22*Math.sin(t*13);
+      renderer.mixer.update(dts);
+      if(!renderer.playing&&as?.action.kind!=="static")renderer.breathe(t);
+      if(!xrActive)renderer.applyCamera(dts);
+      renderer.applyFace(dts,t);if(renderer.vrm)renderer.vrm.update(dts);
+      renderer.renderer.render(renderer.scene,renderer.camera);
+      if(t-lastUpdate>.11){lastUpdate=t;report();}
+    }
+    function tick(){if(!alive||xrActive)return;draw();frame=requestAnimationFrame(tick);}
+    renderer.loop=tick;
+    const prepareXR=()=>{
+      const cam=renderer.camera, target=renderer.base.target;
+      desktopPose={position:cam.position.clone(),orientation:cam.quaternion.clone(),parent:cam.parent};
+      cancelAnimationFrame(frame);xrActive=true;
+      rig=new T.Group();
+      rig.position.copy(target);rig.position.z+=renderer.base.dist;
+      renderer.scene.add(rig);rig.add(cam);cam.position.set(0,0,0);cam.quaternion.identity();rig.updateMatrixWorld(true);
+    };
+    const restoreXR=()=>{
+      const cam=renderer.camera;
+      if(rig){rig.remove(cam);rig.removeFromParent();rig=null;}
+      if(desktopPose){
+        desktopPose.parent?.add(cam);
+        cam.position.copy(desktopPose.position);cam.quaternion.copy(desktopPose.orientation);cam.updateMatrixWorld(true);
+      }
+      desktopPose=null;xrActive=false;
+      if(alive){
+        if(currentSize){renderer.renderer.setPixelRatio(currentSize.pixelRatio);renderer.resize(currentSize.width,currentSize.height);}
         frame=requestAnimationFrame(tick);
-      };
-      tick();
+      }
     };
     renderer.load(ctx).then(caps=>{
       if(!alive){renderer.renderer.dispose();return;}
       renderer.mixer.addEventListener("finished",finish);
+      xrBridge=createCanvas3DXR({xr:navigator.xr,renderer:renderer.renderer,frame:draw,prepare:prepareXR,restore:restoreXR});
       live.current={
-        key,renderer,actionChange,idle,
+        key,renderer,actionChange,idle,enterVR:()=>xrBridge.enter(),
         replay(s){as=s;completed=0;if(s.action.kind==="clip")play(s.action.id);},
         seek(n){if(renderer.current){renderer.current.time=n;renderer.mixer.update(0);report();}},
         playing(on){const a=renderer.current;if(!a)return;if(on&&a.time>=a.getClip().duration&&as?.action.kind==="clip")play(a.getClip().name);else a.paused=!on;report();}
@@ -88,8 +126,124 @@ function Demo(){
           ok=ok&&renderer.morphMeshes("jawOpen").every(x=>x.mesh.morphTargetInfluences[x.index]<.02);
         }else if(chosen.id==="shibu")ok=!!renderer.vrm;
         else {const clip=caps.animations[0];ok=!!clip&&play(clip.name);renderer.mixer.update(.12);ok=ok&&renderer.current.time>0;}
-        document.body.dataset.qa=ok?"pass":"failed";
-        navigator.sendBeacon("./qa-result?model="+chosen.id+"&status="+(ok?"pass":"failed"));
+        requestAnimationFrame(()=>requestAnimationFrame(async()=>{
+          if(!alive)return;
+          const stage=document.querySelector(".di-canvas3d-stage");
+          const bar=stage?.querySelector(".di-canvas3d-overlay");
+          const gear=bar?.querySelector('summary[aria-label="Viewer settings"]');
+          const full=bar?.querySelector('.di-canvas3d-overlay-end button[aria-label="Fullscreen"]');
+          let toolbar=false, problem="missing viewport, icon or settings";
+          if(stage&&bar&&gear&&full){
+            const viewport=stage.getBoundingClientRect(), icon=full.getBoundingClientRect();
+            gear.click();
+            const panel=gear.nextElementSibling.getBoundingClientRect();
+            const upward=gear.parentElement.open&&panel.bottom<=gear.getBoundingClientRect().top&&panel.top>=viewport.top;
+            gear.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}));
+            problem=JSON.stringify({upward,open:gear.parentElement.open,focused:document.activeElement===gear,panelTop:panel.top,panelBottom:panel.bottom,gearTop:gear.getBoundingClientRect().top,viewportTop:viewport.top,viewportBottom:viewport.bottom,iconRight:icon.right,viewportRight:viewport.right,iconBottom:icon.bottom});
+            toolbar=upward&&!gear.parentElement.open&&document.activeElement===gear&&icon.right<=viewport.right&&icon.bottom<=viewport.bottom&&viewport.bottom-icon.bottom<20;
+          }
+          if(!external) {
+            const right=stage?.querySelector('.di-canvas3d-gizmo button[aria-label="Right view (X)"]');
+            const previous=right?.style.left;
+            right?.click();
+            await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+            const angle=commands.current?.getView();
+            const axes=!!right&&angle?.yaw===90&&angle?.pitch===0&&right.style.left!==previous;
+            toolbar=toolbar&&axes;
+            if(!axes)problem="axis gizmo did not turn the camera";
+            const style=document.querySelector("[data-toolbar-style-demo]");
+            const icons=[...bar.querySelectorAll(".di-canvas3d-overlay-end > button, .di-canvas3d-overlay-end > details > summary")];
+            const equal=()=>icons.length===4&&icons.every(x=>x.offsetWidth===icons[0].offsetWidth&&x.offsetHeight===icons[0].offsetHeight&&x.offsetWidth===x.offsetHeight);
+            const bordered=equal()&&icons.every(x=>parseFloat(getComputedStyle(x).borderTopWidth)>0);
+            const focusGlow=async()=>{
+              const icon=icons.at(-1);
+              if(!icon)return false;
+              icon.focus({focusVisible:true});
+              await new Promise(resolve=>setTimeout(resolve,180));
+              return icon.matches(":focus-visible")&&getComputedStyle(icon.querySelector("svg")).filter.includes("drop-shadow");
+            };
+            const borderedGlow=await focusGlow();
+            if(style){
+              style.value="borderless";style.dispatchEvent(new Event("change",{bubbles:true}));
+              await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+            }
+            const borderless=bar.dataset.toolbarStyle==="borderless"&&equal()&&icons.every(x=>parseFloat(getComputedStyle(x).borderTopWidth)===0);
+            const borderlessGlow=await focusGlow();
+            toolbar=toolbar&&bordered&&borderless&&borderedGlow&&borderlessGlow;
+            if(!bordered||!borderless||!borderedGlow||!borderlessGlow)problem="toolbar styles, sizes, or keyboard glow";
+            const actionButton=stage.querySelector(".di-canvas3d-actions > button");
+            actionButton?.click();
+            const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+            await nextFrame();
+            const actionPanel=stage.querySelector(".di-canvas3d-action-panel");
+            const repeat=actionPanel?.querySelectorAll('[aria-label="Repeat"] button');
+            const speeds=actionPanel?.querySelectorAll('[aria-label="Playback speed"] button');
+            const list=actionPanel?.querySelector(".di-canvas3d-action-list");
+            const actionShape=!!list&&repeat.length===3&&speeds.length===4&&[...repeat].every(button=>button.querySelector("svg"))&&getComputedStyle(list).overflowY==="auto";
+            repeat?.[2]?.click(); await nextFrame();
+            speeds?.[3]?.click(); await nextFrame();
+            list?.querySelectorAll("button")[1]?.click(); await nextFrame();
+            const actionState=commands.current?.getAction();
+            const actionWorked=actionShape&&actionState?.repeat==="all"&&actionState.speed===2&&actionState.action.kind==="idle";
+            if(chosen.id!=="skull"&&caps.animations.length){
+              const row=stage.querySelector(".di-canvas3d-transport-inline");
+              const order=row&&[...row.children].slice(0,4).map(x=>x.getAttribute("aria-label")||x.className);
+              const next=row?.querySelector('[aria-label="Next action"]');
+              next?.click(); await nextFrame();
+              const expected=caps.animations[0].name;
+              const hasClip=renderer.current?.getClip().name===expected;
+              const pause=row?.querySelector('[aria-label="Pause"]');
+              pause?.click(); await nextFrame();
+              const canPause=!!pause&&renderer.current?.paused===true;
+              const playBar=order&&/^(Play|Pause)$/.test(order[0])&&order.slice(1).join("|")==="Next action|di-canvas3d-actions|Animation position";
+              if(!playBar||!hasClip||!canPause){toolbar=false;problem="play, next action, or progress bar";}
+            }
+
+            toolbar=toolbar&&actionWorked;
+            if(!actionWorked)problem="actions menu layout, repeat, speed, or action selection";
+            const zoomBefore=commands.current?.getView().zoom;
+            const event=new WheelEvent("wheel",{deltaY:-100,bubbles:true,cancelable:true});
+            stage.dispatchEvent(event);await nextFrame();
+            const zoomed=event.defaultPrevented&&commands.current?.getView().zoom>zoomBefore;
+            const wheelToggle=document.querySelector('[data-widget="wheelZoom"]');
+            wheelToggle?.click();await nextFrame();
+            const lockedBefore=commands.current?.getView().zoom;
+            const lockedEvent=new WheelEvent("wheel",{deltaY:-100,bubbles:true,cancelable:true});
+            stage.dispatchEvent(lockedEvent);await nextFrame();
+            const wheelLocked=!!wheelToggle&&!lockedEvent.defaultPrevented&&commands.current?.getView().zoom===lockedBefore;
+            commands.current?.setView({zoom:lockedBefore+.1});await nextFrame();
+            const hostCanZoom=commands.current?.getView().zoom>lockedBefore;
+            wheelToggle?.click();await nextFrame();
+            const gizmoToggle=document.querySelector('[data-widget="gizmo"]');
+            gizmoToggle?.click();await nextFrame();
+            const hidden=!!gizmoToggle&&!stage.querySelector(".di-canvas3d-gizmo")&&!!stage.querySelector(".di-canvas3d-overlay");
+            gizmoToggle?.click();await nextFrame();
+            const restored=!!stage.querySelector(".di-canvas3d-gizmo");
+            toolbar=toolbar&&zoomed&&wheelLocked&&hostCanZoom&&hidden&&restored;
+            if(!zoomed||!wheelLocked||!hostCanZoom||!hidden||!restored)problem="wheel zoom or per-widget visibility";
+
+          }
+          if(external) {
+            const button=document.querySelector("[data-external-turn]");
+            const settle=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+            const before=commands.current?.getView().yaw;
+            const jaw=document.querySelector("[data-external-jaw]");
+            const idleButton=document.querySelector("[data-external-idle]");
+            button?.click(); await settle();
+            const moved=commands.current?.getView().yaw===before+30;
+            jaw?.click(); await settle();
+            for(let i=0;i<50;i++)renderer.applyFace(.016,i*.016);
+            const jawMeshes=renderer.morphMeshes("jawOpen");
+            const setJaw=commands.current?.getAction().action.id==="jaw-open"&&jawMeshes.length>0&&jawMeshes.every(x=>x.mesh.morphTargetInfluences[x.index]>.95);
+            idleButton?.click(); await settle();
+            for(let i=0;i<50;i++)renderer.applyFace(.016,i*.016);
+            const resetJaw=commands.current?.getAction().action.kind==="idle"&&jawMeshes.every(x=>x.mesh.morphTargetInfluences[x.index]<.02);
+            toolbar=!!stage&&!bar&&!stage.querySelector(".di-canvas3d-gizmo")&&moved&&(chosen.id!=="skull"||(setJaw&&resetJaw));
+            problem=toolbar?"":"external command or hidden canvas check";
+          }
+          document.body.dataset.qa=ok&&toolbar?"pass":"failed";
+          navigator.sendBeacon("./qa-result?model="+chosen.id+"&status="+(ok&&toolbar?"pass":"failed")+(toolbar?"":"&error="+encodeURIComponent(problem)));
+        }));
       }
     }).catch(e=>{if(alive){setError(e.message);document.body.dataset.qa="failed";if(new URLSearchParams(location.search).has("qa"))navigator.sendBeacon("./qa-result?model="+chosen.id+"&status=failed&error="+encodeURIComponent(e.message));}});
     return {update(v,size,signals){
@@ -98,7 +252,7 @@ function Demo(){
       currentSignals=signals;
       const resized=!currentSize||size.width!==currentSize.width||size.height!==currentSize.height||size.pixelRatio!==currentSize.pixelRatio;
       currentSize=size;
-      if(resized&&renderer.camera){renderer.renderer.setPixelRatio(size.pixelRatio);renderer.resize(size.width,size.height);}
+      if(resized&&renderer.camera&&!xrActive){renderer.renderer.setPixelRatio(size.pixelRatio);renderer.resize(size.width,size.height);}
     },
     dispose(){
       alive=false;cancelAnimationFrame(frame);if(live.current?.key===key)live.current=null;
@@ -108,23 +262,39 @@ function Demo(){
         const arr=Array.isArray(o.material)?o.material:[o.material];
         for(const m of arr)if(m){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v);}});
       textures.forEach(x=>x.dispose());materials.forEach(x=>x.dispose());geometries.forEach(x=>x.dispose());
-      renderer.renderer?.dispose();renderer.renderer?.forceContextLoss();renderer.renderer?.domElement.remove();
+      const release=()=>{renderer.renderer?.dispose();renderer.renderer?.forceContextLoss();renderer.renderer?.domElement.remove();};
+      if(xrBridge&&!disposeTask)disposeTask=xrBridge.dispose().finally(release);else if(!disposeTask)release();
     }};
   },[chosen]);
   useEffect(()=>{const m=models.find(m=>m.id===new URLSearchParams(location.search).get("model"));if(m&&m!==models[0])choose(m);},[]);
   const isSkull=chosen.id==="skull";
-  const clips=info?.animations.map(c=>({id:c.name,label:c.name}))??[];
+  const clips=isSkull?[{id:"jaw-open",label:"Jaw Open"}]:(info?.animations.map(c=>({id:c.name,label:c.name}))??[]);
+  const setAction=action=>{const c=commands.current;if(c)c.setAction({...c.getAction(),action});};
+  const turn=()=>{const c=commands.current;if(c)c.setView({yaw:c.getView().yaw+30});};
   return h(React.Fragment,null,
-    h("nav",null,h("label",null,"Model ",h("select",{value:chosen.id,onChange:e=>choose(models.find(m=>m.id===e.target.value))},models.map(m=>h("option",{key:m.id,value:m.id},m.name)))),
-      isSkull?h(React.Fragment,null,
-        h("button",{type:"button",disabled:!info,onClick:()=>live.current?.renderer.expression({name:"jawOpen",weight:1})},"Jaw Open"),
-        h("button",{type:"button",disabled:!info,onClick:()=>live.current?.idle()},"Idle")):null,
-      isSkull||chosen.id==="shibu"?h("button",{type:"button",disabled:!info,"aria-pressed":speech,onClick:()=>setSpeech(v=>!v)},"Speech demo"):null),
-    h(Canvas3D,{key:chosen.id,label:chosen.name,createRenderer,defaultView:{grid:false},features:{inspector:false,annotations:false},
+    h("nav",{"aria-label":"Canvas 3D previews"},
+      h("a",{href:location.pathname,"aria-current":!external?"page":undefined},"1. In-canvas controls"),
+      h("a",{href:"?controls=external","aria-current":external?"page":undefined},"2. External controls")),
+    h("nav",{"aria-label":"Demo model"},h("label",null,"Model ",h("select",{value:chosen.id,onChange:e=>choose(models.find(m=>m.id===e.target.value))},models.map(m=>h("option",{key:m.id,value:m.id},m.name))))),
+    !external&&h("div",{className:"demo-external"},h("label",null,"Viewer icon style ",h("select",{"data-toolbar-style-demo":true,value:toolbarStyle,onChange:e=>setToolbarStyle(e.target.value)},h("option",{value:"bordered"},"Bordered"),h("option",{value:"borderless"},"Borderless")))),
+    !external&&h("fieldset",{className:"demo-widget-toggles"},h("legend",null,"In-canvas widgets"),
+      widgetLabels.filter(([id])=>id!=="vr"||vrSupported).map(([id,label])=>h("label",{key:id},
+        h("input",{type:"checkbox","data-widget":id,checked:widgets[id]!==false,onChange:e=>setWidgets(old=>({...old,[id]:e.target.checked}))}),label))),
+    h(Canvas3D,{key:chosen.id,label:chosen.name,createRenderer,commandsRef:commands,toolbarStyle,wheelZoom:widgets.wheelZoom===false?"off":"hover",controls:external?"hidden":"full",defaultView:{grid:false},features:{inspector:false,annotations:false,gizmo:true,...widgets},onEnterVR:!external&&vrSupported&&info?()=>live.current?.enterVR():undefined,
       onError:e=>setError(String(e)),avatarSignals:{speech:{state:speech?"speaking":"idle",level:speech?.9:0}},
-      actions:info&&!isSkull?{clips,idle:true,onChange:s=>live.current?.actionChange(s),onReplay:s=>live.current?.replay(s)}:undefined,
-      transport:telemetry.duration>0?{...telemetry,onSeek:t=>live.current?.seek(t),onPlayChange:p=>live.current?.playing(p)}:undefined}),
-    h("p",{className:"note",role:"status"},error||(!info?"Loading model…":"Drag to orbit, right-drag to pan. The speech demo uses synthetic signals, not your microphone.")),
+      actions:info?{clips,idle:true,onChange:s=>live.current?.actionChange(s),onReplay:isSkull?undefined:s=>live.current?.replay(s)}:undefined,
+      transport:info&&!isSkull&&clips.length?{...telemetry,onSeek:t=>live.current?.seek(t),onPlayChange:p=>live.current?.playing(p)}:undefined}),
+    external&&h("div",{className:"demo-external",role:"group","aria-label":"Host controls using Canvas3D commands"},
+      h("button",{type:"button","data-external-turn":true,onClick:turn},"Turn 30°"),
+      h("button",{type:"button",onClick:()=>commands.current?.resetView()},"Reset view"),
+      h("button",{type:"button",disabled:!info,"data-external-idle":true,onClick:()=>setAction({kind:"idle"})},"Idle"),
+      isSkull?h("button",{type:"button",disabled:!info,"data-external-jaw":true,onClick:()=>setAction({kind:"clip",id:"jaw-open"})},"Jaw Open"):
+        h("label",null,"Animation ",h("select",{disabled:!info,defaultValue:"",onChange:e=>e.target.value&&setAction({kind:"clip",id:e.target.value})},
+          h("option",{value:""},"Choose a clip"),clips.map(c=>h("option",{key:c.id,value:c.id},c.label)))),
+      telemetry.duration>0&&h("button",{type:"button",onClick:()=>commands.current?.setPlaying(!telemetry.playing)},telemetry.playing?"Pause":"Play"),
+      telemetry.duration>0&&h("label",null,"Scrub ",h("input",{type:"range",min:0,max:telemetry.duration,step:.01,value:telemetry.time,onChange:e=>commands.current?.seek(+e.target.value)})),
+      (isSkull||chosen.id==="shibu")&&h("button",{type:"button",disabled:!info,"aria-pressed":speech,onClick:()=>setSpeech(v=>!v)},"Speech demo")),
+    h("p",{className:"note",role:"status"},error||(!info?"Loading model…":external?"These buttons call the public Canvas3D controls. Speech demo uses synthetic input.":"Open Actions at the bottom left; viewer settings are at the bottom right.")),
     h("p",{className:"note"},h("a",{href:"./canvas3d-media/CREDITS.md",target:"_blank",rel:"noopener"},"Model credits and licenses")));
 }
 createRoot(document.getElementById("root")).render(h(Demo));
