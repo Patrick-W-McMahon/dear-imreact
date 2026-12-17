@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Canvas3D · Live Avatar Demo</title><link rel="stylesheet" href="./style.css">
 <style>:root{color-scheme:dark}body{margin:0;background:#101725;color:#edf4ff;font:15px system-ui}main{padding:12px}
-.di-canvas3d-stage{height:clamp(230px,50vh,470px);background:radial-gradient(#293a53,#101725 72%);border:1px solid #425574;border-radius:12px}
+.di-canvas3d-stage{height:auto;aspect-ratio:16/10;min-height:230px;max-height:470px;background:radial-gradient(#293a53,#101725 72%);border:1px solid #425574;border-radius:12px}
 button,select{padding:.4rem .6rem;color:inherit;background:#25324a;border:1px solid #647898;border-radius:5px}
 .demo-mode-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;flex:0 0 100%;min-inline-size:0}
 nav[aria-label="Canvas 3D previews"] a{padding:.32rem .28rem;border:1px solid #647898;border-radius:.35rem;text-decoration:none;text-align:center;font-size:.74rem;line-height:1.2}
@@ -26,7 +26,7 @@ nav[aria-label="Canvas 3D previews"] a[aria-current=page]{background:#314966;col
  .demo-workbench .demo-viewport{grid-column:1;grid-row:1}
  .demo-workbench .demo-config{grid-column:2;grid-row:1;display:grid;gap:.55rem;margin:0}
  .demo-workbench .demo-options{justify-content:flex-start;margin-inline-start:0}
- .demo-workbench .demo-viewport .di-canvas3d-stage{height:clamp(22rem,59vh,40rem)}
+ .demo-workbench .demo-viewport:not(:fullscreen) .di-canvas3d-stage{height:auto;aspect-ratio:17/12;min-height:22rem;max-height:40rem}
 }
 @media (min-width:1400px){
  .demo-workbench{grid-template-columns:minmax(0,1fr) 33rem}

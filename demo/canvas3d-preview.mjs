@@ -432,6 +432,7 @@ function Demo(){
           h("label",null,h("span",null,"Ground"),h("select",{"data-scene":"ground",value:ground,onChange:e=>setGround(e.target.value)},
             h("option",{value:"off"},"Off"),Object.entries(groundPresets).map(([id,c])=>h("option",{value:id,key:id},c.label)))),
           h("label",{className:"demo-scene-lights"},h("input",{type:"checkbox","data-scene":"lights",checked:lights,onChange:e=>setLights(e.target.checked)}),"Three-light setup"))),
+      !external&&!vrSupported&&h("p",{className:"note"},"View in VR appears when this browser supports an immersive headset session."),
       externalControls),
     h(Canvas3D,{key:chosen.id,className:"demo-viewport",environment,lighting:lights?demoLights:undefined,label:chosen.name,createRenderer,commandsRef:commands,toolbarStyle,wheelZoom:widgets.wheelZoom===false?"off":"hover",controls:external?"hidden":"full",defaultView:{grid:false},features:{inspector:false,annotations:false,gizmo:true,...widgets},onEnterVR:!external&&vrSupported&&info?()=>live.current?.enterVR():undefined,
       onError:e=>setError(String(e)),avatarSignals:{speech:{state:speech?"speaking":"idle",level:speech?.9:0}},
