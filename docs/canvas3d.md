@@ -40,3 +40,6 @@ Pass a React ref as commandsRef and hide the built-in UI with controls="hidden".
 
 ## Live review examples
 The in-canvas demo shows the icon toolbar, optional axis gizmo, and a one-row Play/Pause, Next action, Actions, and seek bar. The demo’s top toggles let you hide each widget independently. The external-controls demo hides the entire internal UI and uses commandsRef to steer the same viewer. The current WebXR adapter is capability-gated and has mocked lifecycle coverage; immersive rendering has not been verified on a physical headset.
+
+## Optional environment and lighting
+Omit environment and lighting for the existing renderer defaults. A supporting renderer receives scene options as the optional fourth argument of update. Independent sky and ground descriptors can specify colors or texture URLs. Sky textures are equirectangular; the ground is a horizontal world-space plane and can tile its texture. For custom lighting pass a list of ambient, directional or point lights (world positions and optional targets, color, intensity and range as appropriate). Set replaceDefault only to replace the adapter’s normal lighting. The React viewport does not fetch texture URLs, require Three.js, or turn on any scene elements by itself.

@@ -59,8 +59,29 @@ export function canvas3DSpeech(input?: Canvas3DSpeech): Canvas3DSpeech {
   return {state:input.state,level:limit(input.level,0,1,0),
     ...(input.bands ? {bands:input.bands.slice(0,8).map(v=>limit(v,0,1,0))} : {})};
 }
+export interface Canvas3DEnvironment {
+  /** Equirectangular sky image. Omitting the sky keeps the canvas background unchanged. */
+  sky?: false | {color?: string; textureUrl?: string};
+  /** Optional horizontal plane; size and y are in renderer world units. */
+  ground?: false | {color?: string; textureUrl?: string; size?: number; y?: number; repeat?: number};
+}
+type Canvas3DLightColor = {color?: string; intensity?: number};
+export type Canvas3DLight = Canvas3DLightColor & (
+  {type: "ambient"} |
+  {type: "directional"; position: Vec3; target?: Vec3} |
+  {type: "point"; position: Vec3; distance?: number}
+);
+export interface Canvas3DLighting {
+  lights: readonly Canvas3DLight[];
+  /** False by default; when true the adapter replaces its standard lighting. */
+  replaceDefault?: boolean;
+}
+export interface Canvas3DSceneOptions {
+  environment?: Canvas3DEnvironment;
+  lighting?: Canvas3DLighting;
+}
 export interface Canvas3DRenderer {
-  update(view: Canvas3DView, size: {width: number; height: number; pixelRatio: number}, signals: Canvas3DAvatarSignals): void;
+  update(view: Canvas3DView, size: {width: number; height: number; pixelRatio: number}, signals: Canvas3DAvatarSignals, scene?: Canvas3DSceneOptions): void;
   dispose(): void;
 }
 export type Canvas3DLayout = "viewer" | "fill";
@@ -92,6 +113,10 @@ export interface Canvas3DProps {
   transport?: Canvas3DTransportProps;
   /** Host-owned speech and expressions; independent of visible viewer controls. */
   avatarSignals?: Canvas3DAvatarSignals;
+  /** Opt-in sky and ground configuration. Texture URLs are loaded only by a supporting adapter. */
+  environment?: Canvas3DEnvironment;
+  /** Host-defined lights, supported by the renderer adapter independently of the toolbar. */
+  lighting?: Canvas3DLighting;
   /** Ref for host-owned buttons, menus and remote-control bridges; separate from built-in UI. */
   commandsRef?: Ref<Canvas3DCommands>;
   /** Host supplies VR only after checking that its renderer and the device can enter XR. */
@@ -151,7 +176,7 @@ function Canvas3DPopup({name,label,children}:{name:keyof typeof overlayIcons;lab
 }
 
 export function Canvas3D({label, createRenderer, features, defaultView, view, onViewChange, onError,
-  inspector, annotations, animation, actions, transport, avatarSignals, commandsRef, onEnterVR, layout = "viewer", controls = layout === "fill" ? "compact" : "full", toolbarStyle = "bordered", wheelZoom = layout === "fill" ? "focus" : "hover", className, style}: Canvas3DProps) {
+  inspector, annotations, animation, actions, transport, avatarSignals, environment, lighting, commandsRef, onEnterVR, layout = "viewer", controls = layout === "fill" ? "compact" : "full", toolbarStyle = "bordered", wheelZoom = layout === "fill" ? "focus" : "hover", className, style}: Canvas3DProps) {
   const root = useRef<HTMLElement>(null), surface = useRef<HTMLDivElement>(null), stage = useRef<HTMLDivElement>(null);
   const [local, setLocal] = useState(() => canvas3DView(defaultView));
   const [theater, setTheater] = useState(false);
@@ -165,6 +190,7 @@ export function Canvas3D({label, createRenderer, features, defaultView, view, on
     lightAngle: enabled("lighting") ? current.lightAngle : defaultCanvas3DView.lightAngle};
   const latest = useRef(effective); latest.current = effective;
   const signals = useRef(avatarSignals); signals.current=avatarSignals;
+  const sceneOptions=useRef<Canvas3DSceneOptions>();sceneOptions.current=environment||lighting?{environment,lighting}:undefined;
   const error = useRef(onError); error.current = onError;
   const update = useRef<(() => void) | null>(null);
   const drag = useRef<{id: number; x: number; y: number; view: Canvas3DView; pan: boolean} | null>(null);
@@ -184,7 +210,7 @@ export function Canvas3D({label, createRenderer, features, defaultView, view, on
       try {
         const width = Math.max(1, el.clientWidth), height = Math.max(1, el.clientHeight);
         renderer.update(latest.current, {width,height,pixelRatio:canvas3DPixelRatio(latest.current.quality,width,height,window.devicePixelRatio)},
-          {...signals.current,speech:canvas3DSpeech(signals.current?.speech)});
+          {...signals.current,speech:canvas3DSpeech(signals.current?.speech)},sceneOptions.current);
       }
       catch (e) { setFailed(true); error.current?.(e); }
     };

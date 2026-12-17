@@ -2,8 +2,31 @@ import React,{useEffect,useMemo,useRef,useState} from "react";
 import {createRoot} from "react-dom/client";
 import {Canvas3D,nextCanvas3DClip} from "dear-imreact";
 import {supportsCanvas3DVR,createCanvas3DXR} from "./canvas3d-xr.mjs";
+import {createCanvas3DEnvironment} from "./canvas3d-environment.mjs";
 const h=React.createElement, path="./canvas3d-media/";
-const external=new URLSearchParams(location.search).get("controls")==="external";
+const svgTexture=s=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
+const skyPresets={
+  gradient:{label:"Studio gradient"},
+  daylight:{label:"Daylight clouds",textureUrl:path+"sky-daylight.jpg"},
+  sunset:{label:"Amber sunset",textureUrl:path+"sky-sunset.jpg"},
+  night:{label:"Starry night",textureUrl:path+"sky-starry-night.jpg"},
+};
+function tile(body){return svgTexture('<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128">'+body+'</svg>');}
+const groundPresets={
+  solid:{label:"Photo concrete",color:"#fff",repeat:10,textureUrl:path+"floor-concrete.jpg"},
+  concrete:{label:"Concrete tiles",color:"#fff",repeat:12,textureUrl:tile('<path fill="#75818a" d="M0 0h128v128H0z"/><path fill="#66727b" d="M0 0h64v64H0zm64 64h64v64H64z"/><path stroke="#8a98a1" stroke-width="1" d="M0 .5h128M.5 0v128M0 64h128M64 0v128"/>')},
+  timber:{label:"Varnished wood",color:"#fff",repeat:8,textureUrl:path+"floor-timber.jpg"},
+  sand:{label:"Beach sand",color:"#fff",repeat:9,textureUrl:path+"floor-sand.jpg"},
+};
+const demoLights={replaceDefault:true,lights:[
+  {type:"ambient",color:"#daeaff",intensity:.85},
+  {type:"directional",color:"#ffe5ce",intensity:1.6,position:[3,4,3]},
+  {type:"point",color:"#8cbfff",intensity:3.2,position:[-2,2,-2],distance:8},
+]};
+
+const params=new URLSearchParams(location.search);
+const external=params.get("controls")==="external";
+const environmentDemo=!external&&params.get("scene")==="environment";
 const widgetLabels=[
   ["playButton","Play"],["nextButton","Next action"],["actionsButton","Actions"],["seekBar","Progress bar"],
   ["toolMenu","Settings"],["help","Help"],["theater","Theater"],["fullscreen","Fullscreen"],["vr","VR"],["gizmo","Axis gizmo"],["wheelZoom","Wheel zoom"],["orbit","Left-drag orbit"],["pan","Right-drag pan"],
@@ -15,10 +38,15 @@ const models=[
   {id:"shibu",name:"Darkness Shibu",file:"darkness-shibu.vrm",kind:"vrm",fit:"upper"}
 ];
 function Demo(){
-  const [chosen,setChosen]=useState(models[0]),[info,setInfo]=useState(null),[speech,setSpeech]=useState(false);
+  const [chosen,setChosen]=useState(()=>models.find(m=>m.id===(params.get("model")||(environmentDemo?"fox":"skull")))??models[0]),[info,setInfo]=useState(null),[speech,setSpeech]=useState(false);
   const [telemetry,update]=useState({playing:false,time:0,duration:0});
   const [error,setError]=useState("");
   const [widgets,setWidgets]=useState({});
+  const [sky,setSky]=useState(environmentDemo?"daylight":"off"),[ground,setGround]=useState(environmentDemo?"concrete":"off"),[lights,setLights]=useState(false);
+  const environment=useMemo(()=>sky!=="off"||ground!=="off"?{
+    sky:skyPresets[sky]||false,
+    ground:groundPresets[ground]||false,
+  }:undefined,[sky,ground]);
   const [toolbarStyle,setToolbarStyle]=useState("bordered"),[vrSupported,setVrSupported]=useState(false);
   useEffect(()=>{
     const xr=navigator.xr;
@@ -34,6 +62,7 @@ function Demo(){
     const renderer=Object.create(window.canvas3DSkyNetRenderer);
     const voice={state:"idle",level:0,bands:[]};
     const T=window.SkyNetThree.THREE;
+    let sceneAdapter=null, sceneOptions, groundY=0, groundSize=16;
     const ctx={stage,view:{model:chosen.file,fit:chosen.fit,rotate:chosen.rotate||0},caps:{kind:chosen.kind},settings,voice,
       pointer:{x:0,y:0},url:n=>new URL(path+n,location.href).href,status(){},emit(){}};
     const key=++serial.current;
@@ -114,6 +143,19 @@ function Demo(){
         playing(on){const a=renderer.current;if(!a)return;if(on&&a.time>=a.getClip().duration&&as?.action.kind==="clip")play(a.getClip().name);else a.paused=!on;report();}
       };
       if(currentSize){renderer.renderer.setPixelRatio(currentSize.pixelRatio);renderer.resize(currentSize.width,currentSize.height);}
+      const bounds=new T.Box3().setFromObject(renderer.root), extent=bounds.getSize(new T.Vector3());
+      const rawSpan=Math.max(extent.x,extent.y,extent.z);
+      if(Number.isFinite(rawSpan)&&rawSpan>8){
+        renderer.root.scale.multiplyScalar(1.6/rawSpan);
+        renderer.root.updateMatrixWorld(true);
+        renderer.frame(chosen.fit);
+        renderer.cam=null;
+        bounds.setFromObject(renderer.root);
+      }
+      bounds.getSize(extent);
+      groundSize=Math.max(16,Math.max(extent.x,extent.z)*24);
+      groundY=bounds.min.y-.005;
+      updateScene();
       setInfo(caps);
       document.body.dataset.model=chosen.id;
       if(chosen.id==="fox")idle();
@@ -221,6 +263,62 @@ function Demo(){
             const restored=!!stage.querySelector(".di-canvas3d-gizmo");
             toolbar=toolbar&&zoomed&&wheelLocked&&hostCanZoom&&hidden&&restored;
             if(!zoomed||!wheelLocked||!hostCanZoom||!hidden||!restored)problem="wheel zoom or per-widget visibility";
+            if(chosen.id==="fox"){
+              if(environmentDemo){
+                for(let i=0;i<70&&!(renderer.scene.background?.image?.src?.endsWith("sky-daylight.jpg")&&renderer.scene.getObjectByName("canvas3d-ground")?.material.map);i++)
+                  await new Promise(resolve=>setTimeout(resolve,20));
+                const initialScene=renderer.scene.background?.image?.src?.endsWith("sky-daylight.jpg")&&!!renderer.scene.getObjectByName("canvas3d-ground")?.material.map;
+                toolbar=toolbar&&initialScene;
+                if(!initialScene)problem="dedicated environment demo initial scene";
+              }
+              const extent=new T.Box3().setFromObject(renderer.root).getSize(new T.Vector3());
+              const span=Math.max(extent.x,extent.y,extent.z);
+              const control=document.querySelector('[data-scene="ground"]');
+              control.value="concrete";control.dispatchEvent(new Event("change",{bubbles:true}));await nextFrame();
+              const plane=renderer.scene.getObjectByName("canvas3d-ground");
+              const scaled=span>0&&span<2.5&&plane?.geometry.parameters.width>=span*10;
+              control.value="off";control.dispatchEvent(new Event("change",{bubbles:true}));await nextFrame();
+              toolbar=toolbar&&scaled;
+              if(!scaled)problem=JSON.stringify({modelSpan:span,groundWidth:plane?.geometry.parameters.width});
+            }
+            if(chosen.id==="skull"){
+              const scene=renderer.scene,savedSky=scene.background,stock=scene.children.filter(x=>x.isLight).map(x=>[x,x.visible]);
+              const toggles=Object.fromEntries([...document.querySelectorAll("[data-scene]")].map(el=>[el.dataset.scene,el]));
+              const empty=!scene.getObjectByName("canvas3d-ground")&&!scene.getObjectByName("canvas3d-lights");
+              const choosePreset=(el,value)=>{el.value=value;el.dispatchEvent(new Event("change",{bubbles:true}));};
+              const waitTexture=async(skyFile,groundFile)=>{
+                for(let i=0;i<70;i++){
+                  const s=scene.background, g=scene.getObjectByName("canvas3d-ground")?.material.map;
+                  if(s?.image?.src?.endsWith(skyFile)&&(groundFile?g?.image?.src?.endsWith(groundFile):g?.image?.width===128))return [s,g];
+                  await new Promise(resolve=>setTimeout(resolve,20));
+                }
+                return [];
+              };
+              choosePreset(toggles.sky,"gradient");await nextFrame();
+              const skyOnly=scene.background?.image?.width===64&&!scene.getObjectByName("canvas3d-ground");
+              choosePreset(toggles.ground,"solid");await nextFrame();
+              const floor=scene.getObjectByName("canvas3d-ground");
+              const plane=floor?.geometry.type==="PlaneGeometry"&&Math.abs(floor.rotation.x+Math.PI/2)<.001&&Math.abs(floor.position.y-groundY)<.001;
+              choosePreset(toggles.sky,"sunset");choosePreset(toggles.ground,"concrete");toggles.lights.click();
+              const [firstSky,firstFloor]=await waitTexture("sky-sunset.jpg");
+              const firstMapped=!!firstSky&&firstFloor?.repeat.x===12;
+              choosePreset(toggles.sky,"night");choosePreset(toggles.ground,"timber");
+              await nextFrame();
+              const [secondSky,secondFloor]=await waitTexture("sky-starry-night.jpg","floor-timber.jpg");
+              choosePreset(toggles.sky,"daylight");choosePreset(toggles.ground,"sand");await nextFrame();
+              const [thirdSky,thirdFloor]=await waitTexture("sky-daylight.jpg","floor-sand.jpg");
+              choosePreset(toggles.ground,"solid");await nextFrame();
+              const [,concreteMap]=await waitTexture("sky-daylight.jpg","floor-concrete.jpg");
+              const mapped=firstMapped&&!!secondSky&&firstSky!==secondSky&&firstFloor!==secondFloor&&secondFloor?.repeat.x===8&&!!thirdSky&&!!thirdFloor&&!!concreteMap;
+              const custom=scene.getObjectByName("canvas3d-lights")?.children.filter(x=>x.isLight)??[];
+              const positioned=custom.length===3&&custom.some(x=>x.isDirectionalLight&&x.position.toArray().join(",")==="3,4,3")&&custom.some(x=>x.isPointLight&&x.position.toArray().join(",")==="-2,2,-2")&&stock.every(([x])=>!x.visible);
+              toggles.lights.click();choosePreset(toggles.sky,"off");choosePreset(toggles.ground,"off");await nextFrame();
+              const cleared=scene.background===savedSky&&!scene.getObjectByName("canvas3d-ground")&&!scene.getObjectByName("canvas3d-lights")&&stock.every(([x,visible])=>x.visible===visible);
+              const sceneOk=empty&&skyOnly&&plane&&mapped&&positioned&&cleared;
+              toolbar=toolbar&&sceneOk;
+              if(!sceneOk)problem=JSON.stringify({empty,skyOnly,plane,mapped,positioned,cleared});
+            }
+
 
           }
           if(external) {
@@ -246,7 +344,16 @@ function Demo(){
         }));
       }
     }).catch(e=>{if(alive){setError(e.message);document.body.dataset.qa="failed";if(new URLSearchParams(location.search).has("qa"))navigator.sendBeacon("./qa-result?model="+chosen.id+"&status=failed&error="+encodeURIComponent(e.message));}});
-    return {update(v,size,signals){
+    function updateScene(){
+      if(!renderer.scene||!renderer.base)return;
+      if(!sceneOptions){if(sceneAdapter){sceneAdapter.dispose();sceneAdapter=null;}return;}
+      sceneAdapter??=createCanvas3DEnvironment(T,renderer.scene,()=>groundY);
+      const e=sceneOptions.environment;
+      const environment=e?.ground&&e.ground.size===undefined?{...e,ground:{...e.ground,size:groundSize}}:e;
+      sceneAdapter.update(environment,sceneOptions.lighting);
+    }
+    return {update(v,size,signals,scene){
+      sceneOptions=scene;updateScene();
       Object.assign(settings,{cam_yaw:v.yaw,cam_pitch:v.pitch,cam_zoom:v.zoom,cam_x:v.x,cam_y:v.y,cam_z:v.z,
         cam_fov:v.fov,cam_grid:v.grid,cam_free:v.free,cam_spin:v.spin,cam_light:v.light,cam_light_angle:v.lightAngle});
       currentSignals=signals;
@@ -256,6 +363,7 @@ function Demo(){
     },
     dispose(){
       alive=false;cancelAnimationFrame(frame);if(live.current?.key===key)live.current=null;
+      sceneAdapter?.dispose();
       renderer.mixer?.removeEventListener("finished",finish);renderer.mixer?.stopAllAction();
       const geometries=new Set(), materials=new Set(), textures=new Set();
       renderer.scene?.traverse(o=>{if(o.geometry)geometries.add(o.geometry);
@@ -266,21 +374,29 @@ function Demo(){
       if(xrBridge&&!disposeTask)disposeTask=xrBridge.dispose().finally(release);else if(!disposeTask)release();
     }};
   },[chosen]);
-  useEffect(()=>{const m=models.find(m=>m.id===new URLSearchParams(location.search).get("model"));if(m&&m!==models[0])choose(m);},[]);
+
   const isSkull=chosen.id==="skull";
   const clips=isSkull?[{id:"jaw-open",label:"Jaw Open"}]:(info?.animations.map(c=>({id:c.name,label:c.name}))??[]);
   const setAction=action=>{const c=commands.current;if(c)c.setAction({...c.getAction(),action});};
   const turn=()=>{const c=commands.current;if(c)c.setView({yaw:c.getView().yaw+30});};
   return h(React.Fragment,null,
     h("nav",{"aria-label":"Canvas 3D previews"},
-      h("a",{href:location.pathname,"aria-current":!external?"page":undefined},"1. In-canvas controls"),
-      h("a",{href:"?controls=external","aria-current":external?"page":undefined},"2. External controls")),
+      h("a",{href:location.pathname,"aria-current":!external&&!environmentDemo?"page":undefined},"1. In-canvas controls"),
+      h("a",{href:"?controls=external","aria-current":external?"page":undefined},"2. External controls"),
+      h("a",{href:"?scene=environment","aria-current":environmentDemo?"page":undefined},"3. Scene environment")),
+    environmentDemo&&h("p",{className:"note"},"Start with the Fox, a daylight panorama and a tiled floor. Swap the sky, ground or lighting independently."),
     h("nav",{"aria-label":"Demo model"},h("label",null,"Model ",h("select",{value:chosen.id,onChange:e=>choose(models.find(m=>m.id===e.target.value))},models.map(m=>h("option",{key:m.id,value:m.id},m.name))))),
     !external&&h("div",{className:"demo-external"},h("label",null,"Viewer icon style ",h("select",{"data-toolbar-style-demo":true,value:toolbarStyle,onChange:e=>setToolbarStyle(e.target.value)},h("option",{value:"bordered"},"Bordered"),h("option",{value:"borderless"},"Borderless")))),
     !external&&h("fieldset",{className:"demo-widget-toggles"},h("legend",null,"In-canvas widgets"),
       widgetLabels.filter(([id])=>id!=="vr"||vrSupported).map(([id,label])=>h("label",{key:id},
         h("input",{type:"checkbox","data-widget":id,checked:widgets[id]!==false,onChange:e=>setWidgets(old=>({...old,[id]:e.target.checked}))}),label))),
-    h(Canvas3D,{key:chosen.id,label:chosen.name,createRenderer,commandsRef:commands,toolbarStyle,wheelZoom:widgets.wheelZoom===false?"off":"hover",controls:external?"hidden":"full",defaultView:{grid:false},features:{inspector:false,annotations:false,gizmo:true,...widgets},onEnterVR:!external&&vrSupported&&info?()=>live.current?.enterVR():undefined,
+    !external&&h("fieldset",{className:"demo-widget-toggles"},h("legend",null,"Scene (optional)"),
+      h("label",null,"Sky ",h("select",{"data-scene":"sky",value:sky,onChange:e=>setSky(e.target.value)},
+        h("option",{value:"off"},"Off"),Object.entries(skyPresets).map(([id,c])=>h("option",{value:id,key:id},c.label)))),
+      h("label",null,"Ground ",h("select",{"data-scene":"ground",value:ground,onChange:e=>setGround(e.target.value)},
+        h("option",{value:"off"},"Off"),Object.entries(groundPresets).map(([id,c])=>h("option",{value:id,key:id},c.label)))),
+      h("label",null,h("input",{type:"checkbox","data-scene":"lights",checked:lights,onChange:e=>setLights(e.target.checked)}),"Three-light setup")),
+    h(Canvas3D,{key:chosen.id,environment,lighting:lights?demoLights:undefined,label:chosen.name,createRenderer,commandsRef:commands,toolbarStyle,wheelZoom:widgets.wheelZoom===false?"off":"hover",controls:external?"hidden":"full",defaultView:{grid:false},features:{inspector:false,annotations:false,gizmo:true,...widgets},onEnterVR:!external&&vrSupported&&info?()=>live.current?.enterVR():undefined,
       onError:e=>setError(String(e)),avatarSignals:{speech:{state:speech?"speaking":"idle",level:speech?.9:0}},
       actions:info?{clips,idle:true,onChange:s=>live.current?.actionChange(s),onReplay:isSkull?undefined:s=>live.current?.replay(s)}:undefined,
       transport:info&&!isSkull&&clips.length?{...telemetry,onSeek:t=>live.current?.seek(t),onPlayChange:p=>live.current?.playing(p)}:undefined}),
