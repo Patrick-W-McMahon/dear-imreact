@@ -27,6 +27,7 @@ const demoLights={replaceDefault:true,lights:[
 const params=new URLSearchParams(location.search);
 const external=params.get("controls")==="external";
 const environmentDemo=!external&&params.get("scene")==="environment";
+const compactWidgetNames={nextButton:"Next",seekBar:"Progress",wheelZoom:"Wheel zoom",orbit:"Orbit",pan:"Pan"};
 const widgetLabels=[
   ["playButton","Play"],["nextButton","Next action"],["actionsButton","Actions"],["seekBar","Progress bar"],
   ["toolMenu","Settings"],["help","Help"],["theater","Theater"],["fullscreen","Fullscreen"],["vr","VR"],["gizmo","Axis gizmo"],["wheelZoom","Wheel zoom"],["orbit","Left-drag orbit"],["pan","Right-drag pan"],
@@ -263,6 +264,23 @@ function Demo(){
             const restored=!!stage.querySelector(".di-canvas3d-gizmo");
             toolbar=toolbar&&zoomed&&wheelLocked&&hostCanZoom&&hidden&&restored;
             if(!zoomed||!wheelLocked||!hostCanZoom||!hidden||!restored)problem="wheel zoom or per-widget visibility";
+            const pickers=document.querySelector(".demo-pickers");
+            const widgets=document.querySelector(".demo-widget-toggles");
+            const sceneUI=document.querySelector(".demo-scene-options");
+            const rows=new Set([...widgets.querySelectorAll("label")].map(x=>Math.round(x.getBoundingClientRect().top)));
+            const pickBoxes=[...pickers.querySelectorAll("label")].map(x=>x.getBoundingClientRect());
+            const wb=widgets.getBoundingClientRect(),sb=sceneUI.getBoundingClientRect();
+            const viewport=stage.getBoundingClientRect(),config=document.querySelector(".demo-config").getBoundingClientRect();
+            const noOverflow=document.documentElement.scrollWidth<=innerWidth+1;
+            const nav=pickers.parentElement.querySelector(".demo-mode-nav"), navBox=nav?.getBoundingClientRect();
+            const above=nav?.querySelectorAll("a").length===3&&navBox.bottom<=pickBoxes[0].top;
+            const fit=pickBoxes.length===2&&Math.abs(pickBoxes[0].top-pickBoxes[1].top)<=1&&noOverflow&&above;
+            const desktop=innerWidth>=1000?
+              (rows.size===3&&viewport.right<=config.left&&Math.abs(viewport.top-config.top)<=1&&viewport.height>=330):
+              (innerWidth<=440||rows.size===3)&&config.bottom<=viewport.top;
+            toolbar=toolbar&&fit&&desktop;
+            if(!fit||!desktop)problem=JSON.stringify({rows:[...rows],wb:wb.toJSON(),sb:sb.toJSON(),fit,noOverflow,width:innerWidth,config:config.toJSON(),viewport:viewport.toJSON()});
+
             if(chosen.id==="fox"){
               if(environmentDemo){
                 for(let i=0;i<70&&!(renderer.scene.background?.image?.src?.endsWith("sky-daylight.jpg")&&renderer.scene.getObjectByName("canvas3d-ground")?.material.map);i++)
@@ -336,7 +354,10 @@ function Demo(){
             idleButton?.click(); await settle();
             for(let i=0;i<50;i++)renderer.applyFace(.016,i*.016);
             const resetJaw=commands.current?.getAction().action.kind==="idle"&&jawMeshes.every(x=>x.mesh.morphTargetInfluences[x.index]<.02);
-            toolbar=!!stage&&!bar&&!stage.querySelector(".di-canvas3d-gizmo")&&moved&&(chosen.id!=="skull"||(setJaw&&resetJaw));
+            const sidebar=document.querySelector(".demo-config"), mode=sidebar?.querySelector(".demo-mode-nav");
+            const layout=mode?.querySelector('a[aria-current="page"]')?.textContent==="External controls"&&
+              !!sidebar.querySelector(".demo-external")&&(innerWidth<1000||stage.getBoundingClientRect().right<=sidebar.getBoundingClientRect().left);
+            toolbar=layout&&!!stage&&!bar&&!stage.querySelector(".di-canvas3d-gizmo")&&moved&&(chosen.id!=="skull"||(setJaw&&resetJaw));
             problem=toolbar?"":"external command or hidden canvas check";
           }
           document.body.dataset.qa=ok&&toolbar?"pass":"failed";
@@ -379,28 +400,7 @@ function Demo(){
   const clips=isSkull?[{id:"jaw-open",label:"Jaw Open"}]:(info?.animations.map(c=>({id:c.name,label:c.name}))??[]);
   const setAction=action=>{const c=commands.current;if(c)c.setAction({...c.getAction(),action});};
   const turn=()=>{const c=commands.current;if(c)c.setView({yaw:c.getView().yaw+30});};
-  return h(React.Fragment,null,
-    h("nav",{"aria-label":"Canvas 3D previews"},
-      h("a",{href:location.pathname,"aria-current":!external&&!environmentDemo?"page":undefined},"1. In-canvas controls"),
-      h("a",{href:"?controls=external","aria-current":external?"page":undefined},"2. External controls"),
-      h("a",{href:"?scene=environment","aria-current":environmentDemo?"page":undefined},"3. Scene environment")),
-    environmentDemo&&h("p",{className:"note"},"Start with the Fox, a daylight panorama and a tiled floor. Swap the sky, ground or lighting independently."),
-    h("nav",{"aria-label":"Demo model"},h("label",null,"Model ",h("select",{value:chosen.id,onChange:e=>choose(models.find(m=>m.id===e.target.value))},models.map(m=>h("option",{key:m.id,value:m.id},m.name))))),
-    !external&&h("div",{className:"demo-external"},h("label",null,"Viewer icon style ",h("select",{"data-toolbar-style-demo":true,value:toolbarStyle,onChange:e=>setToolbarStyle(e.target.value)},h("option",{value:"bordered"},"Bordered"),h("option",{value:"borderless"},"Borderless")))),
-    !external&&h("fieldset",{className:"demo-widget-toggles"},h("legend",null,"In-canvas widgets"),
-      widgetLabels.filter(([id])=>id!=="vr"||vrSupported).map(([id,label])=>h("label",{key:id},
-        h("input",{type:"checkbox","data-widget":id,checked:widgets[id]!==false,onChange:e=>setWidgets(old=>({...old,[id]:e.target.checked}))}),label))),
-    !external&&h("fieldset",{className:"demo-widget-toggles"},h("legend",null,"Scene (optional)"),
-      h("label",null,"Sky ",h("select",{"data-scene":"sky",value:sky,onChange:e=>setSky(e.target.value)},
-        h("option",{value:"off"},"Off"),Object.entries(skyPresets).map(([id,c])=>h("option",{value:id,key:id},c.label)))),
-      h("label",null,"Ground ",h("select",{"data-scene":"ground",value:ground,onChange:e=>setGround(e.target.value)},
-        h("option",{value:"off"},"Off"),Object.entries(groundPresets).map(([id,c])=>h("option",{value:id,key:id},c.label)))),
-      h("label",null,h("input",{type:"checkbox","data-scene":"lights",checked:lights,onChange:e=>setLights(e.target.checked)}),"Three-light setup")),
-    h(Canvas3D,{key:chosen.id,environment,lighting:lights?demoLights:undefined,label:chosen.name,createRenderer,commandsRef:commands,toolbarStyle,wheelZoom:widgets.wheelZoom===false?"off":"hover",controls:external?"hidden":"full",defaultView:{grid:false},features:{inspector:false,annotations:false,gizmo:true,...widgets},onEnterVR:!external&&vrSupported&&info?()=>live.current?.enterVR():undefined,
-      onError:e=>setError(String(e)),avatarSignals:{speech:{state:speech?"speaking":"idle",level:speech?.9:0}},
-      actions:info?{clips,idle:true,onChange:s=>live.current?.actionChange(s),onReplay:isSkull?undefined:s=>live.current?.replay(s)}:undefined,
-      transport:info&&!isSkull&&clips.length?{...telemetry,onSeek:t=>live.current?.seek(t),onPlayChange:p=>live.current?.playing(p)}:undefined}),
-    external&&h("div",{className:"demo-external",role:"group","aria-label":"Host controls using Canvas3D commands"},
+  const externalControls=external&&h("div",{className:"demo-external",role:"group","aria-label":"Host controls using Canvas3D commands"},
       h("button",{type:"button","data-external-turn":true,onClick:turn},"Turn 30°"),
       h("button",{type:"button",onClick:()=>commands.current?.resetView()},"Reset view"),
       h("button",{type:"button",disabled:!info,"data-external-idle":true,onClick:()=>setAction({kind:"idle"})},"Idle"),
@@ -409,7 +409,34 @@ function Demo(){
           h("option",{value:""},"Choose a clip"),clips.map(c=>h("option",{key:c.id,value:c.id},c.label)))),
       telemetry.duration>0&&h("button",{type:"button",onClick:()=>commands.current?.setPlaying(!telemetry.playing)},telemetry.playing?"Pause":"Play"),
       telemetry.duration>0&&h("label",null,"Scrub ",h("input",{type:"range",min:0,max:telemetry.duration,step:.01,value:telemetry.time,onChange:e=>commands.current?.seek(+e.target.value)})),
-      (isSkull||chosen.id==="shibu")&&h("button",{type:"button",disabled:!info,"aria-pressed":speech,onClick:()=>setSpeech(v=>!v)},"Speech demo")),
+      (isSkull||chosen.id==="shibu")&&h("button",{type:"button",disabled:!info,"aria-pressed":speech,onClick:()=>setSpeech(v=>!v)},"Speech demo"));
+  return h(React.Fragment,null,
+    h("div",{className:"demo-workbench"+(external?" is-external":"")},
+    h("div",{className:"demo-config","aria-label":"Demo configuration"},
+    h("nav",{className:"demo-mode-nav","aria-label":"Canvas 3D previews"},
+      h("a",{href:location.pathname,"aria-current":!external&&!environmentDemo?"page":undefined},"In-canvas controls"),
+      h("a",{href:"?controls=external","aria-current":external?"page":undefined},"External controls"),
+      h("a",{href:"?scene=environment","aria-current":environmentDemo?"page":undefined},"Scene environment")),
+    environmentDemo&&h("p",{className:"note"},"Start with the Fox, a daylight panorama and a tiled floor. Swap the sky, ground or lighting independently."),
+      h("div",{className:"demo-pickers"},
+        h("label",null,h("span",null,"Model"),h("select",{"aria-label":"Model",value:chosen.id,onChange:e=>choose(models.find(m=>m.id===e.target.value))},models.map(m=>h("option",{key:m.id,value:m.id},m.name)))),
+        !external&&h("label",null,h("span",null,"Viewer icon style"),h("select",{"data-toolbar-style-demo":true,value:toolbarStyle,onChange:e=>setToolbarStyle(e.target.value)},h("option",{value:"bordered"},"Bordered"),h("option",{value:"borderless"},"Borderless")))),
+      !external&&h("div",{className:"demo-options"},
+        h("fieldset",{className:"demo-widget-toggles"},h("legend",null,"In-canvas widgets"),
+          h("div",{className:"demo-widget-grid"},
+            widgetLabels.filter(([id])=>id!=="vr"||vrSupported).map(([id,label])=>h("label",{key:id},
+              h("input",{type:"checkbox","aria-label":label,"data-widget":id,checked:widgets[id]!==false,onChange:e=>setWidgets(old=>({...old,[id]:e.target.checked}))}),compactWidgetNames[id]||label)))),
+        h("fieldset",{className:"demo-scene-options"},h("legend",null,"Scene"),
+          h("label",null,h("span",null,"Sky"),h("select",{"data-scene":"sky",value:sky,onChange:e=>setSky(e.target.value)},
+            h("option",{value:"off"},"Off"),Object.entries(skyPresets).map(([id,c])=>h("option",{value:id,key:id},c.label)))),
+          h("label",null,h("span",null,"Ground"),h("select",{"data-scene":"ground",value:ground,onChange:e=>setGround(e.target.value)},
+            h("option",{value:"off"},"Off"),Object.entries(groundPresets).map(([id,c])=>h("option",{value:id,key:id},c.label)))),
+          h("label",{className:"demo-scene-lights"},h("input",{type:"checkbox","data-scene":"lights",checked:lights,onChange:e=>setLights(e.target.checked)}),"Three-light setup"))),
+      externalControls),
+    h(Canvas3D,{key:chosen.id,className:"demo-viewport",environment,lighting:lights?demoLights:undefined,label:chosen.name,createRenderer,commandsRef:commands,toolbarStyle,wheelZoom:widgets.wheelZoom===false?"off":"hover",controls:external?"hidden":"full",defaultView:{grid:false},features:{inspector:false,annotations:false,gizmo:true,...widgets},onEnterVR:!external&&vrSupported&&info?()=>live.current?.enterVR():undefined,
+      onError:e=>setError(String(e)),avatarSignals:{speech:{state:speech?"speaking":"idle",level:speech?.9:0}},
+      actions:info?{clips,idle:true,onChange:s=>live.current?.actionChange(s),onReplay:isSkull?undefined:s=>live.current?.replay(s)}:undefined,
+      transport:info&&!isSkull&&clips.length?{...telemetry,onSeek:t=>live.current?.seek(t),onPlayChange:p=>live.current?.playing(p)}:undefined})),
     h("p",{className:"note",role:"status"},error||(!info?"Loading model…":external?"These buttons call the public Canvas3D controls. Speech demo uses synthetic input.":"Open Actions at the bottom left; viewer settings are at the bottom right.")),
     h("p",{className:"note"},h("a",{href:"./canvas3d-media/CREDITS.md",target:"_blank",rel:"noopener"},"Model credits and licenses")));
 }
