@@ -1443,7 +1443,7 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
 .di-canvas3d-compact .di-canvas3d-tools {padding:.3rem}
 
 .di-canvas3d-actions {position:absolute;z-index:2;inset:auto auto .4rem .4rem;max-inline-size:calc(100% - .8rem)}
-.di-canvas3d-action-panel {position:absolute;inset:auto auto calc(100% + .3rem) 0;min-inline-size:min(13rem,75vw);background:Canvas;color:CanvasText;border:1px solid currentColor;border-radius:.4rem;padding:.45rem;box-shadow:0 .3rem 1rem #0004}
+.di-canvas3d-action-panel {position:absolute;inset:auto auto calc(100% + .3rem) 0;min-inline-size:min(13rem,75vw);background-color:var(--di-canvas3d-menu-bg,var(--di-surface,Canvas));background-image:var(--di-canvas3d-menu-texture,none);color:var(--di-canvas3d-menu-text,var(--di-text,CanvasText));border:1px solid var(--di-canvas3d-menu-border,var(--di-border,currentColor));border-radius:var(--di-canvas3d-menu-radius,.4rem);padding:.45rem;box-shadow:0 .3rem 1rem #0004}
 .di-canvas3d-action-panel label {display:grid;grid-template-columns:4rem minmax(0,1fr);align-items:center;gap:.3rem;margin:.2rem 0}
 .di-canvas3d-stage {container-type:size}
 .di-canvas3d-action-panel {min-inline-size:min(13rem,calc(100cqw - .8rem));max-block-size:max(2rem,calc(100cqh - 2.8rem));overflow:auto;box-sizing:border-box}
@@ -1462,7 +1462,7 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
 .di-canvas3d-popup > summary::-webkit-details-marker {display:none}
 .di-canvas3d-overlay :is(button,summary):focus-visible {outline:2px solid #8acfff;outline-offset:2px}
 .di-canvas3d-overlay [aria-pressed=true],.di-canvas3d-popup[open]>summary {background:#33516f}
-.di-canvas3d-popup-panel {position:absolute;inset:auto 0 calc(100% + .35rem) auto;display:grid;gap:.35rem;inline-size:min(15rem,100%);max-block-size:max(2rem,calc(100cqh - 4.25rem));overflow:auto;box-sizing:border-box;padding:.55rem;border:1px solid currentColor;border-radius:.4rem;background:Canvas;color:CanvasText;box-shadow:0 .3rem 1rem #0004;pointer-events:auto}
+.di-canvas3d-popup-panel {position:absolute;inset:auto 0 calc(100% + .35rem) auto;display:grid;gap:.35rem;inline-size:min(15rem,100%);max-block-size:max(2rem,calc(100cqh - 4.25rem));overflow:auto;box-sizing:border-box;padding:.55rem;border:1px solid var(--di-canvas3d-menu-border,var(--di-border,currentColor));border-radius:var(--di-canvas3d-menu-radius,.4rem);background-color:var(--di-canvas3d-menu-bg,var(--di-surface,Canvas));background-image:var(--di-canvas3d-menu-texture,none);color:var(--di-canvas3d-menu-text,var(--di-text,CanvasText));box-shadow:0 .3rem 1rem #0004;pointer-events:auto}
 .di-canvas3d-overlay-start .di-canvas3d-popup-panel {inset-inline:auto;inset-inline-start:0}
 .di-canvas3d-popup-panel p {margin:0}
 .di-canvas3d-popup-panel label {display:grid;gap:.25rem}
@@ -1510,8 +1510,8 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
 }
 .di-canvas3d-action-strip button {border-color:color-mix(in srgb,currentColor 24%,transparent)}
 .di-canvas3d-action-strip button:disabled {opacity:.54;cursor:default}
-.di-canvas3d-action-panel :is(.di-canvas3d-action-strip,.di-canvas3d-action-list) [aria-pressed=true] {background:#33516f;color:#fff}
-.di-canvas3d-action-panel :is(.di-canvas3d-action-strip,.di-canvas3d-action-list) button:hover:not(:disabled):not([aria-pressed=true]) {background:color-mix(in srgb,currentColor 13%,transparent)}
+.di-canvas3d-action-panel :is(.di-canvas3d-action-strip,.di-canvas3d-action-list) [aria-pressed=true] {background:var(--di-canvas3d-menu-selected,#33516f);color:var(--di-canvas3d-menu-selected-text,#fff)}
+.di-canvas3d-action-panel :is(.di-canvas3d-action-strip,.di-canvas3d-action-list) button:hover:not(:disabled):not([aria-pressed=true]) {background:var(--di-canvas3d-menu-hover,color-mix(in srgb,currentColor 13%,transparent))}
 .di-canvas3d-action-list {display:grid;flex:1 1 auto;min-block-size:1.8rem;max-block-size:9rem;overflow:auto;overscroll-behavior:contain;border-block-start:1px solid color-mix(in srgb,currentColor 25%,transparent);padding-block-start:.2rem}
 .di-canvas3d-action-list button {text-align:start}
 

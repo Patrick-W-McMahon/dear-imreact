@@ -252,3 +252,21 @@ Use `presentation="media"` on `FloatingItemPicker` for a full-width selected pre
 ```
 
 Supply a still or pause the renderer when `motionAllowed` is false. The picker allows tile motion only while the tile is visible, the document is visible, and reduced motion is off. Closing the floating panel unmounts its tiles. The selected trigger reuses `renderItemPreview` unless you supply `renderTriggerPreview`; it pauses while the panel is open. Renderers are decorative and should not contain interactive controls. To offer no animation, include a regular choice labeled **None**.
+
+### Theme the Canvas 3D pop-outs
+
+Scope these CSS custom properties to a Canvas 3D wrapper (or use its `className`). The pop-out surface, text and border also inherit the shared `--di-surface`, `--di-text` and `--di-border` tokens when available. This does not change the rendered 3D scene.
+
+```css
+.my-viewer {
+  --di-canvas3d-menu-bg: #20172f;
+  --di-canvas3d-menu-text: #faf3ff;
+  --di-canvas3d-menu-border: #6d5687;
+  --di-canvas3d-menu-radius: 8px;
+  --di-canvas3d-menu-hover: #38284b;
+  --di-canvas3d-menu-selected: #573a75;
+  --di-canvas3d-menu-selected-text: #fff;
+  /* Optional: a CSS image, such as a gradient or a texture URL. */
+  --di-canvas3d-menu-texture: linear-gradient(140deg, #ffffff12, transparent);
+}
+```
