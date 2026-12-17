@@ -1416,3 +1416,37 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
 .di-item-picker[data-presentation=media] .di-item-option{padding:0;gap:0;overflow:hidden}
 .di-item-picker[data-presentation=media] .di-item-copy{padding:7px 9px}
 .di-item-preview-empty{display:grid;place-items:center;font-size:.85em}
+.di-canvas3d {display:grid;gap:.5rem;min-width:0}
+.di-canvas3d-stage {position:relative;min-height:16rem;overflow:hidden;touch-action:none}
+.di-canvas3d-stage:focus-visible {outline:2px solid currentColor;outline-offset:-2px}
+.di-canvas3d-surface,.di-canvas3d-annotations {position:absolute;inset:0}
+.di-canvas3d-surface canvas {display:block;width:100%;height:100%}
+.di-canvas3d-annotations {pointer-events:none}
+.di-canvas3d-annotations :is(button,a,[tabindex]) {pointer-events:auto}
+.di-canvas3d-tools {display:flex;flex-wrap:wrap;align-items:center;gap:.375rem}
+.di-canvas3d-error {position:absolute;inset:auto .5rem .5rem;padding:.5rem;background:#20232b;color:white}
+.di-canvas3d:fullscreen {height:100%;grid-template-rows:minmax(0,1fr) auto;background:Canvas;color:CanvasText}
+
+.di-canvas3d[data-theater=true] .di-canvas3d-stage {min-height:min(72vh,64rem)}
+
+.di-canvas3d {position:relative;max-inline-size:100%}
+.di-canvas3d[data-layout=fill]:not(:fullscreen) {
+  inline-size:100%;block-size:100%;min-inline-size:0;min-block-size:0;
+  grid-template-rows:minmax(0,1fr);gap:0;overflow:hidden
+}
+.di-canvas3d[data-layout=fill]:not(:fullscreen) .di-canvas3d-stage {min-block-size:0}
+.di-canvas3d[data-layout=fill] > :not(.di-canvas3d-stage):not(.di-canvas3d-compact) {max-block-size:40%;overflow:auto}
+.di-canvas3d-compact {position:absolute;z-index:1;inset:.35rem .35rem auto auto;max-inline-size:calc(100% - .7rem);color:CanvasText;background:Canvas;border-radius:.35rem}
+.di-canvas3d-compact summary {cursor:pointer;padding:.3rem .45rem}
+.di-canvas3d-compact[open] {max-block-size:calc(100% - .7rem);overflow:auto}
+.di-canvas3d-compact .di-canvas3d-tools {padding:.3rem}
+
+.di-canvas3d-actions {position:absolute;z-index:2;inset:auto auto .4rem .4rem;max-inline-size:calc(100% - .8rem)}
+.di-canvas3d-action-panel {position:absolute;inset:auto auto calc(100% + .3rem) 0;min-inline-size:min(13rem,75vw);background:Canvas;color:CanvasText;border:1px solid currentColor;border-radius:.4rem;padding:.45rem;box-shadow:0 .3rem 1rem #0004}
+.di-canvas3d-action-panel label {display:grid;grid-template-columns:4rem minmax(0,1fr);align-items:center;gap:.3rem;margin:.2rem 0}
+.di-canvas3d-stage {container-type:size}
+.di-canvas3d-action-panel {min-inline-size:min(13rem,calc(100cqw - .8rem));max-block-size:max(2rem,calc(100cqh - 2.8rem));overflow:auto;box-sizing:border-box}
+
+.di-canvas3d-transport {display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;min-inline-size:0}
+.di-canvas3d-transport input {flex:1 1 6rem;min-inline-size:2rem}
+.di-canvas3d[data-layout=fill] > .di-canvas3d-transport {position:absolute;inset:auto .4rem 2.45rem;z-index:2;max-block-size:none;padding:.3rem;background:Canvas;color:CanvasText;border-radius:.35rem}
