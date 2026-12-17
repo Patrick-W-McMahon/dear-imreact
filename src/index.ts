@@ -55,3 +55,8 @@ export {SearchablePalette, filterSearchablePalette, type SearchablePaletteProps,
 export {BeforeAfterViewer, type BeforeAfterViewerProps} from "./BeforeAfterViewer.js";
 export * from "./FilterBar.js";
 export * from "./Telemetry.js";
+export * from "./Canvas3D.js";
+
+export * from "./Canvas3DActions.js";
+
+export * from "./Canvas3DTransport.js";
