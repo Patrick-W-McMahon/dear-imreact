@@ -1532,3 +1532,23 @@ textarea.di-code-view-text{resize:vertical;border-color:var(--di-code-view-borde
 
 .di-canvas3d {background:var(--di-canvas3d-backdrop,transparent)}
 .di-canvas3d-action-panel,.di-canvas3d-action-list {scrollbar-width:thin;scrollbar-color:var(--di-canvas3d-menu-scroll-thumb,var(--di-canvas3d-menu-border,var(--di-border,GrayText))) var(--di-canvas3d-menu-scroll-track,var(--di-canvas3d-menu-bg,var(--di-surface,Canvas)))}
+
+/* Native fields and standalone buttons inside viewer pop-outs share host tokens. */
+.di-canvas3d :is(.di-canvas3d-popup-panel button,.di-canvas3d-popup-panel select,.di-canvas3d-action-panel > button,.di-canvas3d-compact details button,.di-canvas3d-compact details select) {
+  box-sizing:border-box; padding:.28rem .45rem; min-inline-size:0; font:inherit; font-size:.8rem;
+  color:var(--di-canvas3d-menu-control-text,var(--di-canvas3d-menu-text,var(--di-text,CanvasText)));
+  background:var(--di-canvas3d-menu-control-bg,var(--di-surface,color-mix(in srgb,currentColor 10%,transparent)));
+  border:1px solid var(--di-canvas3d-menu-control-border,var(--di-canvas3d-menu-border,var(--di-border,GrayText)));
+  border-radius:var(--di-canvas3d-menu-control-radius,.3rem);
+}
+.di-canvas3d :is(.di-canvas3d-popup-panel button,.di-canvas3d-popup-panel select,.di-canvas3d-action-panel > button,.di-canvas3d-compact details button,.di-canvas3d-compact details select):hover:not(:disabled) {
+  background:var(--di-canvas3d-menu-hover,color-mix(in srgb,currentColor 17%,var(--di-canvas3d-menu-bg,var(--di-surface,Canvas))));
+}
+.di-canvas3d :is(.di-canvas3d-popup-panel button,.di-canvas3d-popup-panel select,.di-canvas3d-action-panel > button,.di-canvas3d-compact details button,.di-canvas3d-compact details select):focus-visible {
+  outline:2px solid var(--di-canvas3d-menu-control-focus,var(--di-accent,Highlight)); outline-offset:1px;
+}
+.di-canvas3d :is(.di-canvas3d-popup-panel button,.di-canvas3d-action-panel > button,.di-canvas3d-compact details button):disabled {opacity:.56;cursor:default}
+.di-canvas3d :is(.di-canvas3d-popup-panel,.di-canvas3d-compact) select option {
+  color:var(--di-canvas3d-menu-control-text,var(--di-canvas3d-menu-text,var(--di-text,CanvasText)));
+  background:var(--di-canvas3d-menu-control-bg,var(--di-canvas3d-menu-bg,var(--di-surface,Canvas)));
+}

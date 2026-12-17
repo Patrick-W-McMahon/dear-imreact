@@ -272,3 +272,5 @@ Scope these CSS custom properties to a Canvas 3D wrapper (or use its `className`
 ```
 
 Use `--di-canvas3d-menu-scroll-thumb` and `--di-canvas3d-menu-scroll-track` to override the menu scrollbars. Set `--di-canvas3d-backdrop` to the same CSS background for embedded and fullscreen views.
+
+Buttons and selects inside the menus follow the same palette. Override `--di-canvas3d-menu-control-bg`, `--di-canvas3d-menu-control-text`, `--di-canvas3d-menu-control-border`, `--di-canvas3d-menu-control-radius` or `--di-canvas3d-menu-control-focus` when those controls need their own treatment.
