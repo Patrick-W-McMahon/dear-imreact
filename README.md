@@ -270,3 +270,5 @@ Scope these CSS custom properties to a Canvas 3D wrapper (or use its `className`
   --di-canvas3d-menu-texture: linear-gradient(140deg, #ffffff12, transparent);
 }
 ```
+
+Use `--di-canvas3d-menu-scroll-thumb` and `--di-canvas3d-menu-scroll-track` to override the menu scrollbars. Set `--di-canvas3d-backdrop` to the same CSS background for embedded and fullscreen views.
