@@ -2,6 +2,7 @@
 <title>Canvas3D · Live Avatar Demo</title><link rel="stylesheet" href="./style.css">
 <style>:root{color-scheme:dark}body{margin:0;background:#101725;color:#edf4ff;font:15px system-ui}main{padding:12px}
 .di-canvas3d-stage{height:auto;aspect-ratio:16/10;min-height:230px;max-height:470px;background:radial-gradient(#293a53,#101725 72%);border:1px solid #425574;border-radius:12px}
+.di-canvas3d-stage[data-demo-pointer-focus]:focus-visible{outline:none}
 button,select{padding:.4rem .6rem;color:inherit;background:#25324a;border:1px solid #647898;border-radius:5px}
 .demo-mode-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;flex:0 0 100%;min-inline-size:0}
 nav[aria-label="Canvas 3D previews"] a{padding:.32rem .28rem;border:1px solid #647898;border-radius:.35rem;text-decoration:none;text-align:center;font-size:.74rem;line-height:1.2}
@@ -35,6 +36,25 @@ nav[aria-label="Canvas 3D previews"] a[aria-current=page]{background:#314966;col
 .demo-external{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;padding:.65rem 0}
 a{color:#a6dcff}p{margin:.3rem 0}.note{font-size:.83rem;color:#c4d2e7}
 </style><main id="root"></main>
-<script>window.SkyNetAvatarHost={renderer(r){window.canvas3DSkyNetRenderer=r}};</script>
+<script>
+window.SkyNetAvatarHost={renderer(r){window.canvas3DSkyNetRenderer=r}};
+const viewportSelector=".di-canvas3d-stage";
+let pointerViewport;
+function clearPointerFocus(){
+  pointerViewport?.removeAttribute("data-demo-pointer-focus");
+  pointerViewport=null;
+}
+document.addEventListener("pointerdown",event=>{
+  clearPointerFocus();
+  const stage=event.target.closest?.(viewportSelector);
+  if(!stage||event.target.closest("button,summary,input,select,a"))return;
+  pointerViewport=stage;
+  stage.setAttribute("data-demo-pointer-focus","");
+},true);
+document.addEventListener("keydown",clearPointerFocus,true);
+document.addEventListener("focusout",event=>{
+  if(event.target===pointerViewport)clearPointerFocus();
+},true);
+</script>
 <script src="./canvas3d-media/vendor-three.js"></script><script src="./canvas3d-media/render-3d.js"></script><script src="./canvas3d.js"></script>
 </html>
