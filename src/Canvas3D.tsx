@@ -1,3 +1,4 @@
+import type {Canvas3DFloorGuide} from "./Canvas3DFloorGuide.js";
 import {Canvas3DTransport, canvas3DSeek, type Canvas3DTransportProps} from "./Canvas3DTransport.js";
 import {Canvas3DActions, defaultCanvas3DAction, canvas3DActionSpeeds, type Canvas3DActionState, type Canvas3DActionsProps} from "./Canvas3DActions.js";
 import {useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type ReactNode, type Ref} from "react";
@@ -7,12 +8,14 @@ export type Canvas3DView = {
   yaw: number; pitch: number; zoom: number; x: number; y: number; z: number;
   fov: number; grid: boolean; free: boolean; spin: number; light: number; lightAngle: number;
   quality: Canvas3DQuality;
+  /** Visibility of the in-scene XYZ axes, separate from the corner gizmo. */
+  floorAxes?: boolean;
 };
 export const defaultCanvas3DView: Readonly<Canvas3DView> = {
   yaw: 0, pitch: 0, zoom: 1, x: 0, y: 0, z: 0, fov: 28, grid: true, free: false,
   spin: 0, light: 1, lightAngle: 30, quality: "auto",
 };
-export type Canvas3DFeature = "orbit" | "pan" | "zoom" | "fly" | "grid" | "spin" | "lighting" |
+export type Canvas3DFeature = "orbit" | "pan" | "zoom" | "fly" | "grid" | "floorAxes" | "textOverlays" | "spin" | "lighting" |
   "reset" | "fullscreen" | "theater" | "vr" | "settings" | "help" | "inspector" | "annotations" | "animation" | "transport" | "gizmo" | "playButton" | "nextButton" | "actionsButton" | "seekBar" | "toolMenu";
 export type Canvas3DFeatures = Partial<Record<Canvas3DFeature, boolean>>;
 type Vec3 = readonly [number, number, number];
@@ -79,6 +82,7 @@ export interface Canvas3DLighting {
 export interface Canvas3DSceneOptions {
   environment?: Canvas3DEnvironment;
   lighting?: Canvas3DLighting;
+  floorGuide?: Canvas3DFloorGuide;
 }
 export interface Canvas3DRenderer {
   update(view: Canvas3DView, size: {width: number; height: number; pixelRatio: number}, signals: Canvas3DAvatarSignals, scene?: Canvas3DSceneOptions): void;
@@ -99,8 +103,23 @@ export interface Canvas3DCommands {
   replay(): boolean;
   setPlaying(playing:boolean): boolean;
   seek(seconds:number): boolean;
+  /** Create or replace a non-interactive text overlay by ID. */
+  setTextOverlay(overlay:Canvas3DTextOverlay): void;
+  /** Draw plain text at x/y CSS pixels from the canvas top-left. */
+  setHudText(id:string,x:number,y:number,text:string): void;
+  removeTextOverlay(id:string): void;
+}
+export type Canvas3DTextPosition = "top-left" | "top-right" | "bottom-left" | "bottom-right" | {x:number;y:number};
+export interface Canvas3DTextOverlay {
+  id: string;
+  text: string;
+  position: Canvas3DTextPosition;
+  /** Optional x/y inset in pixels from the assigned corner. */
+  offset?: readonly [number, number];
 }
 export interface Canvas3DProps {
+  /** Host-authored, non-interactive labels; independent of toolbar visibility. */
+  textOverlays?: readonly Canvas3DTextOverlay[];
   label: string;
   createRenderer: (surface: HTMLDivElement) => Canvas3DRenderer;
   features?: Canvas3DFeatures;
@@ -117,6 +136,8 @@ export interface Canvas3DProps {
   environment?: Canvas3DEnvironment;
   /** Host-defined lights, supported by the renderer adapter independently of the toolbar. */
   lighting?: Canvas3DLighting;
+  /** Optional world-space floor grid and XYZ axes; requires renderer adapter support. */
+  floorGuide?: Canvas3DFloorGuide;
   /** Ref for host-owned buttons, menus and remote-control bridges; separate from built-in UI. */
   commandsRef?: Ref<Canvas3DCommands>;
   /** Host supplies VR only after checking that its renderer and the device can enter XR. */
@@ -176,21 +197,24 @@ function Canvas3DPopup({name,label,children}:{name:keyof typeof overlayIcons;lab
 }
 
 export function Canvas3D({label, createRenderer, features, defaultView, view, onViewChange, onError,
-  inspector, annotations, animation, actions, transport, avatarSignals, environment, lighting, commandsRef, onEnterVR, layout = "viewer", controls = layout === "fill" ? "compact" : "full", toolbarStyle = "bordered", wheelZoom = layout === "fill" ? "focus" : "hover", className, style}: Canvas3DProps) {
+  inspector, annotations, animation, actions, transport, avatarSignals, environment, lighting, floorGuide, textOverlays, commandsRef, onEnterVR, layout = "viewer", controls = layout === "fill" ? "compact" : "full", toolbarStyle = "bordered", wheelZoom = layout === "fill" ? "focus" : "hover", className, style}: Canvas3DProps) {
   const root = useRef<HTMLElement>(null), surface = useRef<HTMLDivElement>(null), stage = useRef<HTMLDivElement>(null);
   const [local, setLocal] = useState(() => canvas3DView(defaultView));
   const [theater, setTheater] = useState(false);
+  const [commandLabels,setCommandLabels]=useState<ReadonlyMap<string,Canvas3DTextOverlay>>(()=>new Map());
+  const labels=new Map(textOverlays?.map(item=>[item.id,item] as const));
+  for(const [id,item] of commandLabels)labels.set(id,item);
   const [localAction,setLocalAction]=useState(defaultCanvas3DAction);
   const actionState=actions?.value??localAction;
   const enabled = (key: Canvas3DFeature) => features?.[key] !== false;
   const current = canvas3DView(view ?? local);
-  const effective = {...current, quality: enabled("settings") ? current.quality : defaultCanvas3DView.quality, grid: enabled("grid") && current.grid, free: enabled("fly") && current.free,
+  const effective = {...current, quality: enabled("settings") ? current.quality : defaultCanvas3DView.quality, grid: enabled("grid") && current.grid, floorAxes: enabled("floorAxes") && !!current.floorAxes, free: enabled("fly") && current.free,
     spin: enabled("spin") ? current.spin : 0,
     light: enabled("lighting") ? current.light : defaultCanvas3DView.light,
     lightAngle: enabled("lighting") ? current.lightAngle : defaultCanvas3DView.lightAngle};
   const latest = useRef(effective); latest.current = effective;
   const signals = useRef(avatarSignals); signals.current=avatarSignals;
-  const sceneOptions=useRef<Canvas3DSceneOptions>();sceneOptions.current=environment||lighting?{environment,lighting}:undefined;
+  const sceneOptions=useRef<Canvas3DSceneOptions>();sceneOptions.current=environment||lighting||floorGuide?{environment,lighting,floorGuide}:undefined;
   const error = useRef(onError); error.current = onError;
   const update = useRef<(() => void) | null>(null);
   const drag = useRef<{id: number; x: number; y: number; view: Canvas3DView; pan: boolean} | null>(null);
@@ -265,9 +289,22 @@ export function Canvas3D({label, createRenderer, features, defaultView, view, on
     const clip=actionClips[(at+1)%actionClips.length];
     if(clip)setAction({...actionState,action:{kind:"clip",id:clip.id}});
   };
+  const setTextOverlay=(item:Canvas3DTextOverlay)=>setCommandLabels(old=>{
+    const previous=old.get(item.id), position=item.position;
+    const samePosition=typeof position==="string" ? previous?.position===position :
+      typeof previous?.position==="object" && previous.position.x===position.x && previous.position.y===position.y;
+    if(previous?.text===item.text&&samePosition&&previous.offset?.[0]===item.offset?.[0]&&previous.offset?.[1]===item.offset?.[1])return old;
+    const next=new Map(old);next.set(item.id,{...item,position:typeof position==="string"?position:{...position}});return next;
+  });
   useImperativeHandle(commandsRef,() => ({
     getView:()=>({...current}),setView:change,resetView:reset,setTheater,
     toggleFullscreen,enterVR,getAction:()=>actionState,setAction,
+    setTextOverlay,
+    setHudText:(id,x,y,text)=>setTextOverlay({id,text,position:{x,y}}),
+    removeTextOverlay:id=>setCommandLabels(old=>{
+      if(!old.has(id))return old;
+      const next=new Map(old);next.delete(id);return next;
+    }),
     replay:()=>{if(!enabled("animation")||!actions?.onReplay||actionState.action.kind!=="clip")return false;
       actions.onReplay(actionState);return true;},
     setPlaying:(playing)=>{if(!canTransport||!transport)return false;transport.onPlayChange(playing);return true;},
@@ -279,6 +316,7 @@ export function Canvas3D({label, createRenderer, features, defaultView, view, on
       {enabled("zoom") && <><button type="button" aria-label="Zoom in" onClick={() => change({zoom:current.zoom*1.2})}>+</button>
         <button type="button" aria-label="Zoom out" onClick={() => change({zoom:current.zoom/1.2})}>−</button></>}
       {enabled("grid") && <button type="button" aria-pressed={effective.grid} onClick={() => change({grid:!current.grid})}>Grid</button>}
+      {floorGuide?.axes && enabled("floorAxes") && <button type="button" aria-pressed={effective.floorAxes} onClick={()=>change({floorAxes:!current.floorAxes})}>Floor axes</button>}
       {enabled("fly") && <button type="button" aria-pressed={effective.free} onClick={() => change({free:!current.free})}>Free camera</button>}
       {enabled("spin") && <button type="button" aria-pressed={!!effective.spin} onClick={() => change({spin:current.spin?0:18})}>Turntable</button>}
       {enabled("lighting") && <label>Light <input type="range" min={0} max={4} step={.05} value={current.light}
@@ -314,7 +352,7 @@ export function Canvas3D({label, createRenderer, features, defaultView, view, on
     </div>
     <div className="di-canvas3d-overlay-end">
       {enabled("inspector") && inspector && <Canvas3DPopup name="inspector" label="Model inspector">{inspector}</Canvas3DPopup>}
-      {enabled("toolMenu") && (enabled("settings") || enabled("reset") || enabled("zoom") || enabled("grid") || enabled("fly") || enabled("spin") || enabled("lighting")) &&
+      {enabled("toolMenu") && (enabled("settings") || enabled("reset") || enabled("zoom") || enabled("grid") || (floorGuide?.axes && enabled("floorAxes")) || enabled("fly") || enabled("spin") || enabled("lighting")) &&
        <Canvas3DPopup name="settings" label={enabled("settings") ? "Viewer settings" : "Camera tools"}>
          {enabled("settings") && <label>Image quality <select value={effective.quality} onChange={e=>change({quality:e.target.value as Canvas3DQuality})}>
            <option value="auto">Auto</option><option value="performance">Performance</option><option value="balanced">Balanced</option><option value="high">High</option>
@@ -322,6 +360,7 @@ export function Canvas3D({label, createRenderer, features, defaultView, view, on
          {enabled("reset") && <button type="button" onClick={reset}>Reset view</button>}
          {enabled("zoom") && <><button type="button" onClick={()=>change({zoom:current.zoom*1.2})}>Zoom in</button><button type="button" onClick={()=>change({zoom:current.zoom/1.2})}>Zoom out</button></>}
          {enabled("grid") && <button type="button" aria-pressed={effective.grid} onClick={()=>change({grid:!current.grid})}>Grid</button>}
+         {floorGuide?.axes && enabled("floorAxes") && <button type="button" aria-pressed={effective.floorAxes} onClick={()=>change({floorAxes:!current.floorAxes})}>Floor axes</button>}
          {enabled("fly") && <button type="button" aria-pressed={effective.free} onClick={()=>change({free:!current.free})}>Free camera</button>}
          {enabled("spin") && <button type="button" aria-pressed={!!effective.spin} onClick={()=>change({spin:current.spin?0:18})}>Turntable</button>}
          {enabled("lighting") && <label>Light <input type="range" min={0} max={4} step={.05} value={current.light} onChange={e=>change({light:+e.target.value})}/></label>}
@@ -365,6 +404,11 @@ export function Canvas3D({label, createRenderer, features, defaultView, view, on
         e.preventDefault();
       }}>
       <div className="di-canvas3d-surface" ref={surface}/>
+      {enabled("textOverlays") && [...labels.values()].filter(item=>item.text.trim()).map(({id,text,position,offset}) =>
+        <span key={id} className="di-canvas3d-text-overlay" data-text-overlay-id={id} data-position={typeof position==="string"?position:"xy"} style={typeof position==="object" ? {left: Number.isFinite(position.x)?position.x:0,top:Number.isFinite(position.y)?position.y:0} : offset ? {
+          "--di-canvas3d-label-x": Math.max(0,Number.isFinite(offset[0])?offset[0]:0)+"px",
+          "--di-canvas3d-label-y": Math.max(0,Number.isFinite(offset[1])?offset[1]:0)+"px",
+        } as CSSProperties : undefined}>{text}</span>)}
       {failed && <div className="di-canvas3d-error" role="status">3D preview unavailable.</div>}
       {controls !== "hidden" && enabled("annotations") && annotations && <div className="di-canvas3d-annotations" onPointerDown={e => e.stopPropagation()}>{annotations}</div>}
       {controls === "compact" && enabled("animation") && enabled("actionsButton") && actions && <Canvas3DActions {...actions} value={actionState} onChange={setAction}/>}

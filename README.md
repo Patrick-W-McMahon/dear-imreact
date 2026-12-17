@@ -274,3 +274,15 @@ Scope these CSS custom properties to a Canvas 3D wrapper (or use its `className`
 Use `--di-canvas3d-menu-scroll-thumb` and `--di-canvas3d-menu-scroll-track` to override the menu scrollbars. Set `--di-canvas3d-backdrop` to the same CSS background for embedded and fullscreen views.
 
 Buttons and selects inside the menus follow the same palette. Override `--di-canvas3d-menu-control-bg`, `--di-canvas3d-menu-control-text`, `--di-canvas3d-menu-control-border`, `--di-canvas3d-menu-control-radius` or `--di-canvas3d-menu-control-focus` when those controls need their own treatment.
+
+### Floor grid and feet axes
+
+Pass `floorGuide={{grid:{},axes:{}}}` and `defaultView={{grid:false,floorAxes:false}}` for independent world-space guides. Use `createCanvas3DFloorGuide(THREE, scene)` in the renderer adapter and call `update(view, sceneOptions?.floorGuide, {origin, distance})` with a floor point and the camera's framing distance. Other renderers can use the same options. Set `features.floorAxes=false` to disable the axes control, independently of `features.grid` and the corner `gizmo`. Dispose the guide with the renderer.
+
+### Viewport text labels
+
+Pass `textOverlays={[{id: 'hint', position: 'top-left', text: 'Drag to orbit'}]}`. Each label accepts one of the four corner positions and an optional `offset: [x, y]` in pixels. Update the text through React props (for example from `onViewChange`). Labels have white text on a translucent black backing, do not intercept input, and can be themed with `--di-canvas3d-label-bg` and `--di-canvas3d-label-text`. No labels are rendered by default.
+
+The command ref also supports `setTextOverlay({id, text, position, offset})` and `removeTextOverlay(id)`. Call `setTextOverlay` again with the same ID to update or move a label.
+
+For exact XY placement, call `commands.current?.setHudText('label', 24, 36, 'Some text')`. Coordinates are CSS pixels from the top-left of the canvas. A position of `{x: 24, y: 36}` also works in `setTextOverlay` or the prop. Text is always rendered literally, never as HTML.

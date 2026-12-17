@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useRef,useState} from "react";
 import {createRoot} from "react-dom/client";
-import {Canvas3D,nextCanvas3DClip} from "dear-imreact";
+import {Canvas3D,nextCanvas3DClip,createCanvas3DFloorGuide} from "dear-imreact";
 import {supportsCanvas3DVR,createCanvas3DXR} from "./canvas3d-xr.mjs";
 import {createCanvas3DEnvironment} from "./canvas3d-environment.mjs";
 const h=React.createElement, path="./canvas3d-media/";
@@ -18,6 +18,7 @@ const groundPresets={
   timber:{label:"Varnished wood",color:"#fff",repeat:8,textureUrl:path+"floor-timber.jpg"},
   sand:{label:"Beach sand",color:"#fff",repeat:9,textureUrl:path+"floor-sand.jpg"},
 };
+const demoFloorGuide={grid:{},axes:{}};
 const demoLights={replaceDefault:true,lights:[
   {type:"ambient",color:"#daeaff",intensity:.85},
   {type:"directional",color:"#ffe5ce",intensity:1.6,position:[3,4,3]},
@@ -57,13 +58,17 @@ function Demo(){
     return ()=>{alive=false;xr?.removeEventListener("devicechange",check);};
   },[]);
   const live=useRef(null), serial=useRef(0), commands=useRef(null);
+  const [hudView,setHudView]=useState({yaw:0,pitch:0,zoom:1,x:0,y:0,z:0});
+  const f=(n,d=2)=>Number(n).toFixed(d);
+  const labels=external?[]:[{id:"controls",position:"top-left",text:"Drag to orbit · Right-drag to pan · Scroll to zoom"},{id:"camera",position:"bottom-left",text:"Turn "+f(hudView.yaw,0)+"° · Tilt "+f(hudView.pitch,0)+"° · Zoom "+f(hudView.zoom)+" · X "+f(hudView.x)+" Y "+f(hudView.y)+" Z "+f(hudView.z)}];
+  useEffect(()=>{for(const label of labels)commands.current?.setTextOverlay(label);},[hudView,chosen]);
   const choose=m=>{if(m===chosen)return;setInfo(null);setError("");setSpeech(false);update({playing:false,time:0,duration:0});setChosen(m);};
   const createRenderer=useMemo(()=>stage=>{
     let alive=true,currentSize,currentSignals,frame,lastUpdate=0,as=null,completed=0,settings={};
     const renderer=Object.create(window.canvas3DSkyNetRenderer);
     const voice={state:"idle",level:0,bands:[]};
     const T=window.SkyNetThree.THREE;
-    let sceneAdapter=null, sceneOptions, groundY=0, groundSize=16;
+    let sceneAdapter=null, floorAdapter=null, sceneOptions, currentView, groundY=0, groundSize=16, floorOrigin=[0,0,0];
     const ctx={stage,view:{model:chosen.file,fit:chosen.fit,rotate:chosen.rotate||0},caps:{kind:chosen.kind},settings,voice,
       pointer:{x:0,y:0},url:n=>new URL(path+n,location.href).href,status(){},emit(){}};
     const key=++serial.current;
@@ -156,7 +161,8 @@ function Demo(){
       bounds.getSize(extent);
       groundSize=Math.max(16,Math.max(extent.x,extent.z)*24);
       groundY=bounds.min.y-.005;
-      updateScene();
+      const center=bounds.getCenter(new T.Vector3());floorOrigin=[center.x,bounds.min.y+.002,center.z];
+      updateScene();updateFloor();
       setInfo(caps);
       document.body.dataset.model=chosen.id;
       if(chosen.id==="fox")idle();
@@ -186,12 +192,31 @@ function Demo(){
             toolbar=upward&&!gear.parentElement.open&&document.activeElement===gear&&icon.right<=viewport.right&&icon.bottom<=viewport.bottom&&viewport.bottom-icon.bottom<20;
           }
           if(!external) {
+            const settleFloor=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+            const sceneHas=type=>renderer.scene.children.some(node=>node.type===type&&node.visible);
+            const floor=commands.current;
+            const textReadout=stage?.querySelector('.di-canvas3d-text-overlay[data-position="bottom-left"]');
+            const leftHint=stage?.querySelector('.di-canvas3d-text-overlay[data-position="top-left"]');
+            floor?.setHudText("qa-xy",21,36,"<test>");await settleFloor();
+            const xy=stage?.querySelector('[data-text-overlay-id="qa-xy"]');
+            const xyOk=xy?.style.left==="21px"&&xy?.style.top==="36px"&&xy.textContent==="<test>"&&!xy.querySelector("test");
+            floor?.removeTextOverlay("qa-xy");await settleFloor();
+            const metadata=xyOk&&!stage?.querySelector('[data-text-overlay-id="qa-xy"]')&&leftHint?.textContent.includes("Scroll")&&textReadout?.textContent.includes("Zoom")&&getComputedStyle(textReadout).pointerEvents==="none";
+            toolbar=toolbar&&metadata;if(!metadata)problem="text overlays missing";
+            floor?.setView({grid:true,floorAxes:false});await settleFloor();
+            const gridOnly=sceneHas("GridHelper")&&!sceneHas("AxesHelper");
+            floor?.setView({grid:false,floorAxes:true});await settleFloor();
+            const axesOnly=sceneHas("AxesHelper")&&!sceneHas("GridHelper");
+            floor?.setView({grid:false,floorAxes:false});await settleFloor();
+            const floorHidden=!sceneHas("AxesHelper")&&!sceneHas("GridHelper");
+            toolbar=toolbar&&gridOnly&&axesOnly&&floorHidden;
+            if(!gridOnly||!axesOnly||!floorHidden)problem="floor guides are not independently switchable";
             const right=stage?.querySelector('.di-canvas3d-gizmo button[aria-label="Right view (X)"]');
             const previous=right?.style.left;
             right?.click();
             await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
             const angle=commands.current?.getView();
-            const axes=!!right&&angle?.yaw===90&&angle?.pitch===0&&right.style.left!==previous;
+            const axes=!!right&&angle?.yaw===90&&angle?.pitch===0&&right.style.left!==previous&&textReadout.textContent.includes("Turn 90");
             toolbar=toolbar&&axes;
             if(!axes)problem="axis gizmo did not turn the camera";
             const style=document.querySelector("[data-toolbar-style-demo]");
@@ -367,16 +392,22 @@ function Demo(){
     }).catch(e=>{if(alive){setError(e.message);document.body.dataset.qa="failed";if(new URLSearchParams(location.search).has("qa"))navigator.sendBeacon("./qa-result?model="+chosen.id+"&status=failed&error="+encodeURIComponent(e.message));}});
     function updateScene(){
       if(!renderer.scene||!renderer.base)return;
-      if(!sceneOptions){if(sceneAdapter){sceneAdapter.dispose();sceneAdapter=null;}return;}
+      if(!sceneOptions||(!sceneOptions.environment&&!sceneOptions.lighting)){if(sceneAdapter){sceneAdapter.dispose();sceneAdapter=null;}return;}
       sceneAdapter??=createCanvas3DEnvironment(T,renderer.scene,()=>groundY);
       const e=sceneOptions.environment;
       const environment=e?.ground&&e.ground.size===undefined?{...e,ground:{...e.ground,size:groundSize}}:e;
       sceneAdapter.update(environment,sceneOptions.lighting);
     }
+    function updateFloor(){
+      if(!renderer.scene||!renderer.base||!currentView)return;
+      if(!sceneOptions?.floorGuide){floorAdapter?.dispose();floorAdapter=null;return;}
+      floorAdapter??=createCanvas3DFloorGuide(T,renderer.scene);
+      floorAdapter.update(currentView,sceneOptions.floorGuide,{origin:floorOrigin,distance:renderer.base.dist});
+    }
     return {update(v,size,signals,scene){
-      sceneOptions=scene;updateScene();
+      sceneOptions=scene;currentView=v;updateScene();updateFloor();
       Object.assign(settings,{cam_yaw:v.yaw,cam_pitch:v.pitch,cam_zoom:v.zoom,cam_x:v.x,cam_y:v.y,cam_z:v.z,
-        cam_fov:v.fov,cam_grid:v.grid,cam_free:v.free,cam_spin:v.spin,cam_light:v.light,cam_light_angle:v.lightAngle});
+        cam_fov:v.fov,cam_grid:false,cam_free:v.free,cam_spin:v.spin,cam_light:v.light,cam_light_angle:v.lightAngle});
       currentSignals=signals;
       const resized=!currentSize||size.width!==currentSize.width||size.height!==currentSize.height||size.pixelRatio!==currentSize.pixelRatio;
       currentSize=size;
@@ -384,7 +415,7 @@ function Demo(){
     },
     dispose(){
       alive=false;cancelAnimationFrame(frame);if(live.current?.key===key)live.current=null;
-      sceneAdapter?.dispose();
+      sceneAdapter?.dispose();floorAdapter?.dispose();
       renderer.mixer?.removeEventListener("finished",finish);renderer.mixer?.stopAllAction();
       const geometries=new Set(), materials=new Set(), textures=new Set();
       renderer.scene?.traverse(o=>{if(o.geometry)geometries.add(o.geometry);
@@ -403,6 +434,8 @@ function Demo(){
   const externalControls=external&&h("div",{className:"demo-external",role:"group","aria-label":"Host controls using Canvas3D commands"},
       h("button",{type:"button","data-external-turn":true,onClick:turn},"Turn 30°"),
       h("button",{type:"button",onClick:()=>commands.current?.resetView()},"Reset view"),
+      h("button",{type:"button",onClick:()=>{const c=commands.current;if(c)c.setView({grid:!c.getView().grid});}},"Grid"),
+      h("button",{type:"button",onClick:()=>{const c=commands.current;if(c)c.setView({floorAxes:!c.getView().floorAxes});}},"Floor axes"),
       h("button",{type:"button",disabled:!info,"data-external-idle":true,onClick:()=>setAction({kind:"idle"})},"Idle"),
       isSkull?h("button",{type:"button",disabled:!info,"data-external-jaw":true,onClick:()=>setAction({kind:"clip",id:"jaw-open"})},"Jaw Open"):
         h("label",null,"Animation ",h("select",{disabled:!info,defaultValue:"",onChange:e=>e.target.value&&setAction({kind:"clip",id:e.target.value})},
@@ -434,7 +467,7 @@ function Demo(){
           h("label",{className:"demo-scene-lights"},h("input",{type:"checkbox","data-scene":"lights",checked:lights,onChange:e=>setLights(e.target.checked)}),"Three-light setup"))),
       !external&&!vrSupported&&h("p",{className:"note"},"View in VR appears when this browser supports an immersive headset session."),
       externalControls),
-    h(Canvas3D,{key:chosen.id,className:"demo-viewport",environment,lighting:lights?demoLights:undefined,label:chosen.name,createRenderer,commandsRef:commands,toolbarStyle,wheelZoom:widgets.wheelZoom===false?"off":"hover",controls:external?"hidden":"full",defaultView:{grid:false},features:{inspector:false,annotations:false,gizmo:true,...widgets},onEnterVR:!external&&vrSupported&&info?()=>live.current?.enterVR():undefined,
+    h(Canvas3D,{key:chosen.id,className:"demo-viewport",environment,floorGuide:demoFloorGuide,onViewChange:setHudView,lighting:lights?demoLights:undefined,label:chosen.name,createRenderer,commandsRef:commands,toolbarStyle,wheelZoom:widgets.wheelZoom===false?"off":"hover",controls:external?"hidden":"full",defaultView:{grid:false},features:{inspector:false,annotations:false,gizmo:true,...widgets},onEnterVR:!external&&vrSupported&&info?()=>live.current?.enterVR():undefined,
       onError:e=>setError(String(e)),avatarSignals:{speech:{state:speech?"speaking":"idle",level:speech?.9:0}},
       actions:info?{clips,idle:true,onChange:s=>live.current?.actionChange(s),onReplay:isSkull?undefined:s=>live.current?.replay(s)}:undefined,
       transport:info&&!isSkull&&clips.length?{...telemetry,onSeek:t=>live.current?.seek(t),onPlayChange:p=>live.current?.playing(p)}:undefined})),

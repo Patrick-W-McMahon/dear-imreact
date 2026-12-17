@@ -60,3 +60,5 @@ export * from "./Canvas3D.js";
 export * from "./Canvas3DActions.js";
 
 export * from "./Canvas3DTransport.js";
+
+export * from "./Canvas3DFloorGuide.js";
