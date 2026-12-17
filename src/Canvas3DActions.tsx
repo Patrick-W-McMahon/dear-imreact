@@ -8,6 +8,9 @@ export type Canvas3DAction = {kind:"static"} | {kind:"idle"} | {kind:"clip"; id:
 export type Canvas3DActionState = {action:Canvas3DAction; speed:Canvas3DActionSpeed; repeat:Canvas3DRepeat};
 export interface Canvas3DActionsProps {
   clips: readonly Canvas3DClip[];
+  /** One-shot host actions. Unlike clips, these do not affect playback or repeat. */
+  commands?: readonly {id:string;label:string;description?:string}[];
+  onCommand?: (id:string)=>void;
   /** Only offer Idle if the host has a real idle pose, behavior, or clip. */
   idle?: boolean;
   value?: Canvas3DActionState;
@@ -34,7 +37,7 @@ function RepeatIcon({mode}:{mode:Canvas3DRepeat}) {
   </svg>;
 }
 
-export function Canvas3DActions({clips,idle,value,onChange,onReplay}:Canvas3DActionsProps) {
+export function Canvas3DActions({clips,commands,onCommand,idle,value,onChange,onReplay}:Canvas3DActionsProps) {
   const [open,setOpen]=useState(false);
   const [local,setLocal]=useState(defaultCanvas3DAction);
   const state=value??local;
@@ -58,7 +61,7 @@ export function Canvas3DActions({clips,idle,value,onChange,onReplay}:Canvas3DAct
     <button type="button" ref={trigger} aria-expanded={open} aria-controls={panel}
       onClick={()=>{if(open)close();else{setOpen(true);requestAnimationFrame(()=>list.current?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus());}}}>Actions</button>
     <div id={panel} className="di-canvas3d-action-panel" role="group" aria-label="Animation playback" hidden={!open}>
-      <div className="di-canvas3d-action-strip" role="group" aria-label="Repeat">
+      {available.length>0&&<><div className="di-canvas3d-action-strip" role="group" aria-label="Repeat">
         {([["none","No repeat"],["once","Repeat once"],["all","Repeat all"]] as const).map(([mode,label])=>
           <button type="button" key={mode} aria-pressed={state.repeat===mode} disabled={!available.length}
             title={label} aria-label={label} onClick={()=>patch({repeat:mode})}><RepeatIcon mode={mode}/></button>)}
@@ -67,9 +70,12 @@ export function Canvas3DActions({clips,idle,value,onChange,onReplay}:Canvas3DAct
         {canvas3DActionSpeeds.map(speed=><button type="button" key={speed} aria-pressed={state.speed===speed}
           disabled={!available.length} onClick={()=>patch({speed})}>{speed}x</button>)}
       </div>
+      </>}
       <div ref={list} className="di-canvas3d-action-list" role="group" aria-label="Available actions">
-        <button type="button" aria-pressed={selected==="static"} onClick={()=>patch({action:{kind:"static"}})}>Static Pose</button>
+        {(available.length>0||idle)&&<button type="button" aria-pressed={selected==="static"} onClick={()=>patch({action:{kind:"static"}})}>Static Pose</button>}
         {idle&&<button type="button" aria-pressed={selected==="idle"} onClick={()=>patch({action:{kind:"idle"}})}>Idle</button>}
+        {commands?.map(command=><button type="button" key={"command:"+command.id} title={command.description||command.label}
+          onClick={()=>onCommand?.(command.id)}>{command.label}</button>)}
         {available.map(clip=><button type="button" key={clip.id} title={clip.label} aria-pressed={selected==="clip:"+clip.id}
           onClick={()=>patch({action:{kind:"clip",id:clip.id}})}>{clip.label}</button>)}
       </div>
