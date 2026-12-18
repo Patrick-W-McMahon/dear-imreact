@@ -2852,15 +2852,20 @@ const sections = [
 ];
 function Example() {
     const [values, setValues] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({
-        name: "Key light",
+        name: "",
         intensity: 65,
         offset: 8,
-        rotation: 45,
+        rotation: 245,
         channels: 3,
         shadows: true,
         tags: [{ id: "key", name: "Key light" }],
     });
-    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .SchemaForm */ .q, { label: "Light settings", sections: sections, values: values, onChange: setValues });
+    const [validated, setValidated] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false);
+    const errors = validated ? {
+        name: values.name.trim() ? undefined : "Enter a name for this light.",
+        rotation: values.rotation <= 180 ? undefined : "Set a rotation of 180° or less for this rig.",
+    } : undefined;
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("form", { noValidate: true, onSubmit: event => { event.preventDefault(); setValidated(true); }, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", { children: "Submit the settings to see missing or out-of-range fields, then use the summary to jump to them." }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .SchemaForm */ .q, { label: "Light settings", sections: sections, values: values, onChange: setValues, errors: errors }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "submit", children: "Validate settings" })] });
 }
 
 
@@ -4325,7 +4330,7 @@ module.exports = "import { useState } from \"react\";\r\nimport { SchemaForm } f
 /***/ 1315
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { EditableList, SchemaForm } from \"dear-imreact\";\r\n\r\nconst sections = [\r\n  {\r\n    id: \"light\",\r\n    label: \"Studio light\",\r\n    fields: [\r\n      { name: \"name\", type: \"text\", label: \"Name\" },\r\n      { name: \"intensity\", type: \"number\", control: \"slider\", label: \"Intensity\", min: 0, max: 100 },\r\n\r\n      { name: \"channels\", type: \"number\", label: \"Channels\", min: 1, max: 16 },\r\n      { name: \"shadows\", type: \"checkbox\", label: \"Cast shadows\" },\r\n    ],\r\n  },\r\n  {\r\n    id: \"advanced\",\r\n    label: \"Advanced properties\",\r\n    disclosure: { defaultOpen: false },\r\n    fields: [\r\n      { name: \"offset\", type: \"number\", control: \"scrub\", label: \"Offset\", min: -30, max: 30,\r\n        description: \"Drag the number box left or right, or click to type.\" },\r\n      { name: \"rotation\", type: \"number\", control: \"dial\", label: \"Rotation\", min: 0, max: 360,\r\n        description: \"Drag the dial or use the arrow keys.\" },\r\n    ],\r\n  },\r\n  {\r\n    id: \"groups\",\r\n    label: \"Organization\",\r\n    fields: [\r\n      { name: \"tags\", type: \"custom\", label: \"Tags\", render: ({ values, setValue, disabled }) => (\r\n        <EditableList\r\n          label=\"Light tags\"\r\n          items={values.tags}\r\n          getItemId={(item) => item.id}\r\n          renderItem={(item) => item.name}\r\n          onAdd={disabled ? undefined : () => setValue(\"tags\", [\r\n            ...values.tags, { id: crypto.randomUUID(), name: \"New tag\" },\r\n          ])}\r\n          onRemove={disabled ? undefined : (item) => setValue(\"tags\", values.tags.filter((tag) => tag.id !== item.id))}\r\n        />\r\n      ) },\r\n    ],\r\n  },\r\n];\r\n\r\nexport default function Example() {\r\n  const [values, setValues] = useState({\r\n    name: \"Key light\",\r\n    intensity: 65,\r\n    offset: 8,\r\n    rotation: 45,\r\n    channels: 3,\r\n    shadows: true,\r\n    tags: [{ id: \"key\", name: \"Key light\" }],\r\n  });\r\n  return <SchemaForm label=\"Light settings\" sections={sections} values={values} onChange={setValues} />;\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\r\nimport { EditableList, SchemaForm } from \"dear-imreact\";\r\n\r\nconst sections = [\r\n  {\r\n    id: \"light\",\r\n    label: \"Studio light\",\r\n    fields: [\r\n      { name: \"name\", type: \"text\", label: \"Name\" },\r\n      { name: \"intensity\", type: \"number\", control: \"slider\", label: \"Intensity\", min: 0, max: 100 },\r\n\r\n      { name: \"channels\", type: \"number\", label: \"Channels\", min: 1, max: 16 },\r\n      { name: \"shadows\", type: \"checkbox\", label: \"Cast shadows\" },\r\n    ],\r\n  },\r\n  {\r\n    id: \"advanced\",\r\n    label: \"Advanced properties\",\r\n    disclosure: { defaultOpen: false },\r\n    fields: [\r\n      { name: \"offset\", type: \"number\", control: \"scrub\", label: \"Offset\", min: -30, max: 30,\r\n        description: \"Drag the number box left or right, or click to type.\" },\r\n      { name: \"rotation\", type: \"number\", control: \"dial\", label: \"Rotation\", min: 0, max: 360,\r\n        description: \"Drag the dial or use the arrow keys.\" },\r\n    ],\r\n  },\r\n  {\r\n    id: \"groups\",\r\n    label: \"Organization\",\r\n    fields: [\r\n      { name: \"tags\", type: \"custom\", label: \"Tags\", render: ({ values, setValue, disabled }) => (\r\n        <EditableList\r\n          label=\"Light tags\"\r\n          items={values.tags}\r\n          getItemId={(item) => item.id}\r\n          renderItem={(item) => item.name}\r\n          onAdd={disabled ? undefined : () => setValue(\"tags\", [\r\n            ...values.tags, { id: crypto.randomUUID(), name: \"New tag\" },\r\n          ])}\r\n          onRemove={disabled ? undefined : (item) => setValue(\"tags\", values.tags.filter((tag) => tag.id !== item.id))}\r\n        />\r\n      ) },\r\n    ],\r\n  },\r\n];\r\n\r\nexport default function Example() {\r\n  const [values, setValues] = useState({\r\n    name: \"\",\r\n    intensity: 65,\r\n    offset: 8,\r\n    rotation: 245,\r\n    channels: 3,\r\n    shadows: true,\r\n    tags: [{ id: \"key\", name: \"Key light\" }],\r\n  });\r\n  const [validated,setValidated] = useState(false);\r\n  const errors = validated ? {\r\n    name: values.name.trim() ? undefined : \"Enter a name for this light.\",\r\n    rotation: values.rotation <= 180 ? undefined : \"Set a rotation of 180° or less for this rig.\",\r\n  } : undefined;\r\n  return <form noValidate onSubmit={event=>{event.preventDefault();setValidated(true);}}>\r\n    <p>Submit the settings to see missing or out-of-range fields, then use the summary to jump to them.</p>\r\n    <SchemaForm label=\"Light settings\" sections={sections} values={values} onChange={setValues} errors={errors} />\r\n    <button type=\"submit\">Validate settings</button>\r\n  </form>;\r\n}\r\n";
 
 /***/ },
 
@@ -5709,7 +5714,7 @@ function CollapsiblePanel({ title, children, open, defaultOpen = true, onOpenCha
 const useBrowserLayoutEffect = typeof document === 'undefined' ? react__WEBPACK_IMPORTED_MODULE_1__.useEffect : react__WEBPACK_IMPORTED_MODULE_1__.useLayoutEffect;
 const basePalette = ["#0f172a", "#334155", "#94a3b8", "#f8fafc", "#dc2626", "#ea580c", "#eab308", "#16a34a",
     "#0d9488", "#0284c7", "#2563eb", "#7c3aed", "#c026d3", "#db2777", "#92400e", "#f97316"];
-function ColorPicker({ id, label = "Color", value, onChange, formats = ["hex", "rgb", "hsl"], defaultFormat = "hex", layout = "wheel", presets = basePalette, quickPresets, valueLabel, savedColors, onSavedColorsChange, disabled, "aria-describedby": describedBy, }) {
+function ColorPicker({ id, label = "Color", value, onChange, formats = ["hex", "rgb", "hsl"], defaultFormat = "hex", layout = "wheel", presets = basePalette, quickPresets, valueLabel, savedColors, onSavedColorsChange, disabled, "aria-describedby": describedBy, "aria-invalid": externallyInvalid, }) {
     const panelId = (0,react__WEBPACK_IMPORTED_MODULE_1__.useId)();
     const trigger = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
     const panel = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
@@ -5863,7 +5868,7 @@ function ColorPicker({ id, label = "Color", value, onChange, formats = ["hex", "
         const match = (0,_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .parsePickerColor */ .P)(entry);
         return match && (0,_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .formatColor */ .Z)(match, "hex") === hex;
     });
-    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { id: id, ref: trigger, type: "button", className: "di-color-trigger", "data-layout": layout, disabled: disabled, "aria-label": label + ": " + (valueLabel ?? text), "aria-describedby": describedBy, "aria-haspopup": "dialog", "aria-expanded": open, "aria-controls": open ? panelId : undefined, title: valueLabel ?? text, style: { background: valueLabel ? undefined : hex }, onClick: () => { if (open)
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { id: id, ref: trigger, type: "button", className: "di-color-trigger", "data-layout": layout, disabled: disabled, "aria-label": label + ": " + (valueLabel ?? text), "aria-describedby": describedBy, "aria-invalid": externallyInvalid, "aria-haspopup": "dialog", "aria-expanded": open, "aria-controls": open ? panelId : undefined, title: valueLabel ?? text, style: { background: valueLabel ? undefined : hex }, onClick: () => { if (open)
                     close();
                 else {
                     dismissing.current = false;
@@ -5917,7 +5922,7 @@ function filterComboboxOptions(options, query) {
     return search ? options.filter(option => (0,_searchText_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeSearchText */ .F)(option.label).includes(search)) : options;
 }
 /** A controlled single-select dropdown. Typing filters; it does not commit an arbitrary value. */
-function Combobox({ label, options, value, onChange, id, disabled = false, placeholder = "Search options", className, "aria-describedby": describedBy, }) {
+function Combobox({ label, options, value, onChange, id, disabled = false, placeholder = "Search options", className, "aria-describedby": describedBy, "aria-invalid": invalid, }) {
     const scope = (0,react__WEBPACK_IMPORTED_MODULE_1__.useId)();
     const listId = scope + "-options";
     const input = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
@@ -5983,7 +5988,7 @@ function Combobox({ label, options, value, onChange, id, disabled = false, place
             close();
         }
     }
-    return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: ["di-combobox", className].filter(Boolean).join(" "), children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: "di-combobox-controls", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", { ref: input, id: id ?? scope, role: "combobox", type: "text", autoComplete: "off", "aria-label": label, "aria-describedby": describedBy, "aria-expanded": open, "aria-autocomplete": "list", "aria-controls": open ? listId : undefined, "aria-activedescendant": open && activeIndex >= 0 ? listId + "-" + activeIndex : undefined, value: open && draft !== null ? draft : selected?.label ?? "", disabled: disabled, placeholder: placeholder, onClick: () => setOpened(true), onBlur: close, onKeyDown: keyDown, onChange: event => {
+    return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: ["di-combobox", className].filter(Boolean).join(" "), children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: "di-combobox-controls", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", { ref: input, id: id ?? scope, role: "combobox", type: "text", autoComplete: "off", "aria-label": label, "aria-describedby": describedBy, "aria-invalid": invalid, "aria-expanded": open, "aria-autocomplete": "list", "aria-controls": open ? listId : undefined, "aria-activedescendant": open && activeIndex >= 0 ? listId + "-" + activeIndex : undefined, value: open && draft !== null ? draft : selected?.label ?? "", disabled: disabled, placeholder: placeholder, onClick: () => setOpened(true), onBlur: close, onKeyDown: keyDown, onChange: event => {
                             const query = event.currentTarget.value;
                             setDraft(query);
                             setOpened(true);
@@ -7717,25 +7722,68 @@ function Ribbon({ tabs, defaultTab, title, label = "Application ribbon", classNa
 
 
 /** Controlled fields that can be embedded in a form, settings page, or inspector. */
-function SchemaForm({ label, sections, values, onChange, disabled = false, className, }) {
+function SchemaForm({ label, sections, values, onChange, disabled = false, className, errors, showErrorSummary = true, }) {
     const rootId = (0,react__WEBPACK_IMPORTED_MODULE_1__.useId)();
+    const fieldId = (sectionId, name) => rootId + "-" + encodeURIComponent(sectionId) + "-" + encodeURIComponent(name);
+    const errorFor = (name) => errors && Object.hasOwn(errors, name) ? errors[name]?.trim() : undefined;
+    const entries = showErrorSummary && errors ? sections.flatMap(section => section.fields.flatMap(field => {
+        const error = errorFor(field.name);
+        return error ? [{ id: fieldId(section.id, field.name), label: field.label, error, inactive: disabled || Boolean(field.disabled) }] : [];
+    })) : [];
+    function jump(id, source) {
+        const doc = source.ownerDocument;
+        const row = doc.getElementById(id + "-row");
+        if (!row)
+            return;
+        const focusField = () => {
+            const primary = doc.getElementById(id);
+            const candidates = [primary, ...row.querySelectorAll('input:not([type="hidden"]),select,textarea,button,a[href],[tabindex]:not([tabindex="-1"])')];
+            for (const target of candidates) {
+                if (!target || !row.contains(target) || target.matches(":disabled,[aria-disabled=true]"))
+                    continue;
+                target.focus();
+                if (doc.activeElement === target)
+                    return;
+            }
+            row.focus();
+        };
+        const body = row.closest(".di-panel-body[hidden]");
+        if (!body) {
+            focusField();
+            return;
+        }
+        const toggle = body.parentElement?.querySelector(".di-panel-toggle");
+        const focused = doc.activeElement;
+        toggle?.click();
+        doc.defaultView?.setTimeout(() => {
+            if (!row.isConnected || doc.activeElement !== focused)
+                return;
+            if (body.hidden)
+                toggle?.focus();
+            else
+                focusField();
+        }, 0);
+    }
     function setValue(name, value) {
         if (!disabled)
             onChange({ ...values, [name]: value });
     }
     function renderField(field, sectionId) {
-        const id = rootId + "-" + encodeURIComponent(sectionId) + "-" + encodeURIComponent(field.name);
+        const id = fieldId(sectionId, field.name);
         const labelledBy = id + "-label";
-        const describedBy = field.description ? id + "-hint" : undefined;
+        const error = errorFor(field.name);
+        const hintId = field.description ? id + "-hint" : undefined;
+        const errorId = error ? id + "-error" : undefined;
+        const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
         const inactive = disabled || Boolean(field.disabled);
-        const props = { id, disabled: inactive, "aria-describedby": describedBy };
+        const props = { id, disabled: inactive, "aria-describedby": describedBy, "aria-invalid": error ? true : undefined };
         function update(value) {
             if (!inactive)
                 setValue(field.name, value);
         }
         let control;
         if (field.type === "custom") {
-            control = ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { role: "group", "aria-labelledby": labelledBy, "aria-describedby": describedBy, children: field.render({ id, labelledBy, describedBy, values, disabled: inactive, setValue: (name, value) => {
+            control = ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { role: "group", "aria-labelledby": labelledBy, "aria-describedby": describedBy, children: field.render({ id, labelledBy, describedBy, invalid: error ? true : undefined, values, disabled: inactive, setValue: (name, value) => {
                         if (!inactive)
                             setValue(name, value);
                     } }) }));
@@ -7769,13 +7817,18 @@ function SchemaForm({ label, sections, values, onChange, disabled = false, class
                 control = (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_NumberControls_js__WEBPACK_IMPORTED_MODULE_5__/* .NumberInput */ .Q7, { ...numberProps, onChange: update });
             }
         }
-        return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: "di-schema-field", children: [field.type === "custom" ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", { id: labelledBy, children: field.label })
-                    : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", { id: labelledBy, htmlFor: id, children: field.label }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: "di-schema-control", children: [control, field.description && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("small", { id: describedBy, children: field.description })] })] }, field.name));
+        return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: "di-schema-field", id: error ? id + "-row" : undefined, tabIndex: error ? -1 : undefined, children: [field.type === "custom" ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", { id: labelledBy, children: field.label })
+                    : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", { id: labelledBy, htmlFor: id, children: field.label }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: "di-schema-control", children: [control, field.description && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("small", { id: hintId, children: field.description }), error && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("small", { id: errorId, className: "di-schema-error", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("strong", { children: "Error:" }), " ", error] })] })] }, field.name));
     }
-    return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: ["di-schema-form", className].filter(Boolean).join(" "), role: "group", "aria-label": label, children: sections.map(section => {
-            const fields = section.fields.map(field => renderField(field, section.id));
-            return section.disclosure ? ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_CollapsiblePanel_js__WEBPACK_IMPORTED_MODULE_4__/* .CollapsiblePanel */ .j, { title: section.label, ...section.disclosure, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("fieldset", { className: "di-schema-section di-schema-section-inner", disabled: disabled, "aria-label": section.label, children: fields }) }, section.id)) : ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("fieldset", { className: "di-schema-section", disabled: disabled, children: [section.label && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("legend", { children: section.label }), fields] }, section.id));
-        }) }));
+    return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: ["di-schema-form", className].filter(Boolean).join(" "), role: "group", "aria-label": label, children: [entries.length > 0 && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", { className: "di-schema-error-summary", "aria-labelledby": rootId + "-errors", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("h3", { id: rootId + "-errors", children: entries.length === 1 ? "Correct 1 error" : "Correct " + entries.length + " errors" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("ul", { children: entries.map(({ id, label: fieldLabel, error, inactive }) => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("li", { children: inactive ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("span", { children: [fieldLabel, ": ", error] }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("a", { href: "#" + encodeURIComponent(id + "-row"), onClick: event => {
+                                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+                                        return;
+                                    event.preventDefault();
+                                    jump(id, event.currentTarget);
+                                }, children: [fieldLabel, ": ", error] }) }, id)) })] }), sections.map(section => {
+                const fields = section.fields.map(field => renderField(field, section.id));
+                return section.disclosure ? ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_CollapsiblePanel_js__WEBPACK_IMPORTED_MODULE_4__/* .CollapsiblePanel */ .j, { title: section.label, ...section.disclosure, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("fieldset", { className: "di-schema-section di-schema-section-inner", disabled: disabled, "aria-label": section.label, children: fields }) }, section.id)) : ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("fieldset", { className: "di-schema-section", disabled: disabled, children: [section.label && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("legend", { children: section.label }), fields] }, section.id));
+            })] }));
 }
 
 

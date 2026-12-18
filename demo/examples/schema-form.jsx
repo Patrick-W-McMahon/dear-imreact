@@ -46,13 +46,22 @@ const sections = [
 
 export default function Example() {
   const [values, setValues] = useState({
-    name: "Key light",
+    name: "",
     intensity: 65,
     offset: 8,
-    rotation: 45,
+    rotation: 245,
     channels: 3,
     shadows: true,
     tags: [{ id: "key", name: "Key light" }],
   });
-  return <SchemaForm label="Light settings" sections={sections} values={values} onChange={setValues} />;
+  const [validated,setValidated] = useState(false);
+  const errors = validated ? {
+    name: values.name.trim() ? undefined : "Enter a name for this light.",
+    rotation: values.rotation <= 180 ? undefined : "Set a rotation of 180° or less for this rig.",
+  } : undefined;
+  return <form noValidate onSubmit={event=>{event.preventDefault();setValidated(true);}}>
+    <p>Submit the settings to see missing or out-of-range fields, then use the summary to jump to them.</p>
+    <SchemaForm label="Light settings" sections={sections} values={values} onChange={setValues} errors={errors} />
+    <button type="submit">Validate settings</button>
+  </form>;
 }

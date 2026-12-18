@@ -25,6 +25,7 @@ export interface CustomFieldContext<T extends object> {
   id: string;
   labelledBy: string;
   describedBy?: string;
+  invalid?: boolean;
   disabled: boolean;
   values: Readonly<T>;
   setValue: <K extends keyof T>(name: K, value: T[K]) => void;
@@ -47,23 +48,64 @@ export interface SchemaFormProps<T extends object> {
   onChange: (values: T) => void;
   disabled?: boolean;
   className?: string;
+  /** Host validation messages, keyed by schema field name. */
+  errors?: Readonly<Partial<Record<keyof T & string, string>>>;
+  /** Show field errors inline but omit the summary when false. */
+  showErrorSummary?: boolean;
 }
 
 /** Controlled fields that can be embedded in a form, settings page, or inspector. */
 export function SchemaForm<T extends object>({
-  label, sections, values, onChange, disabled = false, className,
+  label, sections, values, onChange, disabled = false, className, errors, showErrorSummary = true,
 }: SchemaFormProps<T>) {
   const rootId = useId();
+  const fieldId = (sectionId: string, name: string) =>
+    rootId + "-" + encodeURIComponent(sectionId) + "-" + encodeURIComponent(name);
+  const errorFor = (name: keyof T & string) => errors && Object.hasOwn(errors, name) ? errors[name]?.trim() : undefined;
+  const entries = showErrorSummary && errors ? sections.flatMap(section => section.fields.flatMap(field => {
+    const error = errorFor(field.name);
+    return error ? [{id: fieldId(section.id, field.name), label: field.label, error, inactive: disabled || Boolean(field.disabled)}] : [];
+  })) : [];
+
+  function jump(id: string, source: HTMLElement) {
+    const doc = source.ownerDocument;
+    const row = doc.getElementById(id + "-row");
+    if (!row) return;
+    const focusField = () => {
+      const primary = doc.getElementById(id);
+      const candidates = [primary, ...row.querySelectorAll<HTMLElement>(
+        'input:not([type="hidden"]),select,textarea,button,a[href],[tabindex]:not([tabindex="-1"])'
+      )];
+      for (const target of candidates) {
+        if (!target || !row.contains(target) || target.matches(":disabled,[aria-disabled=true]")) continue;
+        target.focus();
+        if (doc.activeElement === target) return;
+      }
+      row.focus();
+    };
+    const body = row.closest<HTMLElement>(".di-panel-body[hidden]");
+    if (!body) { focusField(); return; }
+    const toggle = body.parentElement?.querySelector<HTMLButtonElement>(".di-panel-toggle");
+    const focused = doc.activeElement;
+    toggle?.click();
+    doc.defaultView?.setTimeout(() => {
+      if (!row.isConnected || doc.activeElement !== focused) return;
+      if (body.hidden) toggle?.focus(); else focusField();
+    }, 0);
+  }
   function setValue<K extends keyof T>(name: K, value: T[K]) {
     if (!disabled) onChange({...values, [name]: value});
   }
 
   function renderField(field: SchemaField<T>, sectionId: string) {
-    const id = rootId + "-" + encodeURIComponent(sectionId) + "-" + encodeURIComponent(field.name);
+    const id = fieldId(sectionId, field.name);
     const labelledBy = id + "-label";
-    const describedBy = field.description ? id + "-hint" : undefined;
+    const error = errorFor(field.name);
+    const hintId = field.description ? id + "-hint" : undefined;
+    const errorId = error ? id + "-error" : undefined;
+    const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
     const inactive = disabled || Boolean(field.disabled);
-    const props = {id, disabled: inactive, "aria-describedby": describedBy};
+    const props = {id, disabled: inactive, "aria-describedby": describedBy, "aria-invalid": error ? true : undefined};
     function update(value: string | boolean | number) {
       if (!inactive) setValue(field.name, value as T[typeof field.name]);
     }
@@ -71,7 +113,7 @@ export function SchemaForm<T extends object>({
     if (field.type === "custom") {
       control = (
         <div role="group" aria-labelledby={labelledBy} aria-describedby={describedBy}>
-          {field.render({id, labelledBy, describedBy, values, disabled: inactive, setValue: (name, value) => {
+          {field.render({id, labelledBy, describedBy, invalid: error ? true : undefined, values, disabled: inactive, setValue: (name, value) => {
             if (!inactive) setValue(name, value);
           }})}
         </div>
@@ -105,18 +147,30 @@ export function SchemaForm<T extends object>({
       }
     }
     return (
-      <div className="di-schema-field" key={field.name}>
+      <div className="di-schema-field" key={field.name} id={error ? id + "-row" : undefined} tabIndex={error ? -1 : undefined}>
         {field.type === "custom" ? <span id={labelledBy}>{field.label}</span>
           : <label id={labelledBy} htmlFor={id}>{field.label}</label>}
         <div className="di-schema-control">
           {control}
-          {field.description && <small id={describedBy}>{field.description}</small>}
+          {field.description && <small id={hintId}>{field.description}</small>}
+          {error && <small id={errorId} className="di-schema-error"><strong>Error:</strong> {error}</small>}
         </div>
       </div>
     );
   }
   return (
     <div className={["di-schema-form", className].filter(Boolean).join(" ")} role="group" aria-label={label}>
+      {entries.length > 0 && <section className="di-schema-error-summary" aria-labelledby={rootId + "-errors"}>
+        <h3 id={rootId + "-errors"}>{entries.length === 1 ? "Correct 1 error" : "Correct " + entries.length + " errors"}</h3>
+        <ul>{entries.map(({id, label: fieldLabel, error, inactive}) => <li key={id}>
+          {inactive ? <span>{fieldLabel}: {error}</span> : <a href={"#" + encodeURIComponent(id + "-row")}
+            onClick={event => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              jump(id, event.currentTarget);
+            }}>{fieldLabel}: {error}</a>}
+        </li>)}</ul>
+      </section>}
       {sections.map(section => {
         const fields = section.fields.map(field => renderField(field, section.id));
         return section.disclosure ? (

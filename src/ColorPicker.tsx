@@ -28,11 +28,12 @@ export interface ColorPickerProps {
   onSavedColorsChange?: (colors: string[]) => void;
   disabled?: boolean;
   "aria-describedby"?: string;
+  "aria-invalid"?: boolean;
 }
 
 export function ColorPicker({
   id, label = "Color", value, onChange, formats = ["hex","rgb","hsl"], defaultFormat = "hex",
-  layout = "wheel", presets = basePalette, quickPresets, valueLabel, savedColors, onSavedColorsChange, disabled, "aria-describedby": describedBy,
+  layout = "wheel", presets = basePalette, quickPresets, valueLabel, savedColors, onSavedColorsChange, disabled, "aria-describedby": describedBy, "aria-invalid": externallyInvalid,
 }: ColorPickerProps) {
   const panelId = useId();
   const trigger = useRef<HTMLButtonElement>(null);
@@ -178,7 +179,7 @@ export function ColorPicker({
   });
   return <>
     <button id={id} ref={trigger} type="button" className="di-color-trigger" data-layout={layout} disabled={disabled}
-      aria-label={label+": "+(valueLabel ?? text)} aria-describedby={describedBy} aria-haspopup="dialog" aria-expanded={open}
+      aria-label={label+": "+(valueLabel ?? text)} aria-describedby={describedBy} aria-invalid={externallyInvalid} aria-haspopup="dialog" aria-expanded={open}
       aria-controls={open?panelId:undefined} title={valueLabel ?? text} style={{background:valueLabel ? undefined : hex}}
       onClick={()=>{if(open)close(); else {dismissing.current = false;setOpened(true);}}} />
     {open && createPortal(

@@ -19,6 +19,7 @@ export interface ComboboxProps {
   placeholder?: string;
   className?: string;
   "aria-describedby"?: string;
+  "aria-invalid"?: boolean;
 }
 
 /** Filters option labels while preserving their source order. */
@@ -30,7 +31,7 @@ export function filterComboboxOptions(options: readonly ComboboxOption[], query:
 /** A controlled single-select dropdown. Typing filters; it does not commit an arbitrary value. */
 export function Combobox({
   label, options, value, onChange, id, disabled = false, placeholder = "Search options",
-  className, "aria-describedby": describedBy,
+  className, "aria-describedby": describedBy, "aria-invalid": invalid,
 }: ComboboxProps) {
   const scope = useId();
   const listId = scope + "-options";
@@ -99,7 +100,7 @@ export function Combobox({
     <div className={["di-combobox", className].filter(Boolean).join(" ")}>
       <div className="di-combobox-controls">
         <input ref={input} id={id ?? scope} role="combobox" type="text" autoComplete="off"
-          aria-label={label} aria-describedby={describedBy} aria-expanded={open}
+          aria-label={label} aria-describedby={describedBy} aria-invalid={invalid} aria-expanded={open}
           aria-autocomplete="list" aria-controls={open ? listId : undefined}
           aria-activedescendant={open && activeIndex >= 0 ? listId + "-" + activeIndex : undefined}
           value={open && draft !== null ? draft : selected?.label ?? ""} disabled={disabled}
