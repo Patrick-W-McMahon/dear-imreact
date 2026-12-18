@@ -1443,6 +1443,39 @@ function Example() {
 
 /***/ },
 
+/***/ 5397
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   A: () => (/* binding */ DiagramCanvasDemo)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3387);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(1755);
+/* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
+
+
+
+const initial = [
+    { id: "idle", label: "Idle", detail: "Default state", x: 24, y: 90 },
+    { id: "walk", label: "Walk", detail: "Movement", x: 240, y: 24 },
+    { id: "run", label: "Run", detail: "Faster movement", x: 448, y: 90 },
+    { id: "land", label: "Land", detail: "Return to idle", x: 240, y: 192 },
+];
+const transitions = [
+    { id: "begin", from: "idle", to: "walk", label: "Move" },
+    { id: "stop", from: "walk", to: "idle", label: "Stop" },
+    { id: "speed", from: "walk", to: "run", label: "Speed up" },
+    { id: "hit", from: "run", to: "land", label: "Ground contact" },
+    { id: "ready", from: "land", to: "idle", label: "Animation ends" },
+];
+function DiagramCanvasDemo() {
+    const [nodes, setNodes] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(initial), [selected, setSelected] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("idle"), [snap, setSnap] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(true);
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", { children: "Arrange example avatar states. Arrows show direction only; this preview does not run the state machine." }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", { type: "checkbox", checked: snap, onChange: event => setSnap(event.target.checked) }), " Snap to the grid"] }), " ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => { setNodes(initial); setSelected("idle"); }, children: "Reset layout" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .DiagramCanvas */ .gK, { label: "Example avatar states", nodes: nodes, edges: transitions, width: 600, height: 280, selectedId: selected, onSelect: setSelected, grid: snap ? 8 : 0, onMove: (id, position) => setNodes(current => current.map(node => node.id === id ? { ...node, ...position } : node)) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", { children: ["Selected: ", nodes.find(node => node.id === selected)?.label] })] });
+}
+
+
+/***/ },
+
 /***/ 4284
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -4237,6 +4270,13 @@ module.exports = "import { useState } from \"react\";\r\nimport { DataGrid } fro
 
 /***/ },
 
+/***/ 8491
+(module) {
+
+module.exports = "import {useState} from \"react\";\r\nimport {DiagramCanvas} from \"dear-imreact\";\r\n\r\nconst initial=[\r\n {id:\"idle\",label:\"Idle\",detail:\"Default state\",x:24,y:90},\r\n {id:\"walk\",label:\"Walk\",detail:\"Movement\",x:240,y:24},\r\n {id:\"run\",label:\"Run\",detail:\"Faster movement\",x:448,y:90},\r\n {id:\"land\",label:\"Land\",detail:\"Return to idle\",x:240,y:192},\r\n];\r\nconst transitions=[\r\n {id:\"begin\",from:\"idle\",to:\"walk\",label:\"Move\"},\r\n {id:\"stop\",from:\"walk\",to:\"idle\",label:\"Stop\"},\r\n {id:\"speed\",from:\"walk\",to:\"run\",label:\"Speed up\"},\r\n {id:\"hit\",from:\"run\",to:\"land\",label:\"Ground contact\"},\r\n {id:\"ready\",from:\"land\",to:\"idle\",label:\"Animation ends\"},\r\n];\r\nexport default function DiagramCanvasDemo(){\r\n const [nodes,setNodes]=useState(initial),[selected,setSelected]=useState(\"idle\"),[snap,setSnap]=useState(true);\r\n return <div>\r\n   <p>Arrange example avatar states. Arrows show direction only; this preview does not run the state machine.</p>\r\n   <label><input type=\"checkbox\" checked={snap} onChange={event=>setSnap(event.target.checked)}/> Snap to the grid</label>{\" \"}\r\n   <button type=\"button\" onClick={()=>{setNodes(initial);setSelected(\"idle\")}}>Reset layout</button>\r\n   <DiagramCanvas label=\"Example avatar states\" nodes={nodes} edges={transitions} width={600} height={280}\r\n     selectedId={selected} onSelect={setSelected} grid={snap?8:0}\r\n     onMove={(id,position)=>setNodes(current=>current.map(node=>node.id===id?{...node,...position}:node))}/>\r\n   <p>Selected: {nodes.find(node=>node.id===selected)?.label}</p>\r\n </div>;\r\n}\r\n";
+
+/***/ },
+
 /***/ 7920
 (module) {
 
@@ -6716,6 +6756,138 @@ function DataGrid({ label, rows, columns, getRowId, onCellChange, getRowLabel, c
                                             : hasValue ? value : "\u2014" }, column.id);
                             }) }, rowId);
                     }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("tr", { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("td", { colSpan: Math.max(1, columns.length), children: emptyMessage }) }) })] }) });
+}
+
+
+/***/ },
+
+/***/ 7784
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   g: () => (/* binding */ DiagramCanvas)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3387);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(1755);
+
+
+const nodeWidth = 128, nodeHeight = 64;
+const clamp = (value, limit) => Number.isFinite(value) ? Math.max(0, Math.min(value, limit)) : 0;
+const size = (value, fallback, min) => Number.isFinite(value) ? Math.max(min, Math.min(value, 4096)) : fallback;
+const keys = { ArrowLeft: { x: -1, y: 0 }, ArrowRight: { x: 1, y: 0 }, ArrowUp: { x: 0, y: -1 }, ArrowDown: { x: 0, y: 1 } };
+function curve(a, b, reciprocal) {
+    const x = a.x + nodeWidth / 2, y = a.y + nodeHeight / 2, u = b.x + nodeWidth / 2, v = b.y + nodeHeight / 2;
+    const dx = u - x, dy = v - y;
+    if (a.id === b.id)
+        return `M ${x + 24} ${a.y} C ${x + 66} ${a.y - 36}, ${x - 66} ${a.y - 36}, ${x - 24} ${a.y}`;
+    if (dx === 0 && dy === 0)
+        return "";
+    const scale = 1 / Math.max(Math.abs(dx) / (nodeWidth / 2), Math.abs(dy) / (nodeHeight / 2));
+    const sx = x + dx * scale, sy = y + dy * scale, tx = u - dx * scale, ty = v - dy * scale;
+    if (!reciprocal)
+        return `M ${sx} ${sy} L ${tx} ${ty}`;
+    const length = Math.hypot(dx, dy);
+    return `M ${sx} ${sy} Q ${(sx + tx) / 2 - dy / length * 27} ${(sy + ty) / 2 + dx / length * 27} ${tx} ${ty}`;
+}
+function DiagramCanvas({ label, nodes, edges, width = 640, height = 320, selectedId, grid = 16, onSelect, onMove, className }) {
+    const id = (0,react__WEBPACK_IMPORTED_MODULE_1__.useId)().replace(/[^a-zA-Z0-9_-]/g, "_");
+    const marker = "di-diagram-arrow-" + id, instructions = "di-diagram-help-" + id;
+    const stage = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+    const drag = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+    const skipClick = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+    const [draft, setDraft] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null);
+    const w = size(width, 640, nodeWidth), h = size(height, 320, nodeHeight);
+    const step = Number.isFinite(grid) ? Math.max(0, Math.min(grid, 256)) : 16;
+    const placed = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => {
+        const result = new Map();
+        for (const node of nodes)
+            if (node.id && !result.has(node.id))
+                result.set(node.id, { ...node, x: clamp(node.x, w - nodeWidth), y: clamp(node.y, h - nodeHeight) });
+        return result;
+    }, [nodes, w, h]);
+    const connections = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => edges.filter(edge => placed.has(edge.from) && placed.has(edge.to)), [edges, placed]);
+    const reverse = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => {
+        const map = new Map();
+        for (const edge of connections) {
+            if (!map.has(edge.from))
+                map.set(edge.from, new Set());
+            map.get(edge.from).add(edge.to);
+        }
+        return map;
+    }, [connections]);
+    const displayed = (node) => draft?.id === node.id ? { ...node, x: draft.x, y: draft.y } : node;
+    function snapped(point) {
+        const round = (n) => step ? Math.round(n / step) * step : n;
+        return { x: clamp(round(point.x), w - nodeWidth), y: clamp(round(point.y), h - nodeHeight) };
+    }
+    function keyboard(event, node) {
+        if (!onMove || drag.current || event.altKey || event.ctrlKey || event.metaKey || !Object.hasOwn(keys, event.key))
+            return;
+        event.preventDefault();
+        const d = keys[event.key], count = event.shiftKey ? 4 : 1;
+        const nudge = (value, sign, limit) => !sign ? value : clamp(step
+            ? ((sign > 0 ? Math.floor(value / step) : Math.ceil(value / step)) + sign * count) * step
+            : value + sign * count * 4, limit);
+        const next = { x: nudge(node.x, d.x, w - nodeWidth), y: nudge(node.y, d.y, h - nodeHeight) };
+        if (next.x !== node.x || next.y !== node.y)
+            onMove(node.id, next, "keyboard");
+    }
+    function point(event) {
+        const rect = stage.current.getBoundingClientRect();
+        return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    }
+    function start(event, node) {
+        if (event.button !== 0 || drag.current || !stage.current)
+            return;
+        skipClick.current = null;
+        if (!onMove)
+            return;
+        const at = point(event);
+        drag.current = { id: node.id, pointer: event.pointerId, from: at, grab: { x: at.x - node.x, y: at.y - node.y }, moved: false, next: { x: node.x, y: node.y } };
+        event.currentTarget.setPointerCapture(event.pointerId);
+    }
+    function move(event) {
+        const active = drag.current;
+        if (!active || active.pointer !== event.pointerId || !stage.current)
+            return;
+        const at = point(event);
+        if (!active.moved && Math.hypot(at.x - active.from.x, at.y - active.from.y) < 4)
+            return;
+        if (!active.moved)
+            onSelect?.(active.id);
+        active.moved = true;
+        active.next = snapped({ x: at.x - active.grab.x, y: at.y - active.grab.y });
+        setDraft({ id: active.id, ...active.next });
+    }
+    function finish(event, commit) {
+        const active = drag.current;
+        if (!active || active.pointer !== event.pointerId)
+            return;
+        drag.current = null;
+        setDraft(null);
+        if (active.moved)
+            skipClick.current = active.id;
+        const original = placed.get(active.id);
+        if (commit && active.moved && original && (active.next.x !== original.x || active.next.y !== original.y))
+            onMove?.(active.id, active.next, "pointer");
+    }
+    const surface = {
+        width: w, height: h, position: "relative", isolation: "isolate", backgroundColor: "var(--di-panel,var(--panel,#15222f))",
+        ...(step > 0 ? { backgroundImage: "radial-gradient(var(--di-diagram-grid,#50677b) 1px, transparent 1px)", backgroundSize: step + "px " + step + "px" } : {}),
+    };
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", { "aria-label": label, className: ["di-diagram-canvas", className].filter(Boolean).join(" "), children: [onMove && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", { id: instructions, children: "Drag a node or focus it and use arrow keys to move it. Hold Shift for larger steps." }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { role: "group", "aria-label": label + " surface", tabIndex: 0, style: { overflow: "auto", maxWidth: "100%", border: "1px solid var(--di-border,#53657a)", borderRadius: 8 }, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { ref: stage, style: surface, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("svg", { width: w, height: h, "aria-hidden": "true", style: { position: "absolute", inset: 0, pointerEvents: "none", color: "var(--di-diagram-wire,var(--cyan,#8adff2))" }, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("defs", { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("marker", { id: marker, markerWidth: "9", markerHeight: "8", refX: "8", refY: "4", orient: "auto", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", { d: "M0 0L9 4L0 8Z", fill: "currentColor" }) }) }), connections.map(edge => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", { d: curve(displayed(placed.get(edge.from)), displayed(placed.get(edge.to)), reverse.get(edge.to)?.has(edge.from) === true), stroke: "currentColor", strokeWidth: "1.7", fill: "none", markerEnd: "url(#" + marker + ")" }, edge.id))] }), [...placed.values()].map(node => {
+                            const shown = displayed(node), selected = selectedId === node.id;
+                            const style = { position: "absolute", left: shown.x, top: shown.y, width: nodeWidth, height: nodeHeight,
+                                display: "grid", placeContent: "center", gap: 3, padding: 6, boxSizing: "border-box", lineHeight: 1.15,
+                                overflow: "hidden", overflowWrap: "anywhere", textAlign: "center", userSelect: "none",
+                                color: "var(--di-text,var(--ink,#ecf8ff))", background: "var(--di-diagram-node,#24384a)", borderRadius: 8,
+                                border: "2px solid " + (selected ? "var(--di-accent,var(--cyan,#8adff2))" : "var(--di-border,#687d92)"),
+                                cursor: onMove ? "grab" : onSelect ? "pointer" : undefined, touchAction: onMove ? "none" : undefined, zIndex: selected ? 2 : 1 };
+                            return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", { type: "button", "aria-label": node.label, "aria-describedby": [onMove ? instructions : undefined, node.detail ? id + "-" + encodeURIComponent(node.id) : undefined].filter(Boolean).join(" ") || undefined, "aria-pressed": onSelect || selectedId !== undefined ? selected : undefined, style: style, onClick: event => { if (event.detail > 0 && skipClick.current === node.id) {
+                                    skipClick.current = null;
+                                    return;
+                                } onSelect?.(node.id); }, onKeyDown: event => keyboard(event, node), onPointerDown: event => start(event, node), onPointerMove: move, onPointerUp: event => finish(event, true), onPointerCancel: event => finish(event, false), onLostPointerCapture: event => finish(event, false), children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("strong", { children: node.label }), node.detail && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("small", { id: id + "-" + encodeURIComponent(node.id), children: node.detail })] }, node.id);
+                        })] }) }), connections.length > 0 && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("details", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("summary", { children: ["Connections (", connections.length, ")"] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("ul", { children: connections.map(edge => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("li", { children: [placed.get(edge.from)?.label + " to " + placed.get(edge.to)?.label, edge.label ? ": " + edge.label : ""] }, edge.id)) })] })] });
 }
 
 
@@ -11921,67 +12093,68 @@ const PanelContent = react__WEBPACK_IMPORTED_MODULE_1__.memo(function PanelConte
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   $G: () => (/* reexport safe */ _Canvas2D_js__WEBPACK_IMPORTED_MODULE_44__.$),
-/* harmony export */   $r: () => (/* reexport safe */ _CompositionChart_js__WEBPACK_IMPORTED_MODULE_33__.$r),
-/* harmony export */   BI: () => (/* reexport safe */ _Breadcrumbs_js__WEBPACK_IMPORTED_MODULE_24__.B),
-/* harmony export */   Es: () => (/* reexport safe */ _BeforeAfterViewer_js__WEBPACK_IMPORTED_MODULE_41__.Es),
-/* harmony export */   Ff: () => (/* reexport safe */ _OrgChart_js__WEBPACK_IMPORTED_MODULE_26__.F),
-/* harmony export */   G3: () => (/* reexport safe */ _Combobox_js__WEBPACK_IMPORTED_MODULE_15__.G),
+/* harmony export */   $G: () => (/* reexport safe */ _Canvas2D_js__WEBPACK_IMPORTED_MODULE_45__.$),
+/* harmony export */   $r: () => (/* reexport safe */ _CompositionChart_js__WEBPACK_IMPORTED_MODULE_34__.$r),
+/* harmony export */   BI: () => (/* reexport safe */ _Breadcrumbs_js__WEBPACK_IMPORTED_MODULE_25__.B),
+/* harmony export */   Es: () => (/* reexport safe */ _BeforeAfterViewer_js__WEBPACK_IMPORTED_MODULE_42__.Es),
+/* harmony export */   Ff: () => (/* reexport safe */ _OrgChart_js__WEBPACK_IMPORTED_MODULE_27__.F),
+/* harmony export */   G3: () => (/* reexport safe */ _Combobox_js__WEBPACK_IMPORTED_MODULE_16__.G),
 /* harmony export */   GS: () => (/* reexport safe */ _TreeView_js__WEBPACK_IMPORTED_MODULE_2__.G),
-/* harmony export */   Gd: () => (/* reexport safe */ _MarkdownViewer_js__WEBPACK_IMPORTED_MODULE_30__.G),
-/* harmony export */   JF: () => (/* reexport safe */ _SpreadsheetViewport_js__WEBPACK_IMPORTED_MODULE_25__.JF),
+/* harmony export */   Gd: () => (/* reexport safe */ _MarkdownViewer_js__WEBPACK_IMPORTED_MODULE_31__.G),
+/* harmony export */   JF: () => (/* reexport safe */ _SpreadsheetViewport_js__WEBPACK_IMPORTED_MODULE_26__.JF),
 /* harmony export */   Jr: () => (/* reexport safe */ _NumberControls_js__WEBPACK_IMPORTED_MODULE_8__.Jr),
 /* harmony export */   Ki: () => (/* reexport safe */ _TreeView_js__WEBPACK_IMPORTED_MODULE_2__.K),
-/* harmony export */   L4: () => (/* reexport safe */ _CountdownDisplay_js__WEBPACK_IMPORTED_MODULE_12__.L4),
-/* harmony export */   LC: () => (/* reexport safe */ _CompositionChart_js__WEBPACK_IMPORTED_MODULE_33__.LC),
-/* harmony export */   Lv: () => (/* reexport safe */ _Toast_js__WEBPACK_IMPORTED_MODULE_23__.Lv),
-/* harmony export */   MV: () => (/* reexport safe */ _CandlestickChart_js__WEBPACK_IMPORTED_MODULE_35__.MV),
+/* harmony export */   L4: () => (/* reexport safe */ _CountdownDisplay_js__WEBPACK_IMPORTED_MODULE_13__.L4),
+/* harmony export */   LC: () => (/* reexport safe */ _CompositionChart_js__WEBPACK_IMPORTED_MODULE_34__.LC),
+/* harmony export */   Lv: () => (/* reexport safe */ _Toast_js__WEBPACK_IMPORTED_MODULE_24__.Lv),
+/* harmony export */   MV: () => (/* reexport safe */ _CandlestickChart_js__WEBPACK_IMPORTED_MODULE_36__.MV),
 /* harmony export */   N8: () => (/* reexport safe */ _NumberControls_js__WEBPACK_IMPORTED_MODULE_8__.N8),
-/* harmony export */   Nk: () => (/* reexport safe */ _FilePicker_js__WEBPACK_IMPORTED_MODULE_39__.Nk),
-/* harmony export */   O6: () => (/* reexport safe */ _ItemPicker_js__WEBPACK_IMPORTED_MODULE_20__.O6),
+/* harmony export */   Nk: () => (/* reexport safe */ _FilePicker_js__WEBPACK_IMPORTED_MODULE_40__.Nk),
+/* harmony export */   O6: () => (/* reexport safe */ _ItemPicker_js__WEBPACK_IMPORTED_MODULE_21__.O6),
 /* harmony export */   Q7: () => (/* reexport safe */ _NumberControls_js__WEBPACK_IMPORTED_MODULE_8__.Q7),
-/* harmony export */   Qn: () => (/* reexport safe */ _FilterBar_js__WEBPACK_IMPORTED_MODULE_42__.Q),
-/* harmony export */   Rj: () => (/* reexport safe */ _MenuBar_js__WEBPACK_IMPORTED_MODULE_18__.R),
-/* harmony export */   US: () => (/* reexport safe */ _Toast_js__WEBPACK_IMPORTED_MODULE_23__.US),
+/* harmony export */   Qn: () => (/* reexport safe */ _FilterBar_js__WEBPACK_IMPORTED_MODULE_43__.Q),
+/* harmony export */   Rj: () => (/* reexport safe */ _MenuBar_js__WEBPACK_IMPORTED_MODULE_19__.R),
+/* harmony export */   US: () => (/* reexport safe */ _Toast_js__WEBPACK_IMPORTED_MODULE_24__.US),
 /* harmony export */   Vm: () => (/* reexport safe */ _EditableList_js__WEBPACK_IMPORTED_MODULE_4__.V),
-/* harmony export */   Vp: () => (/* reexport safe */ _WindowChrome_js__WEBPACK_IMPORTED_MODULE_21__.V),
+/* harmony export */   Vp: () => (/* reexport safe */ _WindowChrome_js__WEBPACK_IMPORTED_MODULE_22__.V),
 /* harmony export */   ZZ: () => (/* reexport safe */ _QuickActions_js__WEBPACK_IMPORTED_MODULE_7__.Z),
 /* harmony export */   Zp: () => (/* reexport safe */ _Card_js__WEBPACK_IMPORTED_MODULE_6__.Z),
 /* harmony export */   _k: () => (/* reexport safe */ _Workspace_js__WEBPACK_IMPORTED_MODULE_1__._),
-/* harmony export */   aF: () => (/* reexport safe */ _Modal_js__WEBPACK_IMPORTED_MODULE_14__.a),
+/* harmony export */   aF: () => (/* reexport safe */ _Modal_js__WEBPACK_IMPORTED_MODULE_15__.a),
 /* harmony export */   aR: () => (/* reexport safe */ _Workspace_js__WEBPACK_IMPORTED_MODULE_1__.a),
-/* harmony export */   ah: () => (/* reexport safe */ _Telemetry_js__WEBPACK_IMPORTED_MODULE_43__.ah),
-/* harmony export */   bm: () => (/* reexport safe */ _GlassPanel_js__WEBPACK_IMPORTED_MODULE_27__.b),
-/* harmony export */   dO: () => (/* reexport safe */ _ToggleControls_js__WEBPACK_IMPORTED_MODULE_22__.d),
-/* harmony export */   dj: () => (/* reexport safe */ _Toast_js__WEBPACK_IMPORTED_MODULE_23__.dj),
-/* harmony export */   e2: () => (/* reexport safe */ _ToggleControls_js__WEBPACK_IMPORTED_MODULE_22__.e),
-/* harmony export */   fH: () => (/* reexport safe */ _Ribbon_js__WEBPACK_IMPORTED_MODULE_19__.f),
-/* harmony export */   fk: () => (/* reexport safe */ _SplitButton_js__WEBPACK_IMPORTED_MODULE_31__.f),
-/* harmony export */   i: () => (/* reexport safe */ _SpreadsheetViewport_js__WEBPACK_IMPORTED_MODULE_25__.i),
+/* harmony export */   ah: () => (/* reexport safe */ _Telemetry_js__WEBPACK_IMPORTED_MODULE_44__.ah),
+/* harmony export */   bm: () => (/* reexport safe */ _GlassPanel_js__WEBPACK_IMPORTED_MODULE_28__.b),
+/* harmony export */   dO: () => (/* reexport safe */ _ToggleControls_js__WEBPACK_IMPORTED_MODULE_23__.d),
+/* harmony export */   dj: () => (/* reexport safe */ _Toast_js__WEBPACK_IMPORTED_MODULE_24__.dj),
+/* harmony export */   e2: () => (/* reexport safe */ _ToggleControls_js__WEBPACK_IMPORTED_MODULE_23__.e),
+/* harmony export */   fH: () => (/* reexport safe */ _Ribbon_js__WEBPACK_IMPORTED_MODULE_20__.f),
+/* harmony export */   fk: () => (/* reexport safe */ _SplitButton_js__WEBPACK_IMPORTED_MODULE_32__.f),
+/* harmony export */   gK: () => (/* reexport safe */ _DiagramCanvas_js__WEBPACK_IMPORTED_MODULE_11__.g),
+/* harmony export */   i: () => (/* reexport safe */ _SpreadsheetViewport_js__WEBPACK_IMPORTED_MODULE_26__.i),
 /* harmony export */   iL: () => (/* reexport safe */ _NumberControls_js__WEBPACK_IMPORTED_MODULE_8__.iL),
 /* harmony export */   iO: () => (/* reexport safe */ _CollapsiblePanel_js__WEBPACK_IMPORTED_MODULE_3__.i),
 /* harmony export */   je: () => (/* reexport safe */ _CollapsiblePanel_js__WEBPACK_IMPORTED_MODULE_3__.j),
-/* harmony export */   kR: () => (/* reexport safe */ _WorkspaceTaskbar_js__WEBPACK_IMPORTED_MODULE_28__.k),
-/* harmony export */   nk: () => (/* reexport safe */ _Telemetry_js__WEBPACK_IMPORTED_MODULE_43__.nk),
-/* harmony export */   oN: () => (/* reexport safe */ _SeriesChart_js__WEBPACK_IMPORTED_MODULE_34__.oN),
-/* harmony export */   oP: () => (/* reexport safe */ _VolumeMeter_js__WEBPACK_IMPORTED_MODULE_38__.o),
-/* harmony export */   pR: () => (/* reexport safe */ _ItemPicker_js__WEBPACK_IMPORTED_MODULE_20__.pR),
+/* harmony export */   kR: () => (/* reexport safe */ _WorkspaceTaskbar_js__WEBPACK_IMPORTED_MODULE_29__.k),
+/* harmony export */   nk: () => (/* reexport safe */ _Telemetry_js__WEBPACK_IMPORTED_MODULE_44__.nk),
+/* harmony export */   oN: () => (/* reexport safe */ _SeriesChart_js__WEBPACK_IMPORTED_MODULE_35__.oN),
+/* harmony export */   oP: () => (/* reexport safe */ _VolumeMeter_js__WEBPACK_IMPORTED_MODULE_39__.o),
+/* harmony export */   pR: () => (/* reexport safe */ _ItemPicker_js__WEBPACK_IMPORTED_MODULE_21__.pR),
 /* harmony export */   pV: () => (/* reexport safe */ _Card_js__WEBPACK_IMPORTED_MODULE_6__.p),
 /* harmony export */   q: () => (/* reexport safe */ _SchemaForm_js__WEBPACK_IMPORTED_MODULE_9__.q),
-/* harmony export */   q$: () => (/* reexport safe */ _CountdownDisplay_js__WEBPACK_IMPORTED_MODULE_12__.q$),
-/* harmony export */   rD: () => (/* reexport safe */ _PanZoomViewport_js__WEBPACK_IMPORTED_MODULE_11__.rD),
-/* harmony export */   rl: () => (/* reexport safe */ _BreakdownBar_js__WEBPACK_IMPORTED_MODULE_37__.r),
-/* harmony export */   sk: () => (/* reexport safe */ _ColorPicker_js__WEBPACK_IMPORTED_MODULE_13__.s),
+/* harmony export */   q$: () => (/* reexport safe */ _CountdownDisplay_js__WEBPACK_IMPORTED_MODULE_13__.q$),
+/* harmony export */   rD: () => (/* reexport safe */ _PanZoomViewport_js__WEBPACK_IMPORTED_MODULE_12__.rD),
+/* harmony export */   rl: () => (/* reexport safe */ _BreakdownBar_js__WEBPACK_IMPORTED_MODULE_38__.r),
+/* harmony export */   sk: () => (/* reexport safe */ _ColorPicker_js__WEBPACK_IMPORTED_MODULE_14__.s),
 /* harmony export */   t$: () => (/* reexport safe */ _layout_js__WEBPACK_IMPORTED_MODULE_0__.t$),
-/* harmony export */   tE: () => (/* reexport safe */ _Toast_js__WEBPACK_IMPORTED_MODULE_23__.tE),
-/* harmony export */   tF: () => (/* reexport safe */ _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_48__.M),
-/* harmony export */   tg: () => (/* reexport safe */ _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_48__.t),
+/* harmony export */   tE: () => (/* reexport safe */ _Toast_js__WEBPACK_IMPORTED_MODULE_24__.tE),
+/* harmony export */   tF: () => (/* reexport safe */ _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_49__.M),
+/* harmony export */   tg: () => (/* reexport safe */ _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_49__.t),
 /* harmony export */   tm: () => (/* reexport safe */ _RelationshipGraph_js__WEBPACK_IMPORTED_MODULE_10__.t),
-/* harmony export */   tz: () => (/* reexport safe */ _ContextMenu_js__WEBPACK_IMPORTED_MODULE_16__.t),
-/* harmony export */   u8: () => (/* reexport safe */ _SearchablePalette_js__WEBPACK_IMPORTED_MODULE_40__.u),
-/* harmony export */   xH: () => (/* reexport safe */ _MediaGallery_js__WEBPACK_IMPORTED_MODULE_36__.x),
-/* harmony export */   xi: () => (/* reexport safe */ _CodeView_js__WEBPACK_IMPORTED_MODULE_29__.x),
-/* harmony export */   yF: () => (/* reexport safe */ _ItemPicker_js__WEBPACK_IMPORTED_MODULE_20__.yF),
+/* harmony export */   tz: () => (/* reexport safe */ _ContextMenu_js__WEBPACK_IMPORTED_MODULE_17__.t),
+/* harmony export */   u8: () => (/* reexport safe */ _SearchablePalette_js__WEBPACK_IMPORTED_MODULE_41__.u),
+/* harmony export */   xH: () => (/* reexport safe */ _MediaGallery_js__WEBPACK_IMPORTED_MODULE_37__.x),
+/* harmony export */   xi: () => (/* reexport safe */ _CodeView_js__WEBPACK_IMPORTED_MODULE_30__.x),
+/* harmony export */   yF: () => (/* reexport safe */ _ItemPicker_js__WEBPACK_IMPORTED_MODULE_21__.yF),
 /* harmony export */   zh: () => (/* reexport safe */ _DataGrid_js__WEBPACK_IMPORTED_MODULE_5__.z)
 /* harmony export */ });
 /* harmony import */ var _layout_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(9807);
@@ -11995,44 +12168,46 @@ const PanelContent = react__WEBPACK_IMPORTED_MODULE_1__.memo(function PanelConte
 /* harmony import */ var _NumberControls_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(2430);
 /* harmony import */ var _SchemaForm_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(6232);
 /* harmony import */ var _RelationshipGraph_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(1951);
-/* harmony import */ var _PanZoomViewport_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(9243);
-/* harmony import */ var _CountdownDisplay_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(5366);
-/* harmony import */ var _ColorPicker_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(3448);
-/* harmony import */ var _Modal_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(1308);
-/* harmony import */ var _Combobox_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(8434);
-/* harmony import */ var _ContextMenu_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(4305);
-/* harmony import */ var _NavigationTitle_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(8229);
-/* harmony import */ var _MenuBar_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(6057);
-/* harmony import */ var _Ribbon_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(141);
-/* harmony import */ var _ItemPicker_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(3436);
-/* harmony import */ var _WindowChrome_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(8271);
-/* harmony import */ var _ToggleControls_js__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(8215);
-/* harmony import */ var _Toast_js__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(4514);
-/* harmony import */ var _Breadcrumbs_js__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(8679);
-/* harmony import */ var _SpreadsheetViewport_js__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(1469);
-/* harmony import */ var _OrgChart_js__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(1307);
-/* harmony import */ var _GlassPanel_js__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(8919);
-/* harmony import */ var _WorkspaceTaskbar_js__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(3092);
-/* harmony import */ var _CodeView_js__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(4697);
-/* harmony import */ var _MarkdownViewer_js__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(4818);
-/* harmony import */ var _SplitButton_js__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(6201);
-/* harmony import */ var _BasicChart_js__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(5659);
-/* harmony import */ var _CompositionChart_js__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(379);
-/* harmony import */ var _SeriesChart_js__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(5282);
-/* harmony import */ var _CandlestickChart_js__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(768);
-/* harmony import */ var _MediaGallery_js__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(5887);
-/* harmony import */ var _BreakdownBar_js__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(429);
-/* harmony import */ var _VolumeMeter_js__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(1994);
-/* harmony import */ var _FilePicker_js__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(1701);
-/* harmony import */ var _SearchablePalette_js__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(3998);
-/* harmony import */ var _BeforeAfterViewer_js__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(4140);
-/* harmony import */ var _FilterBar_js__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(3630);
-/* harmony import */ var _Telemetry_js__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(1662);
-/* harmony import */ var _Canvas2D_js__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(7235);
-/* harmony import */ var _Canvas3D_js__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(1366);
-/* harmony import */ var _Canvas3DActions_js__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(4043);
-/* harmony import */ var _Canvas3DTransport_js__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(7005);
-/* harmony import */ var _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(2987);
+/* harmony import */ var _DiagramCanvas_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(7784);
+/* harmony import */ var _PanZoomViewport_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(9243);
+/* harmony import */ var _CountdownDisplay_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(5366);
+/* harmony import */ var _ColorPicker_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(3448);
+/* harmony import */ var _Modal_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(1308);
+/* harmony import */ var _Combobox_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(8434);
+/* harmony import */ var _ContextMenu_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(4305);
+/* harmony import */ var _NavigationTitle_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(8229);
+/* harmony import */ var _MenuBar_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(6057);
+/* harmony import */ var _Ribbon_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(141);
+/* harmony import */ var _ItemPicker_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(3436);
+/* harmony import */ var _WindowChrome_js__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(8271);
+/* harmony import */ var _ToggleControls_js__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(8215);
+/* harmony import */ var _Toast_js__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(4514);
+/* harmony import */ var _Breadcrumbs_js__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(8679);
+/* harmony import */ var _SpreadsheetViewport_js__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(1469);
+/* harmony import */ var _OrgChart_js__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(1307);
+/* harmony import */ var _GlassPanel_js__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(8919);
+/* harmony import */ var _WorkspaceTaskbar_js__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(3092);
+/* harmony import */ var _CodeView_js__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(4697);
+/* harmony import */ var _MarkdownViewer_js__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(4818);
+/* harmony import */ var _SplitButton_js__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(6201);
+/* harmony import */ var _BasicChart_js__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(5659);
+/* harmony import */ var _CompositionChart_js__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(379);
+/* harmony import */ var _SeriesChart_js__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(5282);
+/* harmony import */ var _CandlestickChart_js__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(768);
+/* harmony import */ var _MediaGallery_js__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(5887);
+/* harmony import */ var _BreakdownBar_js__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(429);
+/* harmony import */ var _VolumeMeter_js__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(1994);
+/* harmony import */ var _FilePicker_js__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(1701);
+/* harmony import */ var _SearchablePalette_js__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(3998);
+/* harmony import */ var _BeforeAfterViewer_js__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(4140);
+/* harmony import */ var _FilterBar_js__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(3630);
+/* harmony import */ var _Telemetry_js__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(1662);
+/* harmony import */ var _Canvas2D_js__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(7235);
+/* harmony import */ var _Canvas3D_js__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(1366);
+/* harmony import */ var _Canvas3DActions_js__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(4043);
+/* harmony import */ var _Canvas3DTransport_js__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(7005);
+/* harmony import */ var _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(2987);
+
 
 
 
@@ -12707,15 +12882,17 @@ let __webpack_exports__ = {};
 /* harmony import */ var _examples_toast_demo_jsx_source__WEBPACK_IMPORTED_MODULE_158__ = __webpack_require__(4342);
 /* harmony import */ var _examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_159__ = __webpack_require__(5025);
 /* harmony import */ var _examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_160__ = __webpack_require__(9679);
-/* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_161__ = __webpack_require__(4509);
-/* harmony import */ var _examples_markdown_viewer_jsx__WEBPACK_IMPORTED_MODULE_162__ = __webpack_require__(9903);
-/* harmony import */ var _examples_markdown_viewer_jsx_source__WEBPACK_IMPORTED_MODULE_163__ = __webpack_require__(3493);
-/* harmony import */ var _examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_164__ = __webpack_require__(8666);
-/* harmony import */ var _examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_165__ = __webpack_require__(5289);
-/* harmony import */ var _examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_166__ = __webpack_require__(7177);
-/* harmony import */ var _examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_167__ = __webpack_require__(6951);
-/* harmony import */ var _examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_168__ = __webpack_require__(1155);
-/* harmony import */ var _examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_169__ = __webpack_require__(1169);
+/* harmony import */ var _examples_diagram_canvas_jsx__WEBPACK_IMPORTED_MODULE_161__ = __webpack_require__(5397);
+/* harmony import */ var _examples_diagram_canvas_jsx_source__WEBPACK_IMPORTED_MODULE_162__ = __webpack_require__(8491);
+/* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_163__ = __webpack_require__(4509);
+/* harmony import */ var _examples_markdown_viewer_jsx__WEBPACK_IMPORTED_MODULE_164__ = __webpack_require__(9903);
+/* harmony import */ var _examples_markdown_viewer_jsx_source__WEBPACK_IMPORTED_MODULE_165__ = __webpack_require__(3493);
+/* harmony import */ var _examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_166__ = __webpack_require__(8666);
+/* harmony import */ var _examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_167__ = __webpack_require__(5289);
+/* harmony import */ var _examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_168__ = __webpack_require__(7177);
+/* harmony import */ var _examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_169__ = __webpack_require__(6951);
+/* harmony import */ var _examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_170__ = __webpack_require__(1155);
+/* harmony import */ var _examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_171__ = __webpack_require__(1169);
 
 
 
@@ -12900,13 +13077,15 @@ const h=react__WEBPACK_IMPORTED_MODULE_23__.createElement;
 
 
 
+
+
 const widgets=[
- {id:"before-after-viewer",name:"Before / After Viewer",tag:"Controls",symbol:"◧",summary:"Compare two layers in one frame with a draggable divider and keyboard controls.",examples:[["Compare color treatments","Reveal the original or a warm edit of the same landscape.",_examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_166__/* ["default"] */ .A,_examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_167__]]},
+ {id:"before-after-viewer",name:"Before / After Viewer",tag:"Controls",symbol:"◧",summary:"Compare two layers in one frame with a draggable divider and keyboard controls.",examples:[["Compare color treatments","Reveal the original or a warm edit of the same landscape.",_examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_168__/* ["default"] */ .A,_examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_169__]]},
  {id:"canvas-2d",name:"Canvas2D",tag:"Media",symbol:"◈",summary:"Draw layered sprites from a host-owned atlas with optional animation and hit testing.",examples:[["Atlas sprites","Move or select a sprite using the preview or regular buttons. Pause the animation to inspect the atlas frame.",_examples_canvas_2d_jsx__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A,_examples_canvas_2d_jsx_source__WEBPACK_IMPORTED_MODULE_1__]]},
  {id:"canvas-3d",name:"Canvas3D",tag:"Controls",symbol:"◇",summary:"An embeddable 3D viewer with optional playback controls and a host control API.",examples:[["Live avatar viewer","Try the Talking Skull, Expressive Robot, Fox, and Darkness Shibu.",_examples_canvas_3d_jsx__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A,_examples_canvas_3d_jsx_source__WEBPACK_IMPORTED_MODULE_3__]]},
  {id:"media-gallery",name:"Media Gallery",tag:"Controls",symbol:"▧",summary:"Browse images and video with a large preview and scrolling thumbnails.",examples:[["Landscape previews","Explore illustrated field studies with a scene inspector that follows the selected image or video. Use the arrows or thumbnail strip to browse.",_examples_media_gallery_jsx__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A,_examples_media_gallery_jsx_source__WEBPACK_IMPORTED_MODULE_8__],["Storefront layout","A flush package preview with thumbnails directly below. Media labels and position announcements remain available to assistive technology.",_examples_media_gallery_jsx__WEBPACK_IMPORTED_MODULE_7__/* .StorefrontMediaGalleryDemo */ .k,_examples_media_gallery_jsx_source__WEBPACK_IMPORTED_MODULE_8__]]},
- {id:"markdown-viewer",name:"Markdown Viewer",tag:"Data",symbol:"M",summary:"Preview help or generated Markdown as safe, readable content with copyable code.",examples:[["Live Markdown preview","Edit the text, try a safe link, or copy the fenced command.",_examples_markdown_viewer_jsx__WEBPACK_IMPORTED_MODULE_162__/* ["default"] */ .A,_examples_markdown_viewer_jsx_source__WEBPACK_IMPORTED_MODULE_163__]]},
- {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",_examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_164__/* ["default"] */ .A,_examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_165__]]},
+ {id:"markdown-viewer",name:"Markdown Viewer",tag:"Data",symbol:"M",summary:"Preview help or generated Markdown as safe, readable content with copyable code.",examples:[["Live Markdown preview","Edit the text, try a safe link, or copy the fenced command.",_examples_markdown_viewer_jsx__WEBPACK_IMPORTED_MODULE_164__/* ["default"] */ .A,_examples_markdown_viewer_jsx_source__WEBPACK_IMPORTED_MODULE_165__]]},
+ {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",_examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_166__/* ["default"] */ .A,_examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_167__]]},
  {id:"item-picker",name:"Item Picker",tag:"Controls",symbol:"+",summary:"Show the current choice on a large button, then choose from a floating picker with search and keyboard navigation.",examples:[["Palette choices","Open the palette picker. Use arrows to preview, Enter to choose, or Escape to keep the current palette.",_examples_item_picker_jsx__WEBPACK_IMPORTED_MODULE_137__/* ["default"] */ .A,_examples_item_picker_jsx_source__WEBPACK_IMPORTED_MODULE_138__],["Background choices","Choose an animated gradient, an illustration, or a pattern. The large preview respects reduced-motion settings.",_examples_background_picker_jsx__WEBPACK_IMPORTED_MODULE_143__/* ["default"] */ .A,_examples_background_picker_jsx_source__WEBPACK_IMPORTED_MODULE_144__],
     ["Avatar and Background","Preview committed artwork or sample video, and try mock browse and upload actions. Candidate thumbnails stay still.",_examples_media_item_picker_jsx__WEBPACK_IMPORTED_MODULE_139__/* ["default"] */ .A,_examples_media_item_picker_jsx_source__WEBPACK_IMPORTED_MODULE_140__],
     ["Animated Background Picker","A large live selection opens a grid of animated previews. Choose None to clear the animation.",_examples_animated_background_picker_jsx__WEBPACK_IMPORTED_MODULE_141__/* ["default"] */ .A,_examples_animated_background_picker_jsx_source__WEBPACK_IMPORTED_MODULE_142__]]},
@@ -12925,7 +13104,7 @@ const widgets=[
     ["Floating title bar","Minimize, maximize, or close; the demo owns window state.",_examples_window_chrome_jsx__WEBPACK_IMPORTED_MODULE_145__/* ["default"] */ .A,_examples_window_chrome_jsx_source__WEBPACK_IMPORTED_MODULE_148__],
     ["Taskbar windows","Launch Notes and Counter, then minimize, restore or close them without losing their app state.",_examples_window_taskbar_jsx__WEBPACK_IMPORTED_MODULE_146__/* ["default"] */ .A,_examples_window_taskbar_jsx_source__WEBPACK_IMPORTED_MODULE_147__]]}
   ]},
- {id:"filter-bar",name:"Filter Bar",tag:"Controls",symbol:"≡",summary:"Group dependent filters and announce how many rows match.",examples:[["Filter a list of assignments","Pick a workspace to narrow the project options, then refine by status. The example owns its filters and result count.",_examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_168__/* ["default"] */ .A,_examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_169__]]},
+ {id:"filter-bar",name:"Filter Bar",tag:"Controls",symbol:"≡",summary:"Group dependent filters and announce how many rows match.",examples:[["Filter a list of assignments","Pick a workspace to narrow the project options, then refine by status. The example owns its filters and result count.",_examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_170__/* ["default"] */ .A,_examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_171__]]},
  {id:"toggle-controls",name:"Switch and Button Group",tag:"Controls",symbol:"↔",summary:"Toggle a setting, choose one mode, or independently enable several overlays.",examples:[["View controls","Compare immediate and sliding switches, then use arrows to skip the unavailable split layout.",_examples_toggle_controls_jsx__WEBPACK_IMPORTED_MODULE_149__/* ["default"] */ .A,_examples_toggle_controls_jsx_source__WEBPACK_IMPORTED_MODULE_150__],["Split button","A primary action and a separate menu trigger.",_examples_split_button_jsx__WEBPACK_IMPORTED_MODULE_151__/* ["default"] */ .A,_examples_split_button_jsx_source__WEBPACK_IMPORTED_MODULE_152__]]},
  {id:"toast",name:"Toast Notifications",tag:"Feedback",symbol:"!",summary:"Display a timed or sticky announcement in one of six controlled positions.",examples:[["Notifications and positions","Place a notification in a corner, then dismiss it or wait for the timed one.",_examples_toast_demo_jsx__WEBPACK_IMPORTED_MODULE_157__/* ["default"] */ .A,_examples_toast_demo_jsx_source__WEBPACK_IMPORTED_MODULE_158__],["Rich message and icon","Show a longer, scrollable message with a custom icon and a concise announcement.",_examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_159__/* ["default"] */ .A,_examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_160__],["Countdown bar variants","Compare solid, segmented, and numeric countdowns. Hover or focus the toast to pause it.",_examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_159__/* .ToastProgressDemo */ .E,_examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_160__],["Async preview action","Run a local preview simulation. The first run fails; retry to see the progress and success states.",_examples_async_toast_jsx__WEBPACK_IMPORTED_MODULE_155__/* ["default"] */ .A,_examples_async_toast_jsx_source__WEBPACK_IMPORTED_MODULE_156__]]},
 
@@ -12950,6 +13129,7 @@ const widgets=[
  {id:"telemetry",name:"Telemetry and Capabilities",tag:"Data",symbol:"~",summary:"Display readings and capabilities without inventing unavailable data.",examples:[["Telemetry gauges","Compare four layouts and unavailable readings.",_examples_telemetry_jsx__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A,_examples_telemetry_jsx_source__WEBPACK_IMPORTED_MODULE_12__],["Model capability card","Separate verified support from unknown features.",_examples_telemetry_jsx__WEBPACK_IMPORTED_MODULE_11__/* .CapabilityDemo */ .S,_examples_telemetry_jsx_source__WEBPACK_IMPORTED_MODULE_12__]]},
  {id:"audio-visualizer",name:"Audio Visualizer",tag:"Data",symbol:"~",summary:"Draw waveform or frequency data from any source. Includes retro styles and Voice Pulse.",examples:[["Visualization styles","Compare fifteen styles on the same silent, simulated input.",_examples_audio_visualizer_jsx__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A,_examples_audio_visualizer_jsx_source__WEBPACK_IMPORTED_MODULE_14__]]},
  {id:"volume-meter",name:"Volume Meter",tag:"Data",symbol:"~",summary:"Display an existing normalized volume level as an analog needle, bar, or segmented meter. The widget never requests audio.",examples:[["Meter styles","Compare eight styles. Drag either Color Meter directly or use the sample slider. No microphone or audio capture.",_examples_volume_meter_jsx__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A,_examples_volume_meter_jsx_source__WEBPACK_IMPORTED_MODULE_16__]]},
+ {id:"diagram-canvas",name:"Diagram Canvas",tag:"Layout",symbol:"⇢",summary:"Arrange controlled nodes and inspect directed connections.",examples:[["Avatar states","Drag Idle, Walk or Run, or focus a state and nudge it with the arrow keys.",_examples_diagram_canvas_jsx__WEBPACK_IMPORTED_MODULE_161__/* ["default"] */ .A,_examples_diagram_canvas_jsx_source__WEBPACK_IMPORTED_MODULE_162__]]},
  {id:"relationship-graph",name:"Relationship Graph",tag:"Layout",symbol:"↳",
   summary:"Show a bounded single-parent system map with selectable nodes and a controllable viewport.",
   examples:[["System map","Select a node with click or Enter, drag to pan, or use Zoom in. Try light canvas and alternate column labels.",_examples_system_map_jsx__WEBPACK_IMPORTED_MODULE_95__/* ["default"] */ .A,_examples_system_map_jsx_source__WEBPACK_IMPORTED_MODULE_96__]]},
@@ -13021,7 +13201,7 @@ function CatalogSidebarTree({activeId}){
  react__WEBPACK_IMPORTED_MODULE_23__.useEffect(()=>{
   if(activeCategory)setExpanded(current=>current.includes(activeCategory)?current:[...current,activeCategory]);
  },[activeId,activeCategory]);
- return h(dear_imreact__WEBPACK_IMPORTED_MODULE_161__/* .TreeView */ .GS,{nodes:catalogTreeNodes,label:"Catalog widget tree",className:"catalog-tree",
+ return h(dear_imreact__WEBPACK_IMPORTED_MODULE_163__/* .TreeView */ .GS,{nodes:catalogTreeNodes,label:"Catalog widget tree",className:"catalog-tree",
   selectedId:activeId,expandedIds:expanded,onExpandedChange:setExpanded,showGuides:true,
   getHref:node=>node.data?.href,
   renderIcon:node=>node.data?.symbol??"▱",
@@ -13053,8 +13233,8 @@ function Example({item,index,catalogTheme}){
        h("button",{key:value,type:"button","aria-pressed":theme===value,onClick:()=>setThemeOverride(value)},label)))),
     h("div",{className:"preview-content"},h(Preview))),
    h("section",{className:"code catalog-source","data-preview-theme":theme,"aria-label":title+" source code"},
-    h(dear_imreact__WEBPACK_IMPORTED_MODULE_161__/* .CollapsiblePanel */ .je,{title:"React example",defaultOpen:false,headingLevel:3,className:"catalog-source-panel"},
-     h(dear_imreact__WEBPACK_IMPORTED_MODULE_161__/* .CodeView */ .xi,{value:source,label:"Source for "+title,language:"JSX"}))
+    h(dear_imreact__WEBPACK_IMPORTED_MODULE_163__/* .CollapsiblePanel */ .je,{title:"React example",defaultOpen:false,headingLevel:3,className:"catalog-source-panel"},
+     h(dear_imreact__WEBPACK_IMPORTED_MODULE_163__/* .CodeView */ .xi,{value:source,label:"Source for "+title,language:"JSX"}))
    )));
 }
 function useCatalogUpdate(){

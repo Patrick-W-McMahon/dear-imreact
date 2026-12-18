@@ -31,7 +31,8 @@ Each demo has an interactive preview and a **React example** panel you can expan
 | --- | --- |
 | [Docking Workspace](https://patrick-w-mcmahon.github.io/dear-imreact/#docking) | Try complex layouts, drag panels out and back, and lock their positions. |
 | [DockArea](https://patrick-w-mcmahon.github.io/dear-imreact/#dock-area) | Try the optional docking API and save or restore a layout. |
-| [Breadcrumbs](https://patrick-w-mcmahon.github.io/dear-imreact/#breadcrumbs) | Navigate a long path with a keyboard-friendly overflow. |\n| [Tree View](https://patrick-w-mcmahon.github.io/dear-imreact/#tree-view) | Browse and search folders, or try classic connector lines and square expand controls. |
+| [Breadcrumbs](https://patrick-w-mcmahon.github.io/dear-imreact/#breadcrumbs) | Navigate a long path with a keyboard-friendly overflow. |\n| [Diagram Canvas](https://patrick-w-mcmahon.github.io/dear-imreact/#diagram-canvas) | Arrange states with keyboard or drag and inspect directed connections. |
+| [Tree View](https://patrick-w-mcmahon.github.io/dear-imreact/#tree-view) | Browse and search folders, or try classic connector lines and square expand controls. |
 | [Collapsible Panel](https://patrick-w-mcmahon.github.io/dear-imreact/#collapsible-panel) | Collapse content without losing its state. |
 | [Pan and Zoom Viewport](https://patrick-w-mcmahon.github.io/dear-imreact/#pan-zoom) | Pan and zoom a canvas or diagram. |
 | [Glass Panel](https://patrick-w-mcmahon.github.io/dear-imreact/#glass-panel) | Compare frosted and opaque surfaces. |
