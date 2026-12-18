@@ -537,6 +537,71 @@ function AnimatedBackgroundPickerDemo() {
 
 /***/ },
 
+/***/ 7843
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   A: () => (/* binding */ AsyncToastDemo)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3387);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(1755);
+/* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
+
+
+
+function PreviewAction() {
+    const { show, update, dismiss } = (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .useToast */ .dj)();
+    const [phase, setPhase] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("idle");
+    const [progress, setProgress] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(0);
+    const [failNext, setFailNext] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(true);
+    const timers = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)([]);
+    const running = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(false);
+    const lastToast = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+    (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => () => timers.current.forEach(clearTimeout), []);
+    function run() {
+        if (running.current)
+            return;
+        running.current = true;
+        const shouldFail = failNext;
+        setFailNext(false);
+        setPhase("pending");
+        setProgress(0);
+        if (lastToast.current !== null)
+            dismiss(lastToast.current);
+        const id = show({ title: "Preparing preview", detail: "Simulating an export locally.", timeoutMs: 0 });
+        lastToast.current = id;
+        timers.current = [
+            setTimeout(() => setProgress(30), 240),
+            setTimeout(() => setProgress(65), 490),
+            setTimeout(() => {
+                running.current = false;
+                timers.current = [];
+                if (shouldFail) {
+                    setPhase("error");
+                    update(id, { title: "Preview failed", severity: "error", detail: "Simulated temporary failure. Choose Retry preview to try again." });
+                }
+                else {
+                    setProgress(100);
+                    setPhase("success");
+                    update(id, { title: "Preview ready", severity: "success", detail: "Simulation complete. No files were written.", timeoutMs: 3500 });
+                }
+            }, 850),
+        ];
+    }
+    const pending = phase === "pending";
+    const message = phase === "error" ? "The simulated export failed. Retry is available."
+        : phase === "success" ? "Preview ready. No files were written."
+            : pending ? "Preparing preview…" : "Ready to simulate a preview export.";
+    const action = phase === "error" ? "Retry preview" : pending ? "Preparing preview…" : "Prepare preview";
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", { type: "checkbox", disabled: pending, checked: failNext, onChange: event => setFailNext(event.target.checked) }), " Fail the next attempt"] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", "aria-disabled": pending || undefined, onClick: run, children: action }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", { children: message }), (pending || phase === "success") && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("progress", { "aria-label": "Preview preparation", max: 100, value: progress })] });
+}
+function AsyncToastDemo() {
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .ToastProvider */ .tE, { label: "Preview action notifications", position: "bottom-right", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(PreviewAction, {}) });
+}
+
+
+/***/ },
+
 /***/ 9498
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -3959,6 +4024,13 @@ module.exports = "data:video/webm;base64,GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUK
 (module) {
 
 module.exports = "import {useState} from \"react\";\r\nimport {FloatingItemPicker} from \"dear-imreact\";\r\n\r\nconst colors=[\r\n [\"Northlight\",\"#111735\",\"#60dbc6\"],[\"Copper Dunes\",\"#291917\",\"#f1a767\"],\r\n [\"Deep Current\",\"#0d2338\",\"#65b9ef\"],[\"Iris Drift\",\"#201639\",\"#b28afa\"],\r\n [\"Lantern Mist\",\"#20231d\",\"#e2d071\"],[\"Rose Horizon\",\"#301827\",\"#f199b4\"],\r\n [\"Glacier\",\"#122c31\",\"#8de1ec\"],[\"Silver Night\",\"#192332\",\"#9ac4ed\"],\r\n [\"Peacock\",\"#082729\",\"#52d1a5\"],[\"Blue Hour\",\"#19284a\",\"#748af0\"],\r\n [\"Twilight\",\"#2a183f\",\"#db8cdc\"],[\"Forest Floor\",\"#172e20\",\"#9bd475\"],\r\n];\r\nconst sections=[{id:\"backgrounds\",items:[\r\n {value:\"none\",label:\"None\"},\r\n ...colors.map(([label,night,light],index)=>({value:\"scene-\"+index,label,night,light,index})),\r\n]}];\r\n\r\nfunction BackgroundArtwork({item,motionAllowed}){\r\n if(item.value===\"none\")return null;\r\n const n=item.index;\r\n return <svg viewBox=\"0 0 320 180\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" data-demo-motion={motionAllowed?\"playing\":\"still\"}>\r\n  <rect width=\"320\" height=\"180\" fill={item.night}/>\r\n  <circle cx={234-n*5} cy={63+n%4*6} r={36+n%3*5} fill={item.light} opacity=\".15\"/>\r\n  <path d=\"M-55 143C14 68 82 61 142 114S258 167 382 71V211H-55Z\" fill={item.light} opacity=\".24\">\r\n   {motionAllowed&&<animateTransform attributeName=\"transform\" type=\"translate\" values=\"-20 8;18 -9;-20 8\" dur={(6+n%4)+\"s\"} repeatCount=\"indefinite\"/>}\r\n  </path>\r\n  <path d=\"M-40 164C38 110 99 181 169 126S254 42 362 90\" fill=\"none\" stroke={item.light} strokeWidth=\"2\" opacity=\".8\">\r\n   {motionAllowed&&<animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 5;-16 -8;0 5\" dur={(7+n%3)+\"s\"} repeatCount=\"indefinite\"/>}\r\n  </path>\r\n  {Array.from({length:16},(_,i)=><circle key={i} cx={15+(i*41+n*19)%291} cy={15+(i*27+n*11)%138} r={i%4===0?1.8:1} fill={item.light} opacity={.25+i%5*.12}>\r\n   {motionAllowed&&<animate attributeName=\"opacity\" values=\".22;.9;.22\" begin={i*.2+\"s\"} dur={(2+i%4)+\"s\"} repeatCount=\"indefinite\"/>}\r\n  </circle>)}\r\n </svg>;\r\n}\r\n\r\nexport default function AnimatedBackgroundPickerDemo(){\r\n const [selected,setSelected]=useState(\"scene-0\");\r\n return <div style={{maxWidth:\"36rem\"}}>\r\n  <FloatingItemPicker label=\"Background Animation\" presentation=\"media\" searchable\r\n   value={selected} sections={sections} onPick={setSelected}\r\n   renderItemPreview={(item,{motionAllowed})=>item.value===\"none\"?null:<BackgroundArtwork key={item.value+\":\"+motionAllowed} item={item} motionAllowed={motionAllowed}/>}/>\r\n </div>;\r\n}\r\n";
+
+/***/ },
+
+/***/ 9289
+(module) {
+
+module.exports = "import {useEffect,useRef,useState} from \"react\";\r\nimport {ToastProvider,useToast} from \"dear-imreact\";\r\n\r\nfunction PreviewAction(){\r\n  const {show,update,dismiss}=useToast();\r\n  const [phase,setPhase]=useState(\"idle\");\r\n  const [progress,setProgress]=useState(0);\r\n  const [failNext,setFailNext]=useState(true);\r\n  const timers=useRef([]);\r\n  const running=useRef(false);\r\n  const lastToast=useRef(null);\r\n  useEffect(()=>()=>timers.current.forEach(clearTimeout),[]);\r\n\r\n  function run(){\r\n    if(running.current)return;\r\n    running.current=true;\r\n    const shouldFail=failNext;\r\n    setFailNext(false);\r\n    setPhase(\"pending\");\r\n    setProgress(0);\r\n    if(lastToast.current!==null)dismiss(lastToast.current);\r\n    const id=show({title:\"Preparing preview\",detail:\"Simulating an export locally.\",timeoutMs:0});\r\n    lastToast.current=id;\r\n    timers.current=[\r\n      setTimeout(()=>setProgress(30),240),\r\n      setTimeout(()=>setProgress(65),490),\r\n      setTimeout(()=>{\r\n        running.current=false;\r\n        timers.current=[];\r\n        if(shouldFail){\r\n          setPhase(\"error\");\r\n          update(id,{title:\"Preview failed\",severity:\"error\",detail:\"Simulated temporary failure. Choose Retry preview to try again.\"});\r\n        }else{\r\n          setProgress(100);\r\n          setPhase(\"success\");\r\n          update(id,{title:\"Preview ready\",severity:\"success\",detail:\"Simulation complete. No files were written.\",timeoutMs:3500});\r\n        }\r\n      },850),\r\n    ];\r\n  }\r\n\r\n  const pending=phase===\"pending\";\r\n  const message=phase===\"error\"?\"The simulated export failed. Retry is available.\"\r\n    :phase===\"success\"?\"Preview ready. No files were written.\"\r\n    :pending?\"Preparing preview…\":\"Ready to simulate a preview export.\";\r\n  const action=phase===\"error\"?\"Retry preview\":pending?\"Preparing preview…\":\"Prepare preview\";\r\n  return <div>\r\n    <label><input type=\"checkbox\" disabled={pending} checked={failNext}\r\n      onChange={event=>setFailNext(event.target.checked)}/> Fail the next attempt</label>\r\n    <p><button type=\"button\" aria-disabled={pending||undefined} onClick={run}>{action}</button></p>\r\n    <p>{message}</p>\r\n    {(pending||phase===\"success\")&&<progress aria-label=\"Preview preparation\" max={100} value={progress}/>}\r\n  </div>;\r\n}\r\n\r\nexport default function AsyncToastDemo(){\r\n  return <ToastProvider label=\"Preview action notifications\" position=\"bottom-right\"><PreviewAction/></ToastProvider>;\r\n}\r\n";
 
 /***/ },
 
@@ -8580,17 +8652,11 @@ function ModelCapabilityCard({ name, provider, placement, description, capabilit
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   Lv: () => (/* binding */ ToastPositionPicker),
-/* harmony export */   US: () => (/* binding */ ToastViewport)
+/* harmony export */   US: () => (/* binding */ ToastViewport),
+/* harmony export */   dj: () => (/* binding */ useToast),
+/* harmony export */   tE: () => (/* binding */ ToastProvider)
 /* harmony export */ });
-/* unused harmony exports toastPositions, normalizeToastPosition, toastDuration, ToastProvider, useToast */
-/* unused harmony import specifier */ var _jsxs;
-/* unused harmony import specifier */ var _jsx;
-/* unused harmony import specifier */ var useId;
-/* unused harmony import specifier */ var useRef;
-/* unused harmony import specifier */ var useState;
-/* unused harmony import specifier */ var useCallback;
-/* unused harmony import specifier */ var useMemo;
-/* unused harmony import specifier */ var useContext;
+/* unused harmony exports toastPositions, normalizeToastPosition, toastDuration */
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3387);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(1755);
 
@@ -8766,26 +8832,26 @@ function ToastPositionPicker({ value, onChange, label = "Notification position",
 const ToastContext = (0,react__WEBPACK_IMPORTED_MODULE_1__.createContext)(null);
 /** Owns one queue and one viewport for this React subtree. */
 function ToastProvider({ children, position, label }) {
-    const prefix = useId(), serial = useRef(0);
-    const [items, setItems] = useState([]);
-    const show = useCallback((item) => {
+    const prefix = (0,react__WEBPACK_IMPORTED_MODULE_1__.useId)(), serial = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(0);
+    const [items, setItems] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)([]);
+    const show = (0,react__WEBPACK_IMPORTED_MODULE_1__.useCallback)((item) => {
         const id = prefix + "-toast-" + (++serial.current);
         setItems(current => [...current, { ...item, id }]);
         return id;
     }, [prefix]);
-    const update = useCallback((id, changes) => {
+    const update = (0,react__WEBPACK_IMPORTED_MODULE_1__.useCallback)((id, changes) => {
         setItems(current => current.some(item => item.id === id)
             ? current.map(item => item.id === id ? { ...item, ...changes, id } : item) : current);
     }, []);
-    const dismiss = useCallback((id) => {
+    const dismiss = (0,react__WEBPACK_IMPORTED_MODULE_1__.useCallback)((id) => {
         setItems(current => current.some(item => item.id === id) ? current.filter(item => item.id !== id) : current);
     }, []);
-    const actions = useMemo(() => ({ show, update, dismiss }), [show, update, dismiss]);
-    return _jsxs(ToastContext.Provider, { value: actions, children: [children, _jsx(ToastViewport, { items: items, position: position, label: label, onDismiss: dismiss, announceUpdates: true, resetOnTimeoutChange: true })] });
+    const actions = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => ({ show, update, dismiss }), [show, update, dismiss]);
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(ToastContext.Provider, { value: actions, children: [children, (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(ToastViewport, { items: items, position: position, label: label, onDismiss: dismiss, announceUpdates: true, resetOnTimeoutChange: true })] });
 }
 /** Returns the notification actions for the nearest provider. */
 function useToast() {
-    const actions = useContext(ToastContext);
+    const actions = (0,react__WEBPACK_IMPORTED_MODULE_1__.useContext)(ToastContext);
     if (!actions)
         throw new Error("useToast must be used within a ToastProvider.");
     return actions;
@@ -11646,6 +11712,7 @@ const PanelContent = react__WEBPACK_IMPORTED_MODULE_1__.memo(function PanelConte
 /* harmony export */   ah: () => (/* reexport safe */ _Telemetry_js__WEBPACK_IMPORTED_MODULE_43__.ah),
 /* harmony export */   bm: () => (/* reexport safe */ _GlassPanel_js__WEBPACK_IMPORTED_MODULE_27__.b),
 /* harmony export */   dO: () => (/* reexport safe */ _ToggleControls_js__WEBPACK_IMPORTED_MODULE_22__.d),
+/* harmony export */   dj: () => (/* reexport safe */ _Toast_js__WEBPACK_IMPORTED_MODULE_23__.dj),
 /* harmony export */   e2: () => (/* reexport safe */ _ToggleControls_js__WEBPACK_IMPORTED_MODULE_22__.e),
 /* harmony export */   fH: () => (/* reexport safe */ _Ribbon_js__WEBPACK_IMPORTED_MODULE_19__.f),
 /* harmony export */   fk: () => (/* reexport safe */ _SplitButton_js__WEBPACK_IMPORTED_MODULE_31__.f),
@@ -11665,6 +11732,7 @@ const PanelContent = react__WEBPACK_IMPORTED_MODULE_1__.memo(function PanelConte
 /* harmony export */   rl: () => (/* reexport safe */ _BreakdownBar_js__WEBPACK_IMPORTED_MODULE_37__.r),
 /* harmony export */   sk: () => (/* reexport safe */ _ColorPicker_js__WEBPACK_IMPORTED_MODULE_13__.s),
 /* harmony export */   t$: () => (/* reexport safe */ _layout_js__WEBPACK_IMPORTED_MODULE_0__.t$),
+/* harmony export */   tE: () => (/* reexport safe */ _Toast_js__WEBPACK_IMPORTED_MODULE_23__.tE),
 /* harmony export */   tF: () => (/* reexport safe */ _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_47__.M),
 /* harmony export */   tg: () => (/* reexport safe */ _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_47__.t),
 /* harmony export */   tm: () => (/* reexport safe */ _RelationshipGraph_js__WEBPACK_IMPORTED_MODULE_10__.t),
@@ -12388,19 +12456,21 @@ let __webpack_exports__ = {};
 /* harmony import */ var _examples_split_button_jsx_source__WEBPACK_IMPORTED_MODULE_150__ = __webpack_require__(1940);
 /* harmony import */ var _examples_breadcrumbs_jsx__WEBPACK_IMPORTED_MODULE_151__ = __webpack_require__(2983);
 /* harmony import */ var _examples_breadcrumbs_jsx_source__WEBPACK_IMPORTED_MODULE_152__ = __webpack_require__(6301);
-/* harmony import */ var _examples_toast_demo_jsx__WEBPACK_IMPORTED_MODULE_153__ = __webpack_require__(6458);
-/* harmony import */ var _examples_toast_demo_jsx_source__WEBPACK_IMPORTED_MODULE_154__ = __webpack_require__(4342);
-/* harmony import */ var _examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_155__ = __webpack_require__(5025);
-/* harmony import */ var _examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_156__ = __webpack_require__(9679);
-/* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_157__ = __webpack_require__(4509);
-/* harmony import */ var _examples_markdown_viewer_jsx__WEBPACK_IMPORTED_MODULE_158__ = __webpack_require__(9903);
-/* harmony import */ var _examples_markdown_viewer_jsx_source__WEBPACK_IMPORTED_MODULE_159__ = __webpack_require__(3493);
-/* harmony import */ var _examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_160__ = __webpack_require__(8666);
-/* harmony import */ var _examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_161__ = __webpack_require__(5289);
-/* harmony import */ var _examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_162__ = __webpack_require__(7177);
-/* harmony import */ var _examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_163__ = __webpack_require__(6951);
-/* harmony import */ var _examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_164__ = __webpack_require__(1155);
-/* harmony import */ var _examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_165__ = __webpack_require__(1169);
+/* harmony import */ var _examples_async_toast_jsx__WEBPACK_IMPORTED_MODULE_153__ = __webpack_require__(7843);
+/* harmony import */ var _examples_async_toast_jsx_source__WEBPACK_IMPORTED_MODULE_154__ = __webpack_require__(9289);
+/* harmony import */ var _examples_toast_demo_jsx__WEBPACK_IMPORTED_MODULE_155__ = __webpack_require__(6458);
+/* harmony import */ var _examples_toast_demo_jsx_source__WEBPACK_IMPORTED_MODULE_156__ = __webpack_require__(4342);
+/* harmony import */ var _examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_157__ = __webpack_require__(5025);
+/* harmony import */ var _examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_158__ = __webpack_require__(9679);
+/* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_159__ = __webpack_require__(4509);
+/* harmony import */ var _examples_markdown_viewer_jsx__WEBPACK_IMPORTED_MODULE_160__ = __webpack_require__(9903);
+/* harmony import */ var _examples_markdown_viewer_jsx_source__WEBPACK_IMPORTED_MODULE_161__ = __webpack_require__(3493);
+/* harmony import */ var _examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_162__ = __webpack_require__(8666);
+/* harmony import */ var _examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_163__ = __webpack_require__(5289);
+/* harmony import */ var _examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_164__ = __webpack_require__(7177);
+/* harmony import */ var _examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_165__ = __webpack_require__(6951);
+/* harmony import */ var _examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_166__ = __webpack_require__(1155);
+/* harmony import */ var _examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_167__ = __webpack_require__(1169);
 
 
 
@@ -12581,12 +12651,14 @@ const h=react__WEBPACK_IMPORTED_MODULE_21__.createElement;
 
 
 
+
+
 const widgets=[
- {id:"before-after-viewer",name:"Before / After Viewer",tag:"Controls",symbol:"◧",summary:"Compare two layers in one frame with a draggable divider and keyboard controls.",examples:[["Compare color treatments","Reveal the original or a warm edit of the same landscape.",_examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_162__/* ["default"] */ .A,_examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_163__]]},
+ {id:"before-after-viewer",name:"Before / After Viewer",tag:"Controls",symbol:"◧",summary:"Compare two layers in one frame with a draggable divider and keyboard controls.",examples:[["Compare color treatments","Reveal the original or a warm edit of the same landscape.",_examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_164__/* ["default"] */ .A,_examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_165__]]},
  {id:"canvas-3d",name:"Canvas3D",tag:"Controls",symbol:"◇",summary:"An embeddable 3D viewer with optional playback controls and a host control API.",examples:[["Live avatar viewer","Try the Talking Skull, Expressive Robot, Fox, and Darkness Shibu.",_examples_canvas_3d_jsx__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A,_examples_canvas_3d_jsx_source__WEBPACK_IMPORTED_MODULE_1__]]},
  {id:"media-gallery",name:"Media Gallery",tag:"Controls",symbol:"▧",summary:"Browse images and video with a large preview and scrolling thumbnails.",examples:[["Landscape previews","Explore illustrated field studies with a scene inspector that follows the selected image or video. Use the arrows or thumbnail strip to browse.",_examples_media_gallery_jsx__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A,_examples_media_gallery_jsx_source__WEBPACK_IMPORTED_MODULE_6__],["Storefront layout","A flush package preview with thumbnails directly below. Media labels and position announcements remain available to assistive technology.",_examples_media_gallery_jsx__WEBPACK_IMPORTED_MODULE_5__/* .StorefrontMediaGalleryDemo */ .k,_examples_media_gallery_jsx_source__WEBPACK_IMPORTED_MODULE_6__]]},
- {id:"markdown-viewer",name:"Markdown Viewer",tag:"Data",symbol:"M",summary:"Preview help or generated Markdown as safe, readable content with copyable code.",examples:[["Live Markdown preview","Edit the text, try a safe link, or copy the fenced command.",_examples_markdown_viewer_jsx__WEBPACK_IMPORTED_MODULE_158__/* ["default"] */ .A,_examples_markdown_viewer_jsx_source__WEBPACK_IMPORTED_MODULE_159__]]},
- {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",_examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_160__/* ["default"] */ .A,_examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_161__]]},
+ {id:"markdown-viewer",name:"Markdown Viewer",tag:"Data",symbol:"M",summary:"Preview help or generated Markdown as safe, readable content with copyable code.",examples:[["Live Markdown preview","Edit the text, try a safe link, or copy the fenced command.",_examples_markdown_viewer_jsx__WEBPACK_IMPORTED_MODULE_160__/* ["default"] */ .A,_examples_markdown_viewer_jsx_source__WEBPACK_IMPORTED_MODULE_161__]]},
+ {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",_examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_162__/* ["default"] */ .A,_examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_163__]]},
  {id:"item-picker",name:"Item Picker",tag:"Controls",symbol:"+",summary:"Show the current choice on a large button, then choose from a floating picker with search and keyboard navigation.",examples:[["Palette choices","Open the palette picker. Use arrows to preview, Enter to choose, or Escape to keep the current palette.",_examples_item_picker_jsx__WEBPACK_IMPORTED_MODULE_135__/* ["default"] */ .A,_examples_item_picker_jsx_source__WEBPACK_IMPORTED_MODULE_136__],["Background choices","Choose an animated gradient, an illustration, or a pattern. The large preview respects reduced-motion settings.",_examples_background_picker_jsx__WEBPACK_IMPORTED_MODULE_141__/* ["default"] */ .A,_examples_background_picker_jsx_source__WEBPACK_IMPORTED_MODULE_142__],
     ["Avatar and Background","Preview committed artwork or sample video, and try mock browse and upload actions. Candidate thumbnails stay still.",_examples_media_item_picker_jsx__WEBPACK_IMPORTED_MODULE_137__/* ["default"] */ .A,_examples_media_item_picker_jsx_source__WEBPACK_IMPORTED_MODULE_138__],
     ["Animated Background Picker","A large live selection opens a grid of animated previews. Choose None to clear the animation.",_examples_animated_background_picker_jsx__WEBPACK_IMPORTED_MODULE_139__/* ["default"] */ .A,_examples_animated_background_picker_jsx_source__WEBPACK_IMPORTED_MODULE_140__]]},
@@ -12605,9 +12677,9 @@ const widgets=[
     ["Floating title bar","Minimize, maximize, or close; the demo owns window state.",_examples_window_chrome_jsx__WEBPACK_IMPORTED_MODULE_143__/* ["default"] */ .A,_examples_window_chrome_jsx_source__WEBPACK_IMPORTED_MODULE_146__],
     ["Taskbar windows","Launch Notes and Counter, then minimize, restore or close them without losing their app state.",_examples_window_taskbar_jsx__WEBPACK_IMPORTED_MODULE_144__/* ["default"] */ .A,_examples_window_taskbar_jsx_source__WEBPACK_IMPORTED_MODULE_145__]]}
   ]},
- {id:"filter-bar",name:"Filter Bar",tag:"Controls",symbol:"≡",summary:"Group dependent filters and announce how many rows match.",examples:[["Filter a list of assignments","Pick a workspace to narrow the project options, then refine by status. The example owns its filters and result count.",_examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_164__/* ["default"] */ .A,_examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_165__]]},
+ {id:"filter-bar",name:"Filter Bar",tag:"Controls",symbol:"≡",summary:"Group dependent filters and announce how many rows match.",examples:[["Filter a list of assignments","Pick a workspace to narrow the project options, then refine by status. The example owns its filters and result count.",_examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_166__/* ["default"] */ .A,_examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_167__]]},
  {id:"toggle-controls",name:"Switch and Button Group",tag:"Controls",symbol:"↔",summary:"Toggle a setting, choose one mode, or independently enable several overlays.",examples:[["View controls","Compare immediate and sliding switches, then use arrows to skip the unavailable split layout.",_examples_toggle_controls_jsx__WEBPACK_IMPORTED_MODULE_147__/* ["default"] */ .A,_examples_toggle_controls_jsx_source__WEBPACK_IMPORTED_MODULE_148__],["Split button","A primary action and a separate menu trigger.",_examples_split_button_jsx__WEBPACK_IMPORTED_MODULE_149__/* ["default"] */ .A,_examples_split_button_jsx_source__WEBPACK_IMPORTED_MODULE_150__]]},
- {id:"toast",name:"Toast Notifications",tag:"Feedback",symbol:"!",summary:"Display a timed or sticky announcement in one of six controlled positions.",examples:[["Notifications and positions","Place a notification in a corner, then dismiss it or wait for the timed one.",_examples_toast_demo_jsx__WEBPACK_IMPORTED_MODULE_153__/* ["default"] */ .A,_examples_toast_demo_jsx_source__WEBPACK_IMPORTED_MODULE_154__],["Rich message and icon","Show a longer, scrollable message with a custom icon and a concise announcement.",_examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_155__/* ["default"] */ .A,_examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_156__],["Countdown bar variants","Compare solid, segmented, and numeric countdowns. Hover or focus the toast to pause it.",_examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_155__/* .ToastProgressDemo */ .E,_examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_156__]]},
+ {id:"toast",name:"Toast Notifications",tag:"Feedback",symbol:"!",summary:"Display a timed or sticky announcement in one of six controlled positions.",examples:[["Notifications and positions","Place a notification in a corner, then dismiss it or wait for the timed one.",_examples_toast_demo_jsx__WEBPACK_IMPORTED_MODULE_155__/* ["default"] */ .A,_examples_toast_demo_jsx_source__WEBPACK_IMPORTED_MODULE_156__],["Rich message and icon","Show a longer, scrollable message with a custom icon and a concise announcement.",_examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_157__/* ["default"] */ .A,_examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_158__],["Countdown bar variants","Compare solid, segmented, and numeric countdowns. Hover or focus the toast to pause it.",_examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_157__/* .ToastProgressDemo */ .E,_examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_158__],["Async preview action","Run a local preview simulation. The first run fails; retry to see the progress and success states.",_examples_async_toast_jsx__WEBPACK_IMPORTED_MODULE_153__/* ["default"] */ .A,_examples_async_toast_jsx_source__WEBPACK_IMPORTED_MODULE_154__]]},
 
  {id:"menu-bar",name:"Menu Bar",tag:"Commands",symbol:"≡",
   summary:"Organize app commands into traditional dropdown menus.",
@@ -12701,7 +12773,7 @@ function CatalogSidebarTree({activeId}){
  react__WEBPACK_IMPORTED_MODULE_21__.useEffect(()=>{
   if(activeCategory)setExpanded(current=>current.includes(activeCategory)?current:[...current,activeCategory]);
  },[activeId,activeCategory]);
- return h(dear_imreact__WEBPACK_IMPORTED_MODULE_157__/* .TreeView */ .GS,{nodes:catalogTreeNodes,label:"Catalog widget tree",className:"catalog-tree",
+ return h(dear_imreact__WEBPACK_IMPORTED_MODULE_159__/* .TreeView */ .GS,{nodes:catalogTreeNodes,label:"Catalog widget tree",className:"catalog-tree",
   selectedId:activeId,expandedIds:expanded,onExpandedChange:setExpanded,showGuides:true,
   getHref:node=>node.data?.href,
   renderIcon:node=>node.data?.symbol??"▱",
@@ -12733,8 +12805,8 @@ function Example({item,index,catalogTheme}){
        h("button",{key:value,type:"button","aria-pressed":theme===value,onClick:()=>setThemeOverride(value)},label)))),
     h("div",{className:"preview-content"},h(Preview))),
    h("section",{className:"code catalog-source","data-preview-theme":theme,"aria-label":title+" source code"},
-    h(dear_imreact__WEBPACK_IMPORTED_MODULE_157__/* .CollapsiblePanel */ .je,{title:"React example",defaultOpen:false,headingLevel:3,className:"catalog-source-panel"},
-     h(dear_imreact__WEBPACK_IMPORTED_MODULE_157__/* .CodeView */ .xi,{value:source,label:"Source for "+title,language:"JSX"}))
+    h(dear_imreact__WEBPACK_IMPORTED_MODULE_159__/* .CollapsiblePanel */ .je,{title:"React example",defaultOpen:false,headingLevel:3,className:"catalog-source-panel"},
+     h(dear_imreact__WEBPACK_IMPORTED_MODULE_159__/* .CodeView */ .xi,{value:source,label:"Source for "+title,language:"JSX"}))
    )));
 }
 function useCatalogUpdate(){

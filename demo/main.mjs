@@ -161,6 +161,8 @@ import SplitButtonDemo from "./examples/split-button.jsx";
 import splitButtonCode from "./examples/split-button.jsx?source";
 import BreadcrumbsDemo from "./examples/breadcrumbs.jsx";
 import breadcrumbsCode from "./examples/breadcrumbs.jsx?source";
+import AsyncToastDemo from "./examples/async-toast.jsx";
+import asyncToastCode from "./examples/async-toast.jsx?source";
 import ToastDemo from "./examples/toast-demo.jsx";
 import toastCode from "./examples/toast-demo.jsx?source";
 import ToastRichDemo,{ToastProgressDemo} from "./examples/toast-rich-demo.jsx";
@@ -204,7 +206,7 @@ const widgets=[
   ]},
  {id:"filter-bar",name:"Filter Bar",tag:"Controls",symbol:"≡",summary:"Group dependent filters and announce how many rows match.",examples:[["Filter a list of assignments","Pick a workspace to narrow the project options, then refine by status. The example owns its filters and result count.",FilterBarDemo,filterBarSource]]},
  {id:"toggle-controls",name:"Switch and Button Group",tag:"Controls",symbol:"↔",summary:"Toggle a setting, choose one mode, or independently enable several overlays.",examples:[["View controls","Compare immediate and sliding switches, then use arrows to skip the unavailable split layout.",ToggleDemo,toggleCode],["Split button","A primary action and a separate menu trigger.",SplitButtonDemo,splitButtonCode]]},
- {id:"toast",name:"Toast Notifications",tag:"Feedback",symbol:"!",summary:"Display a timed or sticky announcement in one of six controlled positions.",examples:[["Notifications and positions","Place a notification in a corner, then dismiss it or wait for the timed one.",ToastDemo,toastCode],["Rich message and icon","Show a longer, scrollable message with a custom icon and a concise announcement.",ToastRichDemo,toastRichCode],["Countdown bar variants","Compare solid, segmented, and numeric countdowns. Hover or focus the toast to pause it.",ToastProgressDemo,toastRichCode]]},
+ {id:"toast",name:"Toast Notifications",tag:"Feedback",symbol:"!",summary:"Display a timed or sticky announcement in one of six controlled positions.",examples:[["Notifications and positions","Place a notification in a corner, then dismiss it or wait for the timed one.",ToastDemo,toastCode],["Rich message and icon","Show a longer, scrollable message with a custom icon and a concise announcement.",ToastRichDemo,toastRichCode],["Countdown bar variants","Compare solid, segmented, and numeric countdowns. Hover or focus the toast to pause it.",ToastProgressDemo,toastRichCode],["Async preview action","Run a local preview simulation. The first run fails; retry to see the progress and success states.",AsyncToastDemo,asyncToastCode]]},
 
  {id:"menu-bar",name:"Menu Bar",tag:"Commands",symbol:"≡",
   summary:"Organize app commands into traditional dropdown menus.",
