@@ -32,6 +32,7 @@ Each demo has an interactive preview and a **React example** panel you can expan
 | [Docking Workspace](https://patrick-w-mcmahon.github.io/dear-imreact/#docking) | Try complex layouts, drag panels out and back, and lock their positions. |
 | [DockArea](https://patrick-w-mcmahon.github.io/dear-imreact/#dock-area) | Try the optional docking API and save or restore a layout. |
 | [Breadcrumbs](https://patrick-w-mcmahon.github.io/dear-imreact/#breadcrumbs) | Navigate a long path with a keyboard-friendly overflow. |\n| [Diagram Canvas](https://patrick-w-mcmahon.github.io/dear-imreact/#diagram-canvas) | Arrange states with keyboard or drag and inspect directed connections. |
+| [Pagination](https://patrick-w-mcmahon.github.io/dear-imreact/#pagination) | Jump to a numbered page with automatic ellipses. |
 | [Tree View](https://patrick-w-mcmahon.github.io/dear-imreact/#tree-view) | Browse and search folders, or try classic connector lines and square expand controls. |
 | [Collapsible Panel](https://patrick-w-mcmahon.github.io/dear-imreact/#collapsible-panel) | Collapse content without losing its state. |
 | [Pan and Zoom Viewport](https://patrick-w-mcmahon.github.io/dear-imreact/#pan-zoom) | Pan and zoom a canvas or diagram. |
@@ -341,3 +342,16 @@ markings and cannot intercept meter input. The app controls its animation.
 Choose `variant="ham-radio"` for a black scale, white markings, and a sliding
 indicator. Pass `needleColor` (or theme the `--di-vu-pointer` CSS token) to set
 one solid pointer color independently of the level and face.
+
+### Pagination
+
+`Pagination` is controlled and uses one-based page numbers. It emits the requested
+page through `onPageChange`; the host owns selection, navigation, and any data loading.
+Choose `variant="numbered"` (default), `"compact"`, or `"jump"`.
+Use `showFirstLast` for explicit First and Last buttons and `siblingCount` to
+change the number of neighbors in the numbered layout. With fewer than two pages
+it renders nothing.
+
+```tsx
+<Pagination page={page} pageCount={pageCount} onPageChange={setPage} />
+```
