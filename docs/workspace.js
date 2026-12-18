@@ -777,7 +777,8 @@ function BeforeAfterDemo() {
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   A: () => (/* binding */ BreadcrumbsDemo)
+/* harmony export */   A: () => (/* binding */ BreadcrumbsDemo),
+/* harmony export */   l: () => (/* binding */ ExplorerBreadcrumbsDemo)
 /* harmony export */ });
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3387);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(1755);
@@ -795,6 +796,22 @@ function BreadcrumbsDemo() {
                     event.preventDefault();
                     setDepth(Number(item.id) + 1);
                 } }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => setDepth(trail.length), children: "Reset path" }) })] });
+}
+const explorerLabels = ["Workspace", "Projects", "Media Studio", "Audio"];
+const paths = explorerLabels.map((_, index) => "/" + explorerLabels.slice(0, index + 1).join("/"));
+function ExplorerBreadcrumbsDemo() {
+    const [index, setIndex] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(paths.length - 1);
+    const [error, setError] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("");
+    const items = explorerLabels.slice(0, index + 1).map((label, i) => ({ id: String(i), label, href: "#path-" + i }));
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", { children: ["Click a folder, click the blank area, or choose Edit path. Try typing ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("code", { children: "/Workspace/Projects" }), "."] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .Breadcrumbs */ .BI, { label: "Example project path", items: items, onNavigate: (item, event) => { event.preventDefault(); setIndex(Number(item.id)); setError(""); }, pathEditor: { path: paths[index], onPathSubmit: value => {
+                        const next = paths.indexOf(value);
+                        if (next < 0) {
+                            setError("Folder not found in this demo.");
+                            return;
+                        }
+                        setIndex(next);
+                        setError("");
+                    } } }), error && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", { role: "status", children: error }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => { setIndex(paths.length - 1); setError(""); }, children: "Reset path" }) })] });
 }
 
 
@@ -930,8 +947,8 @@ function makeAtlas() {
     draw.fillRect(74, 4, 11, 6);
     return atlas;
 }
-function Canvas2DDemo() {
-    const [atlas, setAtlas] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null), [paused, setPaused] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false), [selected, setSelected] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("scout");
+function AtlasScene({ paused }) {
+    const [atlas, setAtlas] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null), [selected, setSelected] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("scout");
     const [positions, setPositions] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({ scout: 48, beacon: 145 });
     (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => { setAtlas(makeAtlas()); }, []);
     const sprites = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => atlas ? [
@@ -939,7 +956,127 @@ function Canvas2DDemo() {
         { id: "beacon", x: positions.beacon, y: 40, width: 54, height: 65, source: atlas, layer: 2, interactive: true, crop: cell(64) },
     ] : [], [atlas, positions]);
     const move = (delta) => setPositions(prev => ({ ...prev, [selected]: Math.max(3, Math.min(235, prev[selected] + delta)) }));
-    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", { children: "Click a sprite, or select and move one with the buttons." }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { role: "group", "aria-label": "Sprite controls", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", "aria-pressed": selected === "scout", onClick: () => setSelected("scout"), children: "Select Scout" }), " ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", "aria-pressed": selected === "beacon", onClick: () => setSelected("beacon"), children: "Select Beacon" }), " ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => move(-12), children: "Move left" }), " ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => move(12), children: "Move right" }), " ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => setPaused(value => !value), children: paused ? "Resume animation" : "Pause animation" })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", { children: ["Selected: ", selected === "scout" ? "Scout" : "Beacon"] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .Canvas2D */ .$G, { label: "A teal Scout rover and purple Beacon on a rocky plain", width: 300, height: 120, sprites: sprites, paused: paused, onHit: hit => setSelected(hit.id), style: { background: "linear-gradient(#26344d 0 59%, #534958 60% 100%)", imageRendering: "pixelated" } })] });
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", { children: "Click a sprite, or select and move one with the buttons." }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { role: "group", "aria-label": "Sprite controls", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", "aria-pressed": selected === "scout", onClick: () => setSelected("scout"), children: "Select Scout" }), " ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", "aria-pressed": selected === "beacon", onClick: () => setSelected("beacon"), children: "Select Beacon" }), " ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => move(-12), children: "Move left" }), " ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => move(12), children: "Move right" })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", { children: ["Selected: ", selected === "scout" ? "Scout" : "Beacon"] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .Canvas2D */ .$G, { label: "A teal Scout rover and purple Beacon on a rocky plain", width: 300, height: 120, sprites: sprites, paused: paused, onHit: hit => setSelected(hit.id), style: { background: "linear-gradient(#26344d 0 59%, #534958 60% 100%)", imageRendering: "pixelated" } })] });
+}
+const sceneChoices = [["atlas", "Atlas Sprites"], ["particles", "Particle Playground"], ["orb", "Glowing Orb"]];
+const WIDTH = 320, HEIGHT = 160;
+const swatches = { Jade: ["#57ffd9", "#66b7ff"], Solar: ["#ffce76", "#ff816e"], Violet: ["#f1a4ff", "#9c99ff"] };
+function sheet(size, count, paint) {
+    const canvas = document.createElement("canvas"), cols = 8;
+    canvas.width = cols * size;
+    canvas.height = Math.ceil(count / cols) * size;
+    const ctx = canvas.getContext("2d"), frames = [];
+    if (!ctx)
+        return null;
+    for (let i = 0; i < count; i++) {
+        const x = (i % cols) * size, y = Math.floor(i / cols) * size;
+        frames.push({ x, y, width: size, height: size });
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.beginPath();
+        ctx.rect(0, 0, size, size);
+        ctx.clip();
+        paint(ctx, i / count, i);
+        ctx.restore();
+    }
+    return { canvas, frames };
+}
+function dots() {
+    const canvas = document.createElement("canvas");
+    canvas.width = WIDTH;
+    canvas.height = HEIGHT;
+    const ctx = canvas.getContext("2d");
+    if (!ctx)
+        return canvas;
+    for (let i = 0; i < 62; i++) {
+        const x = (i * 137 + 17) % WIDTH, y = (i * 79 + 7) % HEIGHT;
+        ctx.fillStyle = i % 4 === 0 ? "#adccea7d" : "#7395ba3f";
+        ctx.fillRect(x, y, i % 9 === 0 ? 2 : 1, i % 9 === 0 ? 2 : 1);
+    }
+    return canvas;
+}
+function glow(ctx, x, y, r, color) {
+    const gradient = ctx.createRadialGradient(x, y, 0, x, y, r);
+    gradient.addColorStop(0, color);
+    gradient.addColorStop(1, color.slice(0, 7) + "00");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+}
+function makeParticles(colors) {
+    return sheet(116, 32, (ctx, t) => {
+        const progress = Math.pow(t, .63), fade = Math.pow(1 - t, 1.3);
+        glow(ctx, 58, 58, 21 + t * 19, colors[0] + Math.round(120 * fade).toString(16).padStart(2, "0"));
+        for (let i = 0; i < 36; i++) {
+            const a = i * 2.39996, dist = 6 + progress * (22 + (i * 13 % 23));
+            const x = 58 + Math.cos(a) * dist, y = 58 + Math.sin(a) * dist + t * t * 12;
+            ctx.globalAlpha = fade;
+            ctx.strokeStyle = colors[i % 2];
+            ctx.lineWidth = i % 4 === 0 ? 1.7 : .85;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x - Math.cos(a) * 8, y - Math.sin(a) * 8);
+            ctx.stroke();
+            ctx.fillStyle = i % 6 === 0 ? "#fff6db" : colors[i % 2];
+            ctx.fillRect(x - 1, y - 1, i % 4 === 0 ? 2.4 : 1.5, i % 4 === 0 ? 2.4 : 1.5);
+        }
+    });
+}
+function makeOrb(colors) {
+    return sheet(144, 32, (ctx, t) => {
+        const phase = t * Math.PI * 2, breathe = Math.sin(phase);
+        glow(ctx, 72, 72, 64, colors[1] + "62");
+        glow(ctx, 72, 72, 32 + breathe * 2, colors[0] + "c8");
+        glow(ctx, 72, 72, 13, "#eefeffbd");
+        for (let i = 0; i < 3; i++) {
+            ctx.save();
+            ctx.translate(72, 72);
+            ctx.rotate(-.67 + i * .66);
+            ctx.strokeStyle = colors[i % 2] + "80";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 48 + i * 5, 20 + i * 3, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            const a = phase * (i === 1 ? -1 : 1) + i * 2.1, x = Math.cos(a) * (48 + i * 5), y = Math.sin(a) * (20 + i * 3);
+            glow(ctx, x, y, 9, colors[i % 2] + "d7");
+            ctx.fillStyle = "#efffff";
+            ctx.fillRect(x - 1, y - 1, 2, 2);
+            ctx.restore();
+        }
+        ctx.strokeStyle = colors[0] + "68";
+        ctx.setLineDash([1, 5]);
+        ctx.beginPath();
+        ctx.arc(72, 72, 63, 0, 2 * Math.PI);
+        ctx.stroke();
+    });
+}
+function AnimatedScene({ scene, paused }) {
+    const [palette, setPalette] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("Jade"), [burst, setBurst] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({ x: 160, y: 80, serial: 0 });
+    const [assets, setAssets] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null);
+    (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
+        setAssets({ field: dots(), sheet: (scene === "particles" ? makeParticles : makeOrb)(swatches[palette]) });
+    }, [scene, palette]);
+    const particles = scene === "particles";
+    const burstAt = (x, y) => setBurst(old => ({
+        x: Math.round(Math.max(25, Math.min(WIDTH - 25, x))),
+        y: Math.round(Math.max(20, Math.min(HEIGHT - 20, y))), serial: old.serial + 1
+    }));
+    const sprites = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => {
+        if (!assets?.sheet)
+            return [];
+        const { field, sheet: { canvas, frames } } = assets;
+        const size = particles ? 116 : 144;
+        return [
+            { id: "sky", x: 0, y: 0, width: WIDTH, height: HEIGHT, source: field, interactive: particles },
+            { id: particles ? "burst-" + burst.serial : "orb", x: (particles ? burst.x : WIDTH / 2) - size / 2,
+                y: (particles ? burst.y : HEIGHT / 2) - size / 2, width: size, height: size, source: canvas, layer: 1,
+                animations: { pulse: { frames, framesPerSecond: particles ? 20 : 16 } }, animation: "pulse" }
+        ];
+    }, [assets, particles, burst]);
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", { children: particles ? "Click the starfield to move the repeating burst, or use a launch button." : "A luminous core with three offset orbital rings. Change the palette to see all layers recolor." }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { role: "group", "aria-label": particles ? "Particle controls" : "Orb controls", style: { display: "flex", flexWrap: "wrap", gap: ".45rem", marginBottom: ".7rem" }, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", { children: ["Palette ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("select", { value: palette, onChange: event => setPalette(event.target.value), children: Object.keys(swatches).map(name => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", { children: name }, name)) })] }), particles && [["Launch left", 65], ["Launch center", 160], ["Launch right", 255]].map(([label, x]) => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => burstAt(x, 80), children: label }, label))] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .Canvas2D */ .$G, { label: particles ? "Starfield with a colored particle burst" : "Glowing core with orbiting lights", width: WIDTH, height: HEIGHT, sprites: sprites, paused: paused, onHit: particles ? ({ x, y }) => burstAt(x, y) : undefined, style: { background: "radial-gradient(ellipse at 52% 45%,#162943,#080f21 73%)", borderRadius: 8, cursor: particles ? "crosshair" : undefined } })] });
+}
+function Canvas2DDemo() {
+    const [scene, setScene] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("atlas"), [paused, setPaused] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false);
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { role: "group", "aria-label": "Canvas2D scenes", style: { display: "flex", flexWrap: "wrap", gap: ".45rem" }, children: [sceneChoices.map(([id, label]) => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", "aria-pressed": scene === id, onClick: () => setScene(id), children: label }, id)), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", "aria-pressed": paused, onClick: () => setPaused(value => !value), children: "Pause animation" })] }), scene === "atlas" ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(AtlasScene, { paused: paused }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(AnimatedScene, { scene: scene, paused: paused }, scene)] });
 }
 
 
@@ -4154,7 +4291,7 @@ module.exports = "import React, {useId, useState} from \"react\";\r\nimport {Bef
 /***/ 6301
 (module) {
 
-module.exports = "import React,{useState} from \"react\";\r\nimport {Breadcrumbs} from \"dear-imreact\";\r\n\r\nconst trail=[\"Workspace\",\"Projects\",\"Media Studio\",\"Projects 2026\",\"Winter Campaign\",\"Audio\",\"Narration\",\"Mix review\"];\r\nexport default function BreadcrumbsDemo(){\r\n  const [depth,setDepth]=useState(trail.length),[limit,setLimit]=useState(4);\r\n  const items=trail.slice(0,depth).map((label,index)=>({id:String(index),label,href:\"#breadcrumb-\"+index}));\r\n  return <div>\r\n    <label>Visible slots <select value={limit} onChange={event=>setLimit(Number(event.target.value))}>\r\n      {[3,4,5,8].map(n=><option key={n} value={n}>{n}</option>)}\r\n    </select></label>\r\n    <Breadcrumbs items={items} maxVisible={limit} onNavigate={(item,event)=>{\r\n      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;\r\n      event.preventDefault();\r\n      setDepth(Number(item.id)+1);\r\n    }}/>\r\n    <p><button type=\"button\" onClick={()=>setDepth(trail.length)}>Reset path</button></p>\r\n  </div>;\r\n}\r\n";
+module.exports = "import React,{useState} from \"react\";\r\nimport {Breadcrumbs} from \"dear-imreact\";\r\n\r\nconst trail=[\"Workspace\",\"Projects\",\"Media Studio\",\"Projects 2026\",\"Winter Campaign\",\"Audio\",\"Narration\",\"Mix review\"];\r\nexport default function BreadcrumbsDemo(){\r\n  const [depth,setDepth]=useState(trail.length),[limit,setLimit]=useState(4);\r\n  const items=trail.slice(0,depth).map((label,index)=>({id:String(index),label,href:\"#breadcrumb-\"+index}));\r\n  return <div>\r\n    <label>Visible slots <select value={limit} onChange={event=>setLimit(Number(event.target.value))}>\r\n      {[3,4,5,8].map(n=><option key={n} value={n}>{n}</option>)}\r\n    </select></label>\r\n    <Breadcrumbs items={items} maxVisible={limit} onNavigate={(item,event)=>{\r\n      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;\r\n      event.preventDefault();\r\n      setDepth(Number(item.id)+1);\r\n    }}/>\r\n    <p><button type=\"button\" onClick={()=>setDepth(trail.length)}>Reset path</button></p>\r\n  </div>;\r\n}\r\n\r\nconst explorerLabels=[\"Workspace\",\"Projects\",\"Media Studio\",\"Audio\"];\r\nconst paths=explorerLabels.map((_,index)=>\"/\"+explorerLabels.slice(0,index+1).join(\"/\"));\r\nexport function ExplorerBreadcrumbsDemo(){\r\n  const [index,setIndex]=useState(paths.length-1);\r\n  const [error,setError]=useState(\"\");\r\n  const items=explorerLabels.slice(0,index+1).map((label,i)=>({id:String(i),label,href:\"#path-\"+i}));\r\n  return <div>\r\n    <p>Click a folder, click the blank area, or choose Edit path. Try typing <code>/Workspace/Projects</code>.</p>\r\n    <Breadcrumbs label=\"Example project path\" items={items}\r\n      onNavigate={(item,event)=>{event.preventDefault();setIndex(Number(item.id));setError(\"\");}}\r\n      pathEditor={{path:paths[index],onPathSubmit:value=>{\r\n        const next=paths.indexOf(value);\r\n        if(next<0){setError(\"Folder not found in this demo.\");return;}\r\n        setIndex(next);setError(\"\");\r\n      }}}/>\r\n    {error&&<p role=\"status\">{error}</p>}\r\n    <p><button type=\"button\" onClick={()=>{setIndex(paths.length-1);setError(\"\");}}>Reset path</button></p>\r\n  </div>;\r\n}\r\n";
 
 /***/ },
 
@@ -4175,7 +4312,7 @@ module.exports = "import React from \"react\";\r\nimport {CandlestickChart} from
 /***/ 6322
 (module) {
 
-module.exports = "import {useEffect,useMemo,useState} from \"react\";\r\nimport {Canvas2D} from \"dear-imreact\";\r\n\r\nconst cell=(x)=>({x,y:0,width:32,height:32});\r\nconst blink={frames:[cell(0),cell(32)],framesPerSecond:2};\r\nfunction makeAtlas(){\r\n  const atlas=document.createElement(\"canvas\");\r\n  atlas.width=96; atlas.height=32;\r\n  const draw=atlas.getContext(\"2d\");\r\n  for(let i=0;i<2;i++){\r\n    const x=i*32;\r\n    draw.fillStyle=\"#173131\";draw.fillRect(x+2,20,28,10);\r\n    draw.fillStyle=\"#54e4b2\";draw.fillRect(x+5,8,24,14);\r\n    draw.fillStyle=\"#a7f9ef\";draw.fillRect(x+16,3,10,8);\r\n    draw.fillStyle=i===0?\"#d5fef4\":\"#efad65\";draw.fillRect(x+25,13,5,4);\r\n    draw.fillStyle=\"#94afc7\";draw.fillRect(x+6,23,5,5);draw.fillRect(x+20,23,5,5);\r\n  }\r\n  draw.fillStyle=\"#8363af\";draw.fillRect(77,12,5,19);\r\n  draw.fillStyle=\"#caa3ff\";draw.fillRect(68,6,23,10);\r\n  draw.fillStyle=\"#fff0c2\";draw.fillRect(74,4,11,6);\r\n  return atlas;\r\n}\r\n\r\nexport default function Canvas2DDemo(){\r\n  const [atlas,setAtlas]=useState(null),[paused,setPaused]=useState(false),[selected,setSelected]=useState(\"scout\");\r\n  const [positions,setPositions]=useState({scout:48,beacon:145});\r\n  useEffect(()=>{setAtlas(makeAtlas());},[]);\r\n  const sprites=useMemo(()=>atlas?[\r\n    {id:\"scout\",x:positions.scout,y:43,width:62,height:62,source:atlas,layer:1,interactive:true,animations:{blink},animation:\"blink\"},\r\n    {id:\"beacon\",x:positions.beacon,y:40,width:54,height:65,source:atlas,layer:2,interactive:true,crop:cell(64)},\r\n  ]:[],[atlas,positions]);\r\n  const move=(delta)=>setPositions(prev=>({...prev,[selected]:Math.max(3,Math.min(235,prev[selected]+delta))}));\r\n  return <div>\r\n    <p>Click a sprite, or select and move one with the buttons.</p>\r\n    <div role=\"group\" aria-label=\"Sprite controls\">\r\n      <button type=\"button\" aria-pressed={selected===\"scout\"} onClick={()=>setSelected(\"scout\")}>Select Scout</button>{\" \"}\r\n      <button type=\"button\" aria-pressed={selected===\"beacon\"} onClick={()=>setSelected(\"beacon\")}>Select Beacon</button>{\" \"}\r\n      <button type=\"button\" onClick={()=>move(-12)}>Move left</button>{\" \"}\r\n      <button type=\"button\" onClick={()=>move(12)}>Move right</button>{\" \"}\r\n      <button type=\"button\" onClick={()=>setPaused(value=>!value)}>{paused?\"Resume animation\":\"Pause animation\"}</button>\r\n    </div>\r\n    <p>Selected: {selected===\"scout\"?\"Scout\":\"Beacon\"}</p>\r\n    <Canvas2D label=\"A teal Scout rover and purple Beacon on a rocky plain\" width={300} height={120}\r\n      sprites={sprites} paused={paused} onHit={hit=>setSelected(hit.id)}\r\n      style={{background:\"linear-gradient(#26344d 0 59%, #534958 60% 100%)\",imageRendering:\"pixelated\"}}/>\r\n  </div>;\r\n}\r\n";
+module.exports = "import {useEffect,useMemo,useState} from \"react\";\r\nimport {Canvas2D} from \"dear-imreact\";\r\n\r\nconst cell=(x)=>({x,y:0,width:32,height:32});\r\nconst blink={frames:[cell(0),cell(32)],framesPerSecond:2};\r\nfunction makeAtlas(){\r\n  const atlas=document.createElement(\"canvas\");\r\n  atlas.width=96; atlas.height=32;\r\n  const draw=atlas.getContext(\"2d\");\r\n  for(let i=0;i<2;i++){\r\n    const x=i*32;\r\n    draw.fillStyle=\"#173131\";draw.fillRect(x+2,20,28,10);\r\n    draw.fillStyle=\"#54e4b2\";draw.fillRect(x+5,8,24,14);\r\n    draw.fillStyle=\"#a7f9ef\";draw.fillRect(x+16,3,10,8);\r\n    draw.fillStyle=i===0?\"#d5fef4\":\"#efad65\";draw.fillRect(x+25,13,5,4);\r\n    draw.fillStyle=\"#94afc7\";draw.fillRect(x+6,23,5,5);draw.fillRect(x+20,23,5,5);\r\n  }\r\n  draw.fillStyle=\"#8363af\";draw.fillRect(77,12,5,19);\r\n  draw.fillStyle=\"#caa3ff\";draw.fillRect(68,6,23,10);\r\n  draw.fillStyle=\"#fff0c2\";draw.fillRect(74,4,11,6);\r\n  return atlas;\r\n}\r\n\r\nfunction AtlasScene({paused}){\r\n  const [atlas,setAtlas]=useState(null),[selected,setSelected]=useState(\"scout\");\r\n  const [positions,setPositions]=useState({scout:48,beacon:145});\r\n  useEffect(()=>{setAtlas(makeAtlas());},[]);\r\n  const sprites=useMemo(()=>atlas?[\r\n    {id:\"scout\",x:positions.scout,y:43,width:62,height:62,source:atlas,layer:1,interactive:true,animations:{blink},animation:\"blink\"},\r\n    {id:\"beacon\",x:positions.beacon,y:40,width:54,height:65,source:atlas,layer:2,interactive:true,crop:cell(64)},\r\n  ]:[],[atlas,positions]);\r\n  const move=(delta)=>setPositions(prev=>({...prev,[selected]:Math.max(3,Math.min(235,prev[selected]+delta))}));\r\n  return <div>\r\n    <p>Click a sprite, or select and move one with the buttons.</p>\r\n    <div role=\"group\" aria-label=\"Sprite controls\">\r\n      <button type=\"button\" aria-pressed={selected===\"scout\"} onClick={()=>setSelected(\"scout\")}>Select Scout</button>{\" \"}\r\n      <button type=\"button\" aria-pressed={selected===\"beacon\"} onClick={()=>setSelected(\"beacon\")}>Select Beacon</button>{\" \"}\r\n      <button type=\"button\" onClick={()=>move(-12)}>Move left</button>{\" \"}\r\n      <button type=\"button\" onClick={()=>move(12)}>Move right</button>\r\n    </div>\r\n    <p>Selected: {selected===\"scout\"?\"Scout\":\"Beacon\"}</p>\r\n    <Canvas2D label=\"A teal Scout rover and purple Beacon on a rocky plain\" width={300} height={120}\r\n      sprites={sprites} paused={paused} onHit={hit=>setSelected(hit.id)}\r\n      style={{background:\"linear-gradient(#26344d 0 59%, #534958 60% 100%)\",imageRendering:\"pixelated\"}}/>\r\n  </div>;\r\n}\r\n\r\nconst sceneChoices=[[\"atlas\",\"Atlas Sprites\"],[\"particles\",\"Particle Playground\"],[\"orb\",\"Glowing Orb\"]];\r\nconst WIDTH=320,HEIGHT=160;\r\nconst swatches={Jade:[\"#57ffd9\",\"#66b7ff\"],Solar:[\"#ffce76\",\"#ff816e\"],Violet:[\"#f1a4ff\",\"#9c99ff\"]};\r\n\r\nfunction sheet(size,count,paint){\r\n  const canvas=document.createElement(\"canvas\"), cols=8;\r\n  canvas.width=cols*size; canvas.height=Math.ceil(count/cols)*size;\r\n  const ctx=canvas.getContext(\"2d\"),frames=[];\r\n  if(!ctx)return null;\r\n  for(let i=0;i<count;i++){\r\n    const x=(i%cols)*size,y=Math.floor(i/cols)*size;\r\n    frames.push({x,y,width:size,height:size});\r\n    ctx.save();ctx.translate(x,y);ctx.beginPath();ctx.rect(0,0,size,size);ctx.clip();\r\n    paint(ctx,i/count,i);ctx.restore();\r\n  }\r\n  return {canvas,frames};\r\n}\r\n\r\nfunction dots(){\r\n  const canvas=document.createElement(\"canvas\");\r\n  canvas.width=WIDTH;canvas.height=HEIGHT;\r\n  const ctx=canvas.getContext(\"2d\");\r\n  if(!ctx)return canvas;\r\n  for(let i=0;i<62;i++){\r\n    const x=(i*137+17)%WIDTH,y=(i*79+7)%HEIGHT;\r\n    ctx.fillStyle=i%4===0?\"#adccea7d\":\"#7395ba3f\";\r\n    ctx.fillRect(x,y,i%9===0?2:1,i%9===0?2:1);\r\n  }\r\n  return canvas;\r\n}\r\n\r\nfunction glow(ctx,x,y,r,color){\r\n  const gradient=ctx.createRadialGradient(x,y,0,x,y,r);\r\n  gradient.addColorStop(0,color);gradient.addColorStop(1,color.slice(0,7)+\"00\");\r\n  ctx.fillStyle=gradient;ctx.fillRect(x-r,y-r,r*2,r*2);\r\n}\r\n\r\nfunction makeParticles(colors){\r\n  return sheet(116,32,(ctx,t)=>{\r\n    const progress=Math.pow(t,.63),fade=Math.pow(1-t,1.3);\r\n    glow(ctx,58,58,21+t*19,colors[0]+Math.round(120*fade).toString(16).padStart(2,\"0\"));\r\n    for(let i=0;i<36;i++){\r\n      const a=i*2.39996,dist=6+progress*(22+(i*13%23));\r\n      const x=58+Math.cos(a)*dist,y=58+Math.sin(a)*dist+t*t*12;\r\n      ctx.globalAlpha=fade;ctx.strokeStyle=colors[i%2];ctx.lineWidth=i%4===0?1.7:.85;\r\n      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-Math.cos(a)*8,y-Math.sin(a)*8);ctx.stroke();\r\n      ctx.fillStyle=i%6===0?\"#fff6db\":colors[i%2];ctx.fillRect(x-1,y-1,i%4===0?2.4:1.5,i%4===0?2.4:1.5);\r\n    }\r\n  });\r\n}\r\n\r\nfunction makeOrb(colors){\r\n  return sheet(144,32,(ctx,t)=>{\r\n    const phase=t*Math.PI*2,breathe=Math.sin(phase);\r\n    glow(ctx,72,72,64,colors[1]+\"62\");\r\n    glow(ctx,72,72,32+breathe*2,colors[0]+\"c8\");\r\n    glow(ctx,72,72,13,\"#eefeffbd\");\r\n    for(let i=0;i<3;i++){\r\n      ctx.save();ctx.translate(72,72);ctx.rotate(-.67+i*.66);\r\n      ctx.strokeStyle=colors[i%2]+\"80\";ctx.lineWidth=1;\r\n      ctx.beginPath();ctx.ellipse(0,0,48+i*5,20+i*3,0,0,Math.PI*2);ctx.stroke();\r\n      const a=phase*(i===1?-1:1)+i*2.1,x=Math.cos(a)*(48+i*5),y=Math.sin(a)*(20+i*3);\r\n      glow(ctx,x,y,9,colors[i%2]+\"d7\");ctx.fillStyle=\"#efffff\";ctx.fillRect(x-1,y-1,2,2);\r\n      ctx.restore();\r\n    }\r\n    ctx.strokeStyle=colors[0]+\"68\";ctx.setLineDash([1,5]);\r\n    ctx.beginPath();ctx.arc(72,72,63,0,2*Math.PI);ctx.stroke();\r\n  });\r\n}\r\n\r\nfunction AnimatedScene({scene,paused}){\r\n  const [palette,setPalette]=useState(\"Jade\"),[burst,setBurst]=useState({x:160,y:80,serial:0});\r\n  const [assets,setAssets]=useState(null);\r\n  useEffect(()=>{\r\n    setAssets({field:dots(),sheet:(scene===\"particles\"?makeParticles:makeOrb)(swatches[palette])});\r\n  },[scene,palette]);\r\n  const particles=scene===\"particles\";\r\n  const burstAt=(x,y)=>setBurst(old=>({\r\n    x:Math.round(Math.max(25,Math.min(WIDTH-25,x))),\r\n    y:Math.round(Math.max(20,Math.min(HEIGHT-20,y))),serial:old.serial+1\r\n  }));\r\n  const sprites=useMemo(()=>{\r\n    if(!assets?.sheet)return [];\r\n    const {field,sheet:{canvas,frames}}=assets;\r\n    const size=particles?116:144;\r\n    return [\r\n      {id:\"sky\",x:0,y:0,width:WIDTH,height:HEIGHT,source:field,interactive:particles},\r\n      {id:particles?\"burst-\"+burst.serial:\"orb\",x:(particles?burst.x:WIDTH/2)-size/2,\r\n       y:(particles?burst.y:HEIGHT/2)-size/2,width:size,height:size,source:canvas,layer:1,\r\n       animations:{pulse:{frames,framesPerSecond:particles?20:16}},animation:\"pulse\"}\r\n    ];\r\n  },[assets,particles,burst]);\r\n  return <>\r\n    <p>{particles?\"Click the starfield to move the repeating burst, or use a launch button.\":\"A luminous core with three offset orbital rings. Change the palette to see all layers recolor.\"}</p>\r\n    <div role=\"group\" aria-label={particles?\"Particle controls\":\"Orb controls\"}\r\n      style={{display:\"flex\",flexWrap:\"wrap\",gap:\".45rem\",marginBottom:\".7rem\"}}>\r\n      <label>Palette <select value={palette} onChange={event=>setPalette(event.target.value)}>\r\n        {Object.keys(swatches).map(name=><option key={name}>{name}</option>)}\r\n      </select></label>\r\n      {particles&&[[\"Launch left\",65],[\"Launch center\",160],[\"Launch right\",255]].map(([label,x])=>\r\n        <button key={label} type=\"button\" onClick={()=>burstAt(x,80)}>{label}</button>)}\r\n    </div>\r\n    <Canvas2D label={particles?\"Starfield with a colored particle burst\":\"Glowing core with orbiting lights\"}\r\n      width={WIDTH} height={HEIGHT} sprites={sprites} paused={paused}\r\n      onHit={particles?({x,y})=>burstAt(x,y):undefined}\r\n      style={{background:\"radial-gradient(ellipse at 52% 45%,#162943,#080f21 73%)\",borderRadius:8,cursor:particles?\"crosshair\":undefined}}/>\r\n  </>;\r\n}\r\n\r\nexport default function Canvas2DDemo(){\r\n  const [scene,setScene]=useState(\"atlas\"),[paused,setPaused]=useState(false);\r\n  return <div>\r\n    <div role=\"group\" aria-label=\"Canvas2D scenes\" style={{display:\"flex\",flexWrap:\"wrap\",gap:\".45rem\"}}>\r\n      {sceneChoices.map(([id,label])=><button key={id} type=\"button\" aria-pressed={scene===id}\r\n        onClick={()=>setScene(id)}>{label}</button>)}\r\n      <button type=\"button\" aria-pressed={paused} onClick={()=>setPaused(value=>!value)}>Pause animation</button>\r\n    </div>\r\n    {scene===\"atlas\"?<AtlasScene paused={paused}/>:<AnimatedScene key={scene} scene={scene} paused={paused}/>}\r\n  </div>;\r\n}\r\n";
 
 /***/ },
 
@@ -5026,7 +5163,28 @@ function BeforeAfterViewer({ before, after, beforeLabel = "Before", afterLabel =
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(1755);
 
 
-function Breadcrumbs({ items, label = "Breadcrumb", maxVisible = 5, separator = "›", onNavigate }) {
+const primary = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+const pathBarStyle = { display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6, minWidth: 0, padding: "4px 6px",
+    border: "1px solid var(--di-border,var(--line-strong,#667085))", borderRadius: 6 };
+function Breadcrumbs({ items, label = "Breadcrumb", maxVisible = 5, separator, onNavigate, pathEditor }) {
+    const [draft, setDraft] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null);
+    const input = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+    const editButton = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+    const restore = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(false);
+    const canEdit = pathEditor !== undefined;
+    const editing = canEdit && draft !== null;
+    (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
+        if (editing) {
+            input.current?.focus();
+            input.current?.select();
+        }
+        else if (restore.current) {
+            restore.current = false;
+            editButton.current?.focus();
+        }
+    }, [editing]);
+    (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => { if (!canEdit)
+        setDraft(null); }, [canEdit]);
     const disclosure = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
     const summary = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
     const limit = Number.isFinite(maxVisible) ? Math.max(3, Math.floor(maxVisible)) : 5;
@@ -5044,8 +5202,29 @@ function Breadcrumbs({ items, label = "Breadcrumb", maxVisible = 5, separator = 
         document.addEventListener("pointerdown", closeOutside);
         return () => document.removeEventListener("pointerdown", closeOutside);
     }, [folded]);
-    if (!items.length)
+    if (!items.length && !pathEditor)
         return null;
+    function beginEdit() {
+        if (pathEditor && !editing)
+            setDraft(pathEditor.path);
+    }
+    function finishEdit(submit) {
+        if (!pathEditor || draft === null)
+            return;
+        restore.current = true;
+        setDraft(null);
+        if (submit)
+            pathEditor.onPathSubmit(draft);
+    }
+    function editKey(event) {
+        if (event.key !== "Enter" && event.key !== "Escape")
+            return;
+        if (event.nativeEvent.isComposing)
+            return;
+        event.preventDefault();
+        event.stopPropagation();
+        finishEdit(event.key === "Enter");
+    }
     const current = items[items.length - 1];
     function escape(event) {
         if (event.key !== "Escape" || !event.currentTarget.open)
@@ -5056,11 +5235,13 @@ function Breadcrumbs({ items, label = "Breadcrumb", maxVisible = 5, separator = 
         summary.current?.focus();
     }
     function entry(item, inOverflow = false) {
-        if (item === current)
+        const isCurrent = item === current;
+        if (isCurrent && (!pathEditor || !item.href))
             return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", { "aria-current": "page", children: item.label });
-        return item.href ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("a", { href: item.href, onClick: event => {
-                onNavigate?.(item, event);
-                if (inOverflow && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+        return item.href ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("a", { href: item.href, "aria-current": isCurrent ? "page" : undefined, onClick: event => {
+                if (!pathEditor || primary(event))
+                    onNavigate?.(item, event);
+                if (inOverflow && primary(event)) {
                     if (disclosure.current)
                         disclosure.current.open = false;
                     if (event.defaultPrevented && document.activeElement === event.currentTarget)
@@ -5068,8 +5249,13 @@ function Breadcrumbs({ items, label = "Breadcrumb", maxVisible = 5, separator = 
                 }
             }, children: item.label }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", { children: item.label });
     }
-    const divider = (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", { "aria-hidden": "true", className: "di-breadcrumb-separator", children: separator });
-    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("nav", { className: "di-breadcrumbs", "aria-label": label, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("ol", { className: "di-breadcrumb-list", children: [folded && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("li", { children: entry(items[0]) }, items[0].id), folded && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("li", { className: "di-breadcrumb-fold", children: [divider, (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("details", { ref: disclosure, onKeyDown: escape, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("summary", { ref: summary, "aria-label": `Show ${hidden.length} hidden breadcrumbs`, children: "\u2026" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("ol", { "aria-label": "Hidden breadcrumbs", children: hidden.map(item => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("li", { children: entry(item, true) }, item.id)) })] })] }), tail.map((item, index) => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("li", { children: [(folded || index > 0) && divider, entry(item)] }, item.id))] }) });
+    const divider = (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", { "aria-hidden": "true", className: "di-breadcrumb-separator", children: separator === undefined ? (pathEditor ? "/" : "›") : separator });
+    const trail = (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("ol", { className: "di-breadcrumb-list", children: [folded && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("li", { children: entry(items[0]) }, items[0].id), folded && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("li", { className: "di-breadcrumb-fold", children: [divider, (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("details", { ref: disclosure, onKeyDown: escape, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("summary", { ref: summary, "aria-label": `Show ${hidden.length} hidden breadcrumbs`, children: "\u2026" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("ol", { "aria-label": "Hidden breadcrumbs", children: hidden.map(item => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("li", { children: entry(item, true) }, item.id)) })] })] }), tail.map((item, index) => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("li", { children: [(folded || index > 0) && divider, entry(item)] }, item.id))] });
+    if (!pathEditor)
+        return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("nav", { className: "di-breadcrumbs", "aria-label": label, children: trail });
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("nav", { className: "di-breadcrumbs di-breadcrumbs-path", "aria-label": label, style: pathBarStyle, children: editing ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", { ref: input, type: "text", "aria-label": pathEditor.inputLabel ?? "Full path", value: draft ?? "", onChange: event => setDraft(event.target.value), onKeyDown: editKey, autoComplete: "off", spellCheck: false, style: { flex: "1 1 130px", minWidth: 0 } }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => finishEdit(true), children: "Go" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => finishEdit(false), children: "Cancel" })] }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [trail, (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", { className: "di-breadcrumb-path-blank", "aria-hidden": "true", style: { display: "block", alignSelf: "stretch", flex: "1 1 32px", minBlockSize: 30, cursor: "text" }, onClick: event => { if (primary(event))
+                        beginEdit(); } }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { ref: editButton, type: "button", onClick: event => { if (primary(event))
+                        beginEdit(); }, children: pathEditor.editLabel ?? "Edit path" })] }) });
 }
 
 
@@ -13149,7 +13335,7 @@ const widgets=[
   summary:"Arrange editor panels with tab groups, docking previews and resizable splits.",
   examples:[["Editor workspace","Drag a tab before or after another; Preview is closable, while Editor stays. Reset brings the original tabs back.",_examples_dock_default_jsx__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A,_examples_dock_default_jsx_source__WEBPACK_IMPORTED_MODULE_26__],["Position lock","Drag a tab away from the strip to float it, then drag its title bar onto a strip to dock it again. Lock the layout to keep panels in place.",_examples_dock_position_lock_jsx__WEBPACK_IMPORTED_MODULE_111__/* ["default"] */ .A,_examples_dock_position_lock_jsx_source__WEBPACK_IMPORTED_MODULE_112__],["Production workspace","A library, tabbed canvas, inspector, and bottom panels. Edit the artwork, rearrange panels, or try the compact layout.",_examples_dock_complex_jsx__WEBPACK_IMPORTED_MODULE_113__/* ["default"] */ .A,_examples_dock_complex_jsx_source__WEBPACK_IMPORTED_MODULE_114__],["Light inspector","Reorder six tabs across two groups. Tools and Inspector stay open; the others can close. Reset brings them back.",_examples_dock_light_jsx__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A,_examples_dock_light_jsx_source__WEBPACK_IMPORTED_MODULE_28__],["Floating panels","Drag a tab into open space to float it, or focus the tab and press Alt+Shift+F. Drag the floating title bar to a panel edge to split, or onto a tab strip to join.",_examples_dock_floating_jsx__WEBPACK_IMPORTED_MODULE_109__/* ["default"] */ .A,_examples_dock_floating_jsx_source__WEBPACK_IMPORTED_MODULE_110__],["Rounded tabs","Rounded top corners, set with tabRadius: 10px.",_examples_dock_rounded_jsx__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A,_examples_dock_rounded_jsx_source__WEBPACK_IMPORTED_MODULE_30__],["Square tabs","The same workspace with square corners, set with tabRadius: 0px.",_examples_dock_square_jsx__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A,_examples_dock_square_jsx_source__WEBPACK_IMPORTED_MODULE_32__],["Soft-rounded tabs","A larger 16px radius softens the same top corners.",_examples_dock_soft_round_jsx__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A,_examples_dock_soft_round_jsx_source__WEBPACK_IMPORTED_MODULE_34__],["Left-cut tabs","The leading edge is diagonal and the trailing edge stays square.",_examples_dock_cut_start_jsx__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A,_examples_dock_cut_start_jsx_source__WEBPACK_IMPORTED_MODULE_36__],["Right-cut tabs","The trailing edge is diagonal, with room for the close button.",_examples_dock_cut_end_jsx__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A,_examples_dock_cut_end_jsx_source__WEBPACK_IMPORTED_MODULE_38__]]},
  {id:"dock-area",name:"DockArea",tag:"Layout",symbol:"D",summary:"An optional docking API with a separate saved-layout format.",examples:[["DockArea layout","Drag a tab into a panel body away from the guides to float it. Drop on a guide or tab strip to dock it.",_examples_dock_area_jsx__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A,_examples_dock_area_jsx_source__WEBPACK_IMPORTED_MODULE_5__]]},
- {id:"breadcrumbs",name:"Breadcrumbs",tag:"Navigation",symbol:"›",summary:"Show an ordered path with native links and a keyboard-friendly overflow disclosure.",examples:[["Responsive path","Change the visible slots; open the ellipsis to reach every hidden ancestor. The current page stays visible.",_examples_breadcrumbs_jsx__WEBPACK_IMPORTED_MODULE_153__/* ["default"] */ .A,_examples_breadcrumbs_jsx_source__WEBPACK_IMPORTED_MODULE_154__]]},
+ {id:"breadcrumbs",name:"Breadcrumbs",tag:"Navigation",symbol:"›",summary:"Show an ordered path with native links and a keyboard-friendly overflow disclosure.",examples:[["Responsive path","Change the visible slots; open the ellipsis to reach every hidden ancestor. The current page stays visible.",_examples_breadcrumbs_jsx__WEBPACK_IMPORTED_MODULE_153__/* ["default"] */ .A,_examples_breadcrumbs_jsx_source__WEBPACK_IMPORTED_MODULE_154__],["Explorer path editing","Choose a folder or edit the full path. Enter submits it to the demo; Escape cancels.",_examples_breadcrumbs_jsx__WEBPACK_IMPORTED_MODULE_153__/* .ExplorerBreadcrumbsDemo */ .l,_examples_breadcrumbs_jsx_source__WEBPACK_IMPORTED_MODULE_154__]]},
  {id:"tree-view",name:"Tree View",tag:"Navigation",symbol:"⌘",
   summary:"Explore nested content with mouse controls, arrow keys and type-ahead.",
   examples:[["Documentation tree","Expand API reference, then select a child to update the label.",_examples_tree_default_jsx__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A,_examples_tree_default_jsx_source__WEBPACK_IMPORTED_MODULE_40__],["Searchable tree","Filter by name. Matching branches open automatically, and clearing the search restores your prior expansion.",_examples_tree_search_jsx__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A,_examples_tree_search_jsx_source__WEBPACK_IMPORTED_MODULE_42__],["Terminal folders","Compact rows, a green palette, and alternate icons.",_examples_tree_terminal_jsx__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A,_examples_tree_terminal_jsx_source__WEBPACK_IMPORTED_MODULE_44__],["Classic folders","Old-school branch connectors and square toggles, shown in dark and light themes.",_examples_tree_classic_jsx__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A,_examples_tree_classic_jsx_source__WEBPACK_IMPORTED_MODULE_46__]]},
