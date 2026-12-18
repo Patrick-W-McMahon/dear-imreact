@@ -32,12 +32,14 @@ Each demo has an interactive preview and a **React example** panel you can expan
 | [Docking Workspace](https://patrick-w-mcmahon.github.io/dear-imreact/#docking) | Try complex layouts, drag panels out and back, and lock their positions. |
 | [DockArea](https://patrick-w-mcmahon.github.io/dear-imreact/#dock-area) | Try the optional docking API and save or restore a layout. |
 | [Breadcrumbs](https://patrick-w-mcmahon.github.io/dear-imreact/#breadcrumbs) | Navigate a long path with a keyboard-friendly overflow. |\n| [Diagram Canvas](https://patrick-w-mcmahon.github.io/dear-imreact/#diagram-canvas) | Arrange states with keyboard or drag and inspect directed connections. |
+| [Responsive Navigation](https://patrick-w-mcmahon.github.io/dear-imreact/#responsive-navigation) | Reuse one menu as a sidebar, rail, or phone overlay. |
 | [Pagination](https://patrick-w-mcmahon.github.io/dear-imreact/#pagination) | Jump to a numbered page with automatic ellipses. |
 | [Tree View](https://patrick-w-mcmahon.github.io/dear-imreact/#tree-view) | Browse and search folders, or try classic connector lines and square expand controls. |
 | [Collapsible Panel](https://patrick-w-mcmahon.github.io/dear-imreact/#collapsible-panel) | Collapse content without losing its state. |
 | [Pan and Zoom Viewport](https://patrick-w-mcmahon.github.io/dear-imreact/#pan-zoom) | Pan and zoom a canvas or diagram. |
 | [Glass Panel](https://patrick-w-mcmahon.github.io/dear-imreact/#glass-panel) | Compare frosted and opaque surfaces. |
 | [Card Grid](https://patrick-w-mcmahon.github.io/dear-imreact/#card-grid) | Arrange responsive cards with optional action rails. |
+| [Adaptive Split View](https://patrick-w-mcmahon.github.io/dear-imreact/#adaptive-split-view) | Switch between two panes on phones without losing edits. |
 | [Canvas 2D](https://patrick-w-mcmahon.github.io/dear-imreact/#canvas-2d) | Try layered atlas sprites, animation, and pointer selection. |
 | [Canvas3D](https://patrick-w-mcmahon.github.io/dear-imreact/#canvas-3d) | Compare [in-canvas controls](https://patrick-w-mcmahon.github.io/dear-imreact/canvas3d-preview.html) with [external controls](https://patrick-w-mcmahon.github.io/dear-imreact/canvas3d-preview.html?controls=external) that drive the same viewer. Try the [scene environment demo](https://patrick-w-mcmahon.github.io/dear-imreact/canvas3d-preview.html?scene=environment) for sky, ground, and lighting. |
 | [Media Gallery](https://patrick-w-mcmahon.github.io/dear-imreact/#media-gallery) | Browse images and video with thumbnails and preview arrows. Video never autoplays. |
@@ -355,3 +357,15 @@ it renders nothing.
 ```tsx
 <Pagination page={page} pageCount={pageCount} onPageChange={setPage} />
 ```
+
+### Adaptive Split View
+
+Use `AdaptiveSplitView` with labeled `primary` and `secondary` pane content. It measures its own width: equal panes from 960px, a 40/60 split from 600px, and a pane switcher below 600px. Both pane trees stay mounted, so switching does not discard unsaved input. Use `activePane` and `onActivePaneChange` for a controlled selection, or `defaultActivePane` for a local default. The host owns the pane content and its data.
+
+### Responsive Navigation
+
+Pass one set of `items` and the current `activeId` to the shell. It chooses a
+sidebar, rail, or top-bar overlay from the container width (default cutoffs 600
+and 960 pixels). Links are native and routing/permissions remain in the app.
+`collapsed` and `onCollapsedChange` optionally let the host own the wide-layout
+preference. The workspace children stay mounted when navigation changes.
