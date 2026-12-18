@@ -29,6 +29,7 @@ export * from "./WindowChrome.js";
 export * from "./ToggleControls.js";
 
 export * from "./Toast.js";
+export * from "./Breadcrumbs.js";
 
 export * from "./SpreadsheetViewport.js";
 export * from "./orgChartLayout.js";
