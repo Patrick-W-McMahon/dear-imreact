@@ -889,6 +889,62 @@ function CandleDemo() {
 
 /***/ },
 
+/***/ 7414
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   A: () => (/* binding */ Canvas2DDemo)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3387);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(1755);
+/* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
+
+
+
+const cell = (x) => ({ x, y: 0, width: 32, height: 32 });
+const blink = { frames: [cell(0), cell(32)], framesPerSecond: 2 };
+function makeAtlas() {
+    const atlas = document.createElement("canvas");
+    atlas.width = 96;
+    atlas.height = 32;
+    const draw = atlas.getContext("2d");
+    for (let i = 0; i < 2; i++) {
+        const x = i * 32;
+        draw.fillStyle = "#173131";
+        draw.fillRect(x + 2, 20, 28, 10);
+        draw.fillStyle = "#54e4b2";
+        draw.fillRect(x + 5, 8, 24, 14);
+        draw.fillStyle = "#a7f9ef";
+        draw.fillRect(x + 16, 3, 10, 8);
+        draw.fillStyle = i === 0 ? "#d5fef4" : "#efad65";
+        draw.fillRect(x + 25, 13, 5, 4);
+        draw.fillStyle = "#94afc7";
+        draw.fillRect(x + 6, 23, 5, 5);
+        draw.fillRect(x + 20, 23, 5, 5);
+    }
+    draw.fillStyle = "#8363af";
+    draw.fillRect(77, 12, 5, 19);
+    draw.fillStyle = "#caa3ff";
+    draw.fillRect(68, 6, 23, 10);
+    draw.fillStyle = "#fff0c2";
+    draw.fillRect(74, 4, 11, 6);
+    return atlas;
+}
+function Canvas2DDemo() {
+    const [atlas, setAtlas] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null), [paused, setPaused] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false), [selected, setSelected] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("scout");
+    const [positions, setPositions] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({ scout: 48, beacon: 145 });
+    (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => { setAtlas(makeAtlas()); }, []);
+    const sprites = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => atlas ? [
+        { id: "scout", x: positions.scout, y: 43, width: 62, height: 62, source: atlas, layer: 1, interactive: true, animations: { blink }, animation: "blink" },
+        { id: "beacon", x: positions.beacon, y: 40, width: 54, height: 65, source: atlas, layer: 2, interactive: true, crop: cell(64) },
+    ] : [], [atlas, positions]);
+    const move = (delta) => setPositions(prev => ({ ...prev, [selected]: Math.max(3, Math.min(235, prev[selected] + delta)) }));
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", { children: "Click a sprite, or select and move one with the buttons." }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { role: "group", "aria-label": "Sprite controls", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", "aria-pressed": selected === "scout", onClick: () => setSelected("scout"), children: "Select Scout" }), " ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", "aria-pressed": selected === "beacon", onClick: () => setSelected("beacon"), children: "Select Beacon" }), " ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => move(-12), children: "Move left" }), " ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => move(12), children: "Move right" }), " ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => setPaused(value => !value), children: paused ? "Resume animation" : "Pause animation" })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", { children: ["Selected: ", selected === "scout" ? "Scout" : "Beacon"] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .Canvas2D */ .$G, { label: "A teal Scout rover and purple Beacon on a rocky plain", width: 300, height: 120, sprites: sprites, paused: paused, onHit: hit => setSelected(hit.id), style: { background: "linear-gradient(#26344d 0 59%, #534958 60% 100%)", imageRendering: "pixelated" } })] });
+}
+
+
+/***/ },
+
 /***/ 2653
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -4083,6 +4139,13 @@ module.exports = "import React from \"react\";\r\nimport {CandlestickChart} from
 
 /***/ },
 
+/***/ 6322
+(module) {
+
+module.exports = "import {useEffect,useMemo,useState} from \"react\";\r\nimport {Canvas2D} from \"dear-imreact\";\r\n\r\nconst cell=(x)=>({x,y:0,width:32,height:32});\r\nconst blink={frames:[cell(0),cell(32)],framesPerSecond:2};\r\nfunction makeAtlas(){\r\n  const atlas=document.createElement(\"canvas\");\r\n  atlas.width=96; atlas.height=32;\r\n  const draw=atlas.getContext(\"2d\");\r\n  for(let i=0;i<2;i++){\r\n    const x=i*32;\r\n    draw.fillStyle=\"#173131\";draw.fillRect(x+2,20,28,10);\r\n    draw.fillStyle=\"#54e4b2\";draw.fillRect(x+5,8,24,14);\r\n    draw.fillStyle=\"#a7f9ef\";draw.fillRect(x+16,3,10,8);\r\n    draw.fillStyle=i===0?\"#d5fef4\":\"#efad65\";draw.fillRect(x+25,13,5,4);\r\n    draw.fillStyle=\"#94afc7\";draw.fillRect(x+6,23,5,5);draw.fillRect(x+20,23,5,5);\r\n  }\r\n  draw.fillStyle=\"#8363af\";draw.fillRect(77,12,5,19);\r\n  draw.fillStyle=\"#caa3ff\";draw.fillRect(68,6,23,10);\r\n  draw.fillStyle=\"#fff0c2\";draw.fillRect(74,4,11,6);\r\n  return atlas;\r\n}\r\n\r\nexport default function Canvas2DDemo(){\r\n  const [atlas,setAtlas]=useState(null),[paused,setPaused]=useState(false),[selected,setSelected]=useState(\"scout\");\r\n  const [positions,setPositions]=useState({scout:48,beacon:145});\r\n  useEffect(()=>{setAtlas(makeAtlas());},[]);\r\n  const sprites=useMemo(()=>atlas?[\r\n    {id:\"scout\",x:positions.scout,y:43,width:62,height:62,source:atlas,layer:1,interactive:true,animations:{blink},animation:\"blink\"},\r\n    {id:\"beacon\",x:positions.beacon,y:40,width:54,height:65,source:atlas,layer:2,interactive:true,crop:cell(64)},\r\n  ]:[],[atlas,positions]);\r\n  const move=(delta)=>setPositions(prev=>({...prev,[selected]:Math.max(3,Math.min(235,prev[selected]+delta))}));\r\n  return <div>\r\n    <p>Click a sprite, or select and move one with the buttons.</p>\r\n    <div role=\"group\" aria-label=\"Sprite controls\">\r\n      <button type=\"button\" aria-pressed={selected===\"scout\"} onClick={()=>setSelected(\"scout\")}>Select Scout</button>{\" \"}\r\n      <button type=\"button\" aria-pressed={selected===\"beacon\"} onClick={()=>setSelected(\"beacon\")}>Select Beacon</button>{\" \"}\r\n      <button type=\"button\" onClick={()=>move(-12)}>Move left</button>{\" \"}\r\n      <button type=\"button\" onClick={()=>move(12)}>Move right</button>{\" \"}\r\n      <button type=\"button\" onClick={()=>setPaused(value=>!value)}>{paused?\"Resume animation\":\"Pause animation\"}</button>\r\n    </div>\r\n    <p>Selected: {selected===\"scout\"?\"Scout\":\"Beacon\"}</p>\r\n    <Canvas2D label=\"A teal Scout rover and purple Beacon on a rocky plain\" width={300} height={120}\r\n      sprites={sprites} paused={paused} onHit={hit=>setSelected(hit.id)}\r\n      style={{background:\"linear-gradient(#26344d 0 59%, #534958 60% 100%)\",imageRendering:\"pixelated\"}}/>\r\n  </div>;\r\n}\r\n";
+
+/***/ },
+
 /***/ 6283
 (module) {
 
@@ -5075,6 +5138,183 @@ function CandlestickChart({ data, title, description, categoryLabel = "Period", 
                             const key = ["open", "high", "low", "close"][j];
                             return ohlc && Number.isFinite(ohlc[key]) ? formatValue(ohlc[key]) : "—";
                         } })] })] });
+}
+
+
+/***/ },
+
+/***/ 7235
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   $: () => (/* binding */ Canvas2D)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3387);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(1755);
+
+
+const dimension = (value) => Number.isFinite(value) ? Math.min(8192, Math.max(1, value)) : 1;
+const finite = (value, fallback) => typeof value === "number" && Number.isFinite(value) ? value : fallback;
+const valid = (rect) => [rect.x, rect.y, rect.width, rect.height].every(Number.isFinite) && rect.width > 0 && rect.height > 0;
+function fit(boxWidth, boxHeight, width, height) {
+    const scale = Math.min(boxWidth / width, boxHeight / height);
+    return { scale, x: (boxWidth - width * scale) / 2, y: (boxHeight - height * scale) / 2 };
+}
+function ready(source) {
+    if ("naturalWidth" in source)
+        return source.complete && source.naturalWidth > 0;
+    if ("readyState" in source)
+        return source.readyState >= 2;
+    return true;
+}
+function animationFor(sprite) {
+    const { animations, animation } = sprite;
+    if (!animation || !animations || !Object.hasOwn(animations, animation))
+        return;
+    const value = animations[animation];
+    return value.frames.length && value.framesPerSecond > 0 && Number.isFinite(value.framesPerSecond) ? value : undefined;
+}
+/** A fit-to-box sprite viewer. Scene and image ownership stay with the host. */
+function Canvas2D({ label, width, height, sprites, paused = false, revision, onHit, className, style }) {
+    const canvas = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+    const elapsed = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(0);
+    const clips = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(new Map());
+    const drawn = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)([]);
+    const w = dimension(width), h = dimension(height);
+    const ordered = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => [...sprites].sort((a, b) => finite(a.layer, 0) - finite(b.layer, 0)), [sprites]);
+    (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
+        const node = canvas.current;
+        if (!node)
+            return;
+        const doc = node.ownerDocument, win = doc.defaultView, ctx = node.getContext("2d");
+        if (!win || !ctx)
+            return;
+        const motion = win.matchMedia("(prefers-reduced-motion: reduce)");
+        let frame = 0, last, stopped = false;
+        const activeIds = new Set();
+        for (const item of ordered) {
+            if (!item.animation || !animationFor(item))
+                continue;
+            activeIds.add(item.id);
+            if (clips.current.get(item.id)?.name !== item.animation)
+                clips.current.set(item.id, { name: item.animation, start: elapsed.current });
+        }
+        for (const id of clips.current.keys())
+            if (!activeIds.has(id))
+                clips.current.delete(id);
+        function draw(now) {
+            if (stopped || !node || !win || !ctx)
+                return;
+            const active = !paused && !motion.matches && !doc.hidden;
+            if (now !== undefined && active && last !== undefined)
+                elapsed.current += Math.max(0, now - last);
+            if (now !== undefined)
+                last = active ? now : undefined;
+            drawn.current = [];
+            const bounds = node.getBoundingClientRect();
+            if (bounds.width <= 0 || bounds.height <= 0)
+                return;
+            const dpr = Math.min(win.devicePixelRatio || 1, 8192 / Math.max(bounds.width, bounds.height), Math.sqrt(16_000_000 / (bounds.width * bounds.height)));
+            const pixelsW = Math.max(1, Math.round(bounds.width * dpr)), pixelsH = Math.max(1, Math.round(bounds.height * dpr));
+            if (node.width !== pixelsW)
+                node.width = pixelsW;
+            if (node.height !== pixelsH)
+                node.height = pixelsH;
+            const transform = fit(bounds.width, bounds.height, w, h);
+            const sx = node.width / bounds.width, sy = node.height / bounds.height;
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, node.width, node.height);
+            ctx.save();
+            ctx.setTransform(transform.scale * sx, 0, 0, transform.scale * sy, transform.x * sx, transform.y * sy);
+            ctx.beginPath();
+            ctx.rect(0, 0, w, h);
+            ctx.clip();
+            let playing = false;
+            for (const item of ordered) {
+                const opacity = Math.max(0, Math.min(1, finite(item.opacity, 1)));
+                if (!valid(item) || opacity === 0 || !ready(item.source))
+                    continue;
+                let crop = item.crop;
+                const animation = animationFor(item), clip = clips.current.get(item.id);
+                if (animation && clip) {
+                    const length = animation.frames.length, fps = Math.min(60, animation.framesPerSecond);
+                    const step = Math.floor((elapsed.current - clip.start) * fps / 1000);
+                    crop = animation.frames[animation.loop === false ? Math.min(length - 1, step) : step % length];
+                    if (length > 1 && (animation.loop !== false || step < length - 1))
+                        playing = true;
+                }
+                if (crop && !valid(crop))
+                    continue;
+                try {
+                    ctx.globalAlpha = opacity;
+                    if (crop)
+                        ctx.drawImage(item.source, crop.x, crop.y, crop.width, crop.height, item.x, item.y, item.width, item.height);
+                    else
+                        ctx.drawImage(item.source, item.x, item.y, item.width, item.height);
+                    drawn.current.push(item);
+                }
+                catch {
+                    // A host-owned image/video can still be loading or can have been closed.
+                }
+            }
+            ctx.restore();
+            if (playing && active && !frame)
+                frame = win.requestAnimationFrame(tick);
+        }
+        function tick(now) { frame = 0; draw(now); }
+        function resync() {
+            if (frame && win)
+                win.cancelAnimationFrame(frame);
+            frame = 0;
+            last = undefined;
+            draw();
+        }
+        const resize = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => draw()) : undefined;
+        resize?.observe(node);
+        win.addEventListener("resize", resync);
+        motion.addEventListener("change", resync);
+        doc.addEventListener("visibilitychange", resync);
+        const sources = [...new Set(ordered.map(item => item.source))].filter((source) => typeof source.addEventListener === "function");
+        const sourceChanged = () => draw();
+        for (const source of sources) {
+            source.addEventListener("load", sourceChanged);
+            source.addEventListener("loadeddata", sourceChanged);
+        }
+        draw();
+        return () => {
+            stopped = true;
+            if (frame)
+                win.cancelAnimationFrame(frame);
+            resize?.disconnect();
+            win.removeEventListener("resize", resync);
+            motion.removeEventListener("change", resync);
+            doc.removeEventListener("visibilitychange", resync);
+            for (const source of sources) {
+                source.removeEventListener("load", sourceChanged);
+                source.removeEventListener("loadeddata", sourceChanged);
+            }
+        };
+    }, [ordered, w, h, paused, revision]);
+    function hit(event) {
+        if (!onHit)
+            return;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        if (bounds.width <= 0 || bounds.height <= 0)
+            return;
+        const transform = fit(bounds.width, bounds.height, w, h);
+        const x = (event.clientX - bounds.left - transform.x) / transform.scale;
+        const y = (event.clientY - bounds.top - transform.y) / transform.scale;
+        if (x < 0 || x >= w || y < 0 || y >= h)
+            return;
+        for (let i = drawn.current.length - 1; i >= 0; i--) {
+            const item = drawn.current[i];
+            if (item.interactive && x >= item.x && x < item.x + item.width && y >= item.y && y < item.y + item.height) {
+                onHit({ id: item.id, x, y }, event);
+                return;
+            }
+        }
+    }
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("canvas", { ref: canvas, role: "img", "aria-label": label, width: Math.round(w), height: Math.round(h), className: ["di-canvas-2d", className].filter(Boolean).join(" "), onClick: onHit ? hit : undefined, style: { display: "block", width: "100%", aspectRatio: w + " / " + h, height: "auto", ...style }, children: label });
 }
 
 
@@ -11681,6 +11921,7 @@ const PanelContent = react__WEBPACK_IMPORTED_MODULE_1__.memo(function PanelConte
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   $G: () => (/* reexport safe */ _Canvas2D_js__WEBPACK_IMPORTED_MODULE_44__.$),
 /* harmony export */   $r: () => (/* reexport safe */ _CompositionChart_js__WEBPACK_IMPORTED_MODULE_33__.$r),
 /* harmony export */   BI: () => (/* reexport safe */ _Breadcrumbs_js__WEBPACK_IMPORTED_MODULE_24__.B),
 /* harmony export */   Es: () => (/* reexport safe */ _BeforeAfterViewer_js__WEBPACK_IMPORTED_MODULE_41__.Es),
@@ -11733,8 +11974,8 @@ const PanelContent = react__WEBPACK_IMPORTED_MODULE_1__.memo(function PanelConte
 /* harmony export */   sk: () => (/* reexport safe */ _ColorPicker_js__WEBPACK_IMPORTED_MODULE_13__.s),
 /* harmony export */   t$: () => (/* reexport safe */ _layout_js__WEBPACK_IMPORTED_MODULE_0__.t$),
 /* harmony export */   tE: () => (/* reexport safe */ _Toast_js__WEBPACK_IMPORTED_MODULE_23__.tE),
-/* harmony export */   tF: () => (/* reexport safe */ _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_47__.M),
-/* harmony export */   tg: () => (/* reexport safe */ _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_47__.t),
+/* harmony export */   tF: () => (/* reexport safe */ _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_48__.M),
+/* harmony export */   tg: () => (/* reexport safe */ _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_48__.t),
 /* harmony export */   tm: () => (/* reexport safe */ _RelationshipGraph_js__WEBPACK_IMPORTED_MODULE_10__.t),
 /* harmony export */   tz: () => (/* reexport safe */ _ContextMenu_js__WEBPACK_IMPORTED_MODULE_16__.t),
 /* harmony export */   u8: () => (/* reexport safe */ _SearchablePalette_js__WEBPACK_IMPORTED_MODULE_40__.u),
@@ -11787,10 +12028,12 @@ const PanelContent = react__WEBPACK_IMPORTED_MODULE_1__.memo(function PanelConte
 /* harmony import */ var _BeforeAfterViewer_js__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(4140);
 /* harmony import */ var _FilterBar_js__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(3630);
 /* harmony import */ var _Telemetry_js__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(1662);
-/* harmony import */ var _Canvas3D_js__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(1366);
-/* harmony import */ var _Canvas3DActions_js__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(4043);
-/* harmony import */ var _Canvas3DTransport_js__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(7005);
-/* harmony import */ var _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(2987);
+/* harmony import */ var _Canvas2D_js__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(7235);
+/* harmony import */ var _Canvas3D_js__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(1366);
+/* harmony import */ var _Canvas3DActions_js__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(4043);
+/* harmony import */ var _Canvas3DTransport_js__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(7005);
+/* harmony import */ var _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(2987);
+
 
 
 
@@ -12303,174 +12546,176 @@ function treeKeyAction(rows, expanded, id, key) {
 /******/ 	
 /************************************************************************/
 let __webpack_exports__ = {};
-/* harmony import */ var _examples_canvas_3d_jsx__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(2653);
-/* harmony import */ var _examples_canvas_3d_jsx_source__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6283);
-/* harmony import */ var _examples_dock_area_jsx__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4284);
-/* harmony import */ var _examples_dock_area_jsx_source__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(7920);
-/* harmony import */ var _catalog_release_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(2752);
-/* harmony import */ var _examples_media_gallery_jsx__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(6352);
-/* harmony import */ var _examples_media_gallery_jsx_source__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(8300);
-/* harmony import */ var _examples_basic_chart_jsx__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(9840);
-/* harmony import */ var _examples_basic_chart_jsx_source__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(3516);
-/* harmony import */ var _examples_telemetry_jsx__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(8168);
-/* harmony import */ var _examples_telemetry_jsx_source__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(1804);
-/* harmony import */ var _examples_audio_visualizer_jsx__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(9498);
-/* harmony import */ var _examples_audio_visualizer_jsx_source__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(7670);
-/* harmony import */ var _examples_volume_meter_jsx__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(4459);
-/* harmony import */ var _examples_volume_meter_jsx_source__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(9081);
-/* harmony import */ var _examples_breakdown_bar_jsx__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(6780);
-/* harmony import */ var _examples_breakdown_bar_jsx_source__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(6784);
-/* harmony import */ var _examples_composition_charts_jsx__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(2481);
-/* harmony import */ var _examples_composition_charts_jsx_source__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(2943);
-/* harmony import */ var _examples_candlestick_chart_jsx__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(6603);
-/* harmony import */ var _examples_candlestick_chart_jsx_source__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(4033);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(1755);
-/* harmony import */ var react_dom_client__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(3919);
-/* harmony import */ var _examples_dock_default_jsx__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(711);
-/* harmony import */ var _examples_dock_default_jsx_source__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(7176);
-/* harmony import */ var _examples_dock_light_jsx__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(2683);
-/* harmony import */ var _examples_dock_light_jsx_source__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(3777);
-/* harmony import */ var _examples_dock_rounded_jsx__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(4136);
-/* harmony import */ var _examples_dock_rounded_jsx_source__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(3524);
-/* harmony import */ var _examples_dock_square_jsx__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(6022);
-/* harmony import */ var _examples_dock_square_jsx_source__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(1690);
-/* harmony import */ var _examples_dock_soft_round_jsx__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(5919);
-/* harmony import */ var _examples_dock_soft_round_jsx_source__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(6488);
-/* harmony import */ var _examples_dock_cut_start_jsx__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(7972);
-/* harmony import */ var _examples_dock_cut_start_jsx_source__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(4064);
-/* harmony import */ var _examples_dock_cut_end_jsx__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(8143);
-/* harmony import */ var _examples_dock_cut_end_jsx_source__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(9301);
-/* harmony import */ var _examples_tree_default_jsx__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(809);
-/* harmony import */ var _examples_tree_default_jsx_source__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(6151);
-/* harmony import */ var _examples_tree_search_jsx__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(5560);
-/* harmony import */ var _examples_tree_search_jsx_source__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(5452);
-/* harmony import */ var _examples_tree_terminal_jsx__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(4012);
-/* harmony import */ var _examples_tree_terminal_jsx_source__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(4776);
-/* harmony import */ var _examples_tree_classic_jsx__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(5778);
-/* harmony import */ var _examples_tree_classic_jsx_source__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(8758);
-/* harmony import */ var _examples_editable_list_jsx__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(7940);
-/* harmony import */ var _examples_editable_list_jsx_source__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(7816);
-/* harmony import */ var _examples_editable_list_tabbed_jsx__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(3473);
-/* harmony import */ var _examples_editable_list_tabbed_jsx_source__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(3375);
-/* harmony import */ var _examples_editable_list_curved_jsx__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(3292);
-/* harmony import */ var _examples_editable_list_curved_jsx_source__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(1744);
-/* harmony import */ var _examples_editable_list_header_jsx__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(7444);
-/* harmony import */ var _examples_editable_list_header_jsx_source__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(3072);
-/* harmony import */ var _examples_editable_list_controlled_jsx__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(8377);
-/* harmony import */ var _examples_editable_list_controlled_jsx_source__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(2271);
-/* harmony import */ var _examples_editable_list_empty_jsx__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(5952);
-/* harmony import */ var _examples_editable_list_empty_jsx_source__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(5932);
-/* harmony import */ var _examples_spreadsheet_jsx__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(8179);
-/* harmony import */ var _examples_spreadsheet_formatting_jsx__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(1543);
-/* harmony import */ var _examples_spreadsheet_formatting_jsx_source__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(3309);
-/* harmony import */ var _examples_spreadsheet_cell_styles_jsx__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(7091);
-/* harmony import */ var _examples_spreadsheet_cell_styles_jsx_source__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(761);
-/* harmony import */ var _examples_spreadsheet_jsx_source__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(489);
-/* harmony import */ var _examples_data_grid_jsx__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(9260);
-/* harmony import */ var _examples_data_grid_jsx_source__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(2328);
-/* harmony import */ var _examples_card_basic_jsx__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(6602);
-/* harmony import */ var _examples_card_basic_jsx_source__WEBPACK_IMPORTED_MODULE_66__ = __webpack_require__(8470);
-/* harmony import */ var _examples_card_actions_jsx__WEBPACK_IMPORTED_MODULE_67__ = __webpack_require__(8601);
-/* harmony import */ var _examples_card_actions_jsx_source__WEBPACK_IMPORTED_MODULE_68__ = __webpack_require__(8431);
-/* harmony import */ var _examples_standalone_actions_jsx__WEBPACK_IMPORTED_MODULE_69__ = __webpack_require__(7990);
-/* harmony import */ var _examples_standalone_actions_jsx_source__WEBPACK_IMPORTED_MODULE_70__ = __webpack_require__(194);
-/* harmony import */ var _examples_left_actions_jsx__WEBPACK_IMPORTED_MODULE_71__ = __webpack_require__(6472);
-/* harmony import */ var _examples_left_actions_jsx_source__WEBPACK_IMPORTED_MODULE_72__ = __webpack_require__(2556);
-/* harmony import */ var _examples_row_actions_jsx__WEBPACK_IMPORTED_MODULE_73__ = __webpack_require__(863);
-/* harmony import */ var _examples_row_actions_jsx_source__WEBPACK_IMPORTED_MODULE_74__ = __webpack_require__(9109);
-/* harmony import */ var _examples_popout_actions_jsx__WEBPACK_IMPORTED_MODULE_75__ = __webpack_require__(3712);
-/* harmony import */ var _examples_popout_actions_jsx_source__WEBPACK_IMPORTED_MODULE_76__ = __webpack_require__(2036);
-/* harmony import */ var _examples_panel_default_jsx__WEBPACK_IMPORTED_MODULE_77__ = __webpack_require__(5099);
-/* harmony import */ var _examples_panel_default_jsx_source__WEBPACK_IMPORTED_MODULE_78__ = __webpack_require__(5001);
-/* harmony import */ var _examples_panel_light_jsx__WEBPACK_IMPORTED_MODULE_79__ = __webpack_require__(572);
-/* harmony import */ var _examples_panel_light_jsx_source__WEBPACK_IMPORTED_MODULE_80__ = __webpack_require__(808);
-/* harmony import */ var _examples_schema_form_jsx__WEBPACK_IMPORTED_MODULE_81__ = __webpack_require__(661);
-/* harmony import */ var _examples_schema_form_jsx_source__WEBPACK_IMPORTED_MODULE_82__ = __webpack_require__(1315);
-/* harmony import */ var _examples_number_controls_jsx__WEBPACK_IMPORTED_MODULE_83__ = __webpack_require__(1311);
-/* harmony import */ var _examples_number_controls_jsx_source__WEBPACK_IMPORTED_MODULE_84__ = __webpack_require__(6501);
-/* harmony import */ var _examples_schema_profile_jsx__WEBPACK_IMPORTED_MODULE_85__ = __webpack_require__(344);
-/* harmony import */ var _examples_schema_profile_jsx_source__WEBPACK_IMPORTED_MODULE_86__ = __webpack_require__(3636);
-/* harmony import */ var _examples_schema_audio_jsx__WEBPACK_IMPORTED_MODULE_87__ = __webpack_require__(1373);
-/* harmony import */ var _examples_schema_audio_jsx_source__WEBPACK_IMPORTED_MODULE_88__ = __webpack_require__(2067);
-/* harmony import */ var _examples_glass_panel_jsx__WEBPACK_IMPORTED_MODULE_89__ = __webpack_require__(5940);
-/* harmony import */ var _examples_glass_panel_jsx_source__WEBPACK_IMPORTED_MODULE_90__ = __webpack_require__(1880);
-/* harmony import */ var _examples_org_chart_jsx__WEBPACK_IMPORTED_MODULE_91__ = __webpack_require__(1608);
-/* harmony import */ var _examples_org_chart_jsx_source__WEBPACK_IMPORTED_MODULE_92__ = __webpack_require__(3012);
-/* harmony import */ var _examples_system_map_jsx__WEBPACK_IMPORTED_MODULE_93__ = __webpack_require__(43);
-/* harmony import */ var _examples_system_map_jsx_source__WEBPACK_IMPORTED_MODULE_94__ = __webpack_require__(3225);
-/* harmony import */ var _examples_viewport_diagram_jsx__WEBPACK_IMPORTED_MODULE_95__ = __webpack_require__(2975);
-/* harmony import */ var _examples_viewport_diagram_jsx_source__WEBPACK_IMPORTED_MODULE_96__ = __webpack_require__(6373);
-/* harmony import */ var _examples_viewport_cards_jsx__WEBPACK_IMPORTED_MODULE_97__ = __webpack_require__(7293);
-/* harmony import */ var _examples_viewport_cards_jsx_source__WEBPACK_IMPORTED_MODULE_98__ = __webpack_require__(9259);
-/* harmony import */ var _examples_countdown_timer_jsx__WEBPACK_IMPORTED_MODULE_99__ = __webpack_require__(3756);
-/* harmony import */ var _examples_countdown_timer_jsx_source__WEBPACK_IMPORTED_MODULE_100__ = __webpack_require__(6096);
-/* harmony import */ var _examples_countdown_readout_jsx__WEBPACK_IMPORTED_MODULE_101__ = __webpack_require__(2031);
-/* harmony import */ var _examples_countdown_readout_jsx_source__WEBPACK_IMPORTED_MODULE_102__ = __webpack_require__(5317);
-/* harmony import */ var _examples_color_picker_jsx__WEBPACK_IMPORTED_MODULE_103__ = __webpack_require__(3685);
-/* harmony import */ var _examples_color_picker_jsx_source__WEBPACK_IMPORTED_MODULE_104__ = __webpack_require__(7203);
-/* harmony import */ var _examples_color_form_jsx__WEBPACK_IMPORTED_MODULE_105__ = __webpack_require__(8777);
-/* harmony import */ var _examples_color_form_jsx_source__WEBPACK_IMPORTED_MODULE_106__ = __webpack_require__(3759);
-/* harmony import */ var _examples_dock_floating_jsx__WEBPACK_IMPORTED_MODULE_107__ = __webpack_require__(7197);
-/* harmony import */ var _examples_dock_floating_jsx_source__WEBPACK_IMPORTED_MODULE_108__ = __webpack_require__(5811);
-/* harmony import */ var _examples_dock_position_lock_jsx__WEBPACK_IMPORTED_MODULE_109__ = __webpack_require__(8330);
-/* harmony import */ var _examples_dock_position_lock_jsx_source__WEBPACK_IMPORTED_MODULE_110__ = __webpack_require__(6432);
-/* harmony import */ var _examples_dock_complex_jsx__WEBPACK_IMPORTED_MODULE_111__ = __webpack_require__(9383);
-/* harmony import */ var _examples_dock_complex_jsx_source__WEBPACK_IMPORTED_MODULE_112__ = __webpack_require__(4605);
-/* harmony import */ var _examples_searchable_palette_jsx__WEBPACK_IMPORTED_MODULE_113__ = __webpack_require__(7491);
-/* harmony import */ var _examples_searchable_palette_jsx_source__WEBPACK_IMPORTED_MODULE_114__ = __webpack_require__(1233);
-/* harmony import */ var _examples_file_picker_jsx__WEBPACK_IMPORTED_MODULE_115__ = __webpack_require__(2076);
-/* harmony import */ var _examples_file_picker_jsx_source__WEBPACK_IMPORTED_MODULE_116__ = __webpack_require__(392);
-/* harmony import */ var _examples_modal_confirm_jsx__WEBPACK_IMPORTED_MODULE_117__ = __webpack_require__(6613);
-/* harmony import */ var _examples_modal_confirm_jsx_source__WEBPACK_IMPORTED_MODULE_118__ = __webpack_require__(8875);
-/* harmony import */ var _examples_modal_settings_jsx__WEBPACK_IMPORTED_MODULE_119__ = __webpack_require__(6402);
-/* harmony import */ var _examples_modal_settings_jsx_source__WEBPACK_IMPORTED_MODULE_120__ = __webpack_require__(3966);
-/* harmony import */ var _examples_combobox_jsx__WEBPACK_IMPORTED_MODULE_121__ = __webpack_require__(5244);
-/* harmony import */ var _examples_combobox_jsx_source__WEBPACK_IMPORTED_MODULE_122__ = __webpack_require__(6024);
-/* harmony import */ var _examples_combobox_form_jsx__WEBPACK_IMPORTED_MODULE_123__ = __webpack_require__(6845);
-/* harmony import */ var _examples_combobox_form_jsx_source__WEBPACK_IMPORTED_MODULE_124__ = __webpack_require__(8475);
-/* harmony import */ var _examples_context_menu_jsx__WEBPACK_IMPORTED_MODULE_125__ = __webpack_require__(942);
-/* harmony import */ var _examples_context_menu_jsx_source__WEBPACK_IMPORTED_MODULE_126__ = __webpack_require__(1378);
-/* harmony import */ var _examples_menu_bar_jsx__WEBPACK_IMPORTED_MODULE_127__ = __webpack_require__(8864);
-/* harmony import */ var _examples_menu_bar_jsx_source__WEBPACK_IMPORTED_MODULE_128__ = __webpack_require__(8508);
-/* harmony import */ var _examples_ribbon_jsx__WEBPACK_IMPORTED_MODULE_129__ = __webpack_require__(9641);
-/* harmony import */ var _examples_ribbon_jsx_source__WEBPACK_IMPORTED_MODULE_130__ = __webpack_require__(7303);
-/* harmony import */ var _examples_ribbon_mixed_jsx__WEBPACK_IMPORTED_MODULE_131__ = __webpack_require__(6063);
-/* harmony import */ var _examples_ribbon_mixed_jsx_source__WEBPACK_IMPORTED_MODULE_132__ = __webpack_require__(5453);
-/* harmony import */ var _examples_ribbon_responsive_jsx__WEBPACK_IMPORTED_MODULE_133__ = __webpack_require__(4382);
-/* harmony import */ var _examples_ribbon_responsive_jsx_source__WEBPACK_IMPORTED_MODULE_134__ = __webpack_require__(3994);
-/* harmony import */ var _examples_item_picker_jsx__WEBPACK_IMPORTED_MODULE_135__ = __webpack_require__(9965);
-/* harmony import */ var _examples_item_picker_jsx_source__WEBPACK_IMPORTED_MODULE_136__ = __webpack_require__(1427);
-/* harmony import */ var _examples_media_item_picker_jsx__WEBPACK_IMPORTED_MODULE_137__ = __webpack_require__(8370);
-/* harmony import */ var _examples_media_item_picker_jsx_source__WEBPACK_IMPORTED_MODULE_138__ = __webpack_require__(9534);
-/* harmony import */ var _examples_animated_background_picker_jsx__WEBPACK_IMPORTED_MODULE_139__ = __webpack_require__(6438);
-/* harmony import */ var _examples_animated_background_picker_jsx_source__WEBPACK_IMPORTED_MODULE_140__ = __webpack_require__(8018);
-/* harmony import */ var _examples_background_picker_jsx__WEBPACK_IMPORTED_MODULE_141__ = __webpack_require__(2954);
-/* harmony import */ var _examples_background_picker_jsx_source__WEBPACK_IMPORTED_MODULE_142__ = __webpack_require__(7270);
-/* harmony import */ var _examples_window_chrome_jsx__WEBPACK_IMPORTED_MODULE_143__ = __webpack_require__(4766);
-/* harmony import */ var _examples_window_taskbar_jsx__WEBPACK_IMPORTED_MODULE_144__ = __webpack_require__(8828);
-/* harmony import */ var _examples_window_taskbar_jsx_source__WEBPACK_IMPORTED_MODULE_145__ = __webpack_require__(9552);
-/* harmony import */ var _examples_window_chrome_jsx_source__WEBPACK_IMPORTED_MODULE_146__ = __webpack_require__(3330);
-/* harmony import */ var _examples_toggle_controls_jsx__WEBPACK_IMPORTED_MODULE_147__ = __webpack_require__(3334);
-/* harmony import */ var _examples_toggle_controls_jsx_source__WEBPACK_IMPORTED_MODULE_148__ = __webpack_require__(9954);
-/* harmony import */ var _examples_split_button_jsx__WEBPACK_IMPORTED_MODULE_149__ = __webpack_require__(9280);
-/* harmony import */ var _examples_split_button_jsx_source__WEBPACK_IMPORTED_MODULE_150__ = __webpack_require__(1940);
-/* harmony import */ var _examples_breadcrumbs_jsx__WEBPACK_IMPORTED_MODULE_151__ = __webpack_require__(2983);
-/* harmony import */ var _examples_breadcrumbs_jsx_source__WEBPACK_IMPORTED_MODULE_152__ = __webpack_require__(6301);
-/* harmony import */ var _examples_async_toast_jsx__WEBPACK_IMPORTED_MODULE_153__ = __webpack_require__(7843);
-/* harmony import */ var _examples_async_toast_jsx_source__WEBPACK_IMPORTED_MODULE_154__ = __webpack_require__(9289);
-/* harmony import */ var _examples_toast_demo_jsx__WEBPACK_IMPORTED_MODULE_155__ = __webpack_require__(6458);
-/* harmony import */ var _examples_toast_demo_jsx_source__WEBPACK_IMPORTED_MODULE_156__ = __webpack_require__(4342);
-/* harmony import */ var _examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_157__ = __webpack_require__(5025);
-/* harmony import */ var _examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_158__ = __webpack_require__(9679);
-/* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_159__ = __webpack_require__(4509);
-/* harmony import */ var _examples_markdown_viewer_jsx__WEBPACK_IMPORTED_MODULE_160__ = __webpack_require__(9903);
-/* harmony import */ var _examples_markdown_viewer_jsx_source__WEBPACK_IMPORTED_MODULE_161__ = __webpack_require__(3493);
-/* harmony import */ var _examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_162__ = __webpack_require__(8666);
-/* harmony import */ var _examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_163__ = __webpack_require__(5289);
-/* harmony import */ var _examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_164__ = __webpack_require__(7177);
-/* harmony import */ var _examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_165__ = __webpack_require__(6951);
-/* harmony import */ var _examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_166__ = __webpack_require__(1155);
-/* harmony import */ var _examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_167__ = __webpack_require__(1169);
+/* harmony import */ var _examples_canvas_2d_jsx__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(7414);
+/* harmony import */ var _examples_canvas_2d_jsx_source__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6322);
+/* harmony import */ var _examples_canvas_3d_jsx__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(2653);
+/* harmony import */ var _examples_canvas_3d_jsx_source__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(6283);
+/* harmony import */ var _examples_dock_area_jsx__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(4284);
+/* harmony import */ var _examples_dock_area_jsx_source__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(7920);
+/* harmony import */ var _catalog_release_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(2752);
+/* harmony import */ var _examples_media_gallery_jsx__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(6352);
+/* harmony import */ var _examples_media_gallery_jsx_source__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(8300);
+/* harmony import */ var _examples_basic_chart_jsx__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(9840);
+/* harmony import */ var _examples_basic_chart_jsx_source__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(3516);
+/* harmony import */ var _examples_telemetry_jsx__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(8168);
+/* harmony import */ var _examples_telemetry_jsx_source__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(1804);
+/* harmony import */ var _examples_audio_visualizer_jsx__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(9498);
+/* harmony import */ var _examples_audio_visualizer_jsx_source__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(7670);
+/* harmony import */ var _examples_volume_meter_jsx__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(4459);
+/* harmony import */ var _examples_volume_meter_jsx_source__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(9081);
+/* harmony import */ var _examples_breakdown_bar_jsx__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(6780);
+/* harmony import */ var _examples_breakdown_bar_jsx_source__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(6784);
+/* harmony import */ var _examples_composition_charts_jsx__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(2481);
+/* harmony import */ var _examples_composition_charts_jsx_source__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(2943);
+/* harmony import */ var _examples_candlestick_chart_jsx__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(6603);
+/* harmony import */ var _examples_candlestick_chart_jsx_source__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(4033);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(1755);
+/* harmony import */ var react_dom_client__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(3919);
+/* harmony import */ var _examples_dock_default_jsx__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(711);
+/* harmony import */ var _examples_dock_default_jsx_source__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(7176);
+/* harmony import */ var _examples_dock_light_jsx__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(2683);
+/* harmony import */ var _examples_dock_light_jsx_source__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(3777);
+/* harmony import */ var _examples_dock_rounded_jsx__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(4136);
+/* harmony import */ var _examples_dock_rounded_jsx_source__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(3524);
+/* harmony import */ var _examples_dock_square_jsx__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(6022);
+/* harmony import */ var _examples_dock_square_jsx_source__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(1690);
+/* harmony import */ var _examples_dock_soft_round_jsx__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(5919);
+/* harmony import */ var _examples_dock_soft_round_jsx_source__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(6488);
+/* harmony import */ var _examples_dock_cut_start_jsx__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(7972);
+/* harmony import */ var _examples_dock_cut_start_jsx_source__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(4064);
+/* harmony import */ var _examples_dock_cut_end_jsx__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(8143);
+/* harmony import */ var _examples_dock_cut_end_jsx_source__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(9301);
+/* harmony import */ var _examples_tree_default_jsx__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(809);
+/* harmony import */ var _examples_tree_default_jsx_source__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(6151);
+/* harmony import */ var _examples_tree_search_jsx__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(5560);
+/* harmony import */ var _examples_tree_search_jsx_source__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(5452);
+/* harmony import */ var _examples_tree_terminal_jsx__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(4012);
+/* harmony import */ var _examples_tree_terminal_jsx_source__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(4776);
+/* harmony import */ var _examples_tree_classic_jsx__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(5778);
+/* harmony import */ var _examples_tree_classic_jsx_source__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(8758);
+/* harmony import */ var _examples_editable_list_jsx__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(7940);
+/* harmony import */ var _examples_editable_list_jsx_source__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(7816);
+/* harmony import */ var _examples_editable_list_tabbed_jsx__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(3473);
+/* harmony import */ var _examples_editable_list_tabbed_jsx_source__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(3375);
+/* harmony import */ var _examples_editable_list_curved_jsx__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(3292);
+/* harmony import */ var _examples_editable_list_curved_jsx_source__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(1744);
+/* harmony import */ var _examples_editable_list_header_jsx__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(7444);
+/* harmony import */ var _examples_editable_list_header_jsx_source__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(3072);
+/* harmony import */ var _examples_editable_list_controlled_jsx__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(8377);
+/* harmony import */ var _examples_editable_list_controlled_jsx_source__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(2271);
+/* harmony import */ var _examples_editable_list_empty_jsx__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(5952);
+/* harmony import */ var _examples_editable_list_empty_jsx_source__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(5932);
+/* harmony import */ var _examples_spreadsheet_jsx__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(8179);
+/* harmony import */ var _examples_spreadsheet_formatting_jsx__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(1543);
+/* harmony import */ var _examples_spreadsheet_formatting_jsx_source__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(3309);
+/* harmony import */ var _examples_spreadsheet_cell_styles_jsx__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(7091);
+/* harmony import */ var _examples_spreadsheet_cell_styles_jsx_source__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(761);
+/* harmony import */ var _examples_spreadsheet_jsx_source__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(489);
+/* harmony import */ var _examples_data_grid_jsx__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(9260);
+/* harmony import */ var _examples_data_grid_jsx_source__WEBPACK_IMPORTED_MODULE_66__ = __webpack_require__(2328);
+/* harmony import */ var _examples_card_basic_jsx__WEBPACK_IMPORTED_MODULE_67__ = __webpack_require__(6602);
+/* harmony import */ var _examples_card_basic_jsx_source__WEBPACK_IMPORTED_MODULE_68__ = __webpack_require__(8470);
+/* harmony import */ var _examples_card_actions_jsx__WEBPACK_IMPORTED_MODULE_69__ = __webpack_require__(8601);
+/* harmony import */ var _examples_card_actions_jsx_source__WEBPACK_IMPORTED_MODULE_70__ = __webpack_require__(8431);
+/* harmony import */ var _examples_standalone_actions_jsx__WEBPACK_IMPORTED_MODULE_71__ = __webpack_require__(7990);
+/* harmony import */ var _examples_standalone_actions_jsx_source__WEBPACK_IMPORTED_MODULE_72__ = __webpack_require__(194);
+/* harmony import */ var _examples_left_actions_jsx__WEBPACK_IMPORTED_MODULE_73__ = __webpack_require__(6472);
+/* harmony import */ var _examples_left_actions_jsx_source__WEBPACK_IMPORTED_MODULE_74__ = __webpack_require__(2556);
+/* harmony import */ var _examples_row_actions_jsx__WEBPACK_IMPORTED_MODULE_75__ = __webpack_require__(863);
+/* harmony import */ var _examples_row_actions_jsx_source__WEBPACK_IMPORTED_MODULE_76__ = __webpack_require__(9109);
+/* harmony import */ var _examples_popout_actions_jsx__WEBPACK_IMPORTED_MODULE_77__ = __webpack_require__(3712);
+/* harmony import */ var _examples_popout_actions_jsx_source__WEBPACK_IMPORTED_MODULE_78__ = __webpack_require__(2036);
+/* harmony import */ var _examples_panel_default_jsx__WEBPACK_IMPORTED_MODULE_79__ = __webpack_require__(5099);
+/* harmony import */ var _examples_panel_default_jsx_source__WEBPACK_IMPORTED_MODULE_80__ = __webpack_require__(5001);
+/* harmony import */ var _examples_panel_light_jsx__WEBPACK_IMPORTED_MODULE_81__ = __webpack_require__(572);
+/* harmony import */ var _examples_panel_light_jsx_source__WEBPACK_IMPORTED_MODULE_82__ = __webpack_require__(808);
+/* harmony import */ var _examples_schema_form_jsx__WEBPACK_IMPORTED_MODULE_83__ = __webpack_require__(661);
+/* harmony import */ var _examples_schema_form_jsx_source__WEBPACK_IMPORTED_MODULE_84__ = __webpack_require__(1315);
+/* harmony import */ var _examples_number_controls_jsx__WEBPACK_IMPORTED_MODULE_85__ = __webpack_require__(1311);
+/* harmony import */ var _examples_number_controls_jsx_source__WEBPACK_IMPORTED_MODULE_86__ = __webpack_require__(6501);
+/* harmony import */ var _examples_schema_profile_jsx__WEBPACK_IMPORTED_MODULE_87__ = __webpack_require__(344);
+/* harmony import */ var _examples_schema_profile_jsx_source__WEBPACK_IMPORTED_MODULE_88__ = __webpack_require__(3636);
+/* harmony import */ var _examples_schema_audio_jsx__WEBPACK_IMPORTED_MODULE_89__ = __webpack_require__(1373);
+/* harmony import */ var _examples_schema_audio_jsx_source__WEBPACK_IMPORTED_MODULE_90__ = __webpack_require__(2067);
+/* harmony import */ var _examples_glass_panel_jsx__WEBPACK_IMPORTED_MODULE_91__ = __webpack_require__(5940);
+/* harmony import */ var _examples_glass_panel_jsx_source__WEBPACK_IMPORTED_MODULE_92__ = __webpack_require__(1880);
+/* harmony import */ var _examples_org_chart_jsx__WEBPACK_IMPORTED_MODULE_93__ = __webpack_require__(1608);
+/* harmony import */ var _examples_org_chart_jsx_source__WEBPACK_IMPORTED_MODULE_94__ = __webpack_require__(3012);
+/* harmony import */ var _examples_system_map_jsx__WEBPACK_IMPORTED_MODULE_95__ = __webpack_require__(43);
+/* harmony import */ var _examples_system_map_jsx_source__WEBPACK_IMPORTED_MODULE_96__ = __webpack_require__(3225);
+/* harmony import */ var _examples_viewport_diagram_jsx__WEBPACK_IMPORTED_MODULE_97__ = __webpack_require__(2975);
+/* harmony import */ var _examples_viewport_diagram_jsx_source__WEBPACK_IMPORTED_MODULE_98__ = __webpack_require__(6373);
+/* harmony import */ var _examples_viewport_cards_jsx__WEBPACK_IMPORTED_MODULE_99__ = __webpack_require__(7293);
+/* harmony import */ var _examples_viewport_cards_jsx_source__WEBPACK_IMPORTED_MODULE_100__ = __webpack_require__(9259);
+/* harmony import */ var _examples_countdown_timer_jsx__WEBPACK_IMPORTED_MODULE_101__ = __webpack_require__(3756);
+/* harmony import */ var _examples_countdown_timer_jsx_source__WEBPACK_IMPORTED_MODULE_102__ = __webpack_require__(6096);
+/* harmony import */ var _examples_countdown_readout_jsx__WEBPACK_IMPORTED_MODULE_103__ = __webpack_require__(2031);
+/* harmony import */ var _examples_countdown_readout_jsx_source__WEBPACK_IMPORTED_MODULE_104__ = __webpack_require__(5317);
+/* harmony import */ var _examples_color_picker_jsx__WEBPACK_IMPORTED_MODULE_105__ = __webpack_require__(3685);
+/* harmony import */ var _examples_color_picker_jsx_source__WEBPACK_IMPORTED_MODULE_106__ = __webpack_require__(7203);
+/* harmony import */ var _examples_color_form_jsx__WEBPACK_IMPORTED_MODULE_107__ = __webpack_require__(8777);
+/* harmony import */ var _examples_color_form_jsx_source__WEBPACK_IMPORTED_MODULE_108__ = __webpack_require__(3759);
+/* harmony import */ var _examples_dock_floating_jsx__WEBPACK_IMPORTED_MODULE_109__ = __webpack_require__(7197);
+/* harmony import */ var _examples_dock_floating_jsx_source__WEBPACK_IMPORTED_MODULE_110__ = __webpack_require__(5811);
+/* harmony import */ var _examples_dock_position_lock_jsx__WEBPACK_IMPORTED_MODULE_111__ = __webpack_require__(8330);
+/* harmony import */ var _examples_dock_position_lock_jsx_source__WEBPACK_IMPORTED_MODULE_112__ = __webpack_require__(6432);
+/* harmony import */ var _examples_dock_complex_jsx__WEBPACK_IMPORTED_MODULE_113__ = __webpack_require__(9383);
+/* harmony import */ var _examples_dock_complex_jsx_source__WEBPACK_IMPORTED_MODULE_114__ = __webpack_require__(4605);
+/* harmony import */ var _examples_searchable_palette_jsx__WEBPACK_IMPORTED_MODULE_115__ = __webpack_require__(7491);
+/* harmony import */ var _examples_searchable_palette_jsx_source__WEBPACK_IMPORTED_MODULE_116__ = __webpack_require__(1233);
+/* harmony import */ var _examples_file_picker_jsx__WEBPACK_IMPORTED_MODULE_117__ = __webpack_require__(2076);
+/* harmony import */ var _examples_file_picker_jsx_source__WEBPACK_IMPORTED_MODULE_118__ = __webpack_require__(392);
+/* harmony import */ var _examples_modal_confirm_jsx__WEBPACK_IMPORTED_MODULE_119__ = __webpack_require__(6613);
+/* harmony import */ var _examples_modal_confirm_jsx_source__WEBPACK_IMPORTED_MODULE_120__ = __webpack_require__(8875);
+/* harmony import */ var _examples_modal_settings_jsx__WEBPACK_IMPORTED_MODULE_121__ = __webpack_require__(6402);
+/* harmony import */ var _examples_modal_settings_jsx_source__WEBPACK_IMPORTED_MODULE_122__ = __webpack_require__(3966);
+/* harmony import */ var _examples_combobox_jsx__WEBPACK_IMPORTED_MODULE_123__ = __webpack_require__(5244);
+/* harmony import */ var _examples_combobox_jsx_source__WEBPACK_IMPORTED_MODULE_124__ = __webpack_require__(6024);
+/* harmony import */ var _examples_combobox_form_jsx__WEBPACK_IMPORTED_MODULE_125__ = __webpack_require__(6845);
+/* harmony import */ var _examples_combobox_form_jsx_source__WEBPACK_IMPORTED_MODULE_126__ = __webpack_require__(8475);
+/* harmony import */ var _examples_context_menu_jsx__WEBPACK_IMPORTED_MODULE_127__ = __webpack_require__(942);
+/* harmony import */ var _examples_context_menu_jsx_source__WEBPACK_IMPORTED_MODULE_128__ = __webpack_require__(1378);
+/* harmony import */ var _examples_menu_bar_jsx__WEBPACK_IMPORTED_MODULE_129__ = __webpack_require__(8864);
+/* harmony import */ var _examples_menu_bar_jsx_source__WEBPACK_IMPORTED_MODULE_130__ = __webpack_require__(8508);
+/* harmony import */ var _examples_ribbon_jsx__WEBPACK_IMPORTED_MODULE_131__ = __webpack_require__(9641);
+/* harmony import */ var _examples_ribbon_jsx_source__WEBPACK_IMPORTED_MODULE_132__ = __webpack_require__(7303);
+/* harmony import */ var _examples_ribbon_mixed_jsx__WEBPACK_IMPORTED_MODULE_133__ = __webpack_require__(6063);
+/* harmony import */ var _examples_ribbon_mixed_jsx_source__WEBPACK_IMPORTED_MODULE_134__ = __webpack_require__(5453);
+/* harmony import */ var _examples_ribbon_responsive_jsx__WEBPACK_IMPORTED_MODULE_135__ = __webpack_require__(4382);
+/* harmony import */ var _examples_ribbon_responsive_jsx_source__WEBPACK_IMPORTED_MODULE_136__ = __webpack_require__(3994);
+/* harmony import */ var _examples_item_picker_jsx__WEBPACK_IMPORTED_MODULE_137__ = __webpack_require__(9965);
+/* harmony import */ var _examples_item_picker_jsx_source__WEBPACK_IMPORTED_MODULE_138__ = __webpack_require__(1427);
+/* harmony import */ var _examples_media_item_picker_jsx__WEBPACK_IMPORTED_MODULE_139__ = __webpack_require__(8370);
+/* harmony import */ var _examples_media_item_picker_jsx_source__WEBPACK_IMPORTED_MODULE_140__ = __webpack_require__(9534);
+/* harmony import */ var _examples_animated_background_picker_jsx__WEBPACK_IMPORTED_MODULE_141__ = __webpack_require__(6438);
+/* harmony import */ var _examples_animated_background_picker_jsx_source__WEBPACK_IMPORTED_MODULE_142__ = __webpack_require__(8018);
+/* harmony import */ var _examples_background_picker_jsx__WEBPACK_IMPORTED_MODULE_143__ = __webpack_require__(2954);
+/* harmony import */ var _examples_background_picker_jsx_source__WEBPACK_IMPORTED_MODULE_144__ = __webpack_require__(7270);
+/* harmony import */ var _examples_window_chrome_jsx__WEBPACK_IMPORTED_MODULE_145__ = __webpack_require__(4766);
+/* harmony import */ var _examples_window_taskbar_jsx__WEBPACK_IMPORTED_MODULE_146__ = __webpack_require__(8828);
+/* harmony import */ var _examples_window_taskbar_jsx_source__WEBPACK_IMPORTED_MODULE_147__ = __webpack_require__(9552);
+/* harmony import */ var _examples_window_chrome_jsx_source__WEBPACK_IMPORTED_MODULE_148__ = __webpack_require__(3330);
+/* harmony import */ var _examples_toggle_controls_jsx__WEBPACK_IMPORTED_MODULE_149__ = __webpack_require__(3334);
+/* harmony import */ var _examples_toggle_controls_jsx_source__WEBPACK_IMPORTED_MODULE_150__ = __webpack_require__(9954);
+/* harmony import */ var _examples_split_button_jsx__WEBPACK_IMPORTED_MODULE_151__ = __webpack_require__(9280);
+/* harmony import */ var _examples_split_button_jsx_source__WEBPACK_IMPORTED_MODULE_152__ = __webpack_require__(1940);
+/* harmony import */ var _examples_breadcrumbs_jsx__WEBPACK_IMPORTED_MODULE_153__ = __webpack_require__(2983);
+/* harmony import */ var _examples_breadcrumbs_jsx_source__WEBPACK_IMPORTED_MODULE_154__ = __webpack_require__(6301);
+/* harmony import */ var _examples_async_toast_jsx__WEBPACK_IMPORTED_MODULE_155__ = __webpack_require__(7843);
+/* harmony import */ var _examples_async_toast_jsx_source__WEBPACK_IMPORTED_MODULE_156__ = __webpack_require__(9289);
+/* harmony import */ var _examples_toast_demo_jsx__WEBPACK_IMPORTED_MODULE_157__ = __webpack_require__(6458);
+/* harmony import */ var _examples_toast_demo_jsx_source__WEBPACK_IMPORTED_MODULE_158__ = __webpack_require__(4342);
+/* harmony import */ var _examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_159__ = __webpack_require__(5025);
+/* harmony import */ var _examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_160__ = __webpack_require__(9679);
+/* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_161__ = __webpack_require__(4509);
+/* harmony import */ var _examples_markdown_viewer_jsx__WEBPACK_IMPORTED_MODULE_162__ = __webpack_require__(9903);
+/* harmony import */ var _examples_markdown_viewer_jsx_source__WEBPACK_IMPORTED_MODULE_163__ = __webpack_require__(3493);
+/* harmony import */ var _examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_164__ = __webpack_require__(8666);
+/* harmony import */ var _examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_165__ = __webpack_require__(5289);
+/* harmony import */ var _examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_166__ = __webpack_require__(7177);
+/* harmony import */ var _examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_167__ = __webpack_require__(6951);
+/* harmony import */ var _examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_168__ = __webpack_require__(1155);
+/* harmony import */ var _examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_169__ = __webpack_require__(1169);
 
 
 
@@ -12553,7 +12798,9 @@ let __webpack_exports__ = {};
 
 
 
-const h=react__WEBPACK_IMPORTED_MODULE_21__.createElement;
+
+
+const h=react__WEBPACK_IMPORTED_MODULE_23__.createElement;
 
 
 
@@ -12654,95 +12901,96 @@ const h=react__WEBPACK_IMPORTED_MODULE_21__.createElement;
 
 
 const widgets=[
- {id:"before-after-viewer",name:"Before / After Viewer",tag:"Controls",symbol:"◧",summary:"Compare two layers in one frame with a draggable divider and keyboard controls.",examples:[["Compare color treatments","Reveal the original or a warm edit of the same landscape.",_examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_164__/* ["default"] */ .A,_examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_165__]]},
- {id:"canvas-3d",name:"Canvas3D",tag:"Controls",symbol:"◇",summary:"An embeddable 3D viewer with optional playback controls and a host control API.",examples:[["Live avatar viewer","Try the Talking Skull, Expressive Robot, Fox, and Darkness Shibu.",_examples_canvas_3d_jsx__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A,_examples_canvas_3d_jsx_source__WEBPACK_IMPORTED_MODULE_1__]]},
- {id:"media-gallery",name:"Media Gallery",tag:"Controls",symbol:"▧",summary:"Browse images and video with a large preview and scrolling thumbnails.",examples:[["Landscape previews","Explore illustrated field studies with a scene inspector that follows the selected image or video. Use the arrows or thumbnail strip to browse.",_examples_media_gallery_jsx__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A,_examples_media_gallery_jsx_source__WEBPACK_IMPORTED_MODULE_6__],["Storefront layout","A flush package preview with thumbnails directly below. Media labels and position announcements remain available to assistive technology.",_examples_media_gallery_jsx__WEBPACK_IMPORTED_MODULE_5__/* .StorefrontMediaGalleryDemo */ .k,_examples_media_gallery_jsx_source__WEBPACK_IMPORTED_MODULE_6__]]},
- {id:"markdown-viewer",name:"Markdown Viewer",tag:"Data",symbol:"M",summary:"Preview help or generated Markdown as safe, readable content with copyable code.",examples:[["Live Markdown preview","Edit the text, try a safe link, or copy the fenced command.",_examples_markdown_viewer_jsx__WEBPACK_IMPORTED_MODULE_160__/* ["default"] */ .A,_examples_markdown_viewer_jsx_source__WEBPACK_IMPORTED_MODULE_161__]]},
- {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",_examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_162__/* ["default"] */ .A,_examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_163__]]},
- {id:"item-picker",name:"Item Picker",tag:"Controls",symbol:"+",summary:"Show the current choice on a large button, then choose from a floating picker with search and keyboard navigation.",examples:[["Palette choices","Open the palette picker. Use arrows to preview, Enter to choose, or Escape to keep the current palette.",_examples_item_picker_jsx__WEBPACK_IMPORTED_MODULE_135__/* ["default"] */ .A,_examples_item_picker_jsx_source__WEBPACK_IMPORTED_MODULE_136__],["Background choices","Choose an animated gradient, an illustration, or a pattern. The large preview respects reduced-motion settings.",_examples_background_picker_jsx__WEBPACK_IMPORTED_MODULE_141__/* ["default"] */ .A,_examples_background_picker_jsx_source__WEBPACK_IMPORTED_MODULE_142__],
-    ["Avatar and Background","Preview committed artwork or sample video, and try mock browse and upload actions. Candidate thumbnails stay still.",_examples_media_item_picker_jsx__WEBPACK_IMPORTED_MODULE_137__/* ["default"] */ .A,_examples_media_item_picker_jsx_source__WEBPACK_IMPORTED_MODULE_138__],
-    ["Animated Background Picker","A large live selection opens a grid of animated previews. Choose None to clear the animation.",_examples_animated_background_picker_jsx__WEBPACK_IMPORTED_MODULE_139__/* ["default"] */ .A,_examples_animated_background_picker_jsx_source__WEBPACK_IMPORTED_MODULE_140__]]},
+ {id:"before-after-viewer",name:"Before / After Viewer",tag:"Controls",symbol:"◧",summary:"Compare two layers in one frame with a draggable divider and keyboard controls.",examples:[["Compare color treatments","Reveal the original or a warm edit of the same landscape.",_examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_166__/* ["default"] */ .A,_examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_167__]]},
+ {id:"canvas-2d",name:"Canvas2D",tag:"Media",symbol:"◈",summary:"Draw layered sprites from a host-owned atlas with optional animation and hit testing.",examples:[["Atlas sprites","Move or select a sprite using the preview or regular buttons. Pause the animation to inspect the atlas frame.",_examples_canvas_2d_jsx__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A,_examples_canvas_2d_jsx_source__WEBPACK_IMPORTED_MODULE_1__]]},
+ {id:"canvas-3d",name:"Canvas3D",tag:"Controls",symbol:"◇",summary:"An embeddable 3D viewer with optional playback controls and a host control API.",examples:[["Live avatar viewer","Try the Talking Skull, Expressive Robot, Fox, and Darkness Shibu.",_examples_canvas_3d_jsx__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A,_examples_canvas_3d_jsx_source__WEBPACK_IMPORTED_MODULE_3__]]},
+ {id:"media-gallery",name:"Media Gallery",tag:"Controls",symbol:"▧",summary:"Browse images and video with a large preview and scrolling thumbnails.",examples:[["Landscape previews","Explore illustrated field studies with a scene inspector that follows the selected image or video. Use the arrows or thumbnail strip to browse.",_examples_media_gallery_jsx__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A,_examples_media_gallery_jsx_source__WEBPACK_IMPORTED_MODULE_8__],["Storefront layout","A flush package preview with thumbnails directly below. Media labels and position announcements remain available to assistive technology.",_examples_media_gallery_jsx__WEBPACK_IMPORTED_MODULE_7__/* .StorefrontMediaGalleryDemo */ .k,_examples_media_gallery_jsx_source__WEBPACK_IMPORTED_MODULE_8__]]},
+ {id:"markdown-viewer",name:"Markdown Viewer",tag:"Data",symbol:"M",summary:"Preview help or generated Markdown as safe, readable content with copyable code.",examples:[["Live Markdown preview","Edit the text, try a safe link, or copy the fenced command.",_examples_markdown_viewer_jsx__WEBPACK_IMPORTED_MODULE_162__/* ["default"] */ .A,_examples_markdown_viewer_jsx_source__WEBPACK_IMPORTED_MODULE_163__]]},
+ {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",_examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_164__/* ["default"] */ .A,_examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_165__]]},
+ {id:"item-picker",name:"Item Picker",tag:"Controls",symbol:"+",summary:"Show the current choice on a large button, then choose from a floating picker with search and keyboard navigation.",examples:[["Palette choices","Open the palette picker. Use arrows to preview, Enter to choose, or Escape to keep the current palette.",_examples_item_picker_jsx__WEBPACK_IMPORTED_MODULE_137__/* ["default"] */ .A,_examples_item_picker_jsx_source__WEBPACK_IMPORTED_MODULE_138__],["Background choices","Choose an animated gradient, an illustration, or a pattern. The large preview respects reduced-motion settings.",_examples_background_picker_jsx__WEBPACK_IMPORTED_MODULE_143__/* ["default"] */ .A,_examples_background_picker_jsx_source__WEBPACK_IMPORTED_MODULE_144__],
+    ["Avatar and Background","Preview committed artwork or sample video, and try mock browse and upload actions. Candidate thumbnails stay still.",_examples_media_item_picker_jsx__WEBPACK_IMPORTED_MODULE_139__/* ["default"] */ .A,_examples_media_item_picker_jsx_source__WEBPACK_IMPORTED_MODULE_140__],
+    ["Animated Background Picker","A large live selection opens a grid of animated previews. Choose None to clear the animation.",_examples_animated_background_picker_jsx__WEBPACK_IMPORTED_MODULE_141__/* ["default"] */ .A,_examples_animated_background_picker_jsx_source__WEBPACK_IMPORTED_MODULE_142__]]},
  {id:"searchable-palette",name:"Searchable Palette",tag:"Controls",symbol:"⌕",summary:"Find actions or objects in an accessible grouped list, with the host deciding what selection does.",examples:[
-    ["Find a command","Try ‘jump’, then press Enter. Empty and disabled options never run an action.",_examples_searchable_palette_jsx__WEBPACK_IMPORTED_MODULE_113__/* ["default"] */ .A,_examples_searchable_palette_jsx_source__WEBPACK_IMPORTED_MODULE_114__],
-    ["Find a widget","Search ‘trend’ or ‘data chart’. Only the synthetic host receives the selected ID.",_examples_searchable_palette_jsx__WEBPACK_IMPORTED_MODULE_113__/* .WidgetPaletteDemo */ .b,_examples_searchable_palette_jsx_source__WEBPACK_IMPORTED_MODULE_114__]]},
+    ["Find a command","Try ‘jump’, then press Enter. Empty and disabled options never run an action.",_examples_searchable_palette_jsx__WEBPACK_IMPORTED_MODULE_115__/* ["default"] */ .A,_examples_searchable_palette_jsx_source__WEBPACK_IMPORTED_MODULE_116__],
+    ["Find a widget","Search ‘trend’ or ‘data chart’. Only the synthetic host receives the selected ID.",_examples_searchable_palette_jsx__WEBPACK_IMPORTED_MODULE_115__/* .WidgetPaletteDemo */ .b,_examples_searchable_palette_jsx_source__WEBPACK_IMPORTED_MODULE_116__]]},
  {id:"window-dialogs",name:"Window Dialogs",tag:"Overlay",symbol:"▣",
   summary:"Compare native modal dialogs with nonmodal window chrome. They can share a title-bar style, but only the modal moves focus into the dialog and blocks the page behind it.",
   groups:[
    {id:"native-modal-dialogs",title:"Native modal dialogs",summary:"Compare a compact confirmation, a settings form, and an optional window-caption style.",examples:[
-    ["Confirm a change","The safe action has initial focus. Escape closes without changing the preview.",_examples_modal_confirm_jsx__WEBPACK_IMPORTED_MODULE_117__/* ["default"] */ .A,_examples_modal_confirm_jsx_source__WEBPACK_IMPORTED_MODULE_118__],
-    ["Pick a file or Save As","Browse synthetic folders, filter by extension and validate a save name. The host owns storage.",_examples_file_picker_jsx__WEBPACK_IMPORTED_MODULE_115__/* ["default"] */ .A,_examples_file_picker_jsx_source__WEBPACK_IMPORTED_MODULE_116__],
-    ["Settings window","Put a Schema Form in the dialog and close it without losing your values.",_examples_modal_settings_jsx__WEBPACK_IMPORTED_MODULE_119__/* ["default"] */ .A,_examples_modal_settings_jsx_source__WEBPACK_IMPORTED_MODULE_120__],
-    ["Native modal caption","Try optional maximize and restore. The caption changes the style, not the modal’s behavior.",_examples_window_chrome_jsx__WEBPACK_IMPORTED_MODULE_143__/* .CaptionDemo */ .o,_examples_window_chrome_jsx_source__WEBPACK_IMPORTED_MODULE_146__]]},
+    ["Confirm a change","The safe action has initial focus. Escape closes without changing the preview.",_examples_modal_confirm_jsx__WEBPACK_IMPORTED_MODULE_119__/* ["default"] */ .A,_examples_modal_confirm_jsx_source__WEBPACK_IMPORTED_MODULE_120__],
+    ["Pick a file or Save As","Browse synthetic folders, filter by extension and validate a save name. The host owns storage.",_examples_file_picker_jsx__WEBPACK_IMPORTED_MODULE_117__/* ["default"] */ .A,_examples_file_picker_jsx_source__WEBPACK_IMPORTED_MODULE_118__],
+    ["Settings window","Put a Schema Form in the dialog and close it without losing your values.",_examples_modal_settings_jsx__WEBPACK_IMPORTED_MODULE_121__/* ["default"] */ .A,_examples_modal_settings_jsx_source__WEBPACK_IMPORTED_MODULE_122__],
+    ["Native modal caption","Try optional maximize and restore. The caption changes the style, not the modal’s behavior.",_examples_window_chrome_jsx__WEBPACK_IMPORTED_MODULE_145__/* .CaptionDemo */ .o,_examples_window_chrome_jsx_source__WEBPACK_IMPORTED_MODULE_148__]]},
    {id:"floating-windows",title:"Floating windows",summary:"Leave the rest of the page usable. The app owns window visibility and can keep minimized windows in a taskbar.",examples:[
-    ["Floating title bar","Minimize, maximize, or close; the demo owns window state.",_examples_window_chrome_jsx__WEBPACK_IMPORTED_MODULE_143__/* ["default"] */ .A,_examples_window_chrome_jsx_source__WEBPACK_IMPORTED_MODULE_146__],
-    ["Taskbar windows","Launch Notes and Counter, then minimize, restore or close them without losing their app state.",_examples_window_taskbar_jsx__WEBPACK_IMPORTED_MODULE_144__/* ["default"] */ .A,_examples_window_taskbar_jsx_source__WEBPACK_IMPORTED_MODULE_145__]]}
+    ["Floating title bar","Minimize, maximize, or close; the demo owns window state.",_examples_window_chrome_jsx__WEBPACK_IMPORTED_MODULE_145__/* ["default"] */ .A,_examples_window_chrome_jsx_source__WEBPACK_IMPORTED_MODULE_148__],
+    ["Taskbar windows","Launch Notes and Counter, then minimize, restore or close them without losing their app state.",_examples_window_taskbar_jsx__WEBPACK_IMPORTED_MODULE_146__/* ["default"] */ .A,_examples_window_taskbar_jsx_source__WEBPACK_IMPORTED_MODULE_147__]]}
   ]},
- {id:"filter-bar",name:"Filter Bar",tag:"Controls",symbol:"≡",summary:"Group dependent filters and announce how many rows match.",examples:[["Filter a list of assignments","Pick a workspace to narrow the project options, then refine by status. The example owns its filters and result count.",_examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_166__/* ["default"] */ .A,_examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_167__]]},
- {id:"toggle-controls",name:"Switch and Button Group",tag:"Controls",symbol:"↔",summary:"Toggle a setting, choose one mode, or independently enable several overlays.",examples:[["View controls","Compare immediate and sliding switches, then use arrows to skip the unavailable split layout.",_examples_toggle_controls_jsx__WEBPACK_IMPORTED_MODULE_147__/* ["default"] */ .A,_examples_toggle_controls_jsx_source__WEBPACK_IMPORTED_MODULE_148__],["Split button","A primary action and a separate menu trigger.",_examples_split_button_jsx__WEBPACK_IMPORTED_MODULE_149__/* ["default"] */ .A,_examples_split_button_jsx_source__WEBPACK_IMPORTED_MODULE_150__]]},
- {id:"toast",name:"Toast Notifications",tag:"Feedback",symbol:"!",summary:"Display a timed or sticky announcement in one of six controlled positions.",examples:[["Notifications and positions","Place a notification in a corner, then dismiss it or wait for the timed one.",_examples_toast_demo_jsx__WEBPACK_IMPORTED_MODULE_155__/* ["default"] */ .A,_examples_toast_demo_jsx_source__WEBPACK_IMPORTED_MODULE_156__],["Rich message and icon","Show a longer, scrollable message with a custom icon and a concise announcement.",_examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_157__/* ["default"] */ .A,_examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_158__],["Countdown bar variants","Compare solid, segmented, and numeric countdowns. Hover or focus the toast to pause it.",_examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_157__/* .ToastProgressDemo */ .E,_examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_158__],["Async preview action","Run a local preview simulation. The first run fails; retry to see the progress and success states.",_examples_async_toast_jsx__WEBPACK_IMPORTED_MODULE_153__/* ["default"] */ .A,_examples_async_toast_jsx_source__WEBPACK_IMPORTED_MODULE_154__]]},
+ {id:"filter-bar",name:"Filter Bar",tag:"Controls",symbol:"≡",summary:"Group dependent filters and announce how many rows match.",examples:[["Filter a list of assignments","Pick a workspace to narrow the project options, then refine by status. The example owns its filters and result count.",_examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_168__/* ["default"] */ .A,_examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_169__]]},
+ {id:"toggle-controls",name:"Switch and Button Group",tag:"Controls",symbol:"↔",summary:"Toggle a setting, choose one mode, or independently enable several overlays.",examples:[["View controls","Compare immediate and sliding switches, then use arrows to skip the unavailable split layout.",_examples_toggle_controls_jsx__WEBPACK_IMPORTED_MODULE_149__/* ["default"] */ .A,_examples_toggle_controls_jsx_source__WEBPACK_IMPORTED_MODULE_150__],["Split button","A primary action and a separate menu trigger.",_examples_split_button_jsx__WEBPACK_IMPORTED_MODULE_151__/* ["default"] */ .A,_examples_split_button_jsx_source__WEBPACK_IMPORTED_MODULE_152__]]},
+ {id:"toast",name:"Toast Notifications",tag:"Feedback",symbol:"!",summary:"Display a timed or sticky announcement in one of six controlled positions.",examples:[["Notifications and positions","Place a notification in a corner, then dismiss it or wait for the timed one.",_examples_toast_demo_jsx__WEBPACK_IMPORTED_MODULE_157__/* ["default"] */ .A,_examples_toast_demo_jsx_source__WEBPACK_IMPORTED_MODULE_158__],["Rich message and icon","Show a longer, scrollable message with a custom icon and a concise announcement.",_examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_159__/* ["default"] */ .A,_examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_160__],["Countdown bar variants","Compare solid, segmented, and numeric countdowns. Hover or focus the toast to pause it.",_examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_159__/* .ToastProgressDemo */ .E,_examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_160__],["Async preview action","Run a local preview simulation. The first run fails; retry to see the progress and success states.",_examples_async_toast_jsx__WEBPACK_IMPORTED_MODULE_155__/* ["default"] */ .A,_examples_async_toast_jsx_source__WEBPACK_IMPORTED_MODULE_156__]]},
 
  {id:"menu-bar",name:"Menu Bar",tag:"Commands",symbol:"≡",
   summary:"Organize app commands into traditional dropdown menus.",
-  examples:[["Editor menu bar","Open a menu and run a command with the mouse or keyboard.",_examples_menu_bar_jsx__WEBPACK_IMPORTED_MODULE_127__/* ["default"] */ .A,_examples_menu_bar_jsx_source__WEBPACK_IMPORTED_MODULE_128__]]},
+  examples:[["Editor menu bar","Open a menu and run a command with the mouse or keyboard.",_examples_menu_bar_jsx__WEBPACK_IMPORTED_MODULE_129__/* ["default"] */ .A,_examples_menu_bar_jsx_source__WEBPACK_IMPORTED_MODULE_130__]]},
  {id:"ribbon",name:"Ribbon",tag:"Commands",symbol:"▤",
   summary:"Present grouped tools under tabs in an app-wide ribbon.",
-  examples:[["Tabbed ribbon","Switch tabs and try the command groups.",_examples_ribbon_jsx__WEBPACK_IMPORTED_MODULE_129__/* ["default"] */ .A,_examples_ribbon_jsx_source__WEBPACK_IMPORTED_MODULE_130__],["Studio ribbon: mixed grids","Try the File menu, full-height primary tools, and two- and three-row groups.",_examples_ribbon_mixed_jsx__WEBPACK_IMPORTED_MODULE_131__/* ["default"] */ .A,_examples_ribbon_mixed_jsx_source__WEBPACK_IMPORTED_MODULE_132__],["Responsive More menu","Shrink or expand the command rail to move whole groups into More.",_examples_ribbon_responsive_jsx__WEBPACK_IMPORTED_MODULE_133__/* ["default"] */ .A,_examples_ribbon_responsive_jsx_source__WEBPACK_IMPORTED_MODULE_134__]]},
+  examples:[["Tabbed ribbon","Switch tabs and try the command groups.",_examples_ribbon_jsx__WEBPACK_IMPORTED_MODULE_131__/* ["default"] */ .A,_examples_ribbon_jsx_source__WEBPACK_IMPORTED_MODULE_132__],["Studio ribbon: mixed grids","Try the File menu, full-height primary tools, and two- and three-row groups.",_examples_ribbon_mixed_jsx__WEBPACK_IMPORTED_MODULE_133__/* ["default"] */ .A,_examples_ribbon_mixed_jsx_source__WEBPACK_IMPORTED_MODULE_134__],["Responsive More menu","Shrink or expand the command rail to move whole groups into More.",_examples_ribbon_responsive_jsx__WEBPACK_IMPORTED_MODULE_135__/* ["default"] */ .A,_examples_ribbon_responsive_jsx_source__WEBPACK_IMPORTED_MODULE_136__]]},
  {id:"context-menu",name:"Context Menu",tag:"Commands",symbol:"⋯",
   summary:"Attach commands to any surface with a right-click or keyboard gesture.",
-  examples:[["Item actions","Right-click the item, or focus it and press Shift+F10.",_examples_context_menu_jsx__WEBPACK_IMPORTED_MODULE_125__/* ["default"] */ .A,_examples_context_menu_jsx_source__WEBPACK_IMPORTED_MODULE_126__]]},
+  examples:[["Item actions","Right-click the item, or focus it and press Shift+F10.",_examples_context_menu_jsx__WEBPACK_IMPORTED_MODULE_127__/* ["default"] */ .A,_examples_context_menu_jsx_source__WEBPACK_IMPORTED_MODULE_128__]]},
  {id:"combobox",name:"Searchable Dropdown",tag:"Controls",symbol:"v",
   summary:"Search and select an option with the keyboard or pointer.",
-  examples:[["Drink selector","Type to filter the choices. Arrow keys skip the unavailable flavor.",_examples_combobox_jsx__WEBPACK_IMPORTED_MODULE_121__/* ["default"] */ .A,_examples_combobox_jsx_source__WEBPACK_IMPORTED_MODULE_122__],["Delivery form","Use a searchable city field in a Schema Form.",_examples_combobox_form_jsx__WEBPACK_IMPORTED_MODULE_123__/* ["default"] */ .A,_examples_combobox_form_jsx_source__WEBPACK_IMPORTED_MODULE_124__]]},
+  examples:[["Drink selector","Type to filter the choices. Arrow keys skip the unavailable flavor.",_examples_combobox_jsx__WEBPACK_IMPORTED_MODULE_123__/* ["default"] */ .A,_examples_combobox_jsx_source__WEBPACK_IMPORTED_MODULE_124__],["Delivery form","Use a searchable city field in a Schema Form.",_examples_combobox_form_jsx__WEBPACK_IMPORTED_MODULE_125__/* ["default"] */ .A,_examples_combobox_form_jsx_source__WEBPACK_IMPORTED_MODULE_126__]]},
  {id:"color-picker",name:"Color Picker",tag:"Controls",symbol:"#",
   summary:"Choose colors with a square swatch, color wheel, presets and optional saved colors.",
-  examples:[["Accent swatch","Try the wheel, keyboard sliders, a preset, or hex, RGB, and HSL entry.",_examples_color_picker_jsx__WEBPACK_IMPORTED_MODULE_103__/* ["default"] */ .A,_examples_color_picker_jsx_source__WEBPACK_IMPORTED_MODULE_104__],["Theme form","Use the same picker inside Schema Form with only HSL and HEX enabled.",_examples_color_form_jsx__WEBPACK_IMPORTED_MODULE_105__/* ["default"] */ .A,_examples_color_form_jsx_source__WEBPACK_IMPORTED_MODULE_106__]]},
- {id:"glass-panel",name:"Glass Panel",tag:"Layout",symbol:"G",summary:"An optional translucent surface with an opaque fallback and a semantic heading.",examples:[["Translucent panel","Switch between light and dark, compare the solid fallback, and test the normal child actions.",_examples_glass_panel_jsx__WEBPACK_IMPORTED_MODULE_89__/* ["default"] */ .A,_examples_glass_panel_jsx_source__WEBPACK_IMPORTED_MODULE_90__]]},
- {id:"org-chart",name:"Organization Chart",tag:"Layout",symbol:"O",summary:"Display managers and reports as a vertical, zoomable reporting tree.",examples:[["Corporate reporting chart","Select someone, collapse a branch, zoom or pan, and try the optional team badges.",_examples_org_chart_jsx__WEBPACK_IMPORTED_MODULE_91__/* ["default"] */ .A,_examples_org_chart_jsx_source__WEBPACK_IMPORTED_MODULE_92__]]},
- {id:"basic-charts",name:"Charts",tag:"Data",symbol:"↗",summary:"Compare values, trends, shares of a total, and relationships. Each chart has keyboard inspection and a data table.",examples:[["Vertical bar chart","Compare individual values against zero.",_examples_basic_chart_jsx__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .Ay,_examples_basic_chart_jsx_source__WEBPACK_IMPORTED_MODULE_8__],["Horizontal bar chart","Read longer category labels and compare two departments.",_examples_basic_chart_jsx__WEBPACK_IMPORTED_MODULE_7__/* .HorizontalBarDemo */ .xg,_examples_basic_chart_jsx_source__WEBPACK_IMPORTED_MODULE_8__],["Grouped bar chart","Compare series side by side within each category.",_examples_basic_chart_jsx__WEBPACK_IMPORTED_MODULE_7__/* .GroupedBarDemo */ .Bo,_examples_basic_chart_jsx_source__WEBPACK_IMPORTED_MODULE_8__],["Stacked bar chart","Combine parts in one bar, with positive and negative values stacked separately.",_examples_basic_chart_jsx__WEBPACK_IMPORTED_MODULE_7__/* .StackedBarDemo */ .YR,_examples_basic_chart_jsx_source__WEBPACK_IMPORTED_MODULE_8__],["Line chart","Compare two continuous weekly trends.",_examples_basic_chart_jsx__WEBPACK_IMPORTED_MODULE_7__/* .SeriesLineDemo */ .d2,_examples_basic_chart_jsx_source__WEBPACK_IMPORTED_MODULE_8__],["Area chart","Fill the distance between the line and zero across the whole sample.",_examples_basic_chart_jsx__WEBPACK_IMPORTED_MODULE_7__/* .AreaDemo */ .rW,_examples_basic_chart_jsx_source__WEBPACK_IMPORTED_MODULE_8__],["Pie chart","Compare categories as wedges of a whole.",_examples_composition_charts_jsx__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .Ay,_examples_composition_charts_jsx_source__WEBPACK_IMPORTED_MODULE_18__],["Donut chart","Read the selected share in the cut-out center.",_examples_composition_charts_jsx__WEBPACK_IMPORTED_MODULE_17__/* .DonutDemo */ .QB,_examples_composition_charts_jsx_source__WEBPACK_IMPORTED_MODULE_18__],["Bubble chart","Compare horizontal and vertical values, with circle area representing a third measure.",_examples_composition_charts_jsx__WEBPACK_IMPORTED_MODULE_17__/* .BubbleDemo */ .eu,_examples_composition_charts_jsx_source__WEBPACK_IMPORTED_MODULE_18__],["Candlestick chart","Read open, high, low, and close with gaps for unavailable or invalid sessions.",_examples_candlestick_chart_jsx__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A,_examples_candlestick_chart_jsx_source__WEBPACK_IMPORTED_MODULE_20__],["Package size and contents","Compare package sizes, or switch to an empty measurement. The legend keeps all part names and values.",_examples_breakdown_bar_jsx__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A,_examples_breakdown_bar_jsx_source__WEBPACK_IMPORTED_MODULE_16__],["Repository languages","Compare example language percentages. The application supplies the measured values and colors.",_examples_breakdown_bar_jsx__WEBPACK_IMPORTED_MODULE_15__/* .LanguageBreakdownExample */ .K,_examples_breakdown_bar_jsx_source__WEBPACK_IMPORTED_MODULE_16__]]},
- {id:"telemetry",name:"Telemetry and Capabilities",tag:"Data",symbol:"~",summary:"Display readings and capabilities without inventing unavailable data.",examples:[["Telemetry gauges","Compare four layouts and unavailable readings.",_examples_telemetry_jsx__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A,_examples_telemetry_jsx_source__WEBPACK_IMPORTED_MODULE_10__],["Model capability card","Separate verified support from unknown features.",_examples_telemetry_jsx__WEBPACK_IMPORTED_MODULE_9__/* .CapabilityDemo */ .S,_examples_telemetry_jsx_source__WEBPACK_IMPORTED_MODULE_10__]]},
- {id:"audio-visualizer",name:"Audio Visualizer",tag:"Data",symbol:"~",summary:"Draw waveform or frequency data from any source. Includes retro styles and Voice Pulse.",examples:[["Visualization styles","Compare fifteen styles on the same silent, simulated input.",_examples_audio_visualizer_jsx__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A,_examples_audio_visualizer_jsx_source__WEBPACK_IMPORTED_MODULE_12__]]},
- {id:"volume-meter",name:"Volume Meter",tag:"Data",symbol:"~",summary:"Display an existing normalized volume level as an analog needle, bar, or segmented meter. The widget never requests audio.",examples:[["Meter styles","Compare eight styles. Drag either Color Meter directly or use the sample slider. No microphone or audio capture.",_examples_volume_meter_jsx__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A,_examples_volume_meter_jsx_source__WEBPACK_IMPORTED_MODULE_14__]]},
+  examples:[["Accent swatch","Try the wheel, keyboard sliders, a preset, or hex, RGB, and HSL entry.",_examples_color_picker_jsx__WEBPACK_IMPORTED_MODULE_105__/* ["default"] */ .A,_examples_color_picker_jsx_source__WEBPACK_IMPORTED_MODULE_106__],["Theme form","Use the same picker inside Schema Form with only HSL and HEX enabled.",_examples_color_form_jsx__WEBPACK_IMPORTED_MODULE_107__/* ["default"] */ .A,_examples_color_form_jsx_source__WEBPACK_IMPORTED_MODULE_108__]]},
+ {id:"glass-panel",name:"Glass Panel",tag:"Layout",symbol:"G",summary:"An optional translucent surface with an opaque fallback and a semantic heading.",examples:[["Translucent panel","Switch between light and dark, compare the solid fallback, and test the normal child actions.",_examples_glass_panel_jsx__WEBPACK_IMPORTED_MODULE_91__/* ["default"] */ .A,_examples_glass_panel_jsx_source__WEBPACK_IMPORTED_MODULE_92__]]},
+ {id:"org-chart",name:"Organization Chart",tag:"Layout",symbol:"O",summary:"Display managers and reports as a vertical, zoomable reporting tree.",examples:[["Corporate reporting chart","Select someone, collapse a branch, zoom or pan, and try the optional team badges.",_examples_org_chart_jsx__WEBPACK_IMPORTED_MODULE_93__/* ["default"] */ .A,_examples_org_chart_jsx_source__WEBPACK_IMPORTED_MODULE_94__]]},
+ {id:"basic-charts",name:"Charts",tag:"Data",symbol:"↗",summary:"Compare values, trends, shares of a total, and relationships. Each chart has keyboard inspection and a data table.",examples:[["Vertical bar chart","Compare individual values against zero.",_examples_basic_chart_jsx__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .Ay,_examples_basic_chart_jsx_source__WEBPACK_IMPORTED_MODULE_10__],["Horizontal bar chart","Read longer category labels and compare two departments.",_examples_basic_chart_jsx__WEBPACK_IMPORTED_MODULE_9__/* .HorizontalBarDemo */ .xg,_examples_basic_chart_jsx_source__WEBPACK_IMPORTED_MODULE_10__],["Grouped bar chart","Compare series side by side within each category.",_examples_basic_chart_jsx__WEBPACK_IMPORTED_MODULE_9__/* .GroupedBarDemo */ .Bo,_examples_basic_chart_jsx_source__WEBPACK_IMPORTED_MODULE_10__],["Stacked bar chart","Combine parts in one bar, with positive and negative values stacked separately.",_examples_basic_chart_jsx__WEBPACK_IMPORTED_MODULE_9__/* .StackedBarDemo */ .YR,_examples_basic_chart_jsx_source__WEBPACK_IMPORTED_MODULE_10__],["Line chart","Compare two continuous weekly trends.",_examples_basic_chart_jsx__WEBPACK_IMPORTED_MODULE_9__/* .SeriesLineDemo */ .d2,_examples_basic_chart_jsx_source__WEBPACK_IMPORTED_MODULE_10__],["Area chart","Fill the distance between the line and zero across the whole sample.",_examples_basic_chart_jsx__WEBPACK_IMPORTED_MODULE_9__/* .AreaDemo */ .rW,_examples_basic_chart_jsx_source__WEBPACK_IMPORTED_MODULE_10__],["Pie chart","Compare categories as wedges of a whole.",_examples_composition_charts_jsx__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .Ay,_examples_composition_charts_jsx_source__WEBPACK_IMPORTED_MODULE_20__],["Donut chart","Read the selected share in the cut-out center.",_examples_composition_charts_jsx__WEBPACK_IMPORTED_MODULE_19__/* .DonutDemo */ .QB,_examples_composition_charts_jsx_source__WEBPACK_IMPORTED_MODULE_20__],["Bubble chart","Compare horizontal and vertical values, with circle area representing a third measure.",_examples_composition_charts_jsx__WEBPACK_IMPORTED_MODULE_19__/* .BubbleDemo */ .eu,_examples_composition_charts_jsx_source__WEBPACK_IMPORTED_MODULE_20__],["Candlestick chart","Read open, high, low, and close with gaps for unavailable or invalid sessions.",_examples_candlestick_chart_jsx__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A,_examples_candlestick_chart_jsx_source__WEBPACK_IMPORTED_MODULE_22__],["Package size and contents","Compare package sizes, or switch to an empty measurement. The legend keeps all part names and values.",_examples_breakdown_bar_jsx__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A,_examples_breakdown_bar_jsx_source__WEBPACK_IMPORTED_MODULE_18__],["Repository languages","Compare example language percentages. The application supplies the measured values and colors.",_examples_breakdown_bar_jsx__WEBPACK_IMPORTED_MODULE_17__/* .LanguageBreakdownExample */ .K,_examples_breakdown_bar_jsx_source__WEBPACK_IMPORTED_MODULE_18__]]},
+ {id:"telemetry",name:"Telemetry and Capabilities",tag:"Data",symbol:"~",summary:"Display readings and capabilities without inventing unavailable data.",examples:[["Telemetry gauges","Compare four layouts and unavailable readings.",_examples_telemetry_jsx__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A,_examples_telemetry_jsx_source__WEBPACK_IMPORTED_MODULE_12__],["Model capability card","Separate verified support from unknown features.",_examples_telemetry_jsx__WEBPACK_IMPORTED_MODULE_11__/* .CapabilityDemo */ .S,_examples_telemetry_jsx_source__WEBPACK_IMPORTED_MODULE_12__]]},
+ {id:"audio-visualizer",name:"Audio Visualizer",tag:"Data",symbol:"~",summary:"Draw waveform or frequency data from any source. Includes retro styles and Voice Pulse.",examples:[["Visualization styles","Compare fifteen styles on the same silent, simulated input.",_examples_audio_visualizer_jsx__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A,_examples_audio_visualizer_jsx_source__WEBPACK_IMPORTED_MODULE_14__]]},
+ {id:"volume-meter",name:"Volume Meter",tag:"Data",symbol:"~",summary:"Display an existing normalized volume level as an analog needle, bar, or segmented meter. The widget never requests audio.",examples:[["Meter styles","Compare eight styles. Drag either Color Meter directly or use the sample slider. No microphone or audio capture.",_examples_volume_meter_jsx__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A,_examples_volume_meter_jsx_source__WEBPACK_IMPORTED_MODULE_16__]]},
  {id:"relationship-graph",name:"Relationship Graph",tag:"Layout",symbol:"↳",
   summary:"Show a bounded single-parent system map with selectable nodes and a controllable viewport.",
-  examples:[["System map","Select a node with click or Enter, drag to pan, or use Zoom in. Try light canvas and alternate column labels.",_examples_system_map_jsx__WEBPACK_IMPORTED_MODULE_93__/* ["default"] */ .A,_examples_system_map_jsx_source__WEBPACK_IMPORTED_MODULE_94__]]},
+  examples:[["System map","Select a node with click or Enter, drag to pan, or use Zoom in. Try light canvas and alternate column labels.",_examples_system_map_jsx__WEBPACK_IMPORTED_MODULE_95__/* ["default"] */ .A,_examples_system_map_jsx_source__WEBPACK_IMPORTED_MODULE_96__]]},
  {id:"pan-zoom",name:"Pan and Zoom Viewport",tag:"Layout",symbol:"+" ,
   summary:"Pan and zoom any React content without coupling the surface to the app's model.",
-  examples:[["Signal routing","Drag the empty canvas to pan, use the wheel to zoom, or select a node.",_examples_viewport_diagram_jsx__WEBPACK_IMPORTED_MODULE_95__/* ["default"] */ .A,_examples_viewport_diagram_jsx_source__WEBPACK_IMPORTED_MODULE_96__],["Storyboard","Navigate a responsive card canvas with transform state controlled by the app.",_examples_viewport_cards_jsx__WEBPACK_IMPORTED_MODULE_97__/* ["default"] */ .A,_examples_viewport_cards_jsx_source__WEBPACK_IMPORTED_MODULE_98__]]},
+  examples:[["Signal routing","Drag the empty canvas to pan, use the wheel to zoom, or select a node.",_examples_viewport_diagram_jsx__WEBPACK_IMPORTED_MODULE_97__/* ["default"] */ .A,_examples_viewport_diagram_jsx_source__WEBPACK_IMPORTED_MODULE_98__],["Storyboard","Navigate a responsive card canvas with transform state controlled by the app.",_examples_viewport_cards_jsx__WEBPACK_IMPORTED_MODULE_99__/* ["default"] */ .A,_examples_viewport_cards_jsx_source__WEBPACK_IMPORTED_MODULE_100__]]},
  {id:"countdown",name:"Countdown Display",tag:"Time",symbol:"#",
   summary:"Display time from a caller-owned value or use the optional deadline hook.",
-  examples:[["Session timer","Start, pause, and reset a short timer. The buttons belong to the app.",_examples_countdown_timer_jsx__WEBPACK_IMPORTED_MODULE_99__/* ["default"] */ .A,_examples_countdown_timer_jsx_source__WEBPACK_IMPORTED_MODULE_100__],["Queue readout","A standalone readout with a custom format and a different finished state.",_examples_countdown_readout_jsx__WEBPACK_IMPORTED_MODULE_101__/* ["default"] */ .A,_examples_countdown_readout_jsx_source__WEBPACK_IMPORTED_MODULE_102__]]},
+  examples:[["Session timer","Start, pause, and reset a short timer. The buttons belong to the app.",_examples_countdown_timer_jsx__WEBPACK_IMPORTED_MODULE_101__/* ["default"] */ .A,_examples_countdown_timer_jsx_source__WEBPACK_IMPORTED_MODULE_102__],["Queue readout","A standalone readout with a custom format and a different finished state.",_examples_countdown_readout_jsx__WEBPACK_IMPORTED_MODULE_103__/* ["default"] */ .A,_examples_countdown_readout_jsx_source__WEBPACK_IMPORTED_MODULE_104__]]},
  {id:"schema-form",name:"Schema Form",tag:"Data entry",symbol:"#",
   summary:"Render a form from field definitions and choose controls without changing the value type.",
-  examples:[["Light settings","Open Advanced properties to find the scrub field and dial. Tags uses the existing Editable List.",_examples_schema_form_jsx__WEBPACK_IMPORTED_MODULE_81__/* ["default"] */ .A,_examples_schema_form_jsx_source__WEBPACK_IMPORTED_MODULE_82__],["Profile form","Edit a profile and submit the values through a regular form.",_examples_schema_profile_jsx__WEBPACK_IMPORTED_MODULE_85__/* ["default"] */ .A,_examples_schema_profile_jsx_source__WEBPACK_IMPORTED_MODULE_86__],["Audio settings","Control the advanced group from outside and lock the fields without losing their values.",_examples_schema_audio_jsx__WEBPACK_IMPORTED_MODULE_87__/* ["default"] */ .A,_examples_schema_audio_jsx_source__WEBPACK_IMPORTED_MODULE_88__]]},
+  examples:[["Light settings","Open Advanced properties to find the scrub field and dial. Tags uses the existing Editable List.",_examples_schema_form_jsx__WEBPACK_IMPORTED_MODULE_83__/* ["default"] */ .A,_examples_schema_form_jsx_source__WEBPACK_IMPORTED_MODULE_84__],["Profile form","Edit a profile and submit the values through a regular form.",_examples_schema_profile_jsx__WEBPACK_IMPORTED_MODULE_87__/* ["default"] */ .A,_examples_schema_profile_jsx_source__WEBPACK_IMPORTED_MODULE_88__],["Audio settings","Control the advanced group from outside and lock the fields without losing their values.",_examples_schema_audio_jsx__WEBPACK_IMPORTED_MODULE_89__/* ["default"] */ .A,_examples_schema_audio_jsx_source__WEBPACK_IMPORTED_MODULE_90__]]},
  {id:"number-controls",name:"Number Controls",tag:"Controls",symbol:"+",
   summary:"Use a number input, slider, scrub field, or dial directly in any React view.",
-  examples:[["Shared value","Try any of the four controls and watch the others update.",_examples_number_controls_jsx__WEBPACK_IMPORTED_MODULE_83__/* ["default"] */ .A,_examples_number_controls_jsx_source__WEBPACK_IMPORTED_MODULE_84__]]},
+  examples:[["Shared value","Try any of the four controls and watch the others update.",_examples_number_controls_jsx__WEBPACK_IMPORTED_MODULE_85__/* ["default"] */ .A,_examples_number_controls_jsx_source__WEBPACK_IMPORTED_MODULE_86__]]},
  {id:"docking",name:"Docking Workspace",tag:"Layout",symbol:"▥",
   summary:"Arrange editor panels with tab groups, docking previews and resizable splits.",
-  examples:[["Editor workspace","Drag a tab before or after another; Preview is closable, while Editor stays. Reset brings the original tabs back.",_examples_dock_default_jsx__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A,_examples_dock_default_jsx_source__WEBPACK_IMPORTED_MODULE_24__],["Position lock","Drag a tab away from the strip to float it, then drag its title bar onto a strip to dock it again. Lock the layout to keep panels in place.",_examples_dock_position_lock_jsx__WEBPACK_IMPORTED_MODULE_109__/* ["default"] */ .A,_examples_dock_position_lock_jsx_source__WEBPACK_IMPORTED_MODULE_110__],["Production workspace","A library, tabbed canvas, inspector, and bottom panels. Edit the artwork, rearrange panels, or try the compact layout.",_examples_dock_complex_jsx__WEBPACK_IMPORTED_MODULE_111__/* ["default"] */ .A,_examples_dock_complex_jsx_source__WEBPACK_IMPORTED_MODULE_112__],["Light inspector","Reorder six tabs across two groups. Tools and Inspector stay open; the others can close. Reset brings them back.",_examples_dock_light_jsx__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A,_examples_dock_light_jsx_source__WEBPACK_IMPORTED_MODULE_26__],["Floating panels","Drag a tab into open space to float it, or focus the tab and press Alt+Shift+F. Drag the floating title bar to a panel edge to split, or onto a tab strip to join.",_examples_dock_floating_jsx__WEBPACK_IMPORTED_MODULE_107__/* ["default"] */ .A,_examples_dock_floating_jsx_source__WEBPACK_IMPORTED_MODULE_108__],["Rounded tabs","Rounded top corners, set with tabRadius: 10px.",_examples_dock_rounded_jsx__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A,_examples_dock_rounded_jsx_source__WEBPACK_IMPORTED_MODULE_28__],["Square tabs","The same workspace with square corners, set with tabRadius: 0px.",_examples_dock_square_jsx__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A,_examples_dock_square_jsx_source__WEBPACK_IMPORTED_MODULE_30__],["Soft-rounded tabs","A larger 16px radius softens the same top corners.",_examples_dock_soft_round_jsx__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A,_examples_dock_soft_round_jsx_source__WEBPACK_IMPORTED_MODULE_32__],["Left-cut tabs","The leading edge is diagonal and the trailing edge stays square.",_examples_dock_cut_start_jsx__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A,_examples_dock_cut_start_jsx_source__WEBPACK_IMPORTED_MODULE_34__],["Right-cut tabs","The trailing edge is diagonal, with room for the close button.",_examples_dock_cut_end_jsx__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A,_examples_dock_cut_end_jsx_source__WEBPACK_IMPORTED_MODULE_36__]]},
- {id:"dock-area",name:"DockArea",tag:"Layout",symbol:"D",summary:"An optional docking API with a separate saved-layout format.",examples:[["DockArea layout","Drag a tab into a panel body away from the guides to float it. Drop on a guide or tab strip to dock it.",_examples_dock_area_jsx__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A,_examples_dock_area_jsx_source__WEBPACK_IMPORTED_MODULE_3__]]},
- {id:"breadcrumbs",name:"Breadcrumbs",tag:"Navigation",symbol:"›",summary:"Show an ordered path with native links and a keyboard-friendly overflow disclosure.",examples:[["Responsive path","Change the visible slots; open the ellipsis to reach every hidden ancestor. The current page stays visible.",_examples_breadcrumbs_jsx__WEBPACK_IMPORTED_MODULE_151__/* ["default"] */ .A,_examples_breadcrumbs_jsx_source__WEBPACK_IMPORTED_MODULE_152__]]},
+  examples:[["Editor workspace","Drag a tab before or after another; Preview is closable, while Editor stays. Reset brings the original tabs back.",_examples_dock_default_jsx__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A,_examples_dock_default_jsx_source__WEBPACK_IMPORTED_MODULE_26__],["Position lock","Drag a tab away from the strip to float it, then drag its title bar onto a strip to dock it again. Lock the layout to keep panels in place.",_examples_dock_position_lock_jsx__WEBPACK_IMPORTED_MODULE_111__/* ["default"] */ .A,_examples_dock_position_lock_jsx_source__WEBPACK_IMPORTED_MODULE_112__],["Production workspace","A library, tabbed canvas, inspector, and bottom panels. Edit the artwork, rearrange panels, or try the compact layout.",_examples_dock_complex_jsx__WEBPACK_IMPORTED_MODULE_113__/* ["default"] */ .A,_examples_dock_complex_jsx_source__WEBPACK_IMPORTED_MODULE_114__],["Light inspector","Reorder six tabs across two groups. Tools and Inspector stay open; the others can close. Reset brings them back.",_examples_dock_light_jsx__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A,_examples_dock_light_jsx_source__WEBPACK_IMPORTED_MODULE_28__],["Floating panels","Drag a tab into open space to float it, or focus the tab and press Alt+Shift+F. Drag the floating title bar to a panel edge to split, or onto a tab strip to join.",_examples_dock_floating_jsx__WEBPACK_IMPORTED_MODULE_109__/* ["default"] */ .A,_examples_dock_floating_jsx_source__WEBPACK_IMPORTED_MODULE_110__],["Rounded tabs","Rounded top corners, set with tabRadius: 10px.",_examples_dock_rounded_jsx__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A,_examples_dock_rounded_jsx_source__WEBPACK_IMPORTED_MODULE_30__],["Square tabs","The same workspace with square corners, set with tabRadius: 0px.",_examples_dock_square_jsx__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A,_examples_dock_square_jsx_source__WEBPACK_IMPORTED_MODULE_32__],["Soft-rounded tabs","A larger 16px radius softens the same top corners.",_examples_dock_soft_round_jsx__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A,_examples_dock_soft_round_jsx_source__WEBPACK_IMPORTED_MODULE_34__],["Left-cut tabs","The leading edge is diagonal and the trailing edge stays square.",_examples_dock_cut_start_jsx__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A,_examples_dock_cut_start_jsx_source__WEBPACK_IMPORTED_MODULE_36__],["Right-cut tabs","The trailing edge is diagonal, with room for the close button.",_examples_dock_cut_end_jsx__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A,_examples_dock_cut_end_jsx_source__WEBPACK_IMPORTED_MODULE_38__]]},
+ {id:"dock-area",name:"DockArea",tag:"Layout",symbol:"D",summary:"An optional docking API with a separate saved-layout format.",examples:[["DockArea layout","Drag a tab into a panel body away from the guides to float it. Drop on a guide or tab strip to dock it.",_examples_dock_area_jsx__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A,_examples_dock_area_jsx_source__WEBPACK_IMPORTED_MODULE_5__]]},
+ {id:"breadcrumbs",name:"Breadcrumbs",tag:"Navigation",symbol:"›",summary:"Show an ordered path with native links and a keyboard-friendly overflow disclosure.",examples:[["Responsive path","Change the visible slots; open the ellipsis to reach every hidden ancestor. The current page stays visible.",_examples_breadcrumbs_jsx__WEBPACK_IMPORTED_MODULE_153__/* ["default"] */ .A,_examples_breadcrumbs_jsx_source__WEBPACK_IMPORTED_MODULE_154__]]},
  {id:"tree-view",name:"Tree View",tag:"Navigation",symbol:"⌘",
   summary:"Explore nested content with mouse controls, arrow keys and type-ahead.",
-  examples:[["Documentation tree","Expand API reference, then select a child to update the label.",_examples_tree_default_jsx__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A,_examples_tree_default_jsx_source__WEBPACK_IMPORTED_MODULE_38__],["Searchable tree","Filter by name. Matching branches open automatically, and clearing the search restores your prior expansion.",_examples_tree_search_jsx__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A,_examples_tree_search_jsx_source__WEBPACK_IMPORTED_MODULE_40__],["Terminal folders","Compact rows, a green palette, and alternate icons.",_examples_tree_terminal_jsx__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A,_examples_tree_terminal_jsx_source__WEBPACK_IMPORTED_MODULE_42__],["Classic folders","Old-school branch connectors and square toggles, shown in dark and light themes.",_examples_tree_classic_jsx__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A,_examples_tree_classic_jsx_source__WEBPACK_IMPORTED_MODULE_44__]]},
+  examples:[["Documentation tree","Expand API reference, then select a child to update the label.",_examples_tree_default_jsx__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A,_examples_tree_default_jsx_source__WEBPACK_IMPORTED_MODULE_40__],["Searchable tree","Filter by name. Matching branches open automatically, and clearing the search restores your prior expansion.",_examples_tree_search_jsx__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A,_examples_tree_search_jsx_source__WEBPACK_IMPORTED_MODULE_42__],["Terminal folders","Compact rows, a green palette, and alternate icons.",_examples_tree_terminal_jsx__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A,_examples_tree_terminal_jsx_source__WEBPACK_IMPORTED_MODULE_44__],["Classic folders","Old-school branch connectors and square toggles, shown in dark and light themes.",_examples_tree_classic_jsx__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A,_examples_tree_classic_jsx_source__WEBPACK_IMPORTED_MODULE_46__]]},
  {id:"editable-list",name:"Editable List",tag:"Data entry",symbol:"+",
   summary:"A small list with a selected item and separate add/remove actions.",
-  examples:[["Project checklist","Select a task to enable Remove, or add a new task with +.",_examples_editable_list_jsx__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A,_examples_editable_list_jsx_source__WEBPACK_IMPORTED_MODULE_46__],["Tabbed controls","The plus and minus buttons share a slim tray attached to the lower edge.",_examples_editable_list_tabbed_jsx__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A,_examples_editable_list_tabbed_jsx_source__WEBPACK_IMPORTED_MODULE_48__],["Tabbed controls with a curved join","The same tray with soft shoulders where it meets the list. The center seam stays straight.",_examples_editable_list_curved_jsx__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A,_examples_editable_list_curved_jsx_source__WEBPACK_IMPORTED_MODULE_50__],["Collapsible list with buttons","Click the header to collapse. The labeled Add and Remove buttons stay independent.",_examples_editable_list_header_jsx__WEBPACK_IMPORTED_MODULE_51__/* ["default"] */ .A,_examples_editable_list_header_jsx_source__WEBPACK_IMPORTED_MODULE_52__],["Collapsible list without action buttons","The header and the external control open the same list; the app shows the selected ID.",_examples_editable_list_controlled_jsx__WEBPACK_IMPORTED_MODULE_53__/* ["default"] */ .A,_examples_editable_list_controlled_jsx_source__WEBPACK_IMPORTED_MODULE_54__],["Add-only empty state","Try a custom empty message and an Add action without Remove.",_examples_editable_list_empty_jsx__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A,_examples_editable_list_empty_jsx_source__WEBPACK_IMPORTED_MODULE_56__]]},
+  examples:[["Project checklist","Select a task to enable Remove, or add a new task with +.",_examples_editable_list_jsx__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A,_examples_editable_list_jsx_source__WEBPACK_IMPORTED_MODULE_48__],["Tabbed controls","The plus and minus buttons share a slim tray attached to the lower edge.",_examples_editable_list_tabbed_jsx__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A,_examples_editable_list_tabbed_jsx_source__WEBPACK_IMPORTED_MODULE_50__],["Tabbed controls with a curved join","The same tray with soft shoulders where it meets the list. The center seam stays straight.",_examples_editable_list_curved_jsx__WEBPACK_IMPORTED_MODULE_51__/* ["default"] */ .A,_examples_editable_list_curved_jsx_source__WEBPACK_IMPORTED_MODULE_52__],["Collapsible list with buttons","Click the header to collapse. The labeled Add and Remove buttons stay independent.",_examples_editable_list_header_jsx__WEBPACK_IMPORTED_MODULE_53__/* ["default"] */ .A,_examples_editable_list_header_jsx_source__WEBPACK_IMPORTED_MODULE_54__],["Collapsible list without action buttons","The header and the external control open the same list; the app shows the selected ID.",_examples_editable_list_controlled_jsx__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A,_examples_editable_list_controlled_jsx_source__WEBPACK_IMPORTED_MODULE_56__],["Add-only empty state","Try a custom empty message and an Add action without Remove.",_examples_editable_list_empty_jsx__WEBPACK_IMPORTED_MODULE_57__/* ["default"] */ .A,_examples_editable_list_empty_jsx_source__WEBPACK_IMPORTED_MODULE_58__]]},
  {id:"spreadsheet-viewport",name:"Spreadsheet Viewport",tag:"Data entry",symbol:"▦",
   summary:"An Excel-style, virtualized sheet with coordinate headers, frozen panes and range selection.",
-  examples:[["Synthetic sales worksheet","1,200 generated rows. Scroll to see the frozen first row and column, or select a range and edit a cell.",_examples_spreadsheet_jsx__WEBPACK_IMPORTED_MODULE_57__/* ["default"] */ .Ay,_examples_spreadsheet_jsx_source__WEBPACK_IMPORTED_MODULE_62__],
-    ["Frozen panes","Toggle the first data row and first data column independently, then scroll both axes to see what remains pinned.",_examples_spreadsheet_jsx__WEBPACK_IMPORTED_MODULE_57__/* .FreezeSpreadsheetExample */ ._Z,_examples_spreadsheet_jsx_source__WEBPACK_IMPORTED_MODULE_62__],
-    ["Selecting areas","Use the headers for whole-row, whole-column and whole-sheet selection, or drag across cells. The range reports logical addresses.",_examples_spreadsheet_jsx__WEBPACK_IMPORTED_MODULE_57__/* .SelectSpreadsheetExample */ .R_,_examples_spreadsheet_jsx_source__WEBPACK_IMPORTED_MODULE_62__],
-    ["Formatting cells","Compare cell fills, font colors, a total border, currency, percentages and dates against the underlying values.",_examples_spreadsheet_formatting_jsx__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A,_examples_spreadsheet_formatting_jsx_source__WEBPACK_IMPORTED_MODULE_59__],
-    ["Cell styles","Try colored fills, solid, dashed and double borders, and different fonts on individual cells.",_examples_spreadsheet_cell_styles_jsx__WEBPACK_IMPORTED_MODULE_60__/* ["default"] */ .A,_examples_spreadsheet_cell_styles_jsx_source__WEBPACK_IMPORTED_MODULE_61__]]},
+  examples:[["Synthetic sales worksheet","1,200 generated rows. Scroll to see the frozen first row and column, or select a range and edit a cell.",_examples_spreadsheet_jsx__WEBPACK_IMPORTED_MODULE_59__/* ["default"] */ .Ay,_examples_spreadsheet_jsx_source__WEBPACK_IMPORTED_MODULE_64__],
+    ["Frozen panes","Toggle the first data row and first data column independently, then scroll both axes to see what remains pinned.",_examples_spreadsheet_jsx__WEBPACK_IMPORTED_MODULE_59__/* .FreezeSpreadsheetExample */ ._Z,_examples_spreadsheet_jsx_source__WEBPACK_IMPORTED_MODULE_64__],
+    ["Selecting areas","Use the headers for whole-row, whole-column and whole-sheet selection, or drag across cells. The range reports logical addresses.",_examples_spreadsheet_jsx__WEBPACK_IMPORTED_MODULE_59__/* .SelectSpreadsheetExample */ .R_,_examples_spreadsheet_jsx_source__WEBPACK_IMPORTED_MODULE_64__],
+    ["Formatting cells","Compare cell fills, font colors, a total border, currency, percentages and dates against the underlying values.",_examples_spreadsheet_formatting_jsx__WEBPACK_IMPORTED_MODULE_60__/* ["default"] */ .A,_examples_spreadsheet_formatting_jsx_source__WEBPACK_IMPORTED_MODULE_61__],
+    ["Cell styles","Try colored fills, solid, dashed and double borders, and different fonts on individual cells.",_examples_spreadsheet_cell_styles_jsx__WEBPACK_IMPORTED_MODULE_62__/* ["default"] */ .A,_examples_spreadsheet_cell_styles_jsx_source__WEBPACK_IMPORTED_MODULE_63__]]},
  {id:"data-grid",name:"Data Grid",tag:"Data entry",symbol:"#",
   summary:"An accessible table with inline editors for selected columns.",
-  examples:[["Studio inventory","Edit an asset name or quantity. Save commits the value; Cancel leaves it unchanged.",_examples_data_grid_jsx__WEBPACK_IMPORTED_MODULE_63__/* ["default"] */ .A,_examples_data_grid_jsx_source__WEBPACK_IMPORTED_MODULE_64__]]},
- {id:"card-grid",name:"Card Grid",tag:"Layout",symbol:"▦",summary:"Responsive cards with optional side actions.",examples:[["Plain card grid","A responsive grid of cards with no menus or actions.",_examples_card_basic_jsx__WEBPACK_IMPORTED_MODULE_65__/* ["default"] */ .A,_examples_card_basic_jsx_source__WEBPACK_IMPORTED_MODULE_66__],["Card grid with quick actions","Hover over a card to reveal a translucent rail overlapping its right edge. On touch, use the actions button.",_examples_card_actions_jsx__WEBPACK_IMPORTED_MODULE_67__/* ["default"] */ .A,_examples_card_actions_jsx_source__WEBPACK_IMPORTED_MODULE_68__]]},
- {id:"quick-actions",name:"Quick Actions",tag:"Controls",symbol:"⋯",summary:"Attach a slim action rail to a card or any other content.",examples:[["Actions on plain content","Hover the blue panel to show a translucent strip over its right edge. This example does not use Card.",_examples_standalone_actions_jsx__WEBPACK_IMPORTED_MODULE_69__/* ["default"] */ .A,_examples_standalone_actions_jsx_source__WEBPACK_IMPORTED_MODULE_70__],["Left-edge overlay","Pin the preview or refresh it with a translucent rail attached to its left side.",_examples_left_actions_jsx__WEBPACK_IMPORTED_MODULE_71__/* ["default"] */ .A,_examples_left_actions_jsx_source__WEBPACK_IMPORTED_MODULE_72__],["Compact row actions","Toggle muting and compare the unavailable Archive action.",_examples_row_actions_jsx__WEBPACK_IMPORTED_MODULE_73__/* ["default"] */ .A,_examples_row_actions_jsx_source__WEBPACK_IMPORTED_MODULE_74__],["Pop-out actions","The rail tucks under the rounded edge, with the actions outside the panel.",_examples_popout_actions_jsx__WEBPACK_IMPORTED_MODULE_75__/* ["default"] */ .A,_examples_popout_actions_jsx_source__WEBPACK_IMPORTED_MODULE_76__]]},
+  examples:[["Studio inventory","Edit an asset name or quantity. Save commits the value; Cancel leaves it unchanged.",_examples_data_grid_jsx__WEBPACK_IMPORTED_MODULE_65__/* ["default"] */ .A,_examples_data_grid_jsx_source__WEBPACK_IMPORTED_MODULE_66__]]},
+ {id:"card-grid",name:"Card Grid",tag:"Layout",symbol:"▦",summary:"Responsive cards with optional side actions.",examples:[["Plain card grid","A responsive grid of cards with no menus or actions.",_examples_card_basic_jsx__WEBPACK_IMPORTED_MODULE_67__/* ["default"] */ .A,_examples_card_basic_jsx_source__WEBPACK_IMPORTED_MODULE_68__],["Card grid with quick actions","Hover over a card to reveal a translucent rail overlapping its right edge. On touch, use the actions button.",_examples_card_actions_jsx__WEBPACK_IMPORTED_MODULE_69__/* ["default"] */ .A,_examples_card_actions_jsx_source__WEBPACK_IMPORTED_MODULE_70__]]},
+ {id:"quick-actions",name:"Quick Actions",tag:"Controls",symbol:"⋯",summary:"Attach a slim action rail to a card or any other content.",examples:[["Actions on plain content","Hover the blue panel to show a translucent strip over its right edge. This example does not use Card.",_examples_standalone_actions_jsx__WEBPACK_IMPORTED_MODULE_71__/* ["default"] */ .A,_examples_standalone_actions_jsx_source__WEBPACK_IMPORTED_MODULE_72__],["Left-edge overlay","Pin the preview or refresh it with a translucent rail attached to its left side.",_examples_left_actions_jsx__WEBPACK_IMPORTED_MODULE_73__/* ["default"] */ .A,_examples_left_actions_jsx_source__WEBPACK_IMPORTED_MODULE_74__],["Compact row actions","Toggle muting and compare the unavailable Archive action.",_examples_row_actions_jsx__WEBPACK_IMPORTED_MODULE_75__/* ["default"] */ .A,_examples_row_actions_jsx_source__WEBPACK_IMPORTED_MODULE_76__],["Pop-out actions","The rail tucks under the rounded edge, with the actions outside the panel.",_examples_popout_actions_jsx__WEBPACK_IMPORTED_MODULE_77__/* ["default"] */ .A,_examples_popout_actions_jsx_source__WEBPACK_IMPORTED_MODULE_78__]]},
  {id:"collapsible-panel",name:"Collapsible Panel",tag:"Disclosure",symbol:"▤",
   summary:"Show or hide a group of controls without resetting what’s inside.",
-  examples:[["Display options","Change an option, close the group and reopen it.",_examples_panel_default_jsx__WEBPACK_IMPORTED_MODULE_77__/* ["default"] */ .A,_examples_panel_default_jsx_source__WEBPACK_IMPORTED_MODULE_78__],["Controlled light panel","Use either the header or the external button. Both update the same state.",_examples_panel_light_jsx__WEBPACK_IMPORTED_MODULE_79__/* ["default"] */ .A,_examples_panel_light_jsx_source__WEBPACK_IMPORTED_MODULE_80__]]}
+  examples:[["Display options","Change an option, close the group and reopen it.",_examples_panel_default_jsx__WEBPACK_IMPORTED_MODULE_79__/* ["default"] */ .A,_examples_panel_default_jsx_source__WEBPACK_IMPORTED_MODULE_80__],["Controlled light panel","Use either the header or the external button. Both update the same state.",_examples_panel_light_jsx__WEBPACK_IMPORTED_MODULE_81__/* ["default"] */ .A,_examples_panel_light_jsx_source__WEBPACK_IMPORTED_MODULE_82__]]}
 ];
 const alphabetical=(a,b)=>a.localeCompare(b,"en",{sensitivity:"base"});
 const sidebarCategoryOverrides={
@@ -12769,11 +13017,11 @@ const catalogTreeNodes=sidebarGroups.map(([category, items],index)=>({
 const catalogCategory=new Map(catalogTreeNodes.flatMap(group=>group.children.map(node=>[node.id,group.id])));
 function CatalogSidebarTree({activeId}){
  const activeCategory=catalogCategory.get(activeId);
- const [expanded,setExpanded]=react__WEBPACK_IMPORTED_MODULE_21__.useState(()=>activeCategory?[activeCategory]:[]);
- react__WEBPACK_IMPORTED_MODULE_21__.useEffect(()=>{
+ const [expanded,setExpanded]=react__WEBPACK_IMPORTED_MODULE_23__.useState(()=>activeCategory?[activeCategory]:[]);
+ react__WEBPACK_IMPORTED_MODULE_23__.useEffect(()=>{
   if(activeCategory)setExpanded(current=>current.includes(activeCategory)?current:[...current,activeCategory]);
  },[activeId,activeCategory]);
- return h(dear_imreact__WEBPACK_IMPORTED_MODULE_159__/* .TreeView */ .GS,{nodes:catalogTreeNodes,label:"Catalog widget tree",className:"catalog-tree",
+ return h(dear_imreact__WEBPACK_IMPORTED_MODULE_161__/* .TreeView */ .GS,{nodes:catalogTreeNodes,label:"Catalog widget tree",className:"catalog-tree",
   selectedId:activeId,expandedIds:expanded,onExpandedChange:setExpanded,showGuides:true,
   getHref:node=>node.data?.href,
   renderIcon:node=>node.data?.symbol??"▱",
@@ -12791,7 +13039,7 @@ function getRoute(){
 function Example({item,index,catalogTheme}){
  const [title,description,Preview,source]=item;
 
- const [themeOverride,setThemeOverride]=react__WEBPACK_IMPORTED_MODULE_21__.useState(null);
+ const [themeOverride,setThemeOverride]=react__WEBPACK_IMPORTED_MODULE_23__.useState(null);
  const theme=themeOverride??catalogTheme;
 
  return h("article",{className:"example","aria-labelledby":"example-"+index},
@@ -12805,15 +13053,15 @@ function Example({item,index,catalogTheme}){
        h("button",{key:value,type:"button","aria-pressed":theme===value,onClick:()=>setThemeOverride(value)},label)))),
     h("div",{className:"preview-content"},h(Preview))),
    h("section",{className:"code catalog-source","data-preview-theme":theme,"aria-label":title+" source code"},
-    h(dear_imreact__WEBPACK_IMPORTED_MODULE_159__/* .CollapsiblePanel */ .je,{title:"React example",defaultOpen:false,headingLevel:3,className:"catalog-source-panel"},
-     h(dear_imreact__WEBPACK_IMPORTED_MODULE_159__/* .CodeView */ .xi,{value:source,label:"Source for "+title,language:"JSX"}))
+    h(dear_imreact__WEBPACK_IMPORTED_MODULE_161__/* .CollapsiblePanel */ .je,{title:"React example",defaultOpen:false,headingLevel:3,className:"catalog-source-panel"},
+     h(dear_imreact__WEBPACK_IMPORTED_MODULE_161__/* .CodeView */ .xi,{value:source,label:"Source for "+title,language:"JSX"}))
    )));
 }
 function useCatalogUpdate(){
- const [release,setRelease]=react__WEBPACK_IMPORTED_MODULE_21__.useState(null);
- react__WEBPACK_IMPORTED_MODULE_21__.useEffect(()=>{
+ const [release,setRelease]=react__WEBPACK_IMPORTED_MODULE_23__.useState(null);
+ react__WEBPACK_IMPORTED_MODULE_23__.useEffect(()=>{
    if(!/^https?:$/.test(window.location.protocol))return;
-   const current=(0,_catalog_release_mjs__WEBPACK_IMPORTED_MODULE_4__/* .catalogRelease */ .H)(document,window.location.href);
+   const current=(0,_catalog_release_mjs__WEBPACK_IMPORTED_MODULE_6__/* .catalogRelease */ .H)(document,window.location.href);
    if(!current)return;
    const abort=new AbortController();
    let pending=false,lastCheck=0;
@@ -12825,7 +13073,7 @@ function useCatalogUpdate(){
      url.searchParams.set("catalog-check",String(lastCheck));
      const response=await fetch(url,{cache:"no-store",redirect:"error",signal:abort.signal});
      if(!response.ok)return;
-     const next=(0,_catalog_release_mjs__WEBPACK_IMPORTED_MODULE_4__/* .catalogRelease */ .H)(new DOMParser().parseFromString(await response.text(),"text/html"),url.href);
+     const next=(0,_catalog_release_mjs__WEBPACK_IMPORTED_MODULE_6__/* .catalogRelease */ .H)(new DOMParser().parseFromString(await response.text(),"text/html"),url.href);
      if(next&&next!==current&&!abort.signal.aborted)setRelease(next);
     }catch{/* Offline and blocked checks leave the current demo alone. */}
     finally{pending=false;}
@@ -12853,25 +13101,25 @@ function CatalogUpdate({release}){
   }},"Reload catalog"):null);
 }
 function App(){
- const [widget,setWidget]=react__WEBPACK_IMPORTED_MODULE_21__.useState(getRoute);
+ const [widget,setWidget]=react__WEBPACK_IMPORTED_MODULE_23__.useState(getRoute);
  const update=useCatalogUpdate();
- const [dark,setDark]=react__WEBPACK_IMPORTED_MODULE_21__.useState(()=>{
+ const [dark,setDark]=react__WEBPACK_IMPORTED_MODULE_23__.useState(()=>{
   try {return localStorage.getItem("dear-imreact-catalog-theme")==="dark";}
   catch {return false;}
  });
- react__WEBPACK_IMPORTED_MODULE_21__.useLayoutEffect(()=>{
+ react__WEBPACK_IMPORTED_MODULE_23__.useLayoutEffect(()=>{
   const theme=dark?"dark":"light";
   document.documentElement.dataset.catalogTheme=theme;
   try {localStorage.setItem("dear-imreact-catalog-theme",theme);} catch {}
  },[dark]);
- const heading=react__WEBPACK_IMPORTED_MODULE_21__.useRef(null),catalogNav=react__WEBPACK_IMPORTED_MODULE_21__.useRef(null);
- react__WEBPACK_IMPORTED_MODULE_21__.useLayoutEffect(()=>{
+ const heading=react__WEBPACK_IMPORTED_MODULE_23__.useRef(null),catalogNav=react__WEBPACK_IMPORTED_MODULE_23__.useRef(null);
+ react__WEBPACK_IMPORTED_MODULE_23__.useLayoutEffect(()=>{
    const nav=catalogNav.current,active=nav?.querySelector('[aria-current="page"]');if(!nav||!active)return;
    const bounds=nav.getBoundingClientRect(),a=active.getBoundingClientRect();
    if(a.bottom>bounds.bottom)nav.scrollTop+=a.bottom-bounds.bottom;
    else if(a.top<bounds.top)nav.scrollTop+=a.top-bounds.top;
  },[widget]);
- react__WEBPACK_IMPORTED_MODULE_21__.useEffect(()=>{
+ react__WEBPACK_IMPORTED_MODULE_23__.useEffect(()=>{
   let frame;
   function route(initial=false){
    setWidget(getRoute());
@@ -12890,7 +13138,7 @@ function App(){
   window.addEventListener("hashchange",change);
   return ()=>{cancelAnimationFrame(frame);window.removeEventListener("hashchange",change);};
  },[]);
- return h(react__WEBPACK_IMPORTED_MODULE_21__.Fragment,null,
+ return h(react__WEBPACK_IMPORTED_MODULE_23__.Fragment,null,
   h("a",{className:"skip",href:"#component-heading",onClick:e=>{e.preventDefault();heading.current?.focus();}},"Skip to component"),
   h("aside",{className:"catalog-sidebar"},
    h("div",{className:"catalog-sidebar-head"},
@@ -12918,7 +13166,7 @@ function WidgetExamples({widget,catalogTheme}){
    h("div",{className:"examples"},...examples(group.examples)))))
   :h("div",{className:"examples"},...examples(widget.examples));
 }
-(0,react_dom_client__WEBPACK_IMPORTED_MODULE_22__/* .createRoot */ .H)(document.getElementById("app")).render(h(App));
+(0,react_dom_client__WEBPACK_IMPORTED_MODULE_24__/* .createRoot */ .H)(document.getElementById("app")).render(h(App));
 
 /******/ })()
 ;
