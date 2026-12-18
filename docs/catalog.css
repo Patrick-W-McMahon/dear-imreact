@@ -3,10 +3,10 @@
 body{margin:0}
 :root[data-catalog-theme=dark]{color-scheme:dark;color:#e5edf9;background:#101827;--line:#354661;--muted:#bacbe2;--accent:#9fc5ff}
 [data-catalog-theme=dark] .catalog-sidebar,[data-catalog-theme=dark] .example{background:#192436}
-[data-catalog-theme=dark] .catalog-sidebar nav a{color:#d4e1f1}
-[data-catalog-theme=dark] .catalog-sidebar nav a span{color:#a0c7ff}
-[data-catalog-theme=dark] .catalog-sidebar nav a[aria-current=page]{background:#243f66;border-color:#618cbe;color:#f1f6ff}
-[data-catalog-theme=dark] .catalog-sidebar nav a:hover,[data-catalog-theme=dark] .repo:hover{background:#2c4667}
+[data-catalog-theme=dark] .catalog-sidebar nav a:not(.di-tree-row){color:#d4e1f1}
+[data-catalog-theme=dark] .catalog-sidebar nav a:not(.di-tree-row) span{color:#a0c7ff}
+[data-catalog-theme=dark] .catalog-sidebar nav a:not(.di-tree-row)[aria-current=page]{background:#243f66;border-color:#618cbe;color:#f1f6ff}
+[data-catalog-theme=dark] .catalog-sidebar nav a:not(.di-tree-row):hover,[data-catalog-theme=dark] .repo:hover{background:#2c4667}
 [data-catalog-theme=dark] .repo{border-color:#5f7aa0}
 [data-catalog-theme=dark] .skip,[data-catalog-theme=dark] .example-guide code{background:#263c5b}
 .theme-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-14px 0 0;width:100%;min-height:34px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:transparent;color:inherit;cursor:pointer;text-align:left}
@@ -22,17 +22,17 @@ button{font:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .skip{position:fixed;top:8px;left:8px;background:#edf4ff;z-index:40;padding:7px 14px;transform:translateY(-150%)}
 .skip:focus{transform:none}
-#app{display:grid;min-height:100vh;grid-template-columns:minmax(190px,210px) minmax(0,1fr);width:100%}
+#app{display:grid;min-height:100vh;grid-template-columns:252px minmax(0,1fr);width:100%}
 .catalog-sidebar{background:#ffffff;border-right:1px solid var(--line);padding:24px 16px;min-height:100vh;position:sticky;top:0;align-self:start;display:flex;flex-direction:column;gap:28px}
 .brand{display:flex;gap:10px;align-items:center;margin:0 6px}
 .brand-mark{display:grid;place-items:center;background:#2e5fc8;color:#ffffff;border-radius:7px;width:35px;height:35px;font-size:13px;font-weight:850}
 .brand strong,.brand div span{display:block}
 .brand div span,.sidebar-label,.example-label,.eyebrow{color:var(--muted);font-size:.78rem;letter-spacing:.075em;text-transform:uppercase;font-weight:650}
 .sidebar-label{margin:0 8px 7px}
-.catalog-sidebar nav a{display:flex;align-items:center;gap:9px;border:1px solid transparent;text-decoration:none;padding:8px;border-radius:7px;margin-bottom:3px;color:#344866}
-.catalog-sidebar nav a span{width:19px;color:#255cb9}
-.catalog-sidebar nav a:hover{background:#eff4fd}
-.catalog-sidebar nav a[aria-current=page]{background:#e5eeff;border-color:#a8c1f2;color:#14264d}
+.catalog-sidebar nav a:not(.di-tree-row){display:flex;align-items:center;gap:9px;border:1px solid transparent;text-decoration:none;padding:8px;border-radius:7px;margin-bottom:3px;color:#344866}
+.catalog-sidebar nav a:not(.di-tree-row) span{width:19px;color:#255cb9}
+.catalog-sidebar nav a:not(.di-tree-row):hover{background:#eff4fd}
+.catalog-sidebar nav a:not(.di-tree-row)[aria-current=page]{background:#e5eeff;border-color:#a8c1f2;color:#14264d}
 .repo{margin-top:auto;align-self:flex-start;color:var(--accent);border:1px solid #b4c6e3;padding:6px 10px;border-radius:5px;text-decoration:none}
 .repo:hover{background:#eff4fd}
 .catalog-main{padding:28px clamp(16px,2vw,36px) 58px;min-width:0}
@@ -53,8 +53,8 @@ button{font:inherit}
 .code-header button{font-size:.79rem}
 .code pre{overflow-wrap:anywhere;white-space:pre-wrap;margin:10px 0 0;color:#dbe8ff;font:12px/1.5 ui-monospace,Consolas,monospace}
 .live-dot{width:7px;height:7px;border-radius:50%;background:#178c63;display:inline-block;margin-right:6px}
-@media(max-width:1000px){#app{grid-template-columns:190px minmax(0,1fr)}}
-@media(max-width:670px){#app{display:block}.catalog-sidebar{position:static;min-height:0;border-right:0;border-bottom:1px solid var(--line);gap:12px;padding:14px 18px}.catalog-sidebar nav{display:flex;flex-wrap:wrap;gap:4px}.catalog-sidebar nav a{margin:0;padding:5px 6px}.sidebar-label{width:100%;margin:0}.repo{margin:0}.catalog-main{padding-top:22px}}
+@media(max-width:1000px){#app{grid-template-columns:224px minmax(0,1fr)}}
+@media(max-width:670px){#app{display:block}.catalog-sidebar{position:static;min-height:0;border-right:0;border-bottom:1px solid var(--line);gap:12px;padding:14px 18px}.catalog-sidebar nav{display:flex;flex-wrap:wrap;gap:4px}.catalog-sidebar nav a:not(.di-tree-row){margin:0;padding:5px 6px}.sidebar-label{width:100%;margin:0}.repo{margin:0}.catalog-main{padding-top:22px}}
 
 .code .example-label{color:#abc4e9}.example-label{display:block}.example{box-shadow:0 3px 10px #102a4f0a}.preview-content .di-tabs{scrollbar-width:thin}.preview-content .di-workspace button:not(.di-tab-close):not([role=tab]){color:inherit}
 
@@ -480,4 +480,21 @@ body:has([data-preview-theme=dark] .di-color-trigger[aria-expanded=true])>.di-co
 .demo-code-view-palette[data-palette=dark] .di-code-view{
  color-scheme:dark;--di-code-view-ink:#f4e9ff;--di-code-view-muted:#d3c0e5;--di-code-view-background:#21192f;--di-code-view-editor:#1a1328;
  --di-code-view-border:#73578f;--di-code-view-control:#342448;--di-code-view-hover:#46305e;--di-code-view-focus:#ffa8c9
+}
+
+.catalog-scroll-content .catalog-tree{
+ --di-tree-bg:transparent;--di-tree-text:var(--text,#344866);--di-tree-muted:var(--muted,#52617a);
+ --di-tree-hover:#eff4fd;--di-tree-selected:#e5eeff;--di-tree-selected-text:#14264d;
+ --di-tree-guide:var(--line,#bac9df);--di-tree-icon:#255cb9;--di-tree-focus:#255cb9;
+ --di-tree-row-height:32px;--di-tree-indent:13px;--di-tree-font-size:.86rem;
+ padding:0;inline-size:100%;
+}
+[data-catalog-theme=dark] .catalog-scroll-content .catalog-tree{
+ --di-tree-text:#d4e1f1;--di-tree-hover:#2c4667;--di-tree-selected:#243f66;
+ --di-tree-selected-text:#f1f6ff;--di-tree-icon:#a0c7ff;--di-tree-focus:#a0c7ff;
+}
+.catalog-tree .di-tree-row[aria-level="1"]{font-weight:650}
+@media(max-width:670px){
+ .catalog-scroll-content{display:block}
+ .catalog-sidebar .catalog-scroll{inline-size:100%}
 }

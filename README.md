@@ -96,6 +96,8 @@ import "dear-imreact/style.css";
 
 For a local build, run `npm install` and then `npm pack` in a checkout. Install the resulting `.tgz` file in your React project with `npm install /path/to/the-package.tgz`. The tarball already contains the JavaScript, types, and stylesheet.
 
+- [Audio Visualizer](https://patrick-w-mcmahon.github.io/dear-imreact/#audio-visualizer): Render caller-supplied audio data with retro and voice presets.
+
 ## Run the catalog locally
 
 You’ll need Node.js, npm, and Git.
@@ -286,3 +288,54 @@ Pass `textOverlays={[{id: 'hint', position: 'top-left', text: 'Drag to orbit'}]}
 The command ref also supports `setTextOverlay({id, text, position, offset})` and `removeTextOverlay(id)`. Call `setTextOverlay` again with the same ID to update or move a label.
 
 For exact XY placement, call `commands.current?.setHudText('label', 24, 36, 'Some text')`. Coordinates are CSS pixels from the top-left of the canvas. A position of `{x: 24, y: 36}` also works in `setTextOverlay` or the prop. Text is always rendered literally, never as HTML.
+
+### Audio Visualizer
+
+`AudioVisualizer` displays a frame supplied by your app. It does not open a microphone,
+play audio, create an `AudioContext`, or run its own animation loop. The catalog uses
+silent simulated input with no media assets.
+
+- `frame.spectrum`: magnitude bins from low to high, normalized to 0–1.
+- `frame.waveform`: time-domain samples normalized to −1 through 1.
+- `frame.level`: optional loudness (0–1); Voice Pulse can instead derive this from the frame.
+- `preset`: `retro-bars`, `retro-traffic`, `level-meter`, `level-meter-vertical`, `oscilloscope`, `voice-pulse`, `radial-spectrum`, `radial-traffic`,
+  `neon-ambience`, `particle-field`, `dot-plane`, `spikes`, `perspective-wave`, `mini-spectrum`, or `neon-vortex`. These are original,
+  Windows Media Player- and Winamp-era-inspired styles, not bundled plugins.
+- Retro Traffic and Level Meter use fixed green, yellow, and red display zones. These do not detect clipping.
+- Pass your own `(frame) => SVG elements` function as the preset to extend it without
+  changing the widget. Theme it with CSS `color`, a class or inline styles.
+- Give it a `label` if it conveys information; otherwise it is decorative.
+
+For an existing `<audio>` element, the app can create its Web Audio context and
+media element source once, after a user gesture. Route the source through an
+`AnalyserNode` to the destination so playback remains audible. Read
+`getByteFrequencyData` (divide by 255) and `getFloatTimeDomainData` each update
+and pass a frame to the component. If an audio graph already exists, tap that
+graph rather than wrapping the same element again. Cross-origin media needs
+CORS permission for Web Audio access.
+
+### Adjustable Volume Meter
+
+`VolumeMeter` has two color-meter variants: `color-horizontal` and
+`color-vertical`. Provide a normalized `level` and an `onLevelChange`
+callback for pointer and keyboard adjustment. Without the callback, the
+same variants display a read-only level. The host owns the volume; the
+widget never changes system audio or opens an audio device.
+
+Choose a meter-face effect with `face="amber"`, `"phosphor"`, `"ice"`,
+`"ruby"`, or `"matte"`. Omitting it preserves the original finish.
+The face effect is independent of the meter style, theme, and reading.
+
+The non-glowing `plastic-black`, `plastic-yellow`, and `plastic-white`
+faces evoke older computer cases. Supply `faceColor` (a CSS color) or
+`faceImage` (a CSS background image such as `url(texture.svg)` or a gradient)
+to replace the built-in finish. Both can be supplied; the color sits behind
+the image. The housing and meter controls are unaffected.
+
+For a dynamic face, pass a decorative React element to `faceContent`, such as
+a canvas that your app draws into. The element fills the face behind the
+markings and cannot intercept meter input. The app controls its animation.
+
+Choose `variant="ham-radio"` for a black scale, white markings, and a sliding
+indicator. Pass `needleColor` (or theme the `--di-vu-pointer` CSS token) to set
+one solid pointer color independently of the level and face.

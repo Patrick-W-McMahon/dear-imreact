@@ -9,6 +9,8 @@ import VerticalBarDemo,{HorizontalBarDemo,GroupedBarDemo,StackedBarDemo,SeriesLi
 import seriesChartCode from "./examples/basic-chart.jsx?source";
 import TelemetryDemo,{CapabilityDemo} from "./examples/telemetry.jsx";
 import telemetryCode from "./examples/telemetry.jsx?source";
+import AudioVisualizerDemo from "./examples/audio-visualizer.jsx";
+import audioVisualizerSource from "./examples/audio-visualizer.jsx?source";
 import VolumeMeterDemo from "./examples/volume-meter.jsx";
 import volumeMeterSource from "./examples/volume-meter.jsx?source";
 import BreakdownExample,{LanguageBreakdownExample} from "./examples/breakdown-bar.jsx";
@@ -162,7 +164,7 @@ import toastCode from "./examples/toast-demo.jsx?source";
 import ToastRichDemo,{ToastProgressDemo} from "./examples/toast-rich-demo.jsx";
 import toastRichCode from "./examples/toast-rich-demo.jsx?source";
 
-import {CodeView,CollapsiblePanel} from "dear-imreact";
+import {CodeView,CollapsiblePanel,TreeView} from "dear-imreact";
 import CodeViewDemo from "./examples/code-view.jsx";
 import codeViewSource from "./examples/code-view.jsx?source";
 
@@ -218,7 +220,8 @@ const widgets=[
  {id:"org-chart",name:"Organization Chart",tag:"Layout",symbol:"O",summary:"Display managers and reports as a vertical, zoomable reporting tree.",examples:[["Corporate reporting chart","Select someone, collapse a branch, zoom or pan, and try the optional team badges.",OrgChartDemo,orgChartCode]]},
  {id:"basic-charts",name:"Charts",tag:"Data",symbol:"↗",summary:"Compare values, trends, shares of a total, and relationships. Each chart has keyboard inspection and a data table.",examples:[["Vertical bar chart","Compare individual values against zero.",VerticalBarDemo,seriesChartCode],["Horizontal bar chart","Read longer category labels and compare two departments.",HorizontalBarDemo,seriesChartCode],["Grouped bar chart","Compare series side by side within each category.",GroupedBarDemo,seriesChartCode],["Stacked bar chart","Combine parts in one bar, with positive and negative values stacked separately.",StackedBarDemo,seriesChartCode],["Line chart","Compare two continuous weekly trends.",SeriesLineDemo,seriesChartCode],["Area chart","Fill the distance between the line and zero across the whole sample.",AreaDemo,seriesChartCode],["Pie chart","Compare categories as wedges of a whole.",PieDemo,compositionChartCode],["Donut chart","Read the selected share in the cut-out center.",DonutDemo,compositionChartCode],["Bubble chart","Compare horizontal and vertical values, with circle area representing a third measure.",BubbleDemo,compositionChartCode],["Candlestick chart","Read open, high, low, and close with gaps for unavailable or invalid sessions.",CandleDemo,candleCode],["Package size and contents","Compare package sizes, or switch to an empty measurement. The legend keeps all part names and values.",BreakdownExample,breakdownCode],["Repository languages","Compare example language percentages. The application supplies the measured values and colors.",LanguageBreakdownExample,breakdownCode]]},
  {id:"telemetry",name:"Telemetry and Capabilities",tag:"Data",symbol:"~",summary:"Display readings and capabilities without inventing unavailable data.",examples:[["Telemetry gauges","Compare four layouts and unavailable readings.",TelemetryDemo,telemetryCode],["Model capability card","Separate verified support from unknown features.",CapabilityDemo,telemetryCode]]},
- {id:"volume-meter",name:"Volume Meter",tag:"Data",symbol:"~",summary:"Display an existing normalized volume level as an analog needle, bar, or segmented meter. The widget never requests audio.",examples:[["Meter styles","Compare five styles and light or dark themes, then drag the sample level. No microphone or audio capture.",VolumeMeterDemo,volumeMeterSource]]},
+ {id:"audio-visualizer",name:"Audio Visualizer",tag:"Data",symbol:"~",summary:"Draw waveform or frequency data from any source. Includes retro styles and Voice Pulse.",examples:[["Visualization styles","Compare fifteen styles on the same silent, simulated input.",AudioVisualizerDemo,audioVisualizerSource]]},
+ {id:"volume-meter",name:"Volume Meter",tag:"Data",symbol:"~",summary:"Display an existing normalized volume level as an analog needle, bar, or segmented meter. The widget never requests audio.",examples:[["Meter styles","Compare eight styles. Drag either Color Meter directly or use the sample slider. No microphone or audio capture.",VolumeMeterDemo,volumeMeterSource]]},
  {id:"relationship-graph",name:"Relationship Graph",tag:"Layout",symbol:"↳",
   summary:"Show a bounded single-parent system map with selectable nodes and a controllable viewport.",
   examples:[["System map","Select a node with click or Enter, drag to pan, or use Zoom in. Try light canvas and alternate column labels.",SystemMapDemo,systemMapCode]]},
@@ -260,6 +263,44 @@ const widgets=[
   summary:"Show or hide a group of controls without resetting what’s inside.",
   examples:[["Display options","Change an option, close the group and reopen it.",Panel,panelCode],["Controlled light panel","Use either the header or the external button. Both update the same state.",LightPanel,lightPanelCode]]}
 ];
+const alphabetical=(a,b)=>a.localeCompare(b,"en",{sensitivity:"base"});
+const sidebarCategoryOverrides={
+ "audio-visualizer":"Media","before-after-viewer":"Media","canvas-3d":"Media","media-gallery":"Media","volume-meter":"Media",
+ "code-view":"Data","org-chart":"Data","relationship-graph":"Data",
+};
+const sidebarCategoryByTag={
+ Commands:"Controls",Controls:"Controls","Data entry":"Data",Data:"Data",
+ Feedback:"Feedback & Time",Time:"Feedback & Time",
+ Disclosure:"Layout & Navigation",Layout:"Layout & Navigation",Navigation:"Layout & Navigation",Overlay:"Layout & Navigation",
+};
+const sidebarGroups=[...widgets.reduce((groups,widget)=>{
+ const category=sidebarCategoryOverrides[widget.id]??sidebarCategoryByTag[widget.tag]??widget.tag;
+ if(!groups.has(category))groups.set(category,[]);
+ groups.get(category).push(widget);
+ return groups;
+},new Map())].sort(([a],[b])=>alphabetical(a,b))
+ .map(([category,items])=>[category,items.sort((a,b)=>alphabetical(a.name,b.name))]);
+const catalogTreeNodes=sidebarGroups.map(([category, items],index)=>({
+ id:"category-"+index,label:category,children:items.map(item=>({
+  id:item.id,label:item.name,data:{href:"#"+item.id,symbol:item.symbol,category:"category-"+index},
+ })),
+}));
+const catalogCategory=new Map(catalogTreeNodes.flatMap(group=>group.children.map(node=>[node.id,group.id])));
+function CatalogSidebarTree({activeId}){
+ const activeCategory=catalogCategory.get(activeId);
+ const [expanded,setExpanded]=React.useState(()=>activeCategory?[activeCategory]:[]);
+ React.useEffect(()=>{
+  if(activeCategory)setExpanded(current=>current.includes(activeCategory)?current:[...current,activeCategory]);
+ },[activeId,activeCategory]);
+ return h(TreeView,{nodes:catalogTreeNodes,label:"Catalog widget tree",className:"catalog-tree",
+  selectedId:activeId,expandedIds:expanded,onExpandedChange:setExpanded,showGuides:true,
+  getHref:node=>node.data?.href,
+  renderIcon:node=>node.data?.symbol??"▱",
+  onSelect:node=>{if(!node.children?.length)return;
+   setExpanded(current=>current.includes(node.id)?current.filter(id=>id!==node.id):[...current,node.id]);
+  },
+ });
+}
 const windowDialogAliases = {"modal":"native-modal-dialogs","window-chrome":"floating-windows"};
 function getRoute(){
  const hash=window.location.hash.slice(1);
@@ -375,9 +416,8 @@ function App(){
     h("div",{className:"brand"},h("span",{className:"brand-mark","aria-hidden":"true"},"DI"),h("div",null,h("strong",null,"Dear ImReact"),h("span",null,"Component catalog"))),
     h("button",{className:"theme-toggle",type:"button","aria-pressed":dark,onClick:()=>setDark(value=>!value)},
      h("span",null,"Dark theme"),h("span",{className:"theme-switch","aria-hidden":"true"}))),
-   h("nav",{className:"catalog-scroll",tabIndex:0,ref:catalogNav,"aria-label":"Widget demos"},
-    h("div",{className:"catalog-scroll-content"},h("p",{className:"sidebar-label"},"Widgets"),
-    ...widgets.map(w=>h("a",{key:w.id,href:"#"+w.id,"aria-current":w.id===widget.id?"page":undefined},h("span",{"aria-hidden":"true"},w.symbol),w.name)))),
+   h("nav",{className:"catalog-scroll",ref:catalogNav,"aria-label":"Widget demos"},
+    h("div",{className:"catalog-scroll-content"},h(CatalogSidebarTree,{activeId:widget.id}))),
    h("div",{className:"catalog-sidebar-foot"},h("a",{className:"repo",href:"https://github.com/Patrick-W-McMahon/dear-imreact"},"Back to GitHub repo"))),
   h("main",{className:"catalog-main"},
    h("header",{className:"catalog-hero"},

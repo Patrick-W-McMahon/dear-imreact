@@ -23,6 +23,8 @@ export interface TreeViewProps<T> {
   expandedIds?:readonly string[];
   defaultExpandedIds?:readonly string[];
   onSelect?:(node:TreeBranch<T>)=>void;
+  /** Optional native destination for enabled leaf rows. */
+  getHref?:(node:TreeBranch<T>)=>string|undefined;
   onExpandedChange?:(ids:readonly string[])=>void;
   renderIcon?:(node:TreeBranch<T>,expanded:boolean)=>React.ReactNode;
   renderToggle?:(expanded:boolean)=>React.ReactNode;
@@ -36,12 +38,12 @@ function defaultIcon(branch:boolean,open:boolean){
   return <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.45"><path d="M5 2.5h6l3 3v10H5zM10.5 2.5V6H14M7 9h5m-5 3h5"/></svg>;
 }
 export function TreeView<T>({nodes,label="Navigation tree",className,theme,selectedId,defaultSelectedId=null,
-  expandedIds,defaultExpandedIds=[],onSelect,onExpandedChange,renderIcon,renderToggle,renderLabel,showGuides=false,guideStyle}:TreeViewProps<T>){
+  expandedIds,defaultExpandedIds=[],onSelect,getHref,onExpandedChange,renderIcon,renderToggle,renderLabel,showGuides=false,guideStyle}:TreeViewProps<T>){
   const [innerSelected,setSelected]=React.useState(defaultSelectedId);
   const [innerExpanded,setExpanded]=React.useState<readonly string[]>(defaultExpandedIds);
   const [focusId,setFocusId]=React.useState<string|null>(null);
   const typeahead=React.useRef({term:"",stamp:0});
-  const elements=React.useRef(new Map<string,HTMLDivElement>());
+  const elements=React.useRef(new Map<string,HTMLElement>());
   const expanded=React.useMemo(()=>new Set(expandedIds??innerExpanded),[expandedIds,innerExpanded]);
   const rows=React.useMemo(()=>visibleTreeRows(nodes,expanded),[nodes,expanded]);
   const branchGuides=guideStyle==="branches";
@@ -86,6 +88,8 @@ export function TreeView<T>({nodes,label="Navigation tree",className,theme,selec
     {rows.length===0 && <div className="di-tree-empty" role="presentation">No items</div>}
     {rows.map(row=>{
       const {node}=row, branch=!!node.children?.length, open=expanded.has(node.id);
+      const href=!branch&&!node.disabled?getHref?.(node):undefined;
+      const Row=href?"a":"div";
       const guides:("through"|"stop"|undefined)[]=[];
       if(rowsById&&row.parent!==null){
         guides.push(row.position<row.siblings?"through":"stop");
@@ -96,15 +100,22 @@ export function TreeView<T>({nodes,label="Navigation tree",className,theme,selec
         }
         guides.reverse();
       }
-      return <div key={node.id} role="treeitem" aria-label={node.label} aria-level={row.depth}
+      return <Row key={node.id} href={href} role="treeitem" aria-label={node.label} aria-level={row.depth}
         aria-posinset={row.position} aria-setsize={row.siblings} aria-expanded={branch?open:undefined}
-        aria-selected={selected===node.id} aria-disabled={node.disabled||undefined}
-        ref={el=>{if(el)elements.current.set(node.id,el);else elements.current.delete(node.id);}}
+        aria-selected={selected===node.id} aria-current={href&&selected===node.id?"page":undefined} aria-disabled={node.disabled||undefined}
+        ref={(el:HTMLElement|null)=>{if(el)elements.current.set(node.id,el);else elements.current.delete(node.id);}}
         className="di-tree-row" data-leaf={branchGuides&&!branch||undefined} tabIndex={effective===node.id?0:-1}
         style={{"--di-tree-depth":row.depth-1} as React.CSSProperties}
         onFocus={()=>setFocusId(node.id)}
-        onKeyDown={e=>keyDown(e,row)}
-        onClick={()=>{focus(node.id);select(row);}}>
+        onKeyDown={(e:React.KeyboardEvent<HTMLElement>)=>{
+          if(href&&e.key==="Enter")return;
+          if(href&&e.key===" "){e.preventDefault();e.currentTarget.click();return;}
+          keyDown(e,row);
+        }}
+        onClick={(e:React.MouseEvent<HTMLElement>)=>{
+          if(href&&(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey))return;
+          focus(node.id);select(row);
+        }}>
         <span className="di-tree-indent" aria-hidden="true">{guides.map((line,index)=>
           <span className="di-tree-guide-cell" data-line={line} key={index}/>)}</span>
         <span className="di-tree-toggle" data-branch={branch?"yes":undefined} aria-hidden="true"
@@ -113,7 +124,7 @@ export function TreeView<T>({nodes,label="Navigation tree",className,theme,selec
         </span>
         <span className="di-tree-icon" aria-hidden="true">{renderIcon?renderIcon(node,open):defaultIcon(branch,open)}</span>
         <span className="di-tree-label">{renderLabel?renderLabel(node):node.label}</span>
-      </div>;
+      </Row>;
     })}
   </div>;
 }
