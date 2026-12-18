@@ -167,6 +167,8 @@ import ToastRichDemo,{ToastProgressDemo} from "./examples/toast-rich-demo.jsx";
 import toastRichCode from "./examples/toast-rich-demo.jsx?source";
 
 import {CodeView,CollapsiblePanel,TreeView} from "dear-imreact";
+import MarkdownViewerDemo from "./examples/markdown-viewer.jsx";
+import markdownViewerSource from "./examples/markdown-viewer.jsx?source";
 import CodeViewDemo from "./examples/code-view.jsx";
 import codeViewSource from "./examples/code-view.jsx?source";
 
@@ -180,6 +182,7 @@ const widgets=[
  {id:"before-after-viewer",name:"Before / After Viewer",tag:"Controls",symbol:"◧",summary:"Compare two layers in one frame with a draggable divider and keyboard controls.",examples:[["Compare color treatments","Reveal the original or a warm edit of the same landscape.",BeforeAfterDemo,beforeAfterCode]]},
  {id:"canvas-3d",name:"Canvas3D",tag:"Controls",symbol:"◇",summary:"An embeddable 3D viewer with optional playback controls and a host control API.",examples:[["Live avatar viewer","Try the Talking Skull, Expressive Robot, Fox, and Darkness Shibu.",Canvas3DDemo,canvas3DSource]]},
  {id:"media-gallery",name:"Media Gallery",tag:"Controls",symbol:"▧",summary:"Browse images and video with a large preview and scrolling thumbnails.",examples:[["Landscape previews","Explore illustrated field studies with a scene inspector that follows the selected image or video. Use the arrows or thumbnail strip to browse.",MediaGalleryDemo,mediaGallerySource],["Storefront layout","A flush package preview with thumbnails directly below. Media labels and position announcements remain available to assistive technology.",StorefrontMediaGalleryDemo,mediaGallerySource]]},
+ {id:"markdown-viewer",name:"Markdown Viewer",tag:"Data",symbol:"M",summary:"Preview help or generated Markdown as safe, readable content with copyable code.",examples:[["Live Markdown preview","Edit the text, try a safe link, or copy the fenced command.",MarkdownViewerDemo,markdownViewerSource]]},
  {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",CodeViewDemo,codeViewSource]]},
  {id:"item-picker",name:"Item Picker",tag:"Controls",symbol:"+",summary:"Show the current choice on a large button, then choose from a floating picker with search and keyboard navigation.",examples:[["Palette choices","Open the palette picker. Use arrows to preview, Enter to choose, or Escape to keep the current palette.",ItemPickerDemo,itemPickerCode],["Background choices","Choose an animated gradient, an illustration, or a pattern. The large preview respects reduced-motion settings.",BackgroundPickerDemo,backgroundPickerCode],
     ["Avatar and Background","Preview committed artwork or sample video, and try mock browse and upload actions. Candidate thumbnails stay still.",MediaItemPickerDemo,mediaItemPickerSource],

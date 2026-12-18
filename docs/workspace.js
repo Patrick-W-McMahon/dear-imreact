@@ -2207,6 +2207,40 @@ function Example() {
 
 /***/ },
 
+/***/ 9903
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   A: () => (/* binding */ MarkdownViewerDemo)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3387);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(1755);
+/* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
+
+
+
+const intro = [
+    "# Render checklist",
+    "",
+    "Review the **lead narration** before exporting. Open the [component catalog](https://patrick-w-mcmahon.github.io/dear-imreact/) for help.",
+    "",
+    "1. Check timing against the animatic.",
+    "2. Copy the example command.",
+    "",
+    "```sh",
+    "node review-notes.mjs --draft",
+    "```",
+    "",
+    "Literal HTML stays text: <strong>not a real tag</strong>.",
+].join("\n");
+function MarkdownViewerDemo() {
+    const [source, setSource] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(intro);
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", { children: ["Markdown source ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("textarea", { rows: 8, value: source, onChange: event => setSource(event.target.value), style: { display: "block", width: "100%", boxSizing: "border-box" } })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .MarkdownViewer */ .Gd, { label: "Markdown preview", source: source })] });
+}
+
+
+/***/ },
+
 /***/ 6352
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -4219,6 +4253,13 @@ module.exports = "import React,{useState} from \"react\";\r\nimport {FloatingIte
 (module) {
 
 module.exports = "import { useState } from \"react\";\r\nimport { Card, QuickActions } from \"dear-imreact\";\r\nexport default function Example() {\r\n  const [revision, setRevision] = useState(1);\r\n  const [pinned, setPinned] = useState(false);\r\n  return (\r\n    <div\r\n      style={{\r\n        marginInlineStart: 38,\r\n        maxWidth: 340,\r\n      }}\r\n    >\r\n      <QuickActions\r\n        side=\"start\"\r\n        presentation=\"overlay\"\r\n        label=\"Workspace actions\"\r\n        actions={[\r\n          {\r\n            id: \"pin\",\r\n            label: pinned ? \"Unpin workspace\" : \"Pin workspace\",\r\n            icon: \"◆\",\r\n            pressed: pinned,\r\n            onAction: () => setPinned((value) => !value),\r\n          },\r\n          {\r\n            id: \"refresh\",\r\n            label: \"Refresh preview\",\r\n            icon: \"↻\",\r\n            onAction: () => setRevision((value) => value + 1),\r\n          },\r\n        ]}\r\n      >\r\n        <Card heading=\"Workspace preview\">\r\n          <div\r\n            role=\"status\"\r\n            style={{\r\n              minHeight: 48,\r\n              paddingInlineStart: 28,\r\n            }}\r\n          >\r\n            {\"Revision \" + revision + (pinned ? \" · Pinned\" : \" · Not pinned\")}\r\n          </div>\r\n        </Card>\r\n      </QuickActions>\r\n    </div>\r\n  );\r\n}\r\n";
+
+/***/ },
+
+/***/ 3493
+(module) {
+
+module.exports = "import {useState} from \"react\";\r\nimport {MarkdownViewer} from \"dear-imreact\";\r\n\r\nconst intro=[\r\n  \"# Render checklist\",\r\n  \"\",\r\n  \"Review the **lead narration** before exporting. Open the [component catalog](https://patrick-w-mcmahon.github.io/dear-imreact/) for help.\",\r\n  \"\",\r\n  \"1. Check timing against the animatic.\",\r\n  \"2. Copy the example command.\",\r\n  \"\",\r\n  \"```sh\",\r\n  \"node review-notes.mjs --draft\",\r\n  \"```\",\r\n  \"\",\r\n  \"Literal HTML stays text: <strong>not a real tag</strong>.\",\r\n].join(\"\\n\");\r\n\r\nexport default function MarkdownViewerDemo(){\r\n  const [source,setSource]=useState(intro);\r\n  return <div>\r\n    <label>Markdown source <textarea rows={8} value={source} onChange={event=>setSource(event.target.value)}\r\n      style={{display:\"block\",width:\"100%\",boxSizing:\"border-box\"}}/></label>\r\n    <MarkdownViewer label=\"Markdown preview\" source={source}/>\r\n  </div>;\r\n}\r\n";
 
 /***/ },
 
@@ -6807,6 +6848,141 @@ function FloatingItemPicker({ placeholder = "Choose an item", renderSelectedPrev
                             }
                             onPick(next, item);
                         } })] })] });
+}
+
+
+/***/ },
+
+/***/ 4818
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   G: () => (/* binding */ MarkdownViewer)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3387);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(1755);
+/* harmony import */ var _CodeView_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4697);
+
+
+
+const maxCharacters = 200_000, maxLines = 5_000;
+const fence = /^ {0,3}(`{3,}|~{3,})\s*([\w+#.-]{1,24})?\s*$/;
+const heading = /^ {0,3}(#{1,6})[ \t]+(.*)$/;
+const bullet = /^ {0,3}(?:([-+*])|(\d{1,6})[.])[ \t]+(.*)$/;
+function parse(source) {
+    const allLines = source.slice(0, maxCharacters).replace(/\r\n?/g, "\n").split("\n");
+    const lines = allLines.slice(0, maxLines), blocks = [];
+    const truncated = source.length > maxCharacters || allLines.length > maxLines;
+    for (let i = 0; i < lines.length;) {
+        const line = lines[i];
+        if (!line.trim()) {
+            i++;
+            continue;
+        }
+        const opener = fence.exec(line), title = heading.exec(line), firstItem = bullet.exec(line);
+        if (opener) {
+            i++;
+            const marker = opener[1], code = [];
+            while (i < lines.length) {
+                const close = lines[i].trim();
+                if (close.length >= marker.length && Array.from(close).every(char => char === marker[0]))
+                    break;
+                code.push(lines[i++]);
+            }
+            if (i < lines.length)
+                i++;
+            blocks.push({ kind: "code", text: code.join("\n"), language: opener[2] });
+        }
+        else if (title) {
+            blocks.push({ kind: "heading", level: title[1].length, text: title[2] });
+            i++;
+        }
+        else if (firstItem) {
+            const ordered = firstItem[2] != null, items = [firstItem[3]];
+            while (++i < lines.length) {
+                const next = bullet.exec(lines[i]);
+                if (!next || (next[2] != null) !== ordered)
+                    break;
+                items.push(next[3]);
+            }
+            blocks.push({ kind: "list", ordered, start: ordered ? Number(firstItem[2]) : 1, items });
+        }
+        else {
+            const paragraph = [line.trim()];
+            while (++i < lines.length && lines[i].trim() && !fence.test(lines[i]) && !heading.test(lines[i]) && !bullet.test(lines[i])) {
+                paragraph.push(lines[i].trim());
+            }
+            blocks.push({ kind: "paragraph", text: paragraph.join(" ") });
+        }
+    }
+    return { blocks, truncated };
+}
+const base = "https://relative.invalid/", baseOrigin = new URL(base).origin;
+function safeHref(href) {
+    if (!href || /[\s\\\u0000-\u001f\u007f-\u009f]/u.test(href) || href.startsWith("//"))
+        return;
+    if (/^mailto:/i.test(href))
+        return /^mailto:[a-z\d._+-]+@[a-z\d.-]+$/i.test(href) ? href : undefined;
+    try {
+        const url = new URL(href, base);
+        if (/^[a-z][a-z\d+.-]*:/i.test(href)) {
+            if (!/^https?:\/\//i.test(href) || !["http:", "https:"].includes(url.protocol) || url.username || url.password)
+                return;
+        }
+        else if (url.origin !== baseOrigin)
+            return;
+        return href;
+    }
+    catch {
+        return;
+    }
+}
+function inline(text, renderers) {
+    const tokens = /<[^<>]{1,256}>|`([^`\n]{1,512})`|\[([^\[\]\n]{1,256})\]\(([^()\s]{1,1024})\)|\*\*([^*\n]{1,256})\*\*|\*([^*\n]{1,256})\*/g;
+    const nodes = [];
+    let offset = 0;
+    for (const match of text.matchAll(tokens)) {
+        const at = match.index;
+        if (at > offset)
+            nodes.push(text.slice(offset, at));
+        const [raw, code, label, destination, strong, emphasis] = match;
+        if (code !== undefined)
+            nodes.push((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("code", { children: code }, at));
+        else if (label !== undefined) {
+            const href = text[at - 1] === "!" ? undefined : safeHref(destination);
+            nodes.push(href ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", { children: renderers?.link ? renderers.link({ href, children: label }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("a", { href: href, children: label }) }, at) : raw);
+        }
+        else if (strong !== undefined)
+            nodes.push((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("strong", { children: strong }, at));
+        else if (emphasis !== undefined)
+            nodes.push((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("em", { children: emphasis }, at));
+        else
+            nodes.push(raw);
+        offset = at + raw.length;
+    }
+    if (offset < text.length)
+        nodes.push(text.slice(offset));
+    return nodes;
+}
+/** A bounded read-only Markdown subset. Never injects HTML or fetches images. */
+function MarkdownViewer({ source, className, label, renderers }) {
+    const { blocks, truncated } = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => parse(source), [source]);
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("article", { className: ["di-markdown-viewer", className].filter(Boolean).join(" "), "aria-label": label, style: { overflowWrap: "anywhere" }, children: [blocks.map((block, index) => {
+                if (block.kind === "code")
+                    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { children: renderers?.codeBlock
+                            ? renderers.codeBlock({ code: block.text, language: block.language })
+                            : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_CodeView_js__WEBPACK_IMPORTED_MODULE_2__/* .CodeView */ .x, { value: block.text, language: block.language, label: "Code block" }) }, index);
+                if (block.kind === "list") {
+                    const entries = block.items.map((item, i) => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("li", { children: inline(item, renderers) }, i));
+                    return block.ordered ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("ol", { start: block.start, children: entries }, index) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("ul", { children: entries }, index);
+                }
+                const children = inline(block.text, renderers);
+                if (block.kind === "heading") {
+                    const Heading = ("h" + block.level);
+                    return renderers?.heading ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { children: renderers.heading({ level: block.level, children }) }, index) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Heading, { children: children }, index);
+                }
+                return renderers?.paragraph ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { children: renderers.paragraph({ children }) }, index) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", { children: children }, index);
+            }), truncated && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", { children: "Preview truncated." })] });
 }
 
 
@@ -11439,24 +11615,25 @@ const PanelContent = react__WEBPACK_IMPORTED_MODULE_1__.memo(function PanelConte
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   $r: () => (/* reexport safe */ _CompositionChart_js__WEBPACK_IMPORTED_MODULE_32__.$r),
+/* harmony export */   $r: () => (/* reexport safe */ _CompositionChart_js__WEBPACK_IMPORTED_MODULE_33__.$r),
 /* harmony export */   BI: () => (/* reexport safe */ _Breadcrumbs_js__WEBPACK_IMPORTED_MODULE_24__.B),
-/* harmony export */   Es: () => (/* reexport safe */ _BeforeAfterViewer_js__WEBPACK_IMPORTED_MODULE_40__.Es),
+/* harmony export */   Es: () => (/* reexport safe */ _BeforeAfterViewer_js__WEBPACK_IMPORTED_MODULE_41__.Es),
 /* harmony export */   Ff: () => (/* reexport safe */ _OrgChart_js__WEBPACK_IMPORTED_MODULE_26__.F),
 /* harmony export */   G3: () => (/* reexport safe */ _Combobox_js__WEBPACK_IMPORTED_MODULE_15__.G),
 /* harmony export */   GS: () => (/* reexport safe */ _TreeView_js__WEBPACK_IMPORTED_MODULE_2__.G),
+/* harmony export */   Gd: () => (/* reexport safe */ _MarkdownViewer_js__WEBPACK_IMPORTED_MODULE_30__.G),
 /* harmony export */   JF: () => (/* reexport safe */ _SpreadsheetViewport_js__WEBPACK_IMPORTED_MODULE_25__.JF),
 /* harmony export */   Jr: () => (/* reexport safe */ _NumberControls_js__WEBPACK_IMPORTED_MODULE_8__.Jr),
 /* harmony export */   Ki: () => (/* reexport safe */ _TreeView_js__WEBPACK_IMPORTED_MODULE_2__.K),
 /* harmony export */   L4: () => (/* reexport safe */ _CountdownDisplay_js__WEBPACK_IMPORTED_MODULE_12__.L4),
-/* harmony export */   LC: () => (/* reexport safe */ _CompositionChart_js__WEBPACK_IMPORTED_MODULE_32__.LC),
+/* harmony export */   LC: () => (/* reexport safe */ _CompositionChart_js__WEBPACK_IMPORTED_MODULE_33__.LC),
 /* harmony export */   Lv: () => (/* reexport safe */ _Toast_js__WEBPACK_IMPORTED_MODULE_23__.Lv),
-/* harmony export */   MV: () => (/* reexport safe */ _CandlestickChart_js__WEBPACK_IMPORTED_MODULE_34__.MV),
+/* harmony export */   MV: () => (/* reexport safe */ _CandlestickChart_js__WEBPACK_IMPORTED_MODULE_35__.MV),
 /* harmony export */   N8: () => (/* reexport safe */ _NumberControls_js__WEBPACK_IMPORTED_MODULE_8__.N8),
-/* harmony export */   Nk: () => (/* reexport safe */ _FilePicker_js__WEBPACK_IMPORTED_MODULE_38__.Nk),
+/* harmony export */   Nk: () => (/* reexport safe */ _FilePicker_js__WEBPACK_IMPORTED_MODULE_39__.Nk),
 /* harmony export */   O6: () => (/* reexport safe */ _ItemPicker_js__WEBPACK_IMPORTED_MODULE_20__.O6),
 /* harmony export */   Q7: () => (/* reexport safe */ _NumberControls_js__WEBPACK_IMPORTED_MODULE_8__.Q7),
-/* harmony export */   Qn: () => (/* reexport safe */ _FilterBar_js__WEBPACK_IMPORTED_MODULE_41__.Q),
+/* harmony export */   Qn: () => (/* reexport safe */ _FilterBar_js__WEBPACK_IMPORTED_MODULE_42__.Q),
 /* harmony export */   Rj: () => (/* reexport safe */ _MenuBar_js__WEBPACK_IMPORTED_MODULE_18__.R),
 /* harmony export */   US: () => (/* reexport safe */ _Toast_js__WEBPACK_IMPORTED_MODULE_23__.US),
 /* harmony export */   Vm: () => (/* reexport safe */ _EditableList_js__WEBPACK_IMPORTED_MODULE_4__.V),
@@ -11466,34 +11643,34 @@ const PanelContent = react__WEBPACK_IMPORTED_MODULE_1__.memo(function PanelConte
 /* harmony export */   _k: () => (/* reexport safe */ _Workspace_js__WEBPACK_IMPORTED_MODULE_1__._),
 /* harmony export */   aF: () => (/* reexport safe */ _Modal_js__WEBPACK_IMPORTED_MODULE_14__.a),
 /* harmony export */   aR: () => (/* reexport safe */ _Workspace_js__WEBPACK_IMPORTED_MODULE_1__.a),
-/* harmony export */   ah: () => (/* reexport safe */ _Telemetry_js__WEBPACK_IMPORTED_MODULE_42__.ah),
+/* harmony export */   ah: () => (/* reexport safe */ _Telemetry_js__WEBPACK_IMPORTED_MODULE_43__.ah),
 /* harmony export */   bm: () => (/* reexport safe */ _GlassPanel_js__WEBPACK_IMPORTED_MODULE_27__.b),
 /* harmony export */   dO: () => (/* reexport safe */ _ToggleControls_js__WEBPACK_IMPORTED_MODULE_22__.d),
 /* harmony export */   e2: () => (/* reexport safe */ _ToggleControls_js__WEBPACK_IMPORTED_MODULE_22__.e),
 /* harmony export */   fH: () => (/* reexport safe */ _Ribbon_js__WEBPACK_IMPORTED_MODULE_19__.f),
-/* harmony export */   fk: () => (/* reexport safe */ _SplitButton_js__WEBPACK_IMPORTED_MODULE_30__.f),
+/* harmony export */   fk: () => (/* reexport safe */ _SplitButton_js__WEBPACK_IMPORTED_MODULE_31__.f),
 /* harmony export */   i: () => (/* reexport safe */ _SpreadsheetViewport_js__WEBPACK_IMPORTED_MODULE_25__.i),
 /* harmony export */   iL: () => (/* reexport safe */ _NumberControls_js__WEBPACK_IMPORTED_MODULE_8__.iL),
 /* harmony export */   iO: () => (/* reexport safe */ _CollapsiblePanel_js__WEBPACK_IMPORTED_MODULE_3__.i),
 /* harmony export */   je: () => (/* reexport safe */ _CollapsiblePanel_js__WEBPACK_IMPORTED_MODULE_3__.j),
 /* harmony export */   kR: () => (/* reexport safe */ _WorkspaceTaskbar_js__WEBPACK_IMPORTED_MODULE_28__.k),
-/* harmony export */   nk: () => (/* reexport safe */ _Telemetry_js__WEBPACK_IMPORTED_MODULE_42__.nk),
-/* harmony export */   oN: () => (/* reexport safe */ _SeriesChart_js__WEBPACK_IMPORTED_MODULE_33__.oN),
-/* harmony export */   oP: () => (/* reexport safe */ _VolumeMeter_js__WEBPACK_IMPORTED_MODULE_37__.o),
+/* harmony export */   nk: () => (/* reexport safe */ _Telemetry_js__WEBPACK_IMPORTED_MODULE_43__.nk),
+/* harmony export */   oN: () => (/* reexport safe */ _SeriesChart_js__WEBPACK_IMPORTED_MODULE_34__.oN),
+/* harmony export */   oP: () => (/* reexport safe */ _VolumeMeter_js__WEBPACK_IMPORTED_MODULE_38__.o),
 /* harmony export */   pR: () => (/* reexport safe */ _ItemPicker_js__WEBPACK_IMPORTED_MODULE_20__.pR),
 /* harmony export */   pV: () => (/* reexport safe */ _Card_js__WEBPACK_IMPORTED_MODULE_6__.p),
 /* harmony export */   q: () => (/* reexport safe */ _SchemaForm_js__WEBPACK_IMPORTED_MODULE_9__.q),
 /* harmony export */   q$: () => (/* reexport safe */ _CountdownDisplay_js__WEBPACK_IMPORTED_MODULE_12__.q$),
 /* harmony export */   rD: () => (/* reexport safe */ _PanZoomViewport_js__WEBPACK_IMPORTED_MODULE_11__.rD),
-/* harmony export */   rl: () => (/* reexport safe */ _BreakdownBar_js__WEBPACK_IMPORTED_MODULE_36__.r),
+/* harmony export */   rl: () => (/* reexport safe */ _BreakdownBar_js__WEBPACK_IMPORTED_MODULE_37__.r),
 /* harmony export */   sk: () => (/* reexport safe */ _ColorPicker_js__WEBPACK_IMPORTED_MODULE_13__.s),
 /* harmony export */   t$: () => (/* reexport safe */ _layout_js__WEBPACK_IMPORTED_MODULE_0__.t$),
-/* harmony export */   tF: () => (/* reexport safe */ _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_46__.M),
-/* harmony export */   tg: () => (/* reexport safe */ _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_46__.t),
+/* harmony export */   tF: () => (/* reexport safe */ _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_47__.M),
+/* harmony export */   tg: () => (/* reexport safe */ _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_47__.t),
 /* harmony export */   tm: () => (/* reexport safe */ _RelationshipGraph_js__WEBPACK_IMPORTED_MODULE_10__.t),
 /* harmony export */   tz: () => (/* reexport safe */ _ContextMenu_js__WEBPACK_IMPORTED_MODULE_16__.t),
-/* harmony export */   u8: () => (/* reexport safe */ _SearchablePalette_js__WEBPACK_IMPORTED_MODULE_39__.u),
-/* harmony export */   xH: () => (/* reexport safe */ _MediaGallery_js__WEBPACK_IMPORTED_MODULE_35__.x),
+/* harmony export */   u8: () => (/* reexport safe */ _SearchablePalette_js__WEBPACK_IMPORTED_MODULE_40__.u),
+/* harmony export */   xH: () => (/* reexport safe */ _MediaGallery_js__WEBPACK_IMPORTED_MODULE_36__.x),
 /* harmony export */   xi: () => (/* reexport safe */ _CodeView_js__WEBPACK_IMPORTED_MODULE_29__.x),
 /* harmony export */   yF: () => (/* reexport safe */ _ItemPicker_js__WEBPACK_IMPORTED_MODULE_20__.yF),
 /* harmony export */   zh: () => (/* reexport safe */ _DataGrid_js__WEBPACK_IMPORTED_MODULE_5__.z)
@@ -11528,23 +11705,25 @@ const PanelContent = react__WEBPACK_IMPORTED_MODULE_1__.memo(function PanelConte
 /* harmony import */ var _GlassPanel_js__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(8919);
 /* harmony import */ var _WorkspaceTaskbar_js__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(3092);
 /* harmony import */ var _CodeView_js__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(4697);
-/* harmony import */ var _SplitButton_js__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(6201);
-/* harmony import */ var _BasicChart_js__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(5659);
-/* harmony import */ var _CompositionChart_js__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(379);
-/* harmony import */ var _SeriesChart_js__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(5282);
-/* harmony import */ var _CandlestickChart_js__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(768);
-/* harmony import */ var _MediaGallery_js__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(5887);
-/* harmony import */ var _BreakdownBar_js__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(429);
-/* harmony import */ var _VolumeMeter_js__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(1994);
-/* harmony import */ var _FilePicker_js__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(1701);
-/* harmony import */ var _SearchablePalette_js__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(3998);
-/* harmony import */ var _BeforeAfterViewer_js__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(4140);
-/* harmony import */ var _FilterBar_js__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(3630);
-/* harmony import */ var _Telemetry_js__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(1662);
-/* harmony import */ var _Canvas3D_js__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(1366);
-/* harmony import */ var _Canvas3DActions_js__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(4043);
-/* harmony import */ var _Canvas3DTransport_js__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(7005);
-/* harmony import */ var _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(2987);
+/* harmony import */ var _MarkdownViewer_js__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(4818);
+/* harmony import */ var _SplitButton_js__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(6201);
+/* harmony import */ var _BasicChart_js__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(5659);
+/* harmony import */ var _CompositionChart_js__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(379);
+/* harmony import */ var _SeriesChart_js__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(5282);
+/* harmony import */ var _CandlestickChart_js__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(768);
+/* harmony import */ var _MediaGallery_js__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(5887);
+/* harmony import */ var _BreakdownBar_js__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(429);
+/* harmony import */ var _VolumeMeter_js__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(1994);
+/* harmony import */ var _FilePicker_js__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(1701);
+/* harmony import */ var _SearchablePalette_js__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(3998);
+/* harmony import */ var _BeforeAfterViewer_js__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(4140);
+/* harmony import */ var _FilterBar_js__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(3630);
+/* harmony import */ var _Telemetry_js__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(1662);
+/* harmony import */ var _Canvas3D_js__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(1366);
+/* harmony import */ var _Canvas3DActions_js__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(4043);
+/* harmony import */ var _Canvas3DTransport_js__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(7005);
+/* harmony import */ var _AudioVisualizer_js__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(2987);
+
 
 
 
@@ -12214,12 +12393,14 @@ let __webpack_exports__ = {};
 /* harmony import */ var _examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_155__ = __webpack_require__(5025);
 /* harmony import */ var _examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_156__ = __webpack_require__(9679);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_157__ = __webpack_require__(4509);
-/* harmony import */ var _examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_158__ = __webpack_require__(8666);
-/* harmony import */ var _examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_159__ = __webpack_require__(5289);
-/* harmony import */ var _examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_160__ = __webpack_require__(7177);
-/* harmony import */ var _examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_161__ = __webpack_require__(6951);
-/* harmony import */ var _examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_162__ = __webpack_require__(1155);
-/* harmony import */ var _examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_163__ = __webpack_require__(1169);
+/* harmony import */ var _examples_markdown_viewer_jsx__WEBPACK_IMPORTED_MODULE_158__ = __webpack_require__(9903);
+/* harmony import */ var _examples_markdown_viewer_jsx_source__WEBPACK_IMPORTED_MODULE_159__ = __webpack_require__(3493);
+/* harmony import */ var _examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_160__ = __webpack_require__(8666);
+/* harmony import */ var _examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_161__ = __webpack_require__(5289);
+/* harmony import */ var _examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_162__ = __webpack_require__(7177);
+/* harmony import */ var _examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_163__ = __webpack_require__(6951);
+/* harmony import */ var _examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_164__ = __webpack_require__(1155);
+/* harmony import */ var _examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_165__ = __webpack_require__(1169);
 
 
 
@@ -12398,11 +12579,14 @@ const h=react__WEBPACK_IMPORTED_MODULE_21__.createElement;
 
 
 
+
+
 const widgets=[
- {id:"before-after-viewer",name:"Before / After Viewer",tag:"Controls",symbol:"◧",summary:"Compare two layers in one frame with a draggable divider and keyboard controls.",examples:[["Compare color treatments","Reveal the original or a warm edit of the same landscape.",_examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_160__/* ["default"] */ .A,_examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_161__]]},
+ {id:"before-after-viewer",name:"Before / After Viewer",tag:"Controls",symbol:"◧",summary:"Compare two layers in one frame with a draggable divider and keyboard controls.",examples:[["Compare color treatments","Reveal the original or a warm edit of the same landscape.",_examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_162__/* ["default"] */ .A,_examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_163__]]},
  {id:"canvas-3d",name:"Canvas3D",tag:"Controls",symbol:"◇",summary:"An embeddable 3D viewer with optional playback controls and a host control API.",examples:[["Live avatar viewer","Try the Talking Skull, Expressive Robot, Fox, and Darkness Shibu.",_examples_canvas_3d_jsx__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A,_examples_canvas_3d_jsx_source__WEBPACK_IMPORTED_MODULE_1__]]},
  {id:"media-gallery",name:"Media Gallery",tag:"Controls",symbol:"▧",summary:"Browse images and video with a large preview and scrolling thumbnails.",examples:[["Landscape previews","Explore illustrated field studies with a scene inspector that follows the selected image or video. Use the arrows or thumbnail strip to browse.",_examples_media_gallery_jsx__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A,_examples_media_gallery_jsx_source__WEBPACK_IMPORTED_MODULE_6__],["Storefront layout","A flush package preview with thumbnails directly below. Media labels and position announcements remain available to assistive technology.",_examples_media_gallery_jsx__WEBPACK_IMPORTED_MODULE_5__/* .StorefrontMediaGalleryDemo */ .k,_examples_media_gallery_jsx_source__WEBPACK_IMPORTED_MODULE_6__]]},
- {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",_examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_158__/* ["default"] */ .A,_examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_159__]]},
+ {id:"markdown-viewer",name:"Markdown Viewer",tag:"Data",symbol:"M",summary:"Preview help or generated Markdown as safe, readable content with copyable code.",examples:[["Live Markdown preview","Edit the text, try a safe link, or copy the fenced command.",_examples_markdown_viewer_jsx__WEBPACK_IMPORTED_MODULE_158__/* ["default"] */ .A,_examples_markdown_viewer_jsx_source__WEBPACK_IMPORTED_MODULE_159__]]},
+ {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",_examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_160__/* ["default"] */ .A,_examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_161__]]},
  {id:"item-picker",name:"Item Picker",tag:"Controls",symbol:"+",summary:"Show the current choice on a large button, then choose from a floating picker with search and keyboard navigation.",examples:[["Palette choices","Open the palette picker. Use arrows to preview, Enter to choose, or Escape to keep the current palette.",_examples_item_picker_jsx__WEBPACK_IMPORTED_MODULE_135__/* ["default"] */ .A,_examples_item_picker_jsx_source__WEBPACK_IMPORTED_MODULE_136__],["Background choices","Choose an animated gradient, an illustration, or a pattern. The large preview respects reduced-motion settings.",_examples_background_picker_jsx__WEBPACK_IMPORTED_MODULE_141__/* ["default"] */ .A,_examples_background_picker_jsx_source__WEBPACK_IMPORTED_MODULE_142__],
     ["Avatar and Background","Preview committed artwork or sample video, and try mock browse and upload actions. Candidate thumbnails stay still.",_examples_media_item_picker_jsx__WEBPACK_IMPORTED_MODULE_137__/* ["default"] */ .A,_examples_media_item_picker_jsx_source__WEBPACK_IMPORTED_MODULE_138__],
     ["Animated Background Picker","A large live selection opens a grid of animated previews. Choose None to clear the animation.",_examples_animated_background_picker_jsx__WEBPACK_IMPORTED_MODULE_139__/* ["default"] */ .A,_examples_animated_background_picker_jsx_source__WEBPACK_IMPORTED_MODULE_140__]]},
@@ -12421,7 +12605,7 @@ const widgets=[
     ["Floating title bar","Minimize, maximize, or close; the demo owns window state.",_examples_window_chrome_jsx__WEBPACK_IMPORTED_MODULE_143__/* ["default"] */ .A,_examples_window_chrome_jsx_source__WEBPACK_IMPORTED_MODULE_146__],
     ["Taskbar windows","Launch Notes and Counter, then minimize, restore or close them without losing their app state.",_examples_window_taskbar_jsx__WEBPACK_IMPORTED_MODULE_144__/* ["default"] */ .A,_examples_window_taskbar_jsx_source__WEBPACK_IMPORTED_MODULE_145__]]}
   ]},
- {id:"filter-bar",name:"Filter Bar",tag:"Controls",symbol:"≡",summary:"Group dependent filters and announce how many rows match.",examples:[["Filter a list of assignments","Pick a workspace to narrow the project options, then refine by status. The example owns its filters and result count.",_examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_162__/* ["default"] */ .A,_examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_163__]]},
+ {id:"filter-bar",name:"Filter Bar",tag:"Controls",symbol:"≡",summary:"Group dependent filters and announce how many rows match.",examples:[["Filter a list of assignments","Pick a workspace to narrow the project options, then refine by status. The example owns its filters and result count.",_examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_164__/* ["default"] */ .A,_examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_165__]]},
  {id:"toggle-controls",name:"Switch and Button Group",tag:"Controls",symbol:"↔",summary:"Toggle a setting, choose one mode, or independently enable several overlays.",examples:[["View controls","Compare immediate and sliding switches, then use arrows to skip the unavailable split layout.",_examples_toggle_controls_jsx__WEBPACK_IMPORTED_MODULE_147__/* ["default"] */ .A,_examples_toggle_controls_jsx_source__WEBPACK_IMPORTED_MODULE_148__],["Split button","A primary action and a separate menu trigger.",_examples_split_button_jsx__WEBPACK_IMPORTED_MODULE_149__/* ["default"] */ .A,_examples_split_button_jsx_source__WEBPACK_IMPORTED_MODULE_150__]]},
  {id:"toast",name:"Toast Notifications",tag:"Feedback",symbol:"!",summary:"Display a timed or sticky announcement in one of six controlled positions.",examples:[["Notifications and positions","Place a notification in a corner, then dismiss it or wait for the timed one.",_examples_toast_demo_jsx__WEBPACK_IMPORTED_MODULE_153__/* ["default"] */ .A,_examples_toast_demo_jsx_source__WEBPACK_IMPORTED_MODULE_154__],["Rich message and icon","Show a longer, scrollable message with a custom icon and a concise announcement.",_examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_155__/* ["default"] */ .A,_examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_156__],["Countdown bar variants","Compare solid, segmented, and numeric countdowns. Hover or focus the toast to pause it.",_examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_155__/* .ToastProgressDemo */ .E,_examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_156__]]},
 

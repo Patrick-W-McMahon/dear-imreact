@@ -43,7 +43,7 @@ Each demo has an interactive preview and a **React example** panel you can expan
 
 | Component | What to try |
 | --- | --- |
-| [Menu Bar](https://patrick-w-mcmahon.github.io/dear-imreact/#menu-bar) | Open anchored dropdown menus with mouse or keyboard. |
+| [Markdown Viewer](https://patrick-w-mcmahon.github.io/dear-imreact/#markdown-viewer) | Read a safe Markdown subset and copy fenced code. |\n| [Menu Bar](https://patrick-w-mcmahon.github.io/dear-imreact/#menu-bar) | Open anchored dropdown menus with mouse or keyboard. |
 | [Ribbon](https://patrick-w-mcmahon.github.io/dear-imreact/#ribbon) | Compare wrapping, scrolling, and a responsive More menu for command groups. |
 | [Context Menu](https://patrick-w-mcmahon.github.io/dear-imreact/#context-menu) | Open item actions by right-click or Shift+F10. |
 | [Searchable Dropdown](https://patrick-w-mcmahon.github.io/dear-imreact/#combobox) | Search and select from a dropdown. |

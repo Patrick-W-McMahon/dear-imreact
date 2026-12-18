@@ -40,6 +40,7 @@ export * from "./GlassPanel.js";
 export * from "./WorkspaceTaskbar.js";
 
 export * from "./CodeView.js";
+export * from "./MarkdownViewer.js";
 
 export * from "./SplitButton.js";
 export * from "./BasicChart.js";
