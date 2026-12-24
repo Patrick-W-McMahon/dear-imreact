@@ -1700,3 +1700,66 @@ a.di-tree-row{color:inherit;text-decoration:none}
 .di-responsive-nav[data-layout=phone] {grid-template-columns:minmax(0,1fr);}
 .di-responsive-nav[data-layout=phone] .di-responsive-nav-content {grid-area:2/1;}
 .di-responsive-nav[data-layout=phone] > nav {position:absolute;z-index:2;inset-block-start:0;inset-inline:0;box-shadow:0 .4rem .8rem #0005;max-block-size:min(22rem,60vh);overflow:auto;border:1px solid var(--di-border,var(--line-strong,#667085));}
+/* Original Node Graph Editor; append to pinned src/style.css, do not replace the viewport styles. */
+.di-node-graph{
+ --di-graph-ink:var(--di-text,var(--text,CanvasText));
+ --di-graph-muted:var(--di-muted,var(--muted,CanvasText));
+ --di-graph-accent:var(--di-accent,var(--accent,LinkText));
+ --di-graph-surface:var(--di-surface,var(--surface,Canvas));
+ --di-graph-header:var(--di-bg,var(--subsurface,ButtonFace));
+ --di-graph-canvas:var(--di-bg,var(--subsurface,Canvas));
+ --di-graph-outline:var(--di-border,var(--line-strong,var(--line,GrayText)));
+ --di-graph-grid:var(--di-diagram-grid,var(--line,GrayText));
+ --di-graph-selected:color-mix(in srgb,var(--di-graph-ink) 65%,#d97706);
+ --di-graph-valid:color-mix(in srgb,var(--di-graph-ink) 65%,#218653);
+ color:var(--di-graph-ink);font:inherit;min-width:0
+}
+.di-node-graph-help,.di-node-graph-status{margin:.35rem 0 .45rem;font-size:.84rem;color:var(--di-graph-muted)}
+.di-node-graph-status{min-height:1.2em;color:var(--di-graph-accent)}
+.di-node-graph-viewport{--di-viewport-text:var(--di-graph-ink);--di-viewport-border:var(--di-graph-outline);--di-viewport-focus:var(--di-graph-accent)}
+.di-node-graph-viewport .di-viewport-surface{height:var(--di-node-viewport-height,480px);background-color:var(--di-graph-canvas);background-image:none}
+.di-node-graph-stage{background-color:var(--di-graph-canvas);background-image:radial-gradient(var(--di-graph-grid) 1px,transparent 1px);overflow:visible}
+.di-node-graph-wires{position:absolute;inset:0;overflow:visible;pointer-events:none;z-index:1}
+.di-node-graph-wire{fill:none;stroke:var(--di-graph-wire,var(--di-graph-accent));stroke-width:2.2;pointer-events:none}
+.di-node-graph-wire[data-selected]{stroke:var(--di-graph-selected);stroke-width:3.5}
+.di-node-graph-wire-hit{fill:none;stroke:transparent;stroke-width:12;pointer-events:stroke;cursor:pointer}
+.di-node-graph-preview{stroke-dasharray:6 4;stroke:var(--di-graph-selected)}
+.di-node-graph-preview[data-valid]{stroke:var(--di-graph-valid)}
+.di-node-graph-node{position:absolute;box-sizing:border-box;display:block;background:var(--di-graph-surface);color:var(--di-graph-ink);border-radius:7px;outline:2px solid var(--di-graph-outline);box-shadow:0 3px 9px #0005;overflow:visible;isolation:isolate}
+.di-node-graph-node[data-selected]{outline-color:var(--di-graph-accent)}
+.di-node-graph-node:focus-within{outline-color:var(--di-graph-accent)}
+.di-node-graph-node button{font:inherit;color:inherit;box-sizing:border-box}
+.di-node-graph-header{height:34px;width:100%;border:0;border-radius:7px 7px 0 0;background:var(--di-graph-header);font-weight:600;text-align:left;padding:0 11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:grab;touch-action:none;user-select:none}
+.di-node-graph-header:active{cursor:grabbing}
+.di-node-graph-ports{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;box-sizing:border-box;position:relative}
+.di-node-graph-port-column{display:flex;flex-direction:column;min-width:0}
+.di-node-graph-port{position:relative;display:flex;flex-direction:column;justify-content:center;gap:0;min-width:0;width:100%;height:28px;line-height:12px;padding:0 9px;border:0;background:transparent;text-align:left;cursor:pointer;touch-action:none;user-select:none;overflow:visible}
+.di-node-graph-port[data-side=output]{text-align:right;align-items:flex-end}
+.di-node-graph-port[data-side=input]{align-items:flex-start}
+.di-node-graph-port-name,.di-node-graph-port-type{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
+.di-node-graph-port-name{font-size:12px}.di-node-graph-port-type{font-size:10px;color:var(--di-graph-muted)}
+.di-node-graph-socket{position:absolute;top:50%;transform:translateY(-50%);width:10px;height:10px;border:2px solid var(--di-graph-muted);border-radius:50%;box-sizing:border-box;background:var(--di-graph-canvas);pointer-events:none}
+.di-node-graph-port[data-side=input] .di-node-graph-socket{left:-5px}
+.di-node-graph-port[data-side=output] .di-node-graph-socket{right:-5px;background:var(--di-graph-accent)}
+.di-node-graph-port[data-compatible] .di-node-graph-socket{border-color:var(--di-graph-valid);background:var(--di-graph-valid)}
+.di-node-graph-port[aria-pressed=true] .di-node-graph-socket{border-color:var(--di-graph-selected);box-shadow:0 0 0 2px var(--di-graph-selected)}
+.di-node-graph-node button:focus-visible{outline:2px solid var(--di-graph-accent);outline-offset:-2px}
+.di-node-graph-port:disabled{opacity:.65;cursor:default}
+.di-node-graph-body{box-sizing:border-box;overflow:auto;padding:8px;border-top:1px solid var(--di-graph-outline);cursor:auto;user-select:auto}
+.di-node-graph-footer{box-sizing:border-box;height:16px;display:flex;justify-content:flex-end;border-radius:0 0 7px 7px}
+.di-node-graph-resize{position:absolute;width:15px;height:15px;border:0;padding:2px;background:transparent;color:var(--di-graph-muted);cursor:nwse-resize;touch-action:none;z-index:5}
+.di-node-graph-resize span{display:block;width:8px;height:8px;border:1px solid currentColor;border-radius:2px;background:var(--di-graph-canvas)}
+.di-node-graph-resize[data-corner=nw]{top:-3px;left:-3px}
+.di-node-graph-resize[data-corner=ne]{top:-3px;right:-3px;cursor:nesw-resize}
+.di-node-graph-resize[data-corner=sw]{bottom:-3px;left:-3px;cursor:nesw-resize}
+.di-node-graph-resize[data-corner=se]{bottom:-3px;right:-3px}
+.di-node-graph-resize:focus-visible span{background:var(--di-graph-accent)}
+.di-node-graph-connections{margin-top:.6rem}
+.di-node-graph-connections ul{padding-left:1.2rem}
+.di-node-graph-connections li{margin:.35rem 0;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.di-node-graph-connections button{font:inherit;color:inherit;background:var(--di-graph-surface);border:1px solid var(--di-graph-outline);border-radius:4px;padding:.24rem .55rem;cursor:pointer}
+
+/* Actual button hit box extends around the boundary-centered socket. */
+.di-node-graph-port::before{content:"";position:absolute;top:3px;width:20px;height:22px;pointer-events:auto}
+.di-node-graph-port[data-side=input]::before{left:-10px}
+.di-node-graph-port[data-side=output]::before{right:-10px}

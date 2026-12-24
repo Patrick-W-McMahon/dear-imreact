@@ -2,7 +2,7 @@
 /******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
-/***/ 4677
+/***/ 2551
 (__unused_webpack_module, exports, __webpack_require__) {
 
 /**
@@ -17,7 +17,7 @@
 /*
  Modernizr 3.0.0pre (Custom Build) | MIT
 */
-var aa=__webpack_require__(3650),ca=__webpack_require__(8504);function p(a){for(var b="https://reactjs.org/docs/error-decoder.html?invariant="+a,c=1;c<arguments.length;c++)b+="&args[]="+encodeURIComponent(arguments[c]);return"Minified React error #"+a+"; visit "+b+" for the full message or use the non-minified dev environment for full errors and additional helpful warnings."}var da=new Set,ea={};function fa(a,b){ha(a,b);ha(a+"Capture",b)}
+var aa=__webpack_require__(6540),ca=__webpack_require__(9982);function p(a){for(var b="https://reactjs.org/docs/error-decoder.html?invariant="+a,c=1;c<arguments.length;c++)b+="&args[]="+encodeURIComponent(arguments[c]);return"Minified React error #"+a+"; visit "+b+" for the full message or use the non-minified dev environment for full errors and additional helpful warnings."}var da=new Set,ea={};function fa(a,b){ha(a,b);ha(a+"Capture",b)}
 function ha(a,b){ea[a]=b;for(a=0;a<b.length;a++)da.add(b[a])}
 var ia=!("undefined"===typeof window||"undefined"===typeof window.document||"undefined"===typeof window.document.createElement),ja=Object.prototype.hasOwnProperty,ka=/^[:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD][:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\-.0-9\u00B7\u0300-\u036F\u203F-\u2040]*$/,la=
 {},ma={};function oa(a){if(ja.call(ma,a))return!0;if(ja.call(la,a))return!1;if(ka.test(a))return ma[a]=!0;la[a]=!0;return!1}function pa(a,b,c,d){if(null!==c&&0===c.type)return!1;switch(typeof b){case "function":case "symbol":return!0;case "boolean":if(d)return!1;if(null!==c)return!c.acceptsBooleans;a=a.toLowerCase().slice(0,5);return"data-"!==a&&"aria-"!==a;default:return!1}}
@@ -331,13 +331,13 @@ exports.unstable_renderSubtreeIntoContainer=function(a,b,c,d){if(!ol(c))throw Er
 
 /***/ },
 
-/***/ 8524
+/***/ 5338
 (__unused_webpack_module, exports, __webpack_require__) {
 
 var __webpack_unused_export__;
 
 
-var m = __webpack_require__(227);
+var m = __webpack_require__(961);
 if (true) {
   exports.H = m.createRoot;
   __webpack_unused_export__ = m.hydrateRoot;
@@ -347,7 +347,7 @@ if (true) {
 
 /***/ },
 
-/***/ 227
+/***/ 961
 (module, __unused_webpack_exports, __webpack_require__) {
 
 
@@ -376,14 +376,14 @@ if (true) {
   // DCE check should happen before ReactDOM bundle executes so that
   // DevTools can report bad minification during injection.
   checkDCE();
-  module.exports = __webpack_require__(4677);
+  module.exports = __webpack_require__(2551);
 } else // removed by dead control flow
 {}
 
 
 /***/ },
 
-/***/ 8066
+/***/ 1020
 (__unused_webpack_module, exports, __webpack_require__) {
 
 /**
@@ -395,13 +395,13 @@ if (true) {
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-var f=__webpack_require__(3650),k=Symbol.for("react.element"),l=Symbol.for("react.fragment"),m=Object.prototype.hasOwnProperty,n=f.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentOwner,p={key:!0,ref:!0,__self:!0,__source:!0};
+var f=__webpack_require__(6540),k=Symbol.for("react.element"),l=Symbol.for("react.fragment"),m=Object.prototype.hasOwnProperty,n=f.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentOwner,p={key:!0,ref:!0,__self:!0,__source:!0};
 function q(c,a,g){var b,d={},e=null,h=null;void 0!==g&&(e=""+g);void 0!==a.key&&(e=""+a.key);void 0!==a.ref&&(h=a.ref);for(b in a)m.call(a,b)&&!p.hasOwnProperty(b)&&(d[b]=a[b]);if(c&&c.defaultProps)for(b in a=c.defaultProps,a)void 0===d[b]&&(d[b]=a[b]);return{$$typeof:k,type:c,key:e,ref:h,props:d,_owner:n.current}}exports.Fragment=l;exports.jsx=q;exports.jsxs=q;
 
 
 /***/ },
 
-/***/ 4909
+/***/ 5287
 (__unused_webpack_module, exports) {
 
 /**
@@ -434,33 +434,33 @@ exports.useMemo=function(a,b){return U.current.useMemo(a,b)};exports.useReducer=
 
 /***/ },
 
-/***/ 3650
+/***/ 6540
 (module, __unused_webpack_exports, __webpack_require__) {
 
 
 
 if (true) {
-  module.exports = __webpack_require__(4909);
+  module.exports = __webpack_require__(5287);
 } else // removed by dead control flow
 {}
 
 
 /***/ },
 
-/***/ 3050
+/***/ 4848
 (module, __unused_webpack_exports, __webpack_require__) {
 
 
 
 if (true) {
-  module.exports = __webpack_require__(8066);
+  module.exports = __webpack_require__(1020);
 } else // removed by dead control flow
 {}
 
 
 /***/ },
 
-/***/ 1709
+/***/ 7463
 (__unused_webpack_module, exports) {
 
 /**
@@ -486,13 +486,13 @@ exports.unstable_shouldYield=M;exports.unstable_wrapCallback=function(a){var b=y
 
 /***/ },
 
-/***/ 8504
+/***/ 9982
 (module, __unused_webpack_exports, __webpack_require__) {
 
 
 
 if (true) {
-  module.exports = __webpack_require__(1709);
+  module.exports = __webpack_require__(7463);
 } else // removed by dead control flow
 {}
 
@@ -505,8 +505,8 @@ if (true) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ AdaptiveSplitDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -525,8 +525,8 @@ function AdaptiveSplitDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ AnimatedBackgroundPickerDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -563,14 +563,14 @@ function AnimatedBackgroundPickerDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ AsyncToastDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
 
 function PreviewAction() {
-    const { show, update, dismiss } = (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .useToast */ .dj)();
+    const { show, update, dismiss } = dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .useToast */ .dj();
     const [phase, setPhase] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("idle");
     const [progress, setProgress] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(0);
     const [failNext, setFailNext] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(true);
@@ -628,8 +628,8 @@ function AsyncToastDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ AudioVisualizerDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -687,8 +687,8 @@ function AudioVisualizerDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ BackgroundPickerDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -723,8 +723,8 @@ function BackgroundPickerDemo() {
 /* harmony export */   rW: () => (/* binding */ AreaDemo),
 /* harmony export */   xg: () => (/* binding */ HorizontalBarDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -775,8 +775,8 @@ function AreaDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ BeforeAfterDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -800,8 +800,8 @@ function BeforeAfterDemo() {
 /* harmony export */   A: () => (/* binding */ BreadcrumbsDemo),
 /* harmony export */   l: () => (/* binding */ ExplorerBreadcrumbsDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -844,8 +844,8 @@ function ExplorerBreadcrumbsDemo() {
 /* harmony export */   A: () => (/* binding */ BreakdownExample),
 /* harmony export */   K: () => (/* binding */ LanguageBreakdownExample)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -891,8 +891,8 @@ function LanguageBreakdownExample() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ CandleDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -932,8 +932,8 @@ function CandleDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Canvas2DDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -1108,8 +1108,8 @@ function Canvas2DDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Canvas3DDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -1148,8 +1148,8 @@ function Canvas3DDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -1225,7 +1225,7 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(4509);
 
 
@@ -1259,8 +1259,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ CodeViewDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -1298,8 +1298,8 @@ function CodeViewDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -1328,8 +1328,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -1352,8 +1352,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -1386,8 +1386,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -1415,8 +1415,8 @@ function Example() {
 /* harmony export */   QB: () => (/* binding */ DonutDemo),
 /* harmony export */   eu: () => (/* binding */ BubbleDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -1459,8 +1459,8 @@ function BubbleDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -1492,8 +1492,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -1506,7 +1506,7 @@ const timers = [
 function Timer({ name, duration }) {
     const [deadline, setDeadline] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null);
     const [paused, setPaused] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(duration);
-    const remaining = (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .useCountdown */ .L4)(deadline);
+    const remaining = dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .useCountdown */ .L4(deadline);
     const display = deadline === null ? paused : remaining;
     const running = deadline !== null && remaining > 0;
     const verb = running ? "Pause" : !display ? "Restart" : display === duration ? "Start" : "Resume";
@@ -1534,8 +1534,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -1554,8 +1554,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -1564,7 +1564,7 @@ const duration = 15000;
 function Example() {
     const [deadline, setDeadline] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null);
     const [pausedMs, setPausedMs] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(duration);
-    const remaining = (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .useCountdown */ .L4)(deadline);
+    const remaining = dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .useCountdown */ .L4(deadline);
     const running = deadline !== null && remaining > 0;
     const display = deadline === null ? pausedMs : remaining;
     function toggle() {
@@ -1588,8 +1588,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -1648,8 +1648,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ DiagramCanvasDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -1681,8 +1681,8 @@ function DiagramCanvasDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ DockAreaDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(467);
 /* harmony import */ var _src_docking_style_css_source__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(7095);
 
@@ -1693,7 +1693,7 @@ function Counter() {
     const [count, setCount] = react__WEBPACK_IMPORTED_MODULE_1__.useState(0);
     return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", { type: "button", onClick: () => setCount(count + 1), children: ["Count: ", count] });
 }
-const initial = () => (0,_dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__/* .createLayout */ .Vz)((0,_dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__/* .row */ .nM)([(0,_dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__/* .tabs */ .vR)(["editor", "notes"]), (0,_dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__/* .column */ .fi)([(0,_dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__/* .tabs */ .vR)(["inspect"]), (0,_dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__/* .tabs */ .vR)(["output"])])]));
+const initial = () => _dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__/* .createLayout */ .Vz(_dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__/* .row */ .nM([_dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__/* .tabs */ .vR(["editor", "notes"]), _dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__/* .column */ .fi([_dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__/* .tabs */ .vR(["inspect"]), _dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__/* .tabs */ .vR(["output"])])]));
 const panels = {
     editor: { title: "Editor", content: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Counter, {}), closable: false },
     notes: { title: "Notes", content: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", { children: ["Panel notes ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("textarea", { defaultValue: "Drag this tab, then come back." })] }) },
@@ -1703,7 +1703,7 @@ const panels = {
 function DockAreaDemo() {
     const [layout, setLayout] = react__WEBPACK_IMPORTED_MODULE_1__.useState(initial);
     const [saved, setSaved] = react__WEBPACK_IMPORTED_MODULE_1__.useState("");
-    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("style", { children: _src_docking_style_css_source__WEBPACK_IMPORTED_MODULE_3__ }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { style: { paddingBlockEnd: 8, display: "flex", gap: 8, flexWrap: "wrap" }, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => setSaved((0,_dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__/* .serializeLayout */ .hF)(layout)), children: "Save layout" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", disabled: !saved, onClick: () => setLayout((0,_dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__/* .parseLayout */ .U8)(saved, { knownPanels: Object.keys(panels) })), children: "Restore layout" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => setLayout(initial()), children: "Reset layout" })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { style: { height: 390 }, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__/* .DockArea */ .jo, { "aria-label": "DockArea example", panels: panels, layout: layout, onLayoutChange: setLayout }) })] });
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("style", { children: _src_docking_style_css_source__WEBPACK_IMPORTED_MODULE_3__ }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { style: { paddingBlockEnd: 8, display: "flex", gap: 8, flexWrap: "wrap" }, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => setSaved(_dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__/* .serializeLayout */ .hF(layout)), children: "Save layout" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", disabled: !saved, onClick: () => setLayout(_dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__/* .parseLayout */ .U8(saved, { knownPanels: Object.keys(panels) })), children: "Restore layout" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => setLayout(initial()), children: "Reset layout" })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { style: { height: 390 }, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_dist_docking_index_js__WEBPACK_IMPORTED_MODULE_2__/* .DockArea */ .jo, { "aria-label": "DockArea example", panels: panels, layout: layout, onLayoutChange: setLayout }) })] });
 }
 
 
@@ -1715,18 +1715,18 @@ function DockAreaDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ ComplexWorkspaceExample)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
 
 const split = (id, axis, ratio, first, second) => ({ kind: "split", id, axis, ratio, first, second });
 function makeLayout(compact) {
-    const library = (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$)("library", ["assets", "layers"]);
-    const stage = (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$)("stage", ["canvas", "preview"]);
-    const inspector = (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$)("inspector", ["properties", "style"]);
-    const bottom = (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$)("bottom", ["console", "notes"]);
+    const library = dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$("library", ["assets", "layers"]);
+    const stage = dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$("stage", ["canvas", "preview"]);
+    const inspector = dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$("inspector", ["properties", "style"]);
+    const bottom = dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$("bottom", ["console", "notes"]);
     return compact
         ? split("page", "vertical", .76, split("compact-body", "vertical", .54, stage, split("compact-tools", "horizontal", .46, library, inspector)), bottom)
         : split("page", "vertical", .74, split("wide-body", "horizontal", .20, library, split("wide-main", "horizontal", .72, stage, inspector)), bottom);
@@ -1786,8 +1786,8 @@ function ComplexWorkspaceExample() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -1813,7 +1813,7 @@ const theme = {
     tabRadius: "0px",
 };
 function Example() {
-    const start = () => (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$)("review", tabs);
+    const start = () => dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$("review", tabs);
     const [layout, setLayout] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(start);
     return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => setLayout(start()), children: "Reset tabs" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { style: {
                     height: 140,
@@ -1830,8 +1830,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -1857,7 +1857,7 @@ const theme = {
     tabRadius: "0px",
 };
 function Example() {
-    const start = () => (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$)("review", tabs);
+    const start = () => dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$("review", tabs);
     const [layout, setLayout] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(start);
     return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => setLayout(start()), children: "Reset tabs" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { style: {
                     height: 140,
@@ -1874,8 +1874,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -1885,8 +1885,8 @@ const start = () => ({
     id: "editor-layout",
     axis: "horizontal",
     ratio: 0.62,
-    first: (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$)("main", ["editor", "preview"]),
-    second: (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$)("side", ["inspector", "notes"]),
+    first: dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$("main", ["editor", "preview"]),
+    second: dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$("side", ["inspector", "notes"]),
 });
 const panels = {
     editor: {
@@ -1924,16 +1924,16 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
 
 const start = {
     kind: "split", id: "floating-example-split", axis: "horizontal", ratio: 0.58,
-    first: (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$)("main", ["canvas", "inspector"]),
-    second: (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$)("side", ["notes"]),
+    first: dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$("main", ["canvas", "inspector"]),
+    second: dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$("side", ["notes"]),
 };
 const panels = {
     canvas: { title: "Canvas", content: "Drag Inspector or Notes from its tab into the middle of the workspace to float it." },
@@ -1955,8 +1955,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2000,8 +2000,8 @@ const initialLayout = () => ({
     id: "light-split",
     axis: "vertical",
     ratio: 0.42,
-    first: (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$)("tools-panel", ["tools", "assets", "layers"]),
-    second: (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$)("scene-panel", ["scene", "inspector", "history"]),
+    first: dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$("tools-panel", ["tools", "assets", "layers"]),
+    second: dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$("scene-panel", ["scene", "inspector", "history"]),
 });
 function Example() {
     const [layout, setLayout] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(initialLayout);
@@ -2020,16 +2020,16 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ LockWorkspaceExample)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
 
 const start = {
     kind: "split", id: "position-lock-split", axis: "horizontal", ratio: 0.62,
-    first: (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$)("editor", ["editor", "preview"]),
-    second: (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$)("notes", ["notes"]),
+    first: dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$("editor", ["editor", "preview"]),
+    second: dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$("notes", ["notes"]),
 };
 function LockWorkspaceExample() {
     const [layout, setLayout] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(start);
@@ -2053,8 +2053,8 @@ function LockWorkspaceExample() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2080,7 +2080,7 @@ const theme = {
     tabRadius: "10px",
 };
 function Example() {
-    const start = () => (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$)("review", tabs);
+    const start = () => dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$("review", tabs);
     const [layout, setLayout] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(start);
     return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => setLayout(start()), children: "Reset tabs" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { style: {
                     height: 140,
@@ -2097,8 +2097,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2124,7 +2124,7 @@ const theme = {
     tabRadius: "16px",
 };
 function Example() {
-    const start = () => (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$)("review", tabs);
+    const start = () => dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$("review", tabs);
     const [layout, setLayout] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(start);
     return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => setLayout(start()), children: "Reset tabs" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { style: {
                     height: 140,
@@ -2141,8 +2141,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2168,7 +2168,7 @@ const theme = {
     tabRadius: "0px",
 };
 function Example() {
-    const start = () => (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$)("review", tabs);
+    const start = () => dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .stack */ .t$("review", tabs);
     const [layout, setLayout] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(start);
     return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => setLayout(start()), children: "Reset tabs" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { style: {
                     height: 140,
@@ -2185,8 +2185,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2218,8 +2218,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2257,8 +2257,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2287,8 +2287,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2326,8 +2326,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2365,8 +2365,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2404,8 +2404,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ FilePickerDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _dist_index_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2435,8 +2435,8 @@ function FilePickerDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ FilterBarDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2473,8 +2473,8 @@ function FilterBarDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ GlassPanelDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2496,8 +2496,8 @@ function GlassPanelDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ PickerDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2525,8 +2525,8 @@ function PickerStateDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2566,8 +2566,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ MarkdownViewerDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2601,8 +2601,8 @@ function MarkdownViewerDemo() {
 /* harmony export */   A: () => (/* binding */ MediaGalleryDemo),
 /* harmony export */   k: () => (/* binding */ StorefrontMediaGalleryDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 /* harmony import */ var _media_motion_sample_webm__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(9597);
 
@@ -2670,8 +2670,8 @@ function StorefrontMediaGalleryDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ MediaItemPickerDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 /* harmony import */ var _media_motion_sample_webm__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(9597);
 
@@ -2728,8 +2728,8 @@ function MediaItemPickerDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2765,8 +2765,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2787,8 +2787,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2810,14 +2810,43 @@ function Example() {
 
 /***/ },
 
+/***/ 8110
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   A: () => (/* binding */ NodeGraphDemo)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
+/* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
+
+
+
+const initialNodes = [
+    { id: "source", label: "Number source", x: 32, y: 32, width: 220, height: 158, inputs: [], outputs: [{ id: "value", label: "Value", type: "number" }] },
+    { id: "second", label: "Second number source", x: 32, y: 256, width: 220, height: 126, inputs: [], outputs: [{ id: "value", label: "Value", type: "number" }] },
+    { id: "sink", label: "Number sink", x: 384, y: 32, width: 240, height: 164, inputs: [{ id: "number", label: "Number", type: "number" }, { id: "alternate", label: "Alternate", type: "number" }], outputs: [] },
+    { id: "text", label: "Text sink", x: 384, y: 256, width: 220, height: 126, inputs: [{ id: "text", label: "Text", type: "text" }], outputs: [] },
+];
+const freshNodes = () => initialNodes.map(n => ({ ...n, inputs: n.inputs.map(p => ({ ...p })), outputs: n.outputs.map(p => ({ ...p })) }));
+function NodeGraphDemo() {
+    const [nodes, setNodes] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(freshNodes), [edges, setEdges] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)([]), [selectedNode, setSelectedNode] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("source"), [selectedEdge, setSelectedEdge] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("");
+    const [value, setValue] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(12), [snap, setSnap] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(true), serial = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(0);
+    const change = (id, rect) => setNodes(current => current.map(n => n.id === id ? { ...n, ...rect } : n));
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", { children: "Typed connections are editable data only. This example does not execute a graph." }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", { type: "checkbox", checked: snap, onChange: e => setSnap(e.target.checked) }), " Snap to grid"] }), " ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => { setNodes(freshNodes()); setEdges([]); setSelectedNode("source"); setSelectedEdge(""); setValue(12); }, children: "Reset graph" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .NodeGraphEditor */ ._Z, { label: "Typed signal graph", nodes: nodes, edges: edges, width: 800, height: 560, viewportHeight: 460, grid: snap ? 16 : 0, selectedNodeId: selectedNode, selectedEdgeId: selectedEdge, onSelectNode: setSelectedNode, onSelectEdge: setSelectedEdge, onMove: change, onResize: change, onConnect: ({ from, to, replaceEdgeIds }) => { const id = "demo-wire-" + (++serial.current); setEdges(current => [...current.filter(edge => !replaceEdgeIds.includes(edge.id)), { id, from, to }]); setSelectedEdge(id); }, onDisconnect: id => { setEdges(current => current.filter(edge => edge.id !== id)); setSelectedEdge(current => current === id ? "" : current); }, renderBody: n => n.id === "source" ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", { children: ["Sample value ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", { "aria-label": "Sample value", type: "number", value: value, onChange: event => setValue(Number(event.target.value)) })] }) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("small", { children: "Host-owned controls" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", { role: "status", children: ["Selected node: ", nodes.find(n => n.id === selectedNode)?.label ?? "None", "; ", edges.length, " wires."] })] });
+}
+
+
+/***/ },
+
 /***/ 1311
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2837,8 +2866,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ OrgChartDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2873,8 +2902,8 @@ function OrgChartDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ PaginationDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2899,7 +2928,7 @@ function PaginationDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(4509);
 
 
@@ -2916,8 +2945,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2942,8 +2971,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -2977,8 +3006,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ ResponsiveNavigationDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3008,8 +3037,8 @@ function ResponsiveNavigationDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ MixedRibbon)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3071,8 +3100,8 @@ function MixedRibbon() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ ResponsiveRibbon)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3135,8 +3164,8 @@ function ResponsiveRibbon() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3175,8 +3204,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3215,8 +3244,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3256,8 +3285,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3321,8 +3350,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3352,8 +3381,8 @@ function Example() {
 /* harmony export */   A: () => (/* binding */ CommandPaletteDemo),
 /* harmony export */   b: () => (/* binding */ WidgetPaletteDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _dist_index_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3408,8 +3437,8 @@ function WidgetPaletteDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ SplitButtonDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3432,8 +3461,8 @@ function SplitButtonDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ SpreadsheetCellStyles)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3461,7 +3490,7 @@ function SpreadsheetCellStyles() {
     const key = (r, c) => r + ":" + c;
     const styleFor = (r, c) => styles[key(r, c)] ?? defaults[r - 1];
     const current = styleFor(active.row, active.column);
-    const name = (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .spreadsheetColumnName */ .i)(active.column) + (active.row + 1);
+    const name = dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .spreadsheetColumnName */ .i(active.column) + (active.row + 1);
     const change = (field, value) => setStyles(prev => ({ ...prev, [key(active.row, active.column)]: { ...current, [field]: value } }));
     return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", { "aria-label": "Spreadsheet cell styles lab", className: "demo-sheet-styles", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("fieldset", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("legend", { children: ["Style cell ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("output", { "aria-label": "Styled cell", "data-sheet-style-cell": true, children: name })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", { children: ["Fill palette ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("select", { value: current.color, onChange: e => change("color", e.target.value), children: Object.entries(palette).map(([id, label]) => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", { value: id, children: label }, id)) })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", { children: ["Border ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("select", { value: current.border, onChange: e => change("border", e.target.value), children: Object.entries(borders).map(([id, label]) => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", { value: id, children: label }, id)) })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", { children: ["Typeface ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("select", { value: current.family, onChange: e => change("family", e.target.value), children: Object.entries(families).map(([id, label]) => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", { value: id, children: label }, id)) })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", { children: ["Weight ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("select", { value: current.weight, onChange: e => change("weight", +e.target.value), children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", { value: 400, children: "Regular" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", { value: 600, children: "Semibold" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", { value: 700, children: "Bold" })] })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", { children: ["Size ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("select", { value: current.size, onChange: e => change("size", +e.target.value), children: [13, 15, 17, 19].map(size => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("option", { value: size, children: [size, " px"] }, size)) })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", { type: "checkbox", checked: formatted, onChange: e => setFormatted(e.target.checked) }), " Format values"] })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .SpreadsheetViewport */ .JF, { ariaLabel: "Cell style example worksheet", rowCount: data.length, columnCount: 4, className: "demo-sheet-format-viewport", rowHeight: 42, columnWidth: 126, active: active, onCellMouseDown: (cell, e) => { if (e.button !== 0 || cell.row === 0)
                     return; e.preventDefault(); setActive(cell); e.currentTarget.focus({ preventScroll: true }); }, onKeyDown: e => {
@@ -3492,8 +3521,8 @@ function SpreadsheetCellStyles() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ SpreadsheetFormatting)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3527,8 +3556,8 @@ function SpreadsheetFormatting() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   Ay: () => (/* binding */ SpreadsheetExample)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3543,7 +3572,7 @@ function SpreadsheetExample({ example = "sales" } = {}) {
     const [cell, setCell] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({ row: 1, column: 0 }), [anchor, setAnchor] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({ row: 1, column: 0 });
     const [headerRange, setHeaderRange] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)();
     const [values, setValues] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({}), [draft, setDraft] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("Week 1");
-    const label = (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .spreadsheetColumnName */ .i)(cell.column) + (cell.row + 1);
+    const label = dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .spreadsheetColumnName */ .i(cell.column) + (cell.row + 1);
     const val = (r, c) => values[key(r, c)] ?? title(r, c);
     const pick = (next, extend) => {
         setHeaderRange(undefined);
@@ -3554,7 +3583,7 @@ function SpreadsheetExample({ example = "sales" } = {}) {
     };
     const sel = headerRange ?? { firstRow: Math.min(cell.row, anchor.row), lastRow: Math.max(cell.row, anchor.row),
         firstColumn: Math.min(cell.column, anchor.column), lastColumn: Math.max(cell.column, anchor.column) };
-    const rangeText = (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .spreadsheetColumnName */ .i)(sel.firstColumn) + (sel.firstRow + 1) + ":" + (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .spreadsheetColumnName */ .i)(sel.lastColumn) + (sel.lastRow + 1);
+    const rangeText = dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .spreadsheetColumnName */ .i(sel.firstColumn) + (sel.firstRow + 1) + ":" + dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .spreadsheetColumnName */ .i(sel.lastColumn) + (sel.lastRow + 1);
     return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", { className: "demo-sheet-example", "aria-label": example === "freeze" ? "Frozen panes lab" : example === "selection" ? "Area selection lab" : "Spreadsheet example", children: [example === "freeze" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("fieldset", { className: "demo-sheet-controls", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("legend", { children: "Freeze panes" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", { type: "checkbox", checked: freezeRow, onChange: e => setFreezeRow(e.target.checked) }), " Freeze first row"] }), " ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", { type: "checkbox", checked: freezeColumn, onChange: e => setFreezeColumn(e.target.checked) }), " Freeze first column"] })] }), example === "selection" && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("p", { children: ["Selected area: ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("output", { "aria-label": "Selected area", "data-demo-sheet-range": true, children: rangeText }), " ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("small", { children: [sel.lastRow - sel.firstRow + 1, " rows by ", sel.lastColumn - sel.firstColumn + 1, " columns"] })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: "demo-sheet-edit", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", { children: ["Value for ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("strong", { children: label }), " ", (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", { "aria-label": "Selected cell value", value: draft, onChange: e => setDraft(e.target.value) })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", onClick: () => setValues(m => ({ ...m, [key(cell.row, cell.column)]: draft })), children: "Apply cell" })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .SpreadsheetViewport */ .JF, { ariaLabel: "Synthetic sales spreadsheet", className: "demo-sheet-viewport", rowCount: rowCount, columnCount: columnCount, rowHeight: rowHeight, columnWidth: columnWidth, frozenRows: freezeRow ? 1 : 0, frozenColumns: freezeColumn ? 1 : 0, selection: sel, active: cell, getCell: (row, column) => ({ text: val(row, column) }), onHeaderSelect: (range, target) => {
                     const next = { row: target.kind === "row" ? target.index : cell.row, column: target.kind === "column" ? target.index : cell.column };
                     setCell(next);
@@ -3603,8 +3632,8 @@ const SelectSpreadsheetExample = () => (0,react_jsx_runtime__WEBPACK_IMPORTED_MO
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3643,8 +3672,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ SystemMapExample)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3685,8 +3714,8 @@ function SystemMapExample() {
 /* harmony export */   A: () => (/* binding */ TelemetryDemo),
 /* harmony export */   S: () => (/* binding */ CapabilityDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3708,8 +3737,8 @@ function CapabilityDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ ToastDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3731,8 +3760,8 @@ function ToastDemo() {
 /* harmony export */   A: () => (/* binding */ ToastRichDemo),
 /* harmony export */   E: () => (/* binding */ ToastProgressDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3770,8 +3799,8 @@ function ToastProgressDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ ToggleDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3793,8 +3822,8 @@ function ToggleDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ ClassicFolders)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3838,8 +3867,8 @@ function ClassicFolders() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3894,8 +3923,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -3933,8 +3962,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -4032,7 +4061,7 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(4509);
 
 
@@ -4090,8 +4119,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -4111,8 +4140,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ Example)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -4131,8 +4160,8 @@ function Example() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ VolumeMeterDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -4220,8 +4249,8 @@ function VolumeMeterDemo() {
 /* harmony export */   A: () => (/* binding */ FloatingChromeDemo),
 /* harmony export */   o: () => (/* binding */ CaptionDemo)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4509);
 
 
@@ -4230,7 +4259,7 @@ function FloatingChromeDemo() {
     const host = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null), chrome = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null), show = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
     const [mode, setMode] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("normal");
     (0,react__WEBPACK_IMPORTED_MODULE_1__.useLayoutEffect)(() => {
-        chrome.current = (0,dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .createWindowChrome */ .Vp)(host.current, { title: "Notes" }, { variant: "floating-widget", resize: false,
+        chrome.current = dear_imreact__WEBPACK_IMPORTED_MODULE_2__/* .createWindowChrome */ .Vp(host.current, { title: "Notes" }, { variant: "floating-widget", resize: false,
             onAction: action => {
                 setMode(({ minimize: "minimized", maximize: "maximized", restore: "normal", close: "closed" })[action]);
                 if (action === "minimize" || action === "close")
@@ -4256,9 +4285,9 @@ function CaptionDemo() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ TaskbarWindows)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
-/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(227);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
+/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(961);
 /* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(4509);
 
 
@@ -4285,7 +4314,7 @@ function DemoWindow({ id, app, value, onAction, active, onFocus, children }) {
                 maxY: Math.max(0, stage.clientHeight - el.offsetHeight) };
         }
         function place(x, y, p) { setPosition({ x: Math.min(p.maxX, Math.max(0, x)), y: Math.min(p.maxY, Math.max(0, y)) }); }
-        const c = (0,dear_imreact__WEBPACK_IMPORTED_MODULE_3__/* .createWindowChrome */ .Vp)(el, { title: app.label, hidden: true }, { variant: "floating-widget", resize: false, keyboardMove: true,
+        const c = dear_imreact__WEBPACK_IMPORTED_MODULE_3__/* .createWindowChrome */ .Vp(el, { title: app.label, hidden: true }, { variant: "floating-widget", resize: false, keyboardMove: true,
             dragLabel: app.label + " window. Use arrow keys to move; hold Shift for larger steps.",
             onAction: action => current.current.onAction(action),
             onTitlePointerDown: event => {
@@ -4407,147 +4436,147 @@ module.exports = "data:video/webm;base64,GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUK
 /***/ 8748
 (module) {
 
-module.exports = "import React from \"react\";\r\nimport {AdaptiveSplitView} from \"dear-imreact\";\r\n\r\nexport default function AdaptiveSplitDemo() {\r\n  const panel = {display:\"grid\",gap:\".65rem\",padding:\"1rem\",border:\"1px solid #55657a\",borderRadius:\".6rem\"};\r\n  return <AdaptiveSplitView label=\"Planning board\"\r\n    primary={{label:\"Tasks\",content:<div style={panel}><strong>Tasks</strong><label><input type=\"checkbox\"/> Review draft</label><label><input type=\"checkbox\"/> Share feedback</label></div>}}\r\n    secondary={{label:\"Draft\",content:<div style={panel}><strong>Draft notes</strong><label htmlFor=\"adaptive-split-notes\">Try typing, then switch panes</label><textarea id=\"adaptive-split-notes\" rows={4} placeholder=\"Unsaved text stays here.\" style={{minWidth:0,width:\"100%\",boxSizing:\"border-box\"}}/></div>}}/>;\r\n}\r\n";
+module.exports = "import React from \"react\";\nimport {AdaptiveSplitView} from \"dear-imreact\";\n\nexport default function AdaptiveSplitDemo() {\n  const panel = {display:\"grid\",gap:\".65rem\",padding:\"1rem\",border:\"1px solid #55657a\",borderRadius:\".6rem\"};\n  return <AdaptiveSplitView label=\"Planning board\"\n    primary={{label:\"Tasks\",content:<div style={panel}><strong>Tasks</strong><label><input type=\"checkbox\"/> Review draft</label><label><input type=\"checkbox\"/> Share feedback</label></div>}}\n    secondary={{label:\"Draft\",content:<div style={panel}><strong>Draft notes</strong><label htmlFor=\"adaptive-split-notes\">Try typing, then switch panes</label><textarea id=\"adaptive-split-notes\" rows={4} placeholder=\"Unsaved text stays here.\" style={{minWidth:0,width:\"100%\",boxSizing:\"border-box\"}}/></div>}}/>;\n}\n";
 
 /***/ },
 
 /***/ 8018
 (module) {
 
-module.exports = "import {useState} from \"react\";\r\nimport {FloatingItemPicker} from \"dear-imreact\";\r\n\r\nconst colors=[\r\n [\"Northlight\",\"#111735\",\"#60dbc6\"],[\"Copper Dunes\",\"#291917\",\"#f1a767\"],\r\n [\"Deep Current\",\"#0d2338\",\"#65b9ef\"],[\"Iris Drift\",\"#201639\",\"#b28afa\"],\r\n [\"Lantern Mist\",\"#20231d\",\"#e2d071\"],[\"Rose Horizon\",\"#301827\",\"#f199b4\"],\r\n [\"Glacier\",\"#122c31\",\"#8de1ec\"],[\"Silver Night\",\"#192332\",\"#9ac4ed\"],\r\n [\"Peacock\",\"#082729\",\"#52d1a5\"],[\"Blue Hour\",\"#19284a\",\"#748af0\"],\r\n [\"Twilight\",\"#2a183f\",\"#db8cdc\"],[\"Forest Floor\",\"#172e20\",\"#9bd475\"],\r\n];\r\nconst sections=[{id:\"backgrounds\",items:[\r\n {value:\"none\",label:\"None\"},\r\n ...colors.map(([label,night,light],index)=>({value:\"scene-\"+index,label,night,light,index})),\r\n]}];\r\n\r\nfunction BackgroundArtwork({item,motionAllowed}){\r\n if(item.value===\"none\")return null;\r\n const n=item.index;\r\n return <svg viewBox=\"0 0 320 180\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" data-demo-motion={motionAllowed?\"playing\":\"still\"}>\r\n  <rect width=\"320\" height=\"180\" fill={item.night}/>\r\n  <circle cx={234-n*5} cy={63+n%4*6} r={36+n%3*5} fill={item.light} opacity=\".15\"/>\r\n  <path d=\"M-55 143C14 68 82 61 142 114S258 167 382 71V211H-55Z\" fill={item.light} opacity=\".24\">\r\n   {motionAllowed&&<animateTransform attributeName=\"transform\" type=\"translate\" values=\"-20 8;18 -9;-20 8\" dur={(6+n%4)+\"s\"} repeatCount=\"indefinite\"/>}\r\n  </path>\r\n  <path d=\"M-40 164C38 110 99 181 169 126S254 42 362 90\" fill=\"none\" stroke={item.light} strokeWidth=\"2\" opacity=\".8\">\r\n   {motionAllowed&&<animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 5;-16 -8;0 5\" dur={(7+n%3)+\"s\"} repeatCount=\"indefinite\"/>}\r\n  </path>\r\n  {Array.from({length:16},(_,i)=><circle key={i} cx={15+(i*41+n*19)%291} cy={15+(i*27+n*11)%138} r={i%4===0?1.8:1} fill={item.light} opacity={.25+i%5*.12}>\r\n   {motionAllowed&&<animate attributeName=\"opacity\" values=\".22;.9;.22\" begin={i*.2+\"s\"} dur={(2+i%4)+\"s\"} repeatCount=\"indefinite\"/>}\r\n  </circle>)}\r\n </svg>;\r\n}\r\n\r\nexport default function AnimatedBackgroundPickerDemo(){\r\n const [selected,setSelected]=useState(\"scene-0\");\r\n return <div style={{maxWidth:\"36rem\"}}>\r\n  <FloatingItemPicker label=\"Background Animation\" presentation=\"media\" searchable\r\n   value={selected} sections={sections} onPick={setSelected}\r\n   renderItemPreview={(item,{motionAllowed})=>item.value===\"none\"?null:<BackgroundArtwork key={item.value+\":\"+motionAllowed} item={item} motionAllowed={motionAllowed}/>}/>\r\n </div>;\r\n}\r\n";
+module.exports = "import {useState} from \"react\";\nimport {FloatingItemPicker} from \"dear-imreact\";\n\nconst colors=[\n [\"Northlight\",\"#111735\",\"#60dbc6\"],[\"Copper Dunes\",\"#291917\",\"#f1a767\"],\n [\"Deep Current\",\"#0d2338\",\"#65b9ef\"],[\"Iris Drift\",\"#201639\",\"#b28afa\"],\n [\"Lantern Mist\",\"#20231d\",\"#e2d071\"],[\"Rose Horizon\",\"#301827\",\"#f199b4\"],\n [\"Glacier\",\"#122c31\",\"#8de1ec\"],[\"Silver Night\",\"#192332\",\"#9ac4ed\"],\n [\"Peacock\",\"#082729\",\"#52d1a5\"],[\"Blue Hour\",\"#19284a\",\"#748af0\"],\n [\"Twilight\",\"#2a183f\",\"#db8cdc\"],[\"Forest Floor\",\"#172e20\",\"#9bd475\"],\n];\nconst sections=[{id:\"backgrounds\",items:[\n {value:\"none\",label:\"None\"},\n ...colors.map(([label,night,light],index)=>({value:\"scene-\"+index,label,night,light,index})),\n]}];\n\nfunction BackgroundArtwork({item,motionAllowed}){\n if(item.value===\"none\")return null;\n const n=item.index;\n return <svg viewBox=\"0 0 320 180\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" data-demo-motion={motionAllowed?\"playing\":\"still\"}>\n  <rect width=\"320\" height=\"180\" fill={item.night}/>\n  <circle cx={234-n*5} cy={63+n%4*6} r={36+n%3*5} fill={item.light} opacity=\".15\"/>\n  <path d=\"M-55 143C14 68 82 61 142 114S258 167 382 71V211H-55Z\" fill={item.light} opacity=\".24\">\n   {motionAllowed&&<animateTransform attributeName=\"transform\" type=\"translate\" values=\"-20 8;18 -9;-20 8\" dur={(6+n%4)+\"s\"} repeatCount=\"indefinite\"/>}\n  </path>\n  <path d=\"M-40 164C38 110 99 181 169 126S254 42 362 90\" fill=\"none\" stroke={item.light} strokeWidth=\"2\" opacity=\".8\">\n   {motionAllowed&&<animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 5;-16 -8;0 5\" dur={(7+n%3)+\"s\"} repeatCount=\"indefinite\"/>}\n  </path>\n  {Array.from({length:16},(_,i)=><circle key={i} cx={15+(i*41+n*19)%291} cy={15+(i*27+n*11)%138} r={i%4===0?1.8:1} fill={item.light} opacity={.25+i%5*.12}>\n   {motionAllowed&&<animate attributeName=\"opacity\" values=\".22;.9;.22\" begin={i*.2+\"s\"} dur={(2+i%4)+\"s\"} repeatCount=\"indefinite\"/>}\n  </circle>)}\n </svg>;\n}\n\nexport default function AnimatedBackgroundPickerDemo(){\n const [selected,setSelected]=useState(\"scene-0\");\n return <div style={{maxWidth:\"36rem\"}}>\n  <FloatingItemPicker label=\"Background Animation\" presentation=\"media\" searchable\n   value={selected} sections={sections} onPick={setSelected}\n   renderItemPreview={(item,{motionAllowed})=>item.value===\"none\"?null:<BackgroundArtwork key={item.value+\":\"+motionAllowed} item={item} motionAllowed={motionAllowed}/>}/>\n </div>;\n}\n";
 
 /***/ },
 
 /***/ 9289
 (module) {
 
-module.exports = "import {useEffect,useRef,useState} from \"react\";\r\nimport {ToastProvider,useToast} from \"dear-imreact\";\r\n\r\nfunction PreviewAction(){\r\n  const {show,update,dismiss}=useToast();\r\n  const [phase,setPhase]=useState(\"idle\");\r\n  const [progress,setProgress]=useState(0);\r\n  const [failNext,setFailNext]=useState(true);\r\n  const timers=useRef([]);\r\n  const running=useRef(false);\r\n  const lastToast=useRef(null);\r\n  useEffect(()=>()=>timers.current.forEach(clearTimeout),[]);\r\n\r\n  function run(){\r\n    if(running.current)return;\r\n    running.current=true;\r\n    const shouldFail=failNext;\r\n    setFailNext(false);\r\n    setPhase(\"pending\");\r\n    setProgress(0);\r\n    if(lastToast.current!==null)dismiss(lastToast.current);\r\n    const id=show({title:\"Preparing preview\",detail:\"Simulating an export locally.\",timeoutMs:0});\r\n    lastToast.current=id;\r\n    timers.current=[\r\n      setTimeout(()=>setProgress(30),240),\r\n      setTimeout(()=>setProgress(65),490),\r\n      setTimeout(()=>{\r\n        running.current=false;\r\n        timers.current=[];\r\n        if(shouldFail){\r\n          setPhase(\"error\");\r\n          update(id,{title:\"Preview failed\",severity:\"error\",detail:\"Simulated temporary failure. Choose Retry preview to try again.\"});\r\n        }else{\r\n          setProgress(100);\r\n          setPhase(\"success\");\r\n          update(id,{title:\"Preview ready\",severity:\"success\",detail:\"Simulation complete. No files were written.\",timeoutMs:3500});\r\n        }\r\n      },850),\r\n    ];\r\n  }\r\n\r\n  const pending=phase===\"pending\";\r\n  const message=phase===\"error\"?\"The simulated export failed. Retry is available.\"\r\n    :phase===\"success\"?\"Preview ready. No files were written.\"\r\n    :pending?\"Preparing preview…\":\"Ready to simulate a preview export.\";\r\n  const action=phase===\"error\"?\"Retry preview\":pending?\"Preparing preview…\":\"Prepare preview\";\r\n  return <div>\r\n    <label><input type=\"checkbox\" disabled={pending} checked={failNext}\r\n      onChange={event=>setFailNext(event.target.checked)}/> Fail the next attempt</label>\r\n    <p><button type=\"button\" aria-disabled={pending||undefined} onClick={run}>{action}</button></p>\r\n    <p>{message}</p>\r\n    {(pending||phase===\"success\")&&<progress aria-label=\"Preview preparation\" max={100} value={progress}/>}\r\n  </div>;\r\n}\r\n\r\nexport default function AsyncToastDemo(){\r\n  return <ToastProvider label=\"Preview action notifications\" position=\"bottom-right\"><PreviewAction/></ToastProvider>;\r\n}\r\n";
+module.exports = "import {useEffect,useRef,useState} from \"react\";\nimport {ToastProvider,useToast} from \"dear-imreact\";\n\nfunction PreviewAction(){\n  const {show,update,dismiss}=useToast();\n  const [phase,setPhase]=useState(\"idle\");\n  const [progress,setProgress]=useState(0);\n  const [failNext,setFailNext]=useState(true);\n  const timers=useRef([]);\n  const running=useRef(false);\n  const lastToast=useRef(null);\n  useEffect(()=>()=>timers.current.forEach(clearTimeout),[]);\n\n  function run(){\n    if(running.current)return;\n    running.current=true;\n    const shouldFail=failNext;\n    setFailNext(false);\n    setPhase(\"pending\");\n    setProgress(0);\n    if(lastToast.current!==null)dismiss(lastToast.current);\n    const id=show({title:\"Preparing preview\",detail:\"Simulating an export locally.\",timeoutMs:0});\n    lastToast.current=id;\n    timers.current=[\n      setTimeout(()=>setProgress(30),240),\n      setTimeout(()=>setProgress(65),490),\n      setTimeout(()=>{\n        running.current=false;\n        timers.current=[];\n        if(shouldFail){\n          setPhase(\"error\");\n          update(id,{title:\"Preview failed\",severity:\"error\",detail:\"Simulated temporary failure. Choose Retry preview to try again.\"});\n        }else{\n          setProgress(100);\n          setPhase(\"success\");\n          update(id,{title:\"Preview ready\",severity:\"success\",detail:\"Simulation complete. No files were written.\",timeoutMs:3500});\n        }\n      },850),\n    ];\n  }\n\n  const pending=phase===\"pending\";\n  const message=phase===\"error\"?\"The simulated export failed. Retry is available.\"\n    :phase===\"success\"?\"Preview ready. No files were written.\"\n    :pending?\"Preparing preview…\":\"Ready to simulate a preview export.\";\n  const action=phase===\"error\"?\"Retry preview\":pending?\"Preparing preview…\":\"Prepare preview\";\n  return <div>\n    <label><input type=\"checkbox\" disabled={pending} checked={failNext}\n      onChange={event=>setFailNext(event.target.checked)}/> Fail the next attempt</label>\n    <p><button type=\"button\" aria-disabled={pending||undefined} onClick={run}>{action}</button></p>\n    <p>{message}</p>\n    {(pending||phase===\"success\")&&<progress aria-label=\"Preview preparation\" max={100} value={progress}/>}\n  </div>;\n}\n\nexport default function AsyncToastDemo(){\n  return <ToastProvider label=\"Preview action notifications\" position=\"bottom-right\"><PreviewAction/></ToastProvider>;\n}\n";
 
 /***/ },
 
 /***/ 7670
 (module) {
 
-module.exports = "import React, {useEffect, useState} from \"react\";\r\nimport {AudioVisualizer, audioVisualizerPresets} from \"dear-imreact\";\r\n\r\nconst names = {\r\n  \"retro-bars\": \"Retro Bars\", \"retro-traffic\": \"Retro Bars (Green / Yellow / Red)\", \"level-meter\": \"Level Meter (Horizontal)\", \"level-meter-vertical\": \"Level Meter (Vertical)\", oscilloscope: \"Oscilloscope\", \"voice-pulse\": \"Voice Pulse\",\r\n  \"radial-spectrum\": \"Radial Spectrum\", \"radial-traffic\": \"Radial Spectrum (Green / Yellow / Red)\", \"neon-ambience\": \"Neon Ambience\",\r\n  \"particle-field\": \"Particle Field\", \"dot-plane\": \"Dot Plane\", spikes: \"Spikes\", \"perspective-wave\": \"Perspective Wave\", \"mini-spectrum\": \"Mini Spectrum\", \"neon-vortex\": \"Neon Vortex\",\r\n};\r\n\r\nfunction simulatedFrame(time, signal) {\r\n  const voice = signal === \"voice\";\r\n  const hot = signal === \"hot\";\r\n  const phase = time % (hot ? 2 : voice ? 3.2 : .52);\r\n  const level = voice\r\n    ? Math.sin(Math.PI * Math.min(phase / 2.35, 1)) ** 1.25 * (.62 + .38 * Math.cos(phase * 17) ** 2)\r\n    : hot ? Math.min(1, .64 + .40 * Math.sin(Math.PI * phase / 2) ** 4) : .25 + .75 * Math.exp(-6 * phase);\r\n  const spectrum = Float32Array.from({length: 48}, (_, i) => {\r\n    const t = i / 47;\r\n    const band = hot ? .73 + .34 * Math.sin(i * .44 + time * 2) ** 2 - .18 * t\r\n      : (1 - t * .58) * (.28 + .72 * Math.sin(i * .43 + time * 3) ** 2);\r\n    return Math.min(1, level * band);\r\n  });\r\n  const waveform = Float32Array.from({length: 128}, (_, i) =>\r\n    level * (.64 * Math.sin(i * .21 + time * 8) + .3 * Math.sin(i * .56 - time * 11)));\r\n  return {level, spectrum, waveform};\r\n}\r\n\r\nexport default function AudioVisualizerDemo() {\r\n  const [preset, setPreset] = useState(\"retro-bars\");\r\n  const [signal, setSignal] = useState(\"beat\");\r\n  const [running, setRunning] = useState(() => !window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches);\r\n  const [time, setTime] = useState(.68);\r\n  useEffect(() => {\r\n    if (!running) return;\r\n    let id, previous;\r\n    const tick = now => {\r\n      if (previous === undefined || now - previous >= 1000 / 30) {\r\n        const delta = previous === undefined ? 0 : Math.min(.1, (now - previous) / 1000);\r\n        previous = now;\r\n        setTime(value => value + delta);\r\n      }\r\n      id = requestAnimationFrame(tick);\r\n    };\r\n    id = requestAnimationFrame(tick);\r\n    return () => cancelAnimationFrame(id);\r\n  }, [running]);\r\n  return <div style={{display:\"grid\", gap:12}}>\r\n    <div style={{display:\"flex\", gap:12, flexWrap:\"wrap\", alignItems:\"center\"}}>\r\n      <label>Style{\" \"}<select value={preset} onChange={event => setPreset(event.target.value)}>\r\n        {Object.keys(audioVisualizerPresets).map(id => <option key={id} value={id}>{names[id]}</option>)}\r\n      </select></label>\r\n      <label>Signal{\" \"}<select value={signal} onChange={event => setSignal(event.target.value)}>\r\n        <option value=\"beat\">Simulated beat</option><option value=\"voice\">Simulated voice</option><option value=\"hot\">Hot Signal (peak test)</option>\r\n      </select></label>\r\n      <button type=\"button\" onClick={() => setRunning(value => !value)}>\r\n        {running ? \"Pause animation\" : \"Animate\"}\r\n      </button>\r\n    </div>\r\n    <AudioVisualizer label={names[preset] + \" visualizer\"} preset={preset} frame={simulatedFrame(time, signal)}\r\n      style={{width:\"100%\", height:\"auto\", maxHeight:260, background:\"#101625\", color:\"#75f1c6\", borderRadius:8}}/>\r\n    <small>Silent simulated input. Changing styles does not reset the signal.</small>\r\n  </div>;\r\n}\r\n";
+module.exports = "import React, {useEffect, useState} from \"react\";\nimport {AudioVisualizer, audioVisualizerPresets} from \"dear-imreact\";\n\nconst names = {\n  \"retro-bars\": \"Retro Bars\", \"retro-traffic\": \"Retro Bars (Green / Yellow / Red)\", \"level-meter\": \"Level Meter (Horizontal)\", \"level-meter-vertical\": \"Level Meter (Vertical)\", oscilloscope: \"Oscilloscope\", \"voice-pulse\": \"Voice Pulse\",\n  \"radial-spectrum\": \"Radial Spectrum\", \"radial-traffic\": \"Radial Spectrum (Green / Yellow / Red)\", \"neon-ambience\": \"Neon Ambience\",\n  \"particle-field\": \"Particle Field\", \"dot-plane\": \"Dot Plane\", spikes: \"Spikes\", \"perspective-wave\": \"Perspective Wave\", \"mini-spectrum\": \"Mini Spectrum\", \"neon-vortex\": \"Neon Vortex\",\n};\n\nfunction simulatedFrame(time, signal) {\n  const voice = signal === \"voice\";\n  const hot = signal === \"hot\";\n  const phase = time % (hot ? 2 : voice ? 3.2 : .52);\n  const level = voice\n    ? Math.sin(Math.PI * Math.min(phase / 2.35, 1)) ** 1.25 * (.62 + .38 * Math.cos(phase * 17) ** 2)\n    : hot ? Math.min(1, .64 + .40 * Math.sin(Math.PI * phase / 2) ** 4) : .25 + .75 * Math.exp(-6 * phase);\n  const spectrum = Float32Array.from({length: 48}, (_, i) => {\n    const t = i / 47;\n    const band = hot ? .73 + .34 * Math.sin(i * .44 + time * 2) ** 2 - .18 * t\n      : (1 - t * .58) * (.28 + .72 * Math.sin(i * .43 + time * 3) ** 2);\n    return Math.min(1, level * band);\n  });\n  const waveform = Float32Array.from({length: 128}, (_, i) =>\n    level * (.64 * Math.sin(i * .21 + time * 8) + .3 * Math.sin(i * .56 - time * 11)));\n  return {level, spectrum, waveform};\n}\n\nexport default function AudioVisualizerDemo() {\n  const [preset, setPreset] = useState(\"retro-bars\");\n  const [signal, setSignal] = useState(\"beat\");\n  const [running, setRunning] = useState(() => !window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches);\n  const [time, setTime] = useState(.68);\n  useEffect(() => {\n    if (!running) return;\n    let id, previous;\n    const tick = now => {\n      if (previous === undefined || now - previous >= 1000 / 30) {\n        const delta = previous === undefined ? 0 : Math.min(.1, (now - previous) / 1000);\n        previous = now;\n        setTime(value => value + delta);\n      }\n      id = requestAnimationFrame(tick);\n    };\n    id = requestAnimationFrame(tick);\n    return () => cancelAnimationFrame(id);\n  }, [running]);\n  return <div style={{display:\"grid\", gap:12}}>\n    <div style={{display:\"flex\", gap:12, flexWrap:\"wrap\", alignItems:\"center\"}}>\n      <label>Style{\" \"}<select value={preset} onChange={event => setPreset(event.target.value)}>\n        {Object.keys(audioVisualizerPresets).map(id => <option key={id} value={id}>{names[id]}</option>)}\n      </select></label>\n      <label>Signal{\" \"}<select value={signal} onChange={event => setSignal(event.target.value)}>\n        <option value=\"beat\">Simulated beat</option><option value=\"voice\">Simulated voice</option><option value=\"hot\">Hot Signal (peak test)</option>\n      </select></label>\n      <button type=\"button\" onClick={() => setRunning(value => !value)}>\n        {running ? \"Pause animation\" : \"Animate\"}\n      </button>\n    </div>\n    <AudioVisualizer label={names[preset] + \" visualizer\"} preset={preset} frame={simulatedFrame(time, signal)}\n      style={{width:\"100%\", height:\"auto\", maxHeight:260, background:\"#101625\", color:\"#75f1c6\", borderRadius:8}}/>\n    <small>Silent simulated input. Changing styles does not reset the signal.</small>\n  </div>;\n}\n";
 
 /***/ },
 
 /***/ 7270
 (module) {
 
-module.exports = "import React,{useState} from \"react\";\r\nimport {FloatingItemPicker} from \"dear-imreact\";\r\n\r\nfunction ImageArt(){\r\n return <svg viewBox=\"0 0 160 90\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\">\r\n   <path fill=\"#8bb4d2\" d=\"M0 0h160v90H0z\"/><circle fill=\"#ffe0a8\" cx=\"110\" cy=\"26\" r=\"12\"/>\r\n   <path fill=\"#465e86\" d=\"m0 72 37-51 34 46 31-24 58 36v11H0z\"/>\r\n   <path fill=\"#224762\" d=\"m0 65 54-20 38 25 68-17v37H0z\"/>\r\n   <path fill=\"#144051\" d=\"m0 81 70-17 50 14 40-7v19H0z\"/>\r\n </svg>;\r\n}\r\n\r\nfunction Art({kind,scene=false}){\r\n return <span className={\"demo-picker-art\"+(scene?\" demo-picker-art-scene\":\"\")} data-art={kind} aria-hidden=\"true\">\r\n   {kind===\"ridge\"&&<ImageArt/>}\r\n </span>;\r\n}\r\n\r\nconst backgrounds=[\r\n {value:\"aurora\",label:\"Aurora drift\",description:\"Animated gradient\",preview:<Art kind=\"aurora\"/>},\r\n {value:\"ridge\",label:\"Evening ridge\",description:\"Still illustration\",preview:<Art kind=\"ridge\"/>},\r\n {value:\"paper\",label:\"Graph paper\",description:\"Still pattern\",preview:<Art kind=\"paper\"/>}\r\n];\r\n\r\nexport default function BackgroundPickerDemo(){\r\n const [selected,setSelected]=useState(\"aurora\");\r\n return <div className=\"demo-background-picker\">\r\n    <FloatingItemPicker label=\"Background\" value={selected} onPick={setSelected} searchable\r\n      sections={[{id:\"backgrounds\",label:\"Backgrounds\",items:backgrounds}]}/>\r\n    <Art kind={selected} scene/>\r\n    <p role=\"status\">Selected background: {backgrounds.find(item=>item.value===selected)?.label}</p>\r\n </div>;\r\n}\r\n";
+module.exports = "import React,{useState} from \"react\";\nimport {FloatingItemPicker} from \"dear-imreact\";\n\nfunction ImageArt(){\n return <svg viewBox=\"0 0 160 90\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\">\n   <path fill=\"#8bb4d2\" d=\"M0 0h160v90H0z\"/><circle fill=\"#ffe0a8\" cx=\"110\" cy=\"26\" r=\"12\"/>\n   <path fill=\"#465e86\" d=\"m0 72 37-51 34 46 31-24 58 36v11H0z\"/>\n   <path fill=\"#224762\" d=\"m0 65 54-20 38 25 68-17v37H0z\"/>\n   <path fill=\"#144051\" d=\"m0 81 70-17 50 14 40-7v19H0z\"/>\n </svg>;\n}\n\nfunction Art({kind,scene=false}){\n return <span className={\"demo-picker-art\"+(scene?\" demo-picker-art-scene\":\"\")} data-art={kind} aria-hidden=\"true\">\n   {kind===\"ridge\"&&<ImageArt/>}\n </span>;\n}\n\nconst backgrounds=[\n {value:\"aurora\",label:\"Aurora drift\",description:\"Animated gradient\",preview:<Art kind=\"aurora\"/>},\n {value:\"ridge\",label:\"Evening ridge\",description:\"Still illustration\",preview:<Art kind=\"ridge\"/>},\n {value:\"paper\",label:\"Graph paper\",description:\"Still pattern\",preview:<Art kind=\"paper\"/>}\n];\n\nexport default function BackgroundPickerDemo(){\n const [selected,setSelected]=useState(\"aurora\");\n return <div className=\"demo-background-picker\">\n    <FloatingItemPicker label=\"Background\" value={selected} onPick={setSelected} searchable\n      sections={[{id:\"backgrounds\",label:\"Backgrounds\",items:backgrounds}]}/>\n    <Art kind={selected} scene/>\n    <p role=\"status\">Selected background: {backgrounds.find(item=>item.value===selected)?.label}</p>\n </div>;\n}\n";
 
 /***/ },
 
 /***/ 3516
 (module) {
 
-module.exports = "import React from \"react\";\r\nimport {SeriesChart} from \"dear-imreact\";\r\n\r\nconst weeks=Array.from({length:16},(_,i)=>\"Week \"+(i+1));\r\nconst totals=[{id:\"net\",label:\"Net change\",values:[12,19,-3,16,null,24,18,21,15,-6,12,28,24,32,27,35]}];\r\nconst regions=[\"North\",\"Coastal\",\"Metro\",\"Mountain\",\"Central\",\"Lakes\",\"Valley\"];\r\nconst hours=[\r\n {id:\"delivery\",label:\"Delivery\",values:[12,9,15,8,10,14,6]},\r\n {id:\"research\",label:\"Research\",values:[6,17,10,5,14,11,9]},\r\n];\r\nconst intake=[\r\n {id:\"standard\",label:\"Standard\",values:[9,13,8,14,11,16,15,13,16,12,20,18,17,19,21,22]},\r\n {id:\"priority\",label:\"Priority\",values:[6,4,8,2,7,10,8,6,9,7,13,11,8,10,14,16]},\r\n {id:\"returns\",label:\"Reopened\",values:[-4,-2,-3,-2,-4,-3,-5,-1,-3,-6,-8,-4,-2,-6,-3,-4]},\r\n];\r\nconst trend=[\r\n {id:\"completed\",label:\"Completed\",values:[12,19,14,16,null,24,18,19,24,20,23,27,28,30,28,33]},\r\n {id:\"planned\",label:\"Planned\",values:[10,16,14,20,null,20,21,23,24,24,25,28,28,30,31,33]},\r\n];\r\n\r\nexport default function VerticalBarDemo(){\r\n return <SeriesChart kind=\"bar\" title=\"Weekly net change\" description=\"Negative results run below zero. Week 5 was not measured.\"\r\n  categoryLabel=\"Week\" valueLabel=\"Items\" categories={weeks} series={totals}/>;\r\n}\r\nexport function HorizontalBarDemo(){\r\n return <SeriesChart kind=\"bar\" orientation=\"horizontal\" title=\"Hours across regions\" description=\"Regional labels read left to right. Color distinguishes departments.\"\r\n  categoryLabel=\"Region\" valueLabel=\"Hours\" categories={regions} series={hours}/>;\r\n}\r\nexport function GroupedBarDemo(){\r\n return <SeriesChart kind=\"bar\" arrangement=\"grouped\" title=\"Planned vs. completed\" description=\"Side-by-side bars make each series easy to compare within a week.\"\r\n  categoryLabel=\"Week\" valueLabel=\"Items\" categories={weeks} series={trend}/>;\r\n}\r\nexport function StackedBarDemo(){\r\n return <SeriesChart kind=\"bar\" arrangement=\"stacked\" title=\"Request intake and reopenings\" description=\"Standard and priority requests add above zero; reopened requests stack separately below zero.\"\r\n  categoryLabel=\"Week\" valueLabel=\"Requests\" categories={weeks} series={intake}/>;\r\n}\r\nconst completeTrend=trend.map((item,i)=>({...item,values:item.values.map((value,k)=>k===4?(i===0?19:18):value)}));\r\nconst completeNet=totals.map(item=>({...item,values:item.values.map((value,k)=>k===4?21:value)}));\r\n\r\nexport function SeriesLineDemo(){\r\n return <SeriesChart kind=\"line\" title=\"Backlog trend\" description=\"Separate lines compare completed and planned work across all 16 weeks.\"\r\n  categoryLabel=\"Week\" valueLabel=\"Items\" categories={weeks} series={completeTrend}/>;\r\n}\r\nexport function AreaDemo(){\r\n return <SeriesChart kind=\"area\" title=\"Net activity over time\" description=\"The shaded area runs from each signed value to zero across all 16 weeks.\"\r\n  categoryLabel=\"Week\" valueLabel=\"Items\" categories={weeks} series={completeNet}/>;\r\n}\r\n";
+module.exports = "import React from \"react\";\nimport {SeriesChart} from \"dear-imreact\";\n\nconst weeks=Array.from({length:16},(_,i)=>\"Week \"+(i+1));\nconst totals=[{id:\"net\",label:\"Net change\",values:[12,19,-3,16,null,24,18,21,15,-6,12,28,24,32,27,35]}];\nconst regions=[\"North\",\"Coastal\",\"Metro\",\"Mountain\",\"Central\",\"Lakes\",\"Valley\"];\nconst hours=[\n {id:\"delivery\",label:\"Delivery\",values:[12,9,15,8,10,14,6]},\n {id:\"research\",label:\"Research\",values:[6,17,10,5,14,11,9]},\n];\nconst intake=[\n {id:\"standard\",label:\"Standard\",values:[9,13,8,14,11,16,15,13,16,12,20,18,17,19,21,22]},\n {id:\"priority\",label:\"Priority\",values:[6,4,8,2,7,10,8,6,9,7,13,11,8,10,14,16]},\n {id:\"returns\",label:\"Reopened\",values:[-4,-2,-3,-2,-4,-3,-5,-1,-3,-6,-8,-4,-2,-6,-3,-4]},\n];\nconst trend=[\n {id:\"completed\",label:\"Completed\",values:[12,19,14,16,null,24,18,19,24,20,23,27,28,30,28,33]},\n {id:\"planned\",label:\"Planned\",values:[10,16,14,20,null,20,21,23,24,24,25,28,28,30,31,33]},\n];\n\nexport default function VerticalBarDemo(){\n return <SeriesChart kind=\"bar\" title=\"Weekly net change\" description=\"Negative results run below zero. Week 5 was not measured.\"\n  categoryLabel=\"Week\" valueLabel=\"Items\" categories={weeks} series={totals}/>;\n}\nexport function HorizontalBarDemo(){\n return <SeriesChart kind=\"bar\" orientation=\"horizontal\" title=\"Hours across regions\" description=\"Regional labels read left to right. Color distinguishes departments.\"\n  categoryLabel=\"Region\" valueLabel=\"Hours\" categories={regions} series={hours}/>;\n}\nexport function GroupedBarDemo(){\n return <SeriesChart kind=\"bar\" arrangement=\"grouped\" title=\"Planned vs. completed\" description=\"Side-by-side bars make each series easy to compare within a week.\"\n  categoryLabel=\"Week\" valueLabel=\"Items\" categories={weeks} series={trend}/>;\n}\nexport function StackedBarDemo(){\n return <SeriesChart kind=\"bar\" arrangement=\"stacked\" title=\"Request intake and reopenings\" description=\"Standard and priority requests add above zero; reopened requests stack separately below zero.\"\n  categoryLabel=\"Week\" valueLabel=\"Requests\" categories={weeks} series={intake}/>;\n}\nconst completeTrend=trend.map((item,i)=>({...item,values:item.values.map((value,k)=>k===4?(i===0?19:18):value)}));\nconst completeNet=totals.map(item=>({...item,values:item.values.map((value,k)=>k===4?21:value)}));\n\nexport function SeriesLineDemo(){\n return <SeriesChart kind=\"line\" title=\"Backlog trend\" description=\"Separate lines compare completed and planned work across all 16 weeks.\"\n  categoryLabel=\"Week\" valueLabel=\"Items\" categories={weeks} series={completeTrend}/>;\n}\nexport function AreaDemo(){\n return <SeriesChart kind=\"area\" title=\"Net activity over time\" description=\"The shaded area runs from each signed value to zero across all 16 weeks.\"\n  categoryLabel=\"Week\" valueLabel=\"Items\" categories={weeks} series={completeNet}/>;\n}\n";
 
 /***/ },
 
 /***/ 6951
 (module) {
 
-module.exports = "import React, {useId, useState} from \"react\";\r\nimport {BeforeAfterViewer} from \"dear-imreact\";\r\n\r\nfunction Landscape({warm}) {\r\n  const sky = useId();\r\n  return (\r\n    <svg viewBox=\"0 0 880 350\" aria-hidden=\"true\" focusable=\"false\">\r\n      <defs>\r\n        <linearGradient id={sky} x2=\"0\" y2=\"1\">\r\n          <stop stopColor={warm ? \"#465080\" : \"#34506e\"} />\r\n          <stop offset=\"1\" stopColor={warm ? \"#ffd395\" : \"#adbbc8\"} />\r\n        </linearGradient>\r\n      </defs>\r\n      <rect width=\"880\" height=\"350\" fill={`url(#${sky})`} />\r\n      <circle cx=\"700\" cy=\"84\" r=\"36\" fill={warm ? \"#ffd592\" : \"#e4ebef\"} />\r\n      <path d=\"M0 203 136 128 249 185 358 61 491 204 653 102 787 191 880 136V350H0Z\"\r\n        fill={warm ? \"#81647b\" : \"#648090\"} />\r\n      <path d=\"M0 238 125 181 238 222 358 114 479 223 572 179 679 227 800 157 880 199V350H0Z\"\r\n        fill={warm ? \"#575575\" : \"#4d657c\"} />\r\n      <path d=\"M0 260 123 226 217 267 318 209 423 252 524 222 624 243 779 191 880 244V350H0Z\"\r\n        fill={warm ? \"#323c55\" : \"#354f65\"} />\r\n      <path d=\"M360 251h116l32 24-22 21 141 25 44 29H270l75-38 96-19 20-17Z\"\r\n        fill={warm ? \"#e9bda7\" : \"#a2b6bc\"} />\r\n      {[[22,338,30],[64,305,23],[125,321,34],[208,312,26],[284,283,28],[566,269,27],[639,294,32],[715,320,38],[783,280,22],[831,311,30],[863,340,34]].map(([x,y,h]) =>\r\n        <path key={x} d={`M${x} ${y-h}l${h*.32} ${h}h${-h*.64}Z`} fill={warm ? \"#252f45\" : \"#283e51\"} />)}\r\n    </svg>\r\n  );\r\n}\r\n\r\nexport default function BeforeAfterDemo() {\r\n  const [split, setSplit] = useState(50);\r\n  return (\r\n    <>\r\n      <BeforeAfterViewer label=\"Mountain lake color comparison\" beforeLabel=\"Original\" afterLabel=\"Warm edit\"\r\n        before={<Landscape />} after={<Landscape warm />} aspectRatio=\"88 / 35\"\r\n        position={split} onPositionChange={setSplit} />\r\n      <p>Drag the divider or focus it and use the arrow keys. Both versions keep the same framing.</p>\r\n    </>\r\n  );\r\n}\r\n";
+module.exports = "import React, {useId, useState} from \"react\";\nimport {BeforeAfterViewer} from \"dear-imreact\";\n\nfunction Landscape({warm}) {\n  const sky = useId();\n  return (\n    <svg viewBox=\"0 0 880 350\" aria-hidden=\"true\" focusable=\"false\">\n      <defs>\n        <linearGradient id={sky} x2=\"0\" y2=\"1\">\n          <stop stopColor={warm ? \"#465080\" : \"#34506e\"} />\n          <stop offset=\"1\" stopColor={warm ? \"#ffd395\" : \"#adbbc8\"} />\n        </linearGradient>\n      </defs>\n      <rect width=\"880\" height=\"350\" fill={`url(#${sky})`} />\n      <circle cx=\"700\" cy=\"84\" r=\"36\" fill={warm ? \"#ffd592\" : \"#e4ebef\"} />\n      <path d=\"M0 203 136 128 249 185 358 61 491 204 653 102 787 191 880 136V350H0Z\"\n        fill={warm ? \"#81647b\" : \"#648090\"} />\n      <path d=\"M0 238 125 181 238 222 358 114 479 223 572 179 679 227 800 157 880 199V350H0Z\"\n        fill={warm ? \"#575575\" : \"#4d657c\"} />\n      <path d=\"M0 260 123 226 217 267 318 209 423 252 524 222 624 243 779 191 880 244V350H0Z\"\n        fill={warm ? \"#323c55\" : \"#354f65\"} />\n      <path d=\"M360 251h116l32 24-22 21 141 25 44 29H270l75-38 96-19 20-17Z\"\n        fill={warm ? \"#e9bda7\" : \"#a2b6bc\"} />\n      {[[22,338,30],[64,305,23],[125,321,34],[208,312,26],[284,283,28],[566,269,27],[639,294,32],[715,320,38],[783,280,22],[831,311,30],[863,340,34]].map(([x,y,h]) =>\n        <path key={x} d={`M${x} ${y-h}l${h*.32} ${h}h${-h*.64}Z`} fill={warm ? \"#252f45\" : \"#283e51\"} />)}\n    </svg>\n  );\n}\n\nexport default function BeforeAfterDemo() {\n  const [split, setSplit] = useState(50);\n  return (\n    <>\n      <BeforeAfterViewer label=\"Mountain lake color comparison\" beforeLabel=\"Original\" afterLabel=\"Warm edit\"\n        before={<Landscape />} after={<Landscape warm />} aspectRatio=\"88 / 35\"\n        position={split} onPositionChange={setSplit} />\n      <p>Drag the divider or focus it and use the arrow keys. Both versions keep the same framing.</p>\n    </>\n  );\n}\n";
 
 /***/ },
 
 /***/ 6301
 (module) {
 
-module.exports = "import React,{useState} from \"react\";\r\nimport {Breadcrumbs} from \"dear-imreact\";\r\n\r\nconst trail=[\"Workspace\",\"Projects\",\"Media Studio\",\"Projects 2026\",\"Winter Campaign\",\"Audio\",\"Narration\",\"Mix review\"];\r\nexport default function BreadcrumbsDemo(){\r\n  const [depth,setDepth]=useState(trail.length),[limit,setLimit]=useState(4);\r\n  const items=trail.slice(0,depth).map((label,index)=>({id:String(index),label,href:\"#breadcrumb-\"+index}));\r\n  return <div>\r\n    <label>Visible slots <select value={limit} onChange={event=>setLimit(Number(event.target.value))}>\r\n      {[3,4,5,8].map(n=><option key={n} value={n}>{n}</option>)}\r\n    </select></label>\r\n    <Breadcrumbs items={items} maxVisible={limit} onNavigate={(item,event)=>{\r\n      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;\r\n      event.preventDefault();\r\n      setDepth(Number(item.id)+1);\r\n    }}/>\r\n    <p><button type=\"button\" onClick={()=>setDepth(trail.length)}>Reset path</button></p>\r\n  </div>;\r\n}\r\n\r\nconst explorerLabels=[\"Workspace\",\"Projects\",\"Media Studio\",\"Audio\"];\r\nconst paths=explorerLabels.map((_,index)=>\"/\"+explorerLabels.slice(0,index+1).join(\"/\"));\r\nexport function ExplorerBreadcrumbsDemo(){\r\n  const [index,setIndex]=useState(paths.length-1);\r\n  const [error,setError]=useState(\"\");\r\n  const items=explorerLabels.slice(0,index+1).map((label,i)=>({id:String(i),label,href:\"#path-\"+i}));\r\n  return <div>\r\n    <p>Click a folder, click the blank area, or choose Edit path. Try typing <code>/Workspace/Projects</code>.</p>\r\n    <Breadcrumbs label=\"Example project path\" items={items}\r\n      onNavigate={(item,event)=>{event.preventDefault();setIndex(Number(item.id));setError(\"\");}}\r\n      pathEditor={{path:paths[index],onPathSubmit:value=>{\r\n        const next=paths.indexOf(value);\r\n        if(next<0){setError(\"Folder not found in this demo.\");return;}\r\n        setIndex(next);setError(\"\");\r\n      }}}/>\r\n    {error&&<p role=\"status\">{error}</p>}\r\n    <p><button type=\"button\" onClick={()=>{setIndex(paths.length-1);setError(\"\");}}>Reset path</button></p>\r\n  </div>;\r\n}\r\n";
+module.exports = "import React,{useState} from \"react\";\nimport {Breadcrumbs} from \"dear-imreact\";\n\nconst trail=[\"Workspace\",\"Projects\",\"Media Studio\",\"Projects 2026\",\"Winter Campaign\",\"Audio\",\"Narration\",\"Mix review\"];\nexport default function BreadcrumbsDemo(){\n  const [depth,setDepth]=useState(trail.length),[limit,setLimit]=useState(4);\n  const items=trail.slice(0,depth).map((label,index)=>({id:String(index),label,href:\"#breadcrumb-\"+index}));\n  return <div>\n    <label>Visible slots <select value={limit} onChange={event=>setLimit(Number(event.target.value))}>\n      {[3,4,5,8].map(n=><option key={n} value={n}>{n}</option>)}\n    </select></label>\n    <Breadcrumbs items={items} maxVisible={limit} onNavigate={(item,event)=>{\n      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;\n      event.preventDefault();\n      setDepth(Number(item.id)+1);\n    }}/>\n    <p><button type=\"button\" onClick={()=>setDepth(trail.length)}>Reset path</button></p>\n  </div>;\n}\n\nconst explorerLabels=[\"Workspace\",\"Projects\",\"Media Studio\",\"Audio\"];\nconst paths=explorerLabels.map((_,index)=>\"/\"+explorerLabels.slice(0,index+1).join(\"/\"));\nexport function ExplorerBreadcrumbsDemo(){\n  const [index,setIndex]=useState(paths.length-1);\n  const [error,setError]=useState(\"\");\n  const items=explorerLabels.slice(0,index+1).map((label,i)=>({id:String(i),label,href:\"#path-\"+i}));\n  return <div>\n    <p>Click a folder, click the blank area, or choose Edit path. Try typing <code>/Workspace/Projects</code>.</p>\n    <Breadcrumbs label=\"Example project path\" items={items}\n      onNavigate={(item,event)=>{event.preventDefault();setIndex(Number(item.id));setError(\"\");}}\n      pathEditor={{path:paths[index],onPathSubmit:value=>{\n        const next=paths.indexOf(value);\n        if(next<0){setError(\"Folder not found in this demo.\");return;}\n        setIndex(next);setError(\"\");\n      }}}/>\n    {error&&<p role=\"status\">{error}</p>}\n    <p><button type=\"button\" onClick={()=>{setIndex(paths.length-1);setError(\"\");}}>Reset path</button></p>\n  </div>;\n}\n";
 
 /***/ },
 
 /***/ 6784
 (module) {
 
-module.exports = "import {useState} from \"react\";\r\nimport {BreakdownBar} from \"dear-imreact\";\r\nconst mib=1024*1024;\r\nconst sizes=[\r\n {id:\"code\",label:\"Code and text\",value:.65*mib},\r\n {id:\"images\",label:\"Images\",value:4.25*mib},\r\n {id:\"media\",label:\"Models and media\",value:7.10*mib},\r\n {id:\"other\",label:\"Other files\",value:0},\r\n];\r\nconst unknown=[\r\n {id:\"code\",label:\"Code and text\",value:0},\r\n {id:\"images\",label:\"Images\",value:Number.NaN},\r\n {id:\"media\",label:\"Models and media\",value:-1},\r\n];\r\nconst formatBytes=bytes=>bytes>=mib?(bytes/mib).toFixed(2)+\" MiB\":bytes>=1024?(bytes/1024).toFixed(0)+\" KiB\":bytes+\" B\";\r\n\r\nfunction BreakdownControls({numbered,onNumbers,size,onSize}){\r\n return <div className=\"demo-breakdown-controls\">\r\n  <label><input type=\"checkbox\" checked={numbered} onChange={e=>onNumbers(e.target.checked)}/> Show segment numbers</label>\r\n  <label>Bar height <select value={size} onChange={e=>onSize(e.target.value)}>\r\n   <option value=\"thin\">Thin</option><option value=\"regular\">Regular</option><option value=\"thick\">Thick</option>\r\n  </select></label>\r\n </div>;\r\n}\r\nexport default function BreakdownExample(){\r\n const [measured,setMeasured]=useState(true);\r\n const [numbered,setNumbered]=useState(false),[size,setSize]=useState(\"thin\");\r\n return <div className=\"demo-breakdown\">\r\n  <label><input type=\"checkbox\" checked={measured} onChange={e=>setMeasured(e.target.checked)}/> Measured package</label>\r\n  <BreakdownControls numbered={numbered} onNumbers={setNumbered} size={size} onSize={setSize}/>\r\n  <BreakdownBar size={size} showSegmentNumbers={numbered} label=\"Size and contents\" segments={measured?sizes:unknown} formatValue={formatBytes} totalLabel=\"Measured total\"/>\r\n </div>;\r\n}\r\n\r\nconst languages=[\r\n {id:\"javascript\",label:\"JavaScript\",value:52,color:\"#d4ad32\"},\r\n {id:\"typescript\",label:\"TypeScript\",value:28,color:\"#3178c6\"},\r\n {id:\"html\",label:\"HTML\",value:12,color:\"#e44d26\"},\r\n {id:\"css\",label:\"CSS\",value:8,color:\"#7954b4\"},\r\n];\r\nexport function LanguageBreakdownExample(){\r\n const [numbered,setNumbered]=useState(false),[size,setSize]=useState(\"thin\");\r\n return <div className=\"demo-breakdown\">\r\n   <BreakdownControls numbered={numbered} onNumbers={setNumbered} size={size} onSize={setSize}/>\r\n   <BreakdownBar size={size} showSegmentNumbers={numbered} label=\"Repository languages\" segments={languages}\r\n   formatValue={value=>value+\"%\"} showTotal={false}/></div>;\r\n}\r\n";
+module.exports = "import {useState} from \"react\";\nimport {BreakdownBar} from \"dear-imreact\";\nconst mib=1024*1024;\nconst sizes=[\n {id:\"code\",label:\"Code and text\",value:.65*mib},\n {id:\"images\",label:\"Images\",value:4.25*mib},\n {id:\"media\",label:\"Models and media\",value:7.10*mib},\n {id:\"other\",label:\"Other files\",value:0},\n];\nconst unknown=[\n {id:\"code\",label:\"Code and text\",value:0},\n {id:\"images\",label:\"Images\",value:Number.NaN},\n {id:\"media\",label:\"Models and media\",value:-1},\n];\nconst formatBytes=bytes=>bytes>=mib?(bytes/mib).toFixed(2)+\" MiB\":bytes>=1024?(bytes/1024).toFixed(0)+\" KiB\":bytes+\" B\";\n\nfunction BreakdownControls({numbered,onNumbers,size,onSize}){\n return <div className=\"demo-breakdown-controls\">\n  <label><input type=\"checkbox\" checked={numbered} onChange={e=>onNumbers(e.target.checked)}/> Show segment numbers</label>\n  <label>Bar height <select value={size} onChange={e=>onSize(e.target.value)}>\n   <option value=\"thin\">Thin</option><option value=\"regular\">Regular</option><option value=\"thick\">Thick</option>\n  </select></label>\n </div>;\n}\nexport default function BreakdownExample(){\n const [measured,setMeasured]=useState(true);\n const [numbered,setNumbered]=useState(false),[size,setSize]=useState(\"thin\");\n return <div className=\"demo-breakdown\">\n  <label><input type=\"checkbox\" checked={measured} onChange={e=>setMeasured(e.target.checked)}/> Measured package</label>\n  <BreakdownControls numbered={numbered} onNumbers={setNumbered} size={size} onSize={setSize}/>\n  <BreakdownBar size={size} showSegmentNumbers={numbered} label=\"Size and contents\" segments={measured?sizes:unknown} formatValue={formatBytes} totalLabel=\"Measured total\"/>\n </div>;\n}\n\nconst languages=[\n {id:\"javascript\",label:\"JavaScript\",value:52,color:\"#d4ad32\"},\n {id:\"typescript\",label:\"TypeScript\",value:28,color:\"#3178c6\"},\n {id:\"html\",label:\"HTML\",value:12,color:\"#e44d26\"},\n {id:\"css\",label:\"CSS\",value:8,color:\"#7954b4\"},\n];\nexport function LanguageBreakdownExample(){\n const [numbered,setNumbered]=useState(false),[size,setSize]=useState(\"thin\");\n return <div className=\"demo-breakdown\">\n   <BreakdownControls numbered={numbered} onNumbers={setNumbered} size={size} onSize={setSize}/>\n   <BreakdownBar size={size} showSegmentNumbers={numbered} label=\"Repository languages\" segments={languages}\n   formatValue={value=>value+\"%\"} showTotal={false}/></div>;\n}\n";
 
 /***/ },
 
 /***/ 4033
 (module) {
 
-module.exports = "import React from \"react\";\r\nimport {CandlestickChart} from \"dear-imreact\";\r\n\r\nconst sessions=[\r\n {label:\"Mon 04\",ohlc:{open:108,high:126,low:102,close:121}},\r\n {label:\"Tue 05\",ohlc:{open:120,high:128,low:109,close:113}},\r\n {label:\"Wed 06\",ohlc:{open:113,high:119,low:110,close:113}},\r\n {label:\"Thu 07\",ohlc:null},\r\n {label:\"Fri 08\",ohlc:{open:112,high:132,low:106,close:129}},\r\n {label:\"Mon 11\",ohlc:{open:128,high:137,low:118,close:123}},\r\n {label:\"Tue 12\",ohlc:{open:126,high:121,low:119,close:124}},\r\n {label:\"Wed 13\",ohlc:{open:124,high:136,low:118,close:130}},\r\n {label:\"Thu 14\",ohlc:{open:130,high:140,low:125,close:136}},\r\n {label:\"Fri 15\",ohlc:{open:136,high:139,low:117,close:121}},\r\n {label:\"Mon 18\",ohlc:{open:121,high:125,low:113,close:116}},\r\n {label:\"Tue 19\",ohlc:{open:116,high:132,low:110,close:128}},\r\n {label:\"Wed 20\",ohlc:{open:128,high:136,low:117,close:128}},\r\n {label:\"Thu 21\",ohlc:{open:128,high:141,low:123,close:138}},\r\n {label:\"Fri 22\",ohlc:{open:138,high:147,low:131,close:142}}\r\n];\r\n\r\nconst extraCloses=[138,145,149,146,141,133,138,152,149,156,155,163,160,170,166];\r\nconst extendedSessions=[...sessions,...extraCloses.map((close,i)=>{\r\n const open=i===0?142:extraCloses[i-1];\r\n return {label:\"Day \"+(i+16),ohlc:{open,close,high:Math.max(open,close)+3+i%4,low:Math.min(open,close)-3-(i+1)%4}};\r\n})];\r\n\r\nexport default function CandleDemo(){\r\n return <CandlestickChart title=\"Synthetic trading sessions\" description=\"Wicks show the high–low range. The body shows the opening and closing values. This 30-session sample leaves gaps for a missing and an invalid reading.\"\r\n   categoryLabel=\"Session\" valueLabel=\"Price (demo units)\" data={extendedSessions}/>;\r\n}\r\n";
+module.exports = "import React from \"react\";\nimport {CandlestickChart} from \"dear-imreact\";\n\nconst sessions=[\n {label:\"Mon 04\",ohlc:{open:108,high:126,low:102,close:121}},\n {label:\"Tue 05\",ohlc:{open:120,high:128,low:109,close:113}},\n {label:\"Wed 06\",ohlc:{open:113,high:119,low:110,close:113}},\n {label:\"Thu 07\",ohlc:null},\n {label:\"Fri 08\",ohlc:{open:112,high:132,low:106,close:129}},\n {label:\"Mon 11\",ohlc:{open:128,high:137,low:118,close:123}},\n {label:\"Tue 12\",ohlc:{open:126,high:121,low:119,close:124}},\n {label:\"Wed 13\",ohlc:{open:124,high:136,low:118,close:130}},\n {label:\"Thu 14\",ohlc:{open:130,high:140,low:125,close:136}},\n {label:\"Fri 15\",ohlc:{open:136,high:139,low:117,close:121}},\n {label:\"Mon 18\",ohlc:{open:121,high:125,low:113,close:116}},\n {label:\"Tue 19\",ohlc:{open:116,high:132,low:110,close:128}},\n {label:\"Wed 20\",ohlc:{open:128,high:136,low:117,close:128}},\n {label:\"Thu 21\",ohlc:{open:128,high:141,low:123,close:138}},\n {label:\"Fri 22\",ohlc:{open:138,high:147,low:131,close:142}}\n];\n\nconst extraCloses=[138,145,149,146,141,133,138,152,149,156,155,163,160,170,166];\nconst extendedSessions=[...sessions,...extraCloses.map((close,i)=>{\n const open=i===0?142:extraCloses[i-1];\n return {label:\"Day \"+(i+16),ohlc:{open,close,high:Math.max(open,close)+3+i%4,low:Math.min(open,close)-3-(i+1)%4}};\n})];\n\nexport default function CandleDemo(){\n return <CandlestickChart title=\"Synthetic trading sessions\" description=\"Wicks show the high–low range. The body shows the opening and closing values. This 30-session sample leaves gaps for a missing and an invalid reading.\"\n   categoryLabel=\"Session\" valueLabel=\"Price (demo units)\" data={extendedSessions}/>;\n}\n";
 
 /***/ },
 
 /***/ 6322
 (module) {
 
-module.exports = "import {useEffect,useMemo,useState} from \"react\";\r\nimport {Canvas2D} from \"dear-imreact\";\r\n\r\nconst cell=(x)=>({x,y:0,width:32,height:32});\r\nconst blink={frames:[cell(0),cell(32)],framesPerSecond:2};\r\nfunction makeAtlas(){\r\n  const atlas=document.createElement(\"canvas\");\r\n  atlas.width=96; atlas.height=32;\r\n  const draw=atlas.getContext(\"2d\");\r\n  for(let i=0;i<2;i++){\r\n    const x=i*32;\r\n    draw.fillStyle=\"#173131\";draw.fillRect(x+2,20,28,10);\r\n    draw.fillStyle=\"#54e4b2\";draw.fillRect(x+5,8,24,14);\r\n    draw.fillStyle=\"#a7f9ef\";draw.fillRect(x+16,3,10,8);\r\n    draw.fillStyle=i===0?\"#d5fef4\":\"#efad65\";draw.fillRect(x+25,13,5,4);\r\n    draw.fillStyle=\"#94afc7\";draw.fillRect(x+6,23,5,5);draw.fillRect(x+20,23,5,5);\r\n  }\r\n  draw.fillStyle=\"#8363af\";draw.fillRect(77,12,5,19);\r\n  draw.fillStyle=\"#caa3ff\";draw.fillRect(68,6,23,10);\r\n  draw.fillStyle=\"#fff0c2\";draw.fillRect(74,4,11,6);\r\n  return atlas;\r\n}\r\n\r\nfunction AtlasScene({paused}){\r\n  const [atlas,setAtlas]=useState(null),[selected,setSelected]=useState(\"scout\");\r\n  const [positions,setPositions]=useState({scout:48,beacon:145});\r\n  useEffect(()=>{setAtlas(makeAtlas());},[]);\r\n  const sprites=useMemo(()=>atlas?[\r\n    {id:\"scout\",x:positions.scout,y:43,width:62,height:62,source:atlas,layer:1,interactive:true,animations:{blink},animation:\"blink\"},\r\n    {id:\"beacon\",x:positions.beacon,y:40,width:54,height:65,source:atlas,layer:2,interactive:true,crop:cell(64)},\r\n  ]:[],[atlas,positions]);\r\n  const move=(delta)=>setPositions(prev=>({...prev,[selected]:Math.max(3,Math.min(235,prev[selected]+delta))}));\r\n  return <div>\r\n    <p>Click a sprite, or select and move one with the buttons.</p>\r\n    <div role=\"group\" aria-label=\"Sprite controls\">\r\n      <button type=\"button\" aria-pressed={selected===\"scout\"} onClick={()=>setSelected(\"scout\")}>Select Scout</button>{\" \"}\r\n      <button type=\"button\" aria-pressed={selected===\"beacon\"} onClick={()=>setSelected(\"beacon\")}>Select Beacon</button>{\" \"}\r\n      <button type=\"button\" onClick={()=>move(-12)}>Move left</button>{\" \"}\r\n      <button type=\"button\" onClick={()=>move(12)}>Move right</button>\r\n    </div>\r\n    <p>Selected: {selected===\"scout\"?\"Scout\":\"Beacon\"}</p>\r\n    <Canvas2D label=\"A teal Scout rover and purple Beacon on a rocky plain\" width={300} height={120}\r\n      sprites={sprites} paused={paused} onHit={hit=>setSelected(hit.id)}\r\n      style={{background:\"linear-gradient(#26344d 0 59%, #534958 60% 100%)\",imageRendering:\"pixelated\"}}/>\r\n  </div>;\r\n}\r\n\r\nconst sceneChoices=[[\"atlas\",\"Atlas Sprites\"],[\"particles\",\"Particle Playground\"],[\"orb\",\"Glowing Orb\"]];\r\nconst WIDTH=320,HEIGHT=160;\r\nconst swatches={Jade:[\"#57ffd9\",\"#66b7ff\"],Solar:[\"#ffce76\",\"#ff816e\"],Violet:[\"#f1a4ff\",\"#9c99ff\"]};\r\n\r\nfunction sheet(size,count,paint){\r\n  const canvas=document.createElement(\"canvas\"), cols=8;\r\n  canvas.width=cols*size; canvas.height=Math.ceil(count/cols)*size;\r\n  const ctx=canvas.getContext(\"2d\"),frames=[];\r\n  if(!ctx)return null;\r\n  for(let i=0;i<count;i++){\r\n    const x=(i%cols)*size,y=Math.floor(i/cols)*size;\r\n    frames.push({x,y,width:size,height:size});\r\n    ctx.save();ctx.translate(x,y);ctx.beginPath();ctx.rect(0,0,size,size);ctx.clip();\r\n    paint(ctx,i/count,i);ctx.restore();\r\n  }\r\n  return {canvas,frames};\r\n}\r\n\r\nfunction dots(){\r\n  const canvas=document.createElement(\"canvas\");\r\n  canvas.width=WIDTH;canvas.height=HEIGHT;\r\n  const ctx=canvas.getContext(\"2d\");\r\n  if(!ctx)return canvas;\r\n  for(let i=0;i<62;i++){\r\n    const x=(i*137+17)%WIDTH,y=(i*79+7)%HEIGHT;\r\n    ctx.fillStyle=i%4===0?\"#adccea7d\":\"#7395ba3f\";\r\n    ctx.fillRect(x,y,i%9===0?2:1,i%9===0?2:1);\r\n  }\r\n  return canvas;\r\n}\r\n\r\nfunction glow(ctx,x,y,r,color){\r\n  const gradient=ctx.createRadialGradient(x,y,0,x,y,r);\r\n  gradient.addColorStop(0,color);gradient.addColorStop(1,color.slice(0,7)+\"00\");\r\n  ctx.fillStyle=gradient;ctx.fillRect(x-r,y-r,r*2,r*2);\r\n}\r\n\r\nfunction makeParticles(colors){\r\n  return sheet(116,32,(ctx,t)=>{\r\n    const progress=Math.pow(t,.63),fade=Math.pow(1-t,1.3);\r\n    glow(ctx,58,58,21+t*19,colors[0]+Math.round(120*fade).toString(16).padStart(2,\"0\"));\r\n    for(let i=0;i<36;i++){\r\n      const a=i*2.39996,dist=6+progress*(22+(i*13%23));\r\n      const x=58+Math.cos(a)*dist,y=58+Math.sin(a)*dist+t*t*12;\r\n      ctx.globalAlpha=fade;ctx.strokeStyle=colors[i%2];ctx.lineWidth=i%4===0?1.7:.85;\r\n      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-Math.cos(a)*8,y-Math.sin(a)*8);ctx.stroke();\r\n      ctx.fillStyle=i%6===0?\"#fff6db\":colors[i%2];ctx.fillRect(x-1,y-1,i%4===0?2.4:1.5,i%4===0?2.4:1.5);\r\n    }\r\n  });\r\n}\r\n\r\nfunction makeOrb(colors){\r\n  return sheet(144,32,(ctx,t)=>{\r\n    const phase=t*Math.PI*2,breathe=Math.sin(phase);\r\n    glow(ctx,72,72,64,colors[1]+\"62\");\r\n    glow(ctx,72,72,32+breathe*2,colors[0]+\"c8\");\r\n    glow(ctx,72,72,13,\"#eefeffbd\");\r\n    for(let i=0;i<3;i++){\r\n      ctx.save();ctx.translate(72,72);ctx.rotate(-.67+i*.66);\r\n      ctx.strokeStyle=colors[i%2]+\"80\";ctx.lineWidth=1;\r\n      ctx.beginPath();ctx.ellipse(0,0,48+i*5,20+i*3,0,0,Math.PI*2);ctx.stroke();\r\n      const a=phase*(i===1?-1:1)+i*2.1,x=Math.cos(a)*(48+i*5),y=Math.sin(a)*(20+i*3);\r\n      glow(ctx,x,y,9,colors[i%2]+\"d7\");ctx.fillStyle=\"#efffff\";ctx.fillRect(x-1,y-1,2,2);\r\n      ctx.restore();\r\n    }\r\n    ctx.strokeStyle=colors[0]+\"68\";ctx.setLineDash([1,5]);\r\n    ctx.beginPath();ctx.arc(72,72,63,0,2*Math.PI);ctx.stroke();\r\n  });\r\n}\r\n\r\nfunction AnimatedScene({scene,paused}){\r\n  const [palette,setPalette]=useState(\"Jade\"),[burst,setBurst]=useState({x:160,y:80,serial:0});\r\n  const [assets,setAssets]=useState(null);\r\n  useEffect(()=>{\r\n    setAssets({field:dots(),sheet:(scene===\"particles\"?makeParticles:makeOrb)(swatches[palette])});\r\n  },[scene,palette]);\r\n  const particles=scene===\"particles\";\r\n  const burstAt=(x,y)=>setBurst(old=>({\r\n    x:Math.round(Math.max(25,Math.min(WIDTH-25,x))),\r\n    y:Math.round(Math.max(20,Math.min(HEIGHT-20,y))),serial:old.serial+1\r\n  }));\r\n  const sprites=useMemo(()=>{\r\n    if(!assets?.sheet)return [];\r\n    const {field,sheet:{canvas,frames}}=assets;\r\n    const size=particles?116:144;\r\n    return [\r\n      {id:\"sky\",x:0,y:0,width:WIDTH,height:HEIGHT,source:field,interactive:particles},\r\n      {id:particles?\"burst-\"+burst.serial:\"orb\",x:(particles?burst.x:WIDTH/2)-size/2,\r\n       y:(particles?burst.y:HEIGHT/2)-size/2,width:size,height:size,source:canvas,layer:1,\r\n       animations:{pulse:{frames,framesPerSecond:particles?20:16}},animation:\"pulse\"}\r\n    ];\r\n  },[assets,particles,burst]);\r\n  return <>\r\n    <p>{particles?\"Click the starfield to move the repeating burst, or use a launch button.\":\"A luminous core with three offset orbital rings. Change the palette to see all layers recolor.\"}</p>\r\n    <div role=\"group\" aria-label={particles?\"Particle controls\":\"Orb controls\"}\r\n      style={{display:\"flex\",flexWrap:\"wrap\",gap:\".45rem\",marginBottom:\".7rem\"}}>\r\n      <label>Palette <select value={palette} onChange={event=>setPalette(event.target.value)}>\r\n        {Object.keys(swatches).map(name=><option key={name}>{name}</option>)}\r\n      </select></label>\r\n      {particles&&[[\"Launch left\",65],[\"Launch center\",160],[\"Launch right\",255]].map(([label,x])=>\r\n        <button key={label} type=\"button\" onClick={()=>burstAt(x,80)}>{label}</button>)}\r\n    </div>\r\n    <Canvas2D label={particles?\"Starfield with a colored particle burst\":\"Glowing core with orbiting lights\"}\r\n      width={WIDTH} height={HEIGHT} sprites={sprites} paused={paused}\r\n      onHit={particles?({x,y})=>burstAt(x,y):undefined}\r\n      style={{background:\"radial-gradient(ellipse at 52% 45%,#162943,#080f21 73%)\",borderRadius:8,cursor:particles?\"crosshair\":undefined}}/>\r\n  </>;\r\n}\r\n\r\nexport default function Canvas2DDemo(){\r\n  const [scene,setScene]=useState(\"atlas\"),[paused,setPaused]=useState(false);\r\n  return <div>\r\n    <div role=\"group\" aria-label=\"Canvas2D scenes\" style={{display:\"flex\",flexWrap:\"wrap\",gap:\".45rem\"}}>\r\n      {sceneChoices.map(([id,label])=><button key={id} type=\"button\" aria-pressed={scene===id}\r\n        onClick={()=>setScene(id)}>{label}</button>)}\r\n      <button type=\"button\" aria-pressed={paused} onClick={()=>setPaused(value=>!value)}>Pause animation</button>\r\n    </div>\r\n    {scene===\"atlas\"?<AtlasScene paused={paused}/>:<AnimatedScene key={scene} scene={scene} paused={paused}/>}\r\n  </div>;\r\n}\r\n";
+module.exports = "import {useEffect,useMemo,useState} from \"react\";\nimport {Canvas2D} from \"dear-imreact\";\n\nconst cell=(x)=>({x,y:0,width:32,height:32});\nconst blink={frames:[cell(0),cell(32)],framesPerSecond:2};\nfunction makeAtlas(){\n  const atlas=document.createElement(\"canvas\");\n  atlas.width=96; atlas.height=32;\n  const draw=atlas.getContext(\"2d\");\n  for(let i=0;i<2;i++){\n    const x=i*32;\n    draw.fillStyle=\"#173131\";draw.fillRect(x+2,20,28,10);\n    draw.fillStyle=\"#54e4b2\";draw.fillRect(x+5,8,24,14);\n    draw.fillStyle=\"#a7f9ef\";draw.fillRect(x+16,3,10,8);\n    draw.fillStyle=i===0?\"#d5fef4\":\"#efad65\";draw.fillRect(x+25,13,5,4);\n    draw.fillStyle=\"#94afc7\";draw.fillRect(x+6,23,5,5);draw.fillRect(x+20,23,5,5);\n  }\n  draw.fillStyle=\"#8363af\";draw.fillRect(77,12,5,19);\n  draw.fillStyle=\"#caa3ff\";draw.fillRect(68,6,23,10);\n  draw.fillStyle=\"#fff0c2\";draw.fillRect(74,4,11,6);\n  return atlas;\n}\n\nfunction AtlasScene({paused}){\n  const [atlas,setAtlas]=useState(null),[selected,setSelected]=useState(\"scout\");\n  const [positions,setPositions]=useState({scout:48,beacon:145});\n  useEffect(()=>{setAtlas(makeAtlas());},[]);\n  const sprites=useMemo(()=>atlas?[\n    {id:\"scout\",x:positions.scout,y:43,width:62,height:62,source:atlas,layer:1,interactive:true,animations:{blink},animation:\"blink\"},\n    {id:\"beacon\",x:positions.beacon,y:40,width:54,height:65,source:atlas,layer:2,interactive:true,crop:cell(64)},\n  ]:[],[atlas,positions]);\n  const move=(delta)=>setPositions(prev=>({...prev,[selected]:Math.max(3,Math.min(235,prev[selected]+delta))}));\n  return <div>\n    <p>Click a sprite, or select and move one with the buttons.</p>\n    <div role=\"group\" aria-label=\"Sprite controls\">\n      <button type=\"button\" aria-pressed={selected===\"scout\"} onClick={()=>setSelected(\"scout\")}>Select Scout</button>{\" \"}\n      <button type=\"button\" aria-pressed={selected===\"beacon\"} onClick={()=>setSelected(\"beacon\")}>Select Beacon</button>{\" \"}\n      <button type=\"button\" onClick={()=>move(-12)}>Move left</button>{\" \"}\n      <button type=\"button\" onClick={()=>move(12)}>Move right</button>\n    </div>\n    <p>Selected: {selected===\"scout\"?\"Scout\":\"Beacon\"}</p>\n    <Canvas2D label=\"A teal Scout rover and purple Beacon on a rocky plain\" width={300} height={120}\n      sprites={sprites} paused={paused} onHit={hit=>setSelected(hit.id)}\n      style={{background:\"linear-gradient(#26344d 0 59%, #534958 60% 100%)\",imageRendering:\"pixelated\"}}/>\n  </div>;\n}\n\nconst sceneChoices=[[\"atlas\",\"Atlas Sprites\"],[\"particles\",\"Particle Playground\"],[\"orb\",\"Glowing Orb\"]];\nconst WIDTH=320,HEIGHT=160;\nconst swatches={Jade:[\"#57ffd9\",\"#66b7ff\"],Solar:[\"#ffce76\",\"#ff816e\"],Violet:[\"#f1a4ff\",\"#9c99ff\"]};\n\nfunction sheet(size,count,paint){\n  const canvas=document.createElement(\"canvas\"), cols=8;\n  canvas.width=cols*size; canvas.height=Math.ceil(count/cols)*size;\n  const ctx=canvas.getContext(\"2d\"),frames=[];\n  if(!ctx)return null;\n  for(let i=0;i<count;i++){\n    const x=(i%cols)*size,y=Math.floor(i/cols)*size;\n    frames.push({x,y,width:size,height:size});\n    ctx.save();ctx.translate(x,y);ctx.beginPath();ctx.rect(0,0,size,size);ctx.clip();\n    paint(ctx,i/count,i);ctx.restore();\n  }\n  return {canvas,frames};\n}\n\nfunction dots(){\n  const canvas=document.createElement(\"canvas\");\n  canvas.width=WIDTH;canvas.height=HEIGHT;\n  const ctx=canvas.getContext(\"2d\");\n  if(!ctx)return canvas;\n  for(let i=0;i<62;i++){\n    const x=(i*137+17)%WIDTH,y=(i*79+7)%HEIGHT;\n    ctx.fillStyle=i%4===0?\"#adccea7d\":\"#7395ba3f\";\n    ctx.fillRect(x,y,i%9===0?2:1,i%9===0?2:1);\n  }\n  return canvas;\n}\n\nfunction glow(ctx,x,y,r,color){\n  const gradient=ctx.createRadialGradient(x,y,0,x,y,r);\n  gradient.addColorStop(0,color);gradient.addColorStop(1,color.slice(0,7)+\"00\");\n  ctx.fillStyle=gradient;ctx.fillRect(x-r,y-r,r*2,r*2);\n}\n\nfunction makeParticles(colors){\n  return sheet(116,32,(ctx,t)=>{\n    const progress=Math.pow(t,.63),fade=Math.pow(1-t,1.3);\n    glow(ctx,58,58,21+t*19,colors[0]+Math.round(120*fade).toString(16).padStart(2,\"0\"));\n    for(let i=0;i<36;i++){\n      const a=i*2.39996,dist=6+progress*(22+(i*13%23));\n      const x=58+Math.cos(a)*dist,y=58+Math.sin(a)*dist+t*t*12;\n      ctx.globalAlpha=fade;ctx.strokeStyle=colors[i%2];ctx.lineWidth=i%4===0?1.7:.85;\n      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-Math.cos(a)*8,y-Math.sin(a)*8);ctx.stroke();\n      ctx.fillStyle=i%6===0?\"#fff6db\":colors[i%2];ctx.fillRect(x-1,y-1,i%4===0?2.4:1.5,i%4===0?2.4:1.5);\n    }\n  });\n}\n\nfunction makeOrb(colors){\n  return sheet(144,32,(ctx,t)=>{\n    const phase=t*Math.PI*2,breathe=Math.sin(phase);\n    glow(ctx,72,72,64,colors[1]+\"62\");\n    glow(ctx,72,72,32+breathe*2,colors[0]+\"c8\");\n    glow(ctx,72,72,13,\"#eefeffbd\");\n    for(let i=0;i<3;i++){\n      ctx.save();ctx.translate(72,72);ctx.rotate(-.67+i*.66);\n      ctx.strokeStyle=colors[i%2]+\"80\";ctx.lineWidth=1;\n      ctx.beginPath();ctx.ellipse(0,0,48+i*5,20+i*3,0,0,Math.PI*2);ctx.stroke();\n      const a=phase*(i===1?-1:1)+i*2.1,x=Math.cos(a)*(48+i*5),y=Math.sin(a)*(20+i*3);\n      glow(ctx,x,y,9,colors[i%2]+\"d7\");ctx.fillStyle=\"#efffff\";ctx.fillRect(x-1,y-1,2,2);\n      ctx.restore();\n    }\n    ctx.strokeStyle=colors[0]+\"68\";ctx.setLineDash([1,5]);\n    ctx.beginPath();ctx.arc(72,72,63,0,2*Math.PI);ctx.stroke();\n  });\n}\n\nfunction AnimatedScene({scene,paused}){\n  const [palette,setPalette]=useState(\"Jade\"),[burst,setBurst]=useState({x:160,y:80,serial:0});\n  const [assets,setAssets]=useState(null);\n  useEffect(()=>{\n    setAssets({field:dots(),sheet:(scene===\"particles\"?makeParticles:makeOrb)(swatches[palette])});\n  },[scene,palette]);\n  const particles=scene===\"particles\";\n  const burstAt=(x,y)=>setBurst(old=>({\n    x:Math.round(Math.max(25,Math.min(WIDTH-25,x))),\n    y:Math.round(Math.max(20,Math.min(HEIGHT-20,y))),serial:old.serial+1\n  }));\n  const sprites=useMemo(()=>{\n    if(!assets?.sheet)return [];\n    const {field,sheet:{canvas,frames}}=assets;\n    const size=particles?116:144;\n    return [\n      {id:\"sky\",x:0,y:0,width:WIDTH,height:HEIGHT,source:field,interactive:particles},\n      {id:particles?\"burst-\"+burst.serial:\"orb\",x:(particles?burst.x:WIDTH/2)-size/2,\n       y:(particles?burst.y:HEIGHT/2)-size/2,width:size,height:size,source:canvas,layer:1,\n       animations:{pulse:{frames,framesPerSecond:particles?20:16}},animation:\"pulse\"}\n    ];\n  },[assets,particles,burst]);\n  return <>\n    <p>{particles?\"Click the starfield to move the repeating burst, or use a launch button.\":\"A luminous core with three offset orbital rings. Change the palette to see all layers recolor.\"}</p>\n    <div role=\"group\" aria-label={particles?\"Particle controls\":\"Orb controls\"}\n      style={{display:\"flex\",flexWrap:\"wrap\",gap:\".45rem\",marginBottom:\".7rem\"}}>\n      <label>Palette <select value={palette} onChange={event=>setPalette(event.target.value)}>\n        {Object.keys(swatches).map(name=><option key={name}>{name}</option>)}\n      </select></label>\n      {particles&&[[\"Launch left\",65],[\"Launch center\",160],[\"Launch right\",255]].map(([label,x])=>\n        <button key={label} type=\"button\" onClick={()=>burstAt(x,80)}>{label}</button>)}\n    </div>\n    <Canvas2D label={particles?\"Starfield with a colored particle burst\":\"Glowing core with orbiting lights\"}\n      width={WIDTH} height={HEIGHT} sprites={sprites} paused={paused}\n      onHit={particles?({x,y})=>burstAt(x,y):undefined}\n      style={{background:\"radial-gradient(ellipse at 52% 45%,#162943,#080f21 73%)\",borderRadius:8,cursor:particles?\"crosshair\":undefined}}/>\n  </>;\n}\n\nexport default function Canvas2DDemo(){\n  const [scene,setScene]=useState(\"atlas\"),[paused,setPaused]=useState(false);\n  return <div>\n    <div role=\"group\" aria-label=\"Canvas2D scenes\" style={{display:\"flex\",flexWrap:\"wrap\",gap:\".45rem\"}}>\n      {sceneChoices.map(([id,label])=><button key={id} type=\"button\" aria-pressed={scene===id}\n        onClick={()=>setScene(id)}>{label}</button>)}\n      <button type=\"button\" aria-pressed={paused} onClick={()=>setPaused(value=>!value)}>Pause animation</button>\n    </div>\n    {scene===\"atlas\"?<AtlasScene paused={paused}/>:<AnimatedScene key={scene} scene={scene} paused={paused}/>}\n  </div>;\n}\n";
 
 /***/ },
 
 /***/ 6283
 (module) {
 
-module.exports = "import React,{useEffect,useRef,useState} from \"react\";\r\nimport {Card} from \"dear-imreact\";\r\n\r\nexport default function Canvas3DDemo(){\r\n  const frame=useRef(null), detach=useRef(()=>{});\r\n  const [height,setHeight]=useState(525);\r\n  useEffect(()=>()=>detach.current(),[]);\r\n  function fitPreview(){\r\n    detach.current();\r\n    const el=frame.current, doc=el?.contentDocument, main=doc?.getElementById(\"root\");\r\n    if(!main)return;\r\n    const measure=()=>{\r\n      if(doc.fullscreenElement||document.fullscreenElement===el)return;\r\n      const pixels=Math.ceil(main.getBoundingClientRect().height);\r\n      if(pixels>100)setHeight(Math.min(1400,Math.max(280,pixels)));\r\n    };\r\n    const observer=new ResizeObserver(measure);\r\n    observer.observe(main);\r\n    doc.addEventListener(\"fullscreenchange\",measure);\r\n    detach.current=()=>{observer.disconnect();doc.removeEventListener(\"fullscreenchange\",measure);};\r\n    measure();\r\n  }\r\n  return <Card heading=\"Live model viewer\" media={\r\n    <iframe ref={frame} onLoad={fitPreview} src=\"./canvas3d-preview.html\" title=\"Live Canvas3D avatar demo\" loading=\"lazy\" allow=\"fullscreen; xr-spatial-tracking\"\r\n      style={{display:\"block\",border:0,width:\"100%\",height}}/>\r\n  }>Try orbit, model animations and speech-driven mouth movement.</Card>;\r\n}\r\n";
+module.exports = "import React,{useEffect,useRef,useState} from \"react\";\nimport {Card} from \"dear-imreact\";\n\nexport default function Canvas3DDemo(){\n  const frame=useRef(null), detach=useRef(()=>{});\n  const [height,setHeight]=useState(525);\n  useEffect(()=>()=>detach.current(),[]);\n  function fitPreview(){\n    detach.current();\n    const el=frame.current, doc=el?.contentDocument, main=doc?.getElementById(\"root\");\n    if(!main)return;\n    const measure=()=>{\n      if(doc.fullscreenElement||document.fullscreenElement===el)return;\n      const pixels=Math.ceil(main.getBoundingClientRect().height);\n      if(pixels>100)setHeight(Math.min(1400,Math.max(280,pixels)));\n    };\n    const observer=new ResizeObserver(measure);\n    observer.observe(main);\n    doc.addEventListener(\"fullscreenchange\",measure);\n    detach.current=()=>{observer.disconnect();doc.removeEventListener(\"fullscreenchange\",measure);};\n    measure();\n  }\n  return <Card heading=\"Live model viewer\" media={\n    <iframe ref={frame} onLoad={fitPreview} src=\"./canvas3d-preview.html\" title=\"Live Canvas3D avatar demo\" loading=\"lazy\" allow=\"fullscreen; xr-spatial-tracking\"\n      style={{display:\"block\",border:0,width:\"100%\",height}}/>\n  }>Try orbit, model animations and speech-driven mouth movement.</Card>;\n}\n";
 
 /***/ },
 
 /***/ 8431
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { Card, CardGrid, QuickActions } from \"dear-imreact\";\r\nconst cards = [\r\n  {\r\n    id: \"palette\",\r\n    title: \"Color palettes\",\r\n    glyph: \"◐\",\r\n    start: \"#10695f\",\r\n    end: \"#2cb69a\",\r\n    detail: \"A collection of colors for new projects.\",\r\n  },\r\n  {\r\n    id: \"type\",\r\n    title: \"Typography\",\r\n    glyph: \"Aa\",\r\n    start: \"#49378b\",\r\n    end: \"#9a68dc\",\r\n    detail: \"Display and body text pairings.\",\r\n  },\r\n  {\r\n    id: \"layout\",\r\n    title: \"Layout guides\",\r\n    glyph: \"▦\",\r\n    start: \"#99473d\",\r\n    end: \"#ed8c62\",\r\n    detail: \"Spacing and composition references.\",\r\n  },\r\n];\r\nexport default function Example() {\r\n  const [saved, setSaved] = useState([]);\r\n  const [detail, setDetail] = useState(\"\");\r\n  return (\r\n    <>\r\n      <CardGrid>\r\n        {cards.map((card) => {\r\n          const favorite = saved.includes(card.id);\r\n          return (\r\n            <QuickActions\r\n              key={card.id}\r\n              presentation=\"overlay\"\r\n              label={\"Actions for \" + card.title}\r\n              actions={[\r\n                {\r\n                  id: \"save\",\r\n                  label: \"Favorite \" + card.title,\r\n                  icon: favorite ? \"★\" : \"☆\",\r\n                  pressed: favorite,\r\n                  onAction: () =>\r\n                    setSaved((values) =>\r\n                      values.includes(card.id)\r\n                        ? values.filter((v) => v !== card.id)\r\n                        : [...values, card.id],\r\n                    ),\r\n                },\r\n                {\r\n                  id: \"info\",\r\n                  label: \"About \" + card.title,\r\n                  icon: \"ⓘ\",\r\n                  onAction: () => setDetail(card.detail),\r\n                },\r\n              ]}\r\n            >\r\n              <Card\r\n                heading={card.title}\r\n                media={\r\n                  <div\r\n                    aria-hidden\r\n                    style={{\r\n                      display: \"grid\",\r\n                      placeItems: \"center\",\r\n                      minHeight: 90,\r\n                      color: \"white\",\r\n                      font: \"700 34px system-ui\",\r\n                      background:\r\n                        \"linear-gradient(130deg,\" +\r\n                        card.start +\r\n                        \",\" +\r\n                        card.end +\r\n                        \")\",\r\n                    }}\r\n                  >\r\n                    {card.glyph}\r\n                  </div>\r\n                }\r\n              >\r\n                {favorite ? \"Saved to favorites\" : \"Project resource\"}\r\n              </Card>\r\n            </QuickActions>\r\n          );\r\n        })}\r\n      </CardGrid>\r\n      <p role=\"status\">{detail || \"Hover a card, or use its actions button.\"}</p>\r\n    </>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { Card, CardGrid, QuickActions } from \"dear-imreact\";\nconst cards = [\n  {\n    id: \"palette\",\n    title: \"Color palettes\",\n    glyph: \"◐\",\n    start: \"#10695f\",\n    end: \"#2cb69a\",\n    detail: \"A collection of colors for new projects.\",\n  },\n  {\n    id: \"type\",\n    title: \"Typography\",\n    glyph: \"Aa\",\n    start: \"#49378b\",\n    end: \"#9a68dc\",\n    detail: \"Display and body text pairings.\",\n  },\n  {\n    id: \"layout\",\n    title: \"Layout guides\",\n    glyph: \"▦\",\n    start: \"#99473d\",\n    end: \"#ed8c62\",\n    detail: \"Spacing and composition references.\",\n  },\n];\nexport default function Example() {\n  const [saved, setSaved] = useState([]);\n  const [detail, setDetail] = useState(\"\");\n  return (\n    <>\n      <CardGrid>\n        {cards.map((card) => {\n          const favorite = saved.includes(card.id);\n          return (\n            <QuickActions\n              key={card.id}\n              presentation=\"overlay\"\n              label={\"Actions for \" + card.title}\n              actions={[\n                {\n                  id: \"save\",\n                  label: \"Favorite \" + card.title,\n                  icon: favorite ? \"★\" : \"☆\",\n                  pressed: favorite,\n                  onAction: () =>\n                    setSaved((values) =>\n                      values.includes(card.id)\n                        ? values.filter((v) => v !== card.id)\n                        : [...values, card.id],\n                    ),\n                },\n                {\n                  id: \"info\",\n                  label: \"About \" + card.title,\n                  icon: \"ⓘ\",\n                  onAction: () => setDetail(card.detail),\n                },\n              ]}\n            >\n              <Card\n                heading={card.title}\n                media={\n                  <div\n                    aria-hidden\n                    style={{\n                      display: \"grid\",\n                      placeItems: \"center\",\n                      minHeight: 90,\n                      color: \"white\",\n                      font: \"700 34px system-ui\",\n                      background:\n                        \"linear-gradient(130deg,\" +\n                        card.start +\n                        \",\" +\n                        card.end +\n                        \")\",\n                    }}\n                  >\n                    {card.glyph}\n                  </div>\n                }\n              >\n                {favorite ? \"Saved to favorites\" : \"Project resource\"}\n              </Card>\n            </QuickActions>\n          );\n        })}\n      </CardGrid>\n      <p role=\"status\">{detail || \"Hover a card, or use its actions button.\"}</p>\n    </>\n  );\n}\n";
 
 /***/ },
 
 /***/ 8470
 (module) {
 
-module.exports = "import { Card, CardGrid } from \"dear-imreact\";\r\nconst cards = [\r\n  {\r\n    id: \"plan\",\r\n    title: \"Project brief\",\r\n    description: \"Goals, milestones, and scope.\",\r\n  },\r\n  {\r\n    id: \"sketch\",\r\n    title: \"Sketchbook\",\r\n    description: \"Early ideas and rough layouts.\",\r\n  },\r\n  {\r\n    id: \"notes\",\r\n    title: \"Studio notes\",\r\n    description: \"Decisions and next steps.\",\r\n  },\r\n];\r\nexport default function Example() {\r\n  return (\r\n    <CardGrid>\r\n      {cards.map((card) => (\r\n        <Card key={card.id} heading={card.title}>\r\n          {card.description}\r\n        </Card>\r\n      ))}\r\n    </CardGrid>\r\n  );\r\n}\r\n";
+module.exports = "import { Card, CardGrid } from \"dear-imreact\";\nconst cards = [\n  {\n    id: \"plan\",\n    title: \"Project brief\",\n    description: \"Goals, milestones, and scope.\",\n  },\n  {\n    id: \"sketch\",\n    title: \"Sketchbook\",\n    description: \"Early ideas and rough layouts.\",\n  },\n  {\n    id: \"notes\",\n    title: \"Studio notes\",\n    description: \"Decisions and next steps.\",\n  },\n];\nexport default function Example() {\n  return (\n    <CardGrid>\n      {cards.map((card) => (\n        <Card key={card.id} heading={card.title}>\n          {card.description}\n        </Card>\n      ))}\n    </CardGrid>\n  );\n}\n";
 
 /***/ },
 
 /***/ 5289
 (module) {
 
-module.exports = "import React,{useState} from \"react\";\r\nimport {CodeView,ButtonGroup,Switch} from \"dear-imreact\";\r\n\r\nconst examples={\r\n \"JavaScript\":Array.from({length:15},(_,i)=>[\r\n  \"// Example \"+(i+1)+\": edit and navigate this sample. It is never executed.\",\r\n  \"export function greet\"+(i+1)+\"(name) {\",\r\n  '  const count = 3;',\r\n  '  return name ? \"Hello, \" + name.repeat(count) : null;',\r\n  \"}\", \"\"\r\n ].join(\"\\n\")).join(\"\\n\"),\r\n \"Python\":'# A small greeting service\\n\\ndef greet(name: str, count: int = 3):\\n    if not name:\\n        return None\\n    return [f\"Hello, {name}!\" for _ in range(count)]\\n\\nprint(greet(\"Ada\"))\\n',\r\n \"JSON\":'{\\n  \"name\": \"Catalog\",\\n  \"enabled\": true,\\n  \"refreshSeconds\": 30,\\n  \"sections\": [\"Charts\", \"Controls\"],\\n  \"fallback\": null\\n}\\n'\r\n};\r\nconst customColors={comment:\"#8b6744\",keyword:\"#9d365d\",string:\"#1a6655\",number:\"#85491f\",literal:\"#673bb1\",name:\"#2c6398\"};\r\nconst customDarkColors={comment:\"#cfab86\",keyword:\"#ffa8c9\",string:\"#89e5c7\",number:\"#ffd09a\",literal:\"#d7baff\",name:\"#aad5ff\"};\r\n\r\nexport default function CodeViewDemo(){\r\n const [drafts,setDrafts]=useState(examples);\r\n const [language,setLanguage]=useState(\"JavaScript\"),[palette,setPalette]=useState(\"default\");\r\n const [mode,setMode]=useState(\"view\");\r\n const [numbers,setNumbers]=useState(true),[map,setMap]=useState(true),[wrap,setWrap]=useState(false);\r\n const colors=palette===\"light\"?customColors:palette===\"dark\"?customDarkColors:undefined;\r\n const value=drafts[language];\r\n function edit(value){setDrafts(prev=>({...prev,[language]:value}));}\r\n return <div className=\"demo-code-view\">\r\n  <div className=\"demo-code-view-actions demo-code-view-examples\">\r\n   <label>Language <select value={language} onChange={e=>setLanguage(e.target.value)}>{Object.keys(examples).map(name=><option key={name}>{name}</option>)}</select></label>\r\n   <label>Color scheme <select value={palette} onChange={e=>setPalette(e.target.value)}>\r\n    <option value=\"default\">Follow theme</option><option value=\"light\">Custom Paper</option><option value=\"dark\">Custom Midnight</option>\r\n   </select></label>\r\n  </div>\r\n  <div className=\"demo-code-view-actions\">\r\n   <ButtonGroup label=\"Code View mode\" options={[{id:\"view\",label:\"View\"},{id:\"edit\",label:\"Edit\"}]} value={mode} onValueChange={setMode}/>\r\n   <Switch label=\"Line numbers\" checked={numbers} onCheckedChange={setNumbers}/>\r\n   <Switch label=\"Minimap\" checked={map} onCheckedChange={setMap}/>\r\n   <Switch label=\"Wrap lines\" checked={wrap} onCheckedChange={setWrap}/>\r\n   <button type=\"button\" onClick={()=>edit(examples[language])}>Reset sample</button>\r\n  </div>\r\n  <div className=\"demo-code-view-palette\" data-palette={palette}>\r\n   <CodeView value={value} onChange={edit} mode={mode} label={language+\" example\"} language={language}\r\n    syntaxColors={colors} rows={12} lineNumbers={numbers} minimap={map} wrap={wrap}/>\r\n  </div>\r\n  <p>Color schemes set token colors without changing the code. Edit uses a plain-text editor; switch to View to see your draft highlighted. The example never runs the code.</p>\r\n  <p>Click, drag, or scroll the minimap, or focus it and use the arrow, Page Up, Page Down, Home and End keys.</p>\r\n </div>;\r\n}\r\n";
+module.exports = "import React,{useState} from \"react\";\nimport {CodeView,ButtonGroup,Switch} from \"dear-imreact\";\n\nconst examples={\n \"JavaScript\":Array.from({length:15},(_,i)=>[\n  \"// Example \"+(i+1)+\": edit and navigate this sample. It is never executed.\",\n  \"export function greet\"+(i+1)+\"(name) {\",\n  '  const count = 3;',\n  '  return name ? \"Hello, \" + name.repeat(count) : null;',\n  \"}\", \"\"\n ].join(\"\\n\")).join(\"\\n\"),\n \"Python\":'# A small greeting service\\n\\ndef greet(name: str, count: int = 3):\\n    if not name:\\n        return None\\n    return [f\"Hello, {name}!\" for _ in range(count)]\\n\\nprint(greet(\"Ada\"))\\n',\n \"JSON\":'{\\n  \"name\": \"Catalog\",\\n  \"enabled\": true,\\n  \"refreshSeconds\": 30,\\n  \"sections\": [\"Charts\", \"Controls\"],\\n  \"fallback\": null\\n}\\n'\n};\nconst customColors={comment:\"#8b6744\",keyword:\"#9d365d\",string:\"#1a6655\",number:\"#85491f\",literal:\"#673bb1\",name:\"#2c6398\"};\nconst customDarkColors={comment:\"#cfab86\",keyword:\"#ffa8c9\",string:\"#89e5c7\",number:\"#ffd09a\",literal:\"#d7baff\",name:\"#aad5ff\"};\n\nexport default function CodeViewDemo(){\n const [drafts,setDrafts]=useState(examples);\n const [language,setLanguage]=useState(\"JavaScript\"),[palette,setPalette]=useState(\"default\");\n const [mode,setMode]=useState(\"view\");\n const [numbers,setNumbers]=useState(true),[map,setMap]=useState(true),[wrap,setWrap]=useState(false);\n const colors=palette===\"light\"?customColors:palette===\"dark\"?customDarkColors:undefined;\n const value=drafts[language];\n function edit(value){setDrafts(prev=>({...prev,[language]:value}));}\n return <div className=\"demo-code-view\">\n  <div className=\"demo-code-view-actions demo-code-view-examples\">\n   <label>Language <select value={language} onChange={e=>setLanguage(e.target.value)}>{Object.keys(examples).map(name=><option key={name}>{name}</option>)}</select></label>\n   <label>Color scheme <select value={palette} onChange={e=>setPalette(e.target.value)}>\n    <option value=\"default\">Follow theme</option><option value=\"light\">Custom Paper</option><option value=\"dark\">Custom Midnight</option>\n   </select></label>\n  </div>\n  <div className=\"demo-code-view-actions\">\n   <ButtonGroup label=\"Code View mode\" options={[{id:\"view\",label:\"View\"},{id:\"edit\",label:\"Edit\"}]} value={mode} onValueChange={setMode}/>\n   <Switch label=\"Line numbers\" checked={numbers} onCheckedChange={setNumbers}/>\n   <Switch label=\"Minimap\" checked={map} onCheckedChange={setMap}/>\n   <Switch label=\"Wrap lines\" checked={wrap} onCheckedChange={setWrap}/>\n   <button type=\"button\" onClick={()=>edit(examples[language])}>Reset sample</button>\n  </div>\n  <div className=\"demo-code-view-palette\" data-palette={palette}>\n   <CodeView value={value} onChange={edit} mode={mode} label={language+\" example\"} language={language}\n    syntaxColors={colors} rows={12} lineNumbers={numbers} minimap={map} wrap={wrap}/>\n  </div>\n  <p>Color schemes set token colors without changing the code. Edit uses a plain-text editor; switch to View to see your draft highlighted. The example never runs the code.</p>\n  <p>Click, drag, or scroll the minimap, or focus it and use the arrow, Page Up, Page Down, Home and End keys.</p>\n </div>;\n}\n";
 
 /***/ },
 
 /***/ 3759
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { SchemaForm } from \"dear-imreact\";\r\n\r\nconst sections = [{\r\n  id: \"palette\",\r\n  label: \"Palette\",\r\n  fields: [\r\n    { type: \"text\", name: \"name\", label: \"Palette name\" },\r\n    { type: \"text\", name: \"accent\", label: \"Accent color\", control: \"color\",\r\n      formats: [\"hsl\", \"hex\"], defaultFormat: \"hsl\",\r\n      presets: [\"#2563eb\", \"#7c3aed\", \"#0d9488\", \"#ea580c\"] },\r\n  ],\r\n}];\r\n\r\nexport default function Example() {\r\n  const [values, setValues] = useState({ name: \"Studio\", accent: \"hsl(221, 83%, 53%)\" });\r\n  return (\r\n    <div>\r\n      <SchemaForm label=\"Theme palette\" sections={sections} values={values} onChange={setValues} />\r\n      <p>Accent value: <code>{values.accent}</code></p>\r\n    </div>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { SchemaForm } from \"dear-imreact\";\n\nconst sections = [{\n  id: \"palette\",\n  label: \"Palette\",\n  fields: [\n    { type: \"text\", name: \"name\", label: \"Palette name\" },\n    { type: \"text\", name: \"accent\", label: \"Accent color\", control: \"color\",\n      formats: [\"hsl\", \"hex\"], defaultFormat: \"hsl\",\n      presets: [\"#2563eb\", \"#7c3aed\", \"#0d9488\", \"#ea580c\"] },\n  ],\n}];\n\nexport default function Example() {\n  const [values, setValues] = useState({ name: \"Studio\", accent: \"hsl(221, 83%, 53%)\" });\n  return (\n    <div>\n      <SchemaForm label=\"Theme palette\" sections={sections} values={values} onChange={setValues} />\n      <p>Accent value: <code>{values.accent}</code></p>\n    </div>\n  );\n}\n";
 
 /***/ },
 
 /***/ 7203
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { ColorPicker } from \"dear-imreact\";\r\n\r\nexport default function Example() {\r\n  const [color, setColor] = useState(\"#2563eb\");\r\n  const [saved, setSaved] = useState([\"#2563eb\", \"#f97316\"]);\r\n  return (\r\n    <div className=\"demo-picker\">\r\n      <div className=\"demo-picker-layouts\">\r\n        {[\"wheel\", \"spectrum\", \"square\", \"triangle\", \"compact\"].map(layout => {\r\n          const title = layout[0].toUpperCase() + layout.slice(1);\r\n          return (\r\n            <section key={layout} className=\"demo-picker-layout\" aria-label={title + \" layout\"}>\r\n              <h3>{title}</h3>\r\n              <ColorPicker label={title + \" accent color\"} layout={layout} value={color} onChange={setColor}\r\n                savedColors={saved} onSavedColorsChange={setSaved} />\r\n            </section>\r\n          );\r\n        })}\r\n      </div>\r\n      <p className=\"demo-picker-reading\" style={{ borderInlineStartColor: color }}>\r\n        Selected color: <output>{color}</output>. All five layouts share the saved palette.\r\n      </p>\r\n    </div>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { ColorPicker } from \"dear-imreact\";\n\nexport default function Example() {\n  const [color, setColor] = useState(\"#2563eb\");\n  const [saved, setSaved] = useState([\"#2563eb\", \"#f97316\"]);\n  return (\n    <div className=\"demo-picker\">\n      <div className=\"demo-picker-layouts\">\n        {[\"wheel\", \"spectrum\", \"square\", \"triangle\", \"compact\"].map(layout => {\n          const title = layout[0].toUpperCase() + layout.slice(1);\n          return (\n            <section key={layout} className=\"demo-picker-layout\" aria-label={title + \" layout\"}>\n              <h3>{title}</h3>\n              <ColorPicker label={title + \" accent color\"} layout={layout} value={color} onChange={setColor}\n                savedColors={saved} onSavedColorsChange={setSaved} />\n            </section>\n          );\n        })}\n      </div>\n      <p className=\"demo-picker-reading\" style={{ borderInlineStartColor: color }}>\n        Selected color: <output>{color}</output>. All five layouts share the saved palette.\n      </p>\n    </div>\n  );\n}\n";
 
 /***/ },
 
 /***/ 8475
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { SchemaForm } from \"dear-imreact\";\r\n\r\nconst sections = [{\r\n  id: \"delivery\",\r\n  label: \"Delivery\",\r\n  fields: [\r\n    { type: \"text\", control: \"combobox\", name: \"destination\", label: \"Destination\",\r\n      placeholder: \"Find a city\", options: [\r\n        { value: \"boston\", label: \"Boston\" },\r\n        { value: \"boulder\", label: \"Boulder\" },\r\n        { value: \"montreal\", label: \"Montreal\" },\r\n        { value: \"newhaven\", label: \"New Haven\" },\r\n      ] },\r\n    { type: \"checkbox\", name: \"notify\", label: \"Notify me\" },\r\n  ],\r\n}];\r\n\r\nexport default function Example() {\r\n  const [values, setValues] = useState({ destination: \"boston\", notify: false });\r\n  return (\r\n    <div>\r\n      <SchemaForm label=\"Delivery settings\" sections={sections} values={values} onChange={setValues} />\r\n      <p>Destination value: <code>{values.destination}</code></p>\r\n    </div>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { SchemaForm } from \"dear-imreact\";\n\nconst sections = [{\n  id: \"delivery\",\n  label: \"Delivery\",\n  fields: [\n    { type: \"text\", control: \"combobox\", name: \"destination\", label: \"Destination\",\n      placeholder: \"Find a city\", options: [\n        { value: \"boston\", label: \"Boston\" },\n        { value: \"boulder\", label: \"Boulder\" },\n        { value: \"montreal\", label: \"Montreal\" },\n        { value: \"newhaven\", label: \"New Haven\" },\n      ] },\n    { type: \"checkbox\", name: \"notify\", label: \"Notify me\" },\n  ],\n}];\n\nexport default function Example() {\n  const [values, setValues] = useState({ destination: \"boston\", notify: false });\n  return (\n    <div>\n      <SchemaForm label=\"Delivery settings\" sections={sections} values={values} onChange={setValues} />\n      <p>Destination value: <code>{values.destination}</code></p>\n    </div>\n  );\n}\n";
 
 /***/ },
 
 /***/ 6024
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { Combobox } from \"dear-imreact\";\r\n\r\nconst options = [\r\n  { value: \"coffee\", label: \"Coffee\" },\r\n  { value: \"cacao\", label: \"Cacao\" },\r\n  { value: \"green-tea\", label: \"Green tea\" },\r\n  { value: \"oolong\", label: \"Oolong tea\" },\r\n  { value: \"black-tea\", label: \"Black tea\", disabled: true },\r\n];\r\n\r\nexport default function Example() {\r\n  const [value, setValue] = useState(\"\");\r\n  return (\r\n    <div>\r\n      <Combobox label=\"Drink\" options={options} value={value}\r\n        onChange={setValue} placeholder=\"Search for a drink\" />\r\n      <p>Selected: <output>{options.find(option => option.value === value)?.label ?? \"None\"}</output></p>\r\n    </div>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { Combobox } from \"dear-imreact\";\n\nconst options = [\n  { value: \"coffee\", label: \"Coffee\" },\n  { value: \"cacao\", label: \"Cacao\" },\n  { value: \"green-tea\", label: \"Green tea\" },\n  { value: \"oolong\", label: \"Oolong tea\" },\n  { value: \"black-tea\", label: \"Black tea\", disabled: true },\n];\n\nexport default function Example() {\n  const [value, setValue] = useState(\"\");\n  return (\n    <div>\n      <Combobox label=\"Drink\" options={options} value={value}\n        onChange={setValue} placeholder=\"Search for a drink\" />\n      <p>Selected: <output>{options.find(option => option.value === value)?.label ?? \"None\"}</output></p>\n    </div>\n  );\n}\n";
 
 /***/ },
 
 /***/ 2943
 (module) {
 
-module.exports = "import React from \"react\";\r\nimport {BubbleChart,CompositionChart} from \"dear-imreact\";\r\n\r\nconst channels=[\r\n {label:\"Direct\",value:380},{label:\"Search\",value:290},\r\n {label:\"Referrals\",value:190},{label:\"Campaigns\",value:140},\r\n {label:\"Email\",value:105},{label:\"Social\",value:79}\r\n];\r\n\r\nexport default function PieDemo(){\r\n return <CompositionChart kind=\"pie\" title=\"Traffic by source\" description=\"Each wedge represents a share of the total.\" data={channels} unit=\"visits\"/>;\r\n}\r\n\r\nexport function DonutDemo(){\r\n return <CompositionChart kind=\"donut\" title=\"Traffic by source\" description=\"Select a wedge or use Inspect point to read its share in the center.\" data={channels} unit=\"visits\"/>;\r\n}\r\n\r\nconst teams=[\r\n {label:\"Harbor\",x:14,y:86,size:90,category:\"Delivery\"},\r\n {label:\"Ridge\",x:24,y:74,size:45,category:\"Delivery\"},\r\n {label:\"Maple\",x:31,y:91,size:140,category:\"Research\"},\r\n {label:\"Raven\",x:12,y:64,size:26,category:\"Research\"},\r\n {label:\"Delta\",x:19,y:82,size:60,category:\"Support\"},\r\n {label:\"Birch\",x:9,y:71,size:40,category:\"Support\"},\r\n {label:\"Teal\",x:27,y:66,size:36,category:\"Delivery\"},\r\n {label:\"Juniper\",x:38,y:87,size:120,category:\"Research\"},\r\n {label:\"Alder\",x:32,y:60,size:52,category:\"Support\"},\r\n {label:\"Dune\",x:3,y:55,size:24,category:\"Delivery\"},\r\n {label:\"Granite\",x:21,y:94,size:68,category:\"Research\"},\r\n {label:\"Cove\",x:41,y:79,size:87,category:\"Support\"}\r\n];\r\nexport function BubbleDemo(){\r\n return <BubbleChart title=\"Team performance\" description=\"Color distinguishes teams by function. Larger circle area means more responses.\"\r\n   xLabel=\"Hours\" yLabel=\"Quality score\" sizeLabel=\"Responses\" data={teams}/>;\r\n}\r\n";
+module.exports = "import React from \"react\";\nimport {BubbleChart,CompositionChart} from \"dear-imreact\";\n\nconst channels=[\n {label:\"Direct\",value:380},{label:\"Search\",value:290},\n {label:\"Referrals\",value:190},{label:\"Campaigns\",value:140},\n {label:\"Email\",value:105},{label:\"Social\",value:79}\n];\n\nexport default function PieDemo(){\n return <CompositionChart kind=\"pie\" title=\"Traffic by source\" description=\"Each wedge represents a share of the total.\" data={channels} unit=\"visits\"/>;\n}\n\nexport function DonutDemo(){\n return <CompositionChart kind=\"donut\" title=\"Traffic by source\" description=\"Select a wedge or use Inspect point to read its share in the center.\" data={channels} unit=\"visits\"/>;\n}\n\nconst teams=[\n {label:\"Harbor\",x:14,y:86,size:90,category:\"Delivery\"},\n {label:\"Ridge\",x:24,y:74,size:45,category:\"Delivery\"},\n {label:\"Maple\",x:31,y:91,size:140,category:\"Research\"},\n {label:\"Raven\",x:12,y:64,size:26,category:\"Research\"},\n {label:\"Delta\",x:19,y:82,size:60,category:\"Support\"},\n {label:\"Birch\",x:9,y:71,size:40,category:\"Support\"},\n {label:\"Teal\",x:27,y:66,size:36,category:\"Delivery\"},\n {label:\"Juniper\",x:38,y:87,size:120,category:\"Research\"},\n {label:\"Alder\",x:32,y:60,size:52,category:\"Support\"},\n {label:\"Dune\",x:3,y:55,size:24,category:\"Delivery\"},\n {label:\"Granite\",x:21,y:94,size:68,category:\"Research\"},\n {label:\"Cove\",x:41,y:79,size:87,category:\"Support\"}\n];\nexport function BubbleDemo(){\n return <BubbleChart title=\"Team performance\" description=\"Color distinguishes teams by function. Larger circle area means more responses.\"\n   xLabel=\"Hours\" yLabel=\"Quality score\" sizeLabel=\"Responses\" data={teams}/>;\n}\n";
 
 /***/ },
 
 /***/ 1378
 (module) {
 
-module.exports = "import React,{useState} from \"react\";\r\nimport {ContextMenu} from \"dear-imreact\";\r\n\r\nexport default function Example(){\r\n  const [pinned,setPinned]=useState(false);\r\n  const [copies,setCopies]=useState(0);\r\n  const [lastAction,setLastAction]=useState(\"No actions yet\");\r\n  const actions=[\r\n    {id:\"pin\",label:pinned?\"Unpin card\":\"Pin card\",onSelect:()=>{\r\n      setPinned(!pinned);setLastAction(pinned?\"Card unpinned\":\"Card pinned\");\r\n    }},\r\n    {id:\"archive\",label:\"Archive card\",disabled:true,onSelect:()=>{}},\r\n    {id:\"duplicate\",label:\"Duplicate card\",onSelect:()=>{\r\n      setCopies(count=>count+1);setLastAction(\"Card duplicated\");\r\n    }},\r\n  ];\r\n  return <div style={{display:\"grid\",gap:12}}>\r\n    <ContextMenu label=\"Asset card actions\" items={actions}>\r\n      <div style={{padding:\"1rem\",border:\"1px dashed currentColor\",borderRadius:10}}>\r\n        <strong>Environment palette {pinned?\" · Pinned\":\"\"}</strong>\r\n        <p>Right-click this card or focus it and press Shift+F10.</p>\r\n      </div>\r\n    </ContextMenu>\r\n    <output aria-live=\"polite\">{lastAction} · {copies} {copies===1?\"copy\":\"copies\"}</output>\r\n  </div>;\r\n}\r\n";
+module.exports = "import React,{useState} from \"react\";\nimport {ContextMenu} from \"dear-imreact\";\n\nexport default function Example(){\n  const [pinned,setPinned]=useState(false);\n  const [copies,setCopies]=useState(0);\n  const [lastAction,setLastAction]=useState(\"No actions yet\");\n  const actions=[\n    {id:\"pin\",label:pinned?\"Unpin card\":\"Pin card\",onSelect:()=>{\n      setPinned(!pinned);setLastAction(pinned?\"Card unpinned\":\"Card pinned\");\n    }},\n    {id:\"archive\",label:\"Archive card\",disabled:true,onSelect:()=>{}},\n    {id:\"duplicate\",label:\"Duplicate card\",onSelect:()=>{\n      setCopies(count=>count+1);setLastAction(\"Card duplicated\");\n    }},\n  ];\n  return <div style={{display:\"grid\",gap:12}}>\n    <ContextMenu label=\"Asset card actions\" items={actions}>\n      <div style={{padding:\"1rem\",border:\"1px dashed currentColor\",borderRadius:10}}>\n        <strong>Environment palette {pinned?\" · Pinned\":\"\"}</strong>\n        <p>Right-click this card or focus it and press Shift+F10.</p>\n      </div>\n    </ContextMenu>\n    <output aria-live=\"polite\">{lastAction} · {copies} {copies===1?\"copy\":\"copies\"}</output>\n  </div>;\n}\n";
 
 /***/ },
 
@@ -4561,266 +4590,273 @@ module.exports = "import { useState } from \"react\";\nimport { CountdownDisplay
 /***/ 5317
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { CountdownDisplay, NumberSlider } from \"dear-imreact\";\r\n\r\nexport default function Example() {\r\n  const [seconds, setSeconds] = useState(75);\r\n  return (\r\n    <div className=\"demo-countdown\">\r\n      <CountdownDisplay label=\"Queue time remaining\" remainingMs={seconds * 1000}\r\n        render={({ minutes, seconds: left, totalSeconds }) => totalSeconds ? (\r\n          <>{minutes}m {left}s</>\r\n        ) : \"Ready\"} />\r\n      <div>\r\n        <label htmlFor=\"queue-seconds\">Simulated seconds remaining</label>\r\n        <NumberSlider id=\"queue-seconds\" min={0} max={120} value={seconds} onChange={setSeconds} />\r\n      </div>\r\n    </div>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { CountdownDisplay, NumberSlider } from \"dear-imreact\";\n\nexport default function Example() {\n  const [seconds, setSeconds] = useState(75);\n  return (\n    <div className=\"demo-countdown\">\n      <CountdownDisplay label=\"Queue time remaining\" remainingMs={seconds * 1000}\n        render={({ minutes, seconds: left, totalSeconds }) => totalSeconds ? (\n          <>{minutes}m {left}s</>\n        ) : \"Ready\"} />\n      <div>\n        <label htmlFor=\"queue-seconds\">Simulated seconds remaining</label>\n        <NumberSlider id=\"queue-seconds\" min={0} max={120} value={seconds} onChange={setSeconds} />\n      </div>\n    </div>\n  );\n}\n";
 
 /***/ },
 
 /***/ 6096
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { CountdownDisplay, useCountdown } from \"dear-imreact\";\r\n\r\nconst duration = 15000;\r\n\r\nexport default function Example() {\r\n  const [deadline, setDeadline] = useState(null);\r\n  const [pausedMs, setPausedMs] = useState(duration);\r\n  const remaining = useCountdown(deadline);\r\n  const running = deadline !== null && remaining > 0;\r\n  const display = deadline === null ? pausedMs : remaining;\r\n\r\n  function toggle() {\r\n    if (running) {\r\n      setPausedMs(remaining);\r\n      setDeadline(null);\r\n    } else {\r\n      setDeadline(Date.now() + (display || duration));\r\n    }\r\n  }\r\n\r\n  return (\r\n    <div className=\"demo-countdown\">\r\n      <CountdownDisplay remainingMs={display} label=\"Demo time remaining\" />\r\n      <div>\r\n        <button type=\"button\" onClick={toggle}>{running ? \"Pause\" : \"Start\"}</button>{\" \"}\r\n        <button type=\"button\" onClick={() => { setDeadline(null); setPausedMs(duration); }}>Reset</button>\r\n      </div>\r\n    </div>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { CountdownDisplay, useCountdown } from \"dear-imreact\";\n\nconst duration = 15000;\n\nexport default function Example() {\n  const [deadline, setDeadline] = useState(null);\n  const [pausedMs, setPausedMs] = useState(duration);\n  const remaining = useCountdown(deadline);\n  const running = deadline !== null && remaining > 0;\n  const display = deadline === null ? pausedMs : remaining;\n\n  function toggle() {\n    if (running) {\n      setPausedMs(remaining);\n      setDeadline(null);\n    } else {\n      setDeadline(Date.now() + (display || duration));\n    }\n  }\n\n  return (\n    <div className=\"demo-countdown\">\n      <CountdownDisplay remainingMs={display} label=\"Demo time remaining\" />\n      <div>\n        <button type=\"button\" onClick={toggle}>{running ? \"Pause\" : \"Start\"}</button>{\" \"}\n        <button type=\"button\" onClick={() => { setDeadline(null); setPausedMs(duration); }}>Reset</button>\n      </div>\n    </div>\n  );\n}\n";
 
 /***/ },
 
 /***/ 2328
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { DataGrid } from \"dear-imreact\";\r\nconst columns = [\r\n  {\r\n    id: \"id\",\r\n    label: \"ID\",\r\n    getValue: (row) => row.id,\r\n  },\r\n  {\r\n    id: \"name\",\r\n    label: \"Asset\",\r\n    getValue: (row) => row.name,\r\n    editor: \"text\",\r\n  },\r\n  {\r\n    id: \"quantity\",\r\n    label: \"Quantity\",\r\n    getValue: (row) => row.quantity,\r\n    editor: \"number\",\r\n  },\r\n];\r\nexport default function Example() {\r\n  const [rows, setRows] = useState([\r\n    {\r\n      id: \"A17\",\r\n      name: \"Canvas\",\r\n      quantity: 4,\r\n    },\r\n    {\r\n      id: \"A23\",\r\n      name: \"Paint brush\",\r\n      quantity: 12,\r\n    },\r\n    {\r\n      id: \"A31\",\r\n      name: \"Drawing pad\",\r\n      quantity: 7,\r\n    },\r\n  ]);\r\n  return (\r\n    <DataGrid\r\n      label=\"Studio inventory\"\r\n      rows={rows}\r\n      columns={columns}\r\n      getRowId={(row) => row.id}\r\n      onCellChange={({ rowId, columnId, value }) =>\r\n        setRows((previous) =>\r\n          previous.map((row) =>\r\n            row.id === rowId\r\n              ? {\r\n                  ...row,\r\n                  [columnId]: value,\r\n                }\r\n              : row,\r\n          ),\r\n        )\r\n      }\r\n    />\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { DataGrid } from \"dear-imreact\";\nconst columns = [\n  {\n    id: \"id\",\n    label: \"ID\",\n    getValue: (row) => row.id,\n  },\n  {\n    id: \"name\",\n    label: \"Asset\",\n    getValue: (row) => row.name,\n    editor: \"text\",\n  },\n  {\n    id: \"quantity\",\n    label: \"Quantity\",\n    getValue: (row) => row.quantity,\n    editor: \"number\",\n  },\n];\nexport default function Example() {\n  const [rows, setRows] = useState([\n    {\n      id: \"A17\",\n      name: \"Canvas\",\n      quantity: 4,\n    },\n    {\n      id: \"A23\",\n      name: \"Paint brush\",\n      quantity: 12,\n    },\n    {\n      id: \"A31\",\n      name: \"Drawing pad\",\n      quantity: 7,\n    },\n  ]);\n  return (\n    <DataGrid\n      label=\"Studio inventory\"\n      rows={rows}\n      columns={columns}\n      getRowId={(row) => row.id}\n      onCellChange={({ rowId, columnId, value }) =>\n        setRows((previous) =>\n          previous.map((row) =>\n            row.id === rowId\n              ? {\n                  ...row,\n                  [columnId]: value,\n                }\n              : row,\n          ),\n        )\n      }\n    />\n  );\n}\n";
 
 /***/ },
 
 /***/ 8491
 (module) {
 
-module.exports = "import {useState} from \"react\";\r\nimport {DiagramCanvas} from \"dear-imreact\";\r\n\r\nconst initial=[\r\n {id:\"idle\",label:\"Idle\",detail:\"Default state\",x:24,y:90},\r\n {id:\"walk\",label:\"Walk\",detail:\"Movement\",x:240,y:24},\r\n {id:\"run\",label:\"Run\",detail:\"Faster movement\",x:448,y:90},\r\n {id:\"land\",label:\"Land\",detail:\"Return to idle\",x:240,y:192},\r\n];\r\nconst transitions=[\r\n {id:\"begin\",from:\"idle\",to:\"walk\",label:\"Move\"},\r\n {id:\"stop\",from:\"walk\",to:\"idle\",label:\"Stop\"},\r\n {id:\"speed\",from:\"walk\",to:\"run\",label:\"Speed up\"},\r\n {id:\"hit\",from:\"run\",to:\"land\",label:\"Ground contact\"},\r\n {id:\"ready\",from:\"land\",to:\"idle\",label:\"Animation ends\"},\r\n];\r\nexport default function DiagramCanvasDemo(){\r\n const [nodes,setNodes]=useState(initial),[selected,setSelected]=useState(\"idle\"),[snap,setSnap]=useState(true);\r\n return <div>\r\n   <p>Arrange example avatar states. Arrows show direction only; this preview does not run the state machine.</p>\r\n   <label><input type=\"checkbox\" checked={snap} onChange={event=>setSnap(event.target.checked)}/> Snap to the grid</label>{\" \"}\r\n   <button type=\"button\" onClick={()=>{setNodes(initial);setSelected(\"idle\")}}>Reset layout</button>\r\n   <DiagramCanvas label=\"Example avatar states\" nodes={nodes} edges={transitions} width={600} height={280}\r\n     selectedId={selected} onSelect={setSelected} grid={snap?8:0}\r\n     onMove={(id,position)=>setNodes(current=>current.map(node=>node.id===id?{...node,...position}:node))}/>\r\n   <p>Selected: {nodes.find(node=>node.id===selected)?.label}</p>\r\n </div>;\r\n}\r\n";
+module.exports = "import {useState} from \"react\";\nimport {DiagramCanvas} from \"dear-imreact\";\n\nconst initial=[\n {id:\"idle\",label:\"Idle\",detail:\"Default state\",x:24,y:90},\n {id:\"walk\",label:\"Walk\",detail:\"Movement\",x:240,y:24},\n {id:\"run\",label:\"Run\",detail:\"Faster movement\",x:448,y:90},\n {id:\"land\",label:\"Land\",detail:\"Return to idle\",x:240,y:192},\n];\nconst transitions=[\n {id:\"begin\",from:\"idle\",to:\"walk\",label:\"Move\"},\n {id:\"stop\",from:\"walk\",to:\"idle\",label:\"Stop\"},\n {id:\"speed\",from:\"walk\",to:\"run\",label:\"Speed up\"},\n {id:\"hit\",from:\"run\",to:\"land\",label:\"Ground contact\"},\n {id:\"ready\",from:\"land\",to:\"idle\",label:\"Animation ends\"},\n];\nexport default function DiagramCanvasDemo(){\n const [nodes,setNodes]=useState(initial),[selected,setSelected]=useState(\"idle\"),[snap,setSnap]=useState(true);\n return <div>\n   <p>Arrange example avatar states. Arrows show direction only; this preview does not run the state machine.</p>\n   <label><input type=\"checkbox\" checked={snap} onChange={event=>setSnap(event.target.checked)}/> Snap to the grid</label>{\" \"}\n   <button type=\"button\" onClick={()=>{setNodes(initial);setSelected(\"idle\")}}>Reset layout</button>\n   <DiagramCanvas label=\"Example avatar states\" nodes={nodes} edges={transitions} width={600} height={280}\n     selectedId={selected} onSelect={setSelected} grid={snap?8:0}\n     onMove={(id,position)=>setNodes(current=>current.map(node=>node.id===id?{...node,...position}:node))}/>\n   <p>Selected: {nodes.find(node=>node.id===selected)?.label}</p>\n </div>;\n}\n";
 
 /***/ },
 
 /***/ 7920
 (module) {
 
-module.exports = "import * as React from \"react\";\r\nimport {DockArea, column, createLayout, parseLayout, row, serializeLayout, tabs} from \"../../dist/docking/index.js\";\r\nimport dockCss from \"../../src/docking/style.css?source\";\r\n\r\nfunction Counter() {\r\n  const [count, setCount] = React.useState(0);\r\n  return <button type=\"button\" onClick={() => setCount(count + 1)}>Count: {count}</button>;\r\n}\r\n\r\nconst initial = () => createLayout(row([tabs([\"editor\", \"notes\"]), column([tabs([\"inspect\"]), tabs([\"output\"])])]));\r\nconst panels = {\r\n  editor: {title: \"Editor\", content: <Counter/>, closable: false},\r\n  notes: {title: \"Notes\", content: <label>Panel notes <textarea defaultValue=\"Drag this tab, then come back.\"/></label>},\r\n  inspect: {title: \"Inspector\", content: <p>Resize the split or move this tab.</p>},\r\n  output: {title: \"Output\", content: <p>Save the layout, rearrange it, and restore.</p>},\r\n};\r\n\r\nexport default function DockAreaDemo() {\r\n  const [layout, setLayout] = React.useState(initial);\r\n  const [saved, setSaved] = React.useState(\"\");\r\n  return <>\r\n    <style>{dockCss}</style>\r\n    <div style={{paddingBlockEnd: 8, display: \"flex\", gap: 8, flexWrap: \"wrap\"}}>\r\n      <button type=\"button\" onClick={() => setSaved(serializeLayout(layout))}>Save layout</button>\r\n      <button type=\"button\" disabled={!saved} onClick={() => setLayout(parseLayout(saved, {knownPanels: Object.keys(panels)}))}>Restore layout</button>\r\n      <button type=\"button\" onClick={() => setLayout(initial())}>Reset layout</button>\r\n    </div>\r\n    <div style={{height: 390}}>\r\n      <DockArea aria-label=\"DockArea example\" panels={panels} layout={layout} onLayoutChange={setLayout}/>\r\n    </div>\r\n  </>;\r\n}\r\n";
+module.exports = "import * as React from \"react\";\nimport {DockArea, column, createLayout, parseLayout, row, serializeLayout, tabs} from \"../../dist/docking/index.js\";\nimport dockCss from \"../../src/docking/style.css?source\";\n\nfunction Counter() {\n  const [count, setCount] = React.useState(0);\n  return <button type=\"button\" onClick={() => setCount(count + 1)}>Count: {count}</button>;\n}\n\nconst initial = () => createLayout(row([tabs([\"editor\", \"notes\"]), column([tabs([\"inspect\"]), tabs([\"output\"])])]));\nconst panels = {\n  editor: {title: \"Editor\", content: <Counter/>, closable: false},\n  notes: {title: \"Notes\", content: <label>Panel notes <textarea defaultValue=\"Drag this tab, then come back.\"/></label>},\n  inspect: {title: \"Inspector\", content: <p>Resize the split or move this tab.</p>},\n  output: {title: \"Output\", content: <p>Save the layout, rearrange it, and restore.</p>},\n};\n\nexport default function DockAreaDemo() {\n  const [layout, setLayout] = React.useState(initial);\n  const [saved, setSaved] = React.useState(\"\");\n  return <>\n    <style>{dockCss}</style>\n    <div style={{paddingBlockEnd: 8, display: \"flex\", gap: 8, flexWrap: \"wrap\"}}>\n      <button type=\"button\" onClick={() => setSaved(serializeLayout(layout))}>Save layout</button>\n      <button type=\"button\" disabled={!saved} onClick={() => setLayout(parseLayout(saved, {knownPanels: Object.keys(panels)}))}>Restore layout</button>\n      <button type=\"button\" onClick={() => setLayout(initial())}>Reset layout</button>\n    </div>\n    <div style={{height: 390}}>\n      <DockArea aria-label=\"DockArea example\" panels={panels} layout={layout} onLayoutChange={setLayout}/>\n    </div>\n  </>;\n}\n";
 
 /***/ },
 
 /***/ 4605
 (module) {
 
-module.exports = "import { useEffect, useRef, useState } from \"react\";\r\nimport { Workspace, stack } from \"dear-imreact\";\r\n\r\nconst split = (id, axis, ratio, first, second) => ({ kind: \"split\", id, axis, ratio, first, second });\r\nfunction makeLayout(compact) {\r\n  const library = stack(\"library\", [\"assets\", \"layers\"]);\r\n  const stage = stack(\"stage\", [\"canvas\", \"preview\"]);\r\n  const inspector = stack(\"inspector\", [\"properties\", \"style\"]);\r\n  const bottom = stack(\"bottom\", [\"console\", \"notes\"]);\r\n  return compact\r\n    ? split(\"page\", \"vertical\", .76, split(\"compact-body\", \"vertical\", .54, stage,\r\n      split(\"compact-tools\", \"horizontal\", .46, library, inspector)), bottom)\r\n    : split(\"page\", \"vertical\", .74, split(\"wide-body\", \"horizontal\", .20, library,\r\n      split(\"wide-main\", \"horizontal\", .72, stage, inspector)), bottom);\r\n}\r\n\r\nconst palette = [[\"Blue\", \"#68aefe\"], [\"Green\", \"#70d6b0\"], [\"Rose\", \"#f799aa\"]];\r\nconst shapeNames = [\"Circle\", \"Square\", \"Diamond\"];\r\n\r\nexport default function ComplexWorkspaceExample() {\r\n  const frame = useRef(null);\r\n  const [compact, setCompact] = useState(false);\r\n  const [layoutMode, setLayoutMode] = useState(\"auto\");\r\n  const [layouts, setLayouts] = useState(() => ({ wide: makeLayout(false), compact: makeLayout(true) }));\r\n  const [floats, setFloats] = useState({ wide: [], compact: [] });\r\n  const [shape, setShape] = useState(\"Circle\");\r\n  const [color, setColor] = useState(palette[0][1]);\r\n  const [size, setSize] = useState(48);\r\n  const [visible, setVisible] = useState(true);\r\n  const [note, setNote] = useState(\"\");\r\n  const [events, setEvents] = useState([\"Workspace ready\"]);\r\n  useEffect(() => {\r\n    const host = frame.current;\r\n    if (!host) return;\r\n    const observer = new ResizeObserver(([entry]) => setCompact(entry.contentRect.width < 590));\r\n    observer.observe(host);\r\n    return () => observer.disconnect();\r\n  }, []);\r\n  const profile = layoutMode === \"auto\" ? compact ? \"compact\" : \"wide\" : layoutMode;\r\n  const log = message => setEvents(list => [message, ...list].slice(0, 6));\r\n  const artwork = <div role=\"img\" aria-label={visible ? shape + \" artwork\" : \"Artwork hidden\"}\r\n    style={{ minHeight: 75, height: \"100%\", display: \"grid\", placeItems: \"center\" }}>\r\n    {visible && <span style={{ inlineSize: size, blockSize: size, maxInlineSize: \"60%\",\r\n      background: color, borderRadius: shape === \"Circle\" ? \"50%\" : 3,\r\n      transform: shape === \"Diamond\" ? \"rotate(45deg) scale(.75)\" : undefined }} />}\r\n  </div>;\r\n  const panels = {\r\n    assets: { title: \"Assets\", closable: false, content: <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: 4 }}>\r\n      {shapeNames.map(name => <button key={name} type=\"button\" aria-pressed={shape === name} onClick={() => {\r\n        setShape(name); log(\"Selected \" + name.toLowerCase());\r\n      }}>{name}</button>)}\r\n    </div> },\r\n    layers: { title: \"Layers\", content: <label><input type=\"checkbox\" checked={visible}\r\n      onChange={event => { setVisible(event.target.checked); log(event.target.checked ? \"Artwork shown\" : \"Artwork hidden\"); }} /> Show artwork</label> },\r\n    canvas: { title: \"Canvas\", closable: false, content: artwork },\r\n    preview: { title: \"Preview\", content: artwork },\r\n    properties: { title: \"Inspect\", closable: false, content: <label>Size{\" \"}\r\n      <input type=\"range\" min=\"24\" max=\"100\" value={size} onChange={event => setSize(Number(event.target.value))}\r\n        style={{ width: \"100%\" }} />\r\n      <output>{size} px</output>\r\n    </label> },\r\n    style: { title: \"Style\", content: <label>Fill{\" \"}\r\n      <select value={color} onChange={event => { setColor(event.target.value); log(\"Updated fill\"); }}>\r\n        {palette.map(([name, value]) => <option key={value} value={value}>{name}</option>)}\r\n      </select>\r\n    </label> },\r\n    console: { title: \"Events\", closable: false, content: <ol aria-label=\"Workspace events\" style={{ margin: 0, paddingInlineStart: 20 }}>\r\n      {events.map((message, index) => <li key={index}>{message}</li>)}\r\n    </ol> },\r\n    notes: { title: \"Notes\", content: <label>Project note{\" \"}\r\n      <input value={note} onChange={event => setNote(event.target.value)} style={{ boxSizing: \"border-box\", maxWidth: \"100%\" }} />\r\n    </label> },\r\n  };\r\n  return <div className=\"demo-complex-dock\">\r\n    <div style={{ display: \"flex\", flexWrap: \"wrap\", alignItems: \"center\", gap: 8, marginBlockEnd: 8 }}>\r\n      <label>Arrangement{\" \"}\r\n        <select value={layoutMode} onChange={event => setLayoutMode(event.target.value)}>\r\n          <option value=\"auto\">Automatic</option><option value=\"wide\">Wide</option><option value=\"compact\">Stacked</option>\r\n        </select>\r\n      </label>\r\n      <button type=\"button\" onClick={() => {\r\n        setLayouts(current => ({ ...current, [profile]: makeLayout(profile === \"compact\") }));\r\n        setFloats(current => ({ ...current, [profile]: [] }));\r\n      }}>Reset arrangement</button>\r\n    </div>\r\n    <div ref={frame} data-arrangement={profile} style={{ height: profile === \"compact\" ? 490 : 365 }}>\r\n      <Workspace key={profile} layout={layouts[profile]}\r\n        onLayoutChange={next => setLayouts(current => ({ ...current, [profile]: next }))}\r\n        panels={panels} closableTabs allowFloating floatOnDrop\r\n        floatingPanels={floats[profile]} onFloatingPanelsChange={next => setFloats(current => ({ ...current, [profile]: next }))}\r\n        theme={{ tabPadding: \"4px 7px\", contentPadding: \"8px\", headerHeight: \"31px\", fontSize: \"13px\", dividerSize: \"6px\" }} />\r\n    </div>\r\n  </div>;\r\n}\r\n";
+module.exports = "import { useEffect, useRef, useState } from \"react\";\nimport { Workspace, stack } from \"dear-imreact\";\n\nconst split = (id, axis, ratio, first, second) => ({ kind: \"split\", id, axis, ratio, first, second });\nfunction makeLayout(compact) {\n  const library = stack(\"library\", [\"assets\", \"layers\"]);\n  const stage = stack(\"stage\", [\"canvas\", \"preview\"]);\n  const inspector = stack(\"inspector\", [\"properties\", \"style\"]);\n  const bottom = stack(\"bottom\", [\"console\", \"notes\"]);\n  return compact\n    ? split(\"page\", \"vertical\", .76, split(\"compact-body\", \"vertical\", .54, stage,\n      split(\"compact-tools\", \"horizontal\", .46, library, inspector)), bottom)\n    : split(\"page\", \"vertical\", .74, split(\"wide-body\", \"horizontal\", .20, library,\n      split(\"wide-main\", \"horizontal\", .72, stage, inspector)), bottom);\n}\n\nconst palette = [[\"Blue\", \"#68aefe\"], [\"Green\", \"#70d6b0\"], [\"Rose\", \"#f799aa\"]];\nconst shapeNames = [\"Circle\", \"Square\", \"Diamond\"];\n\nexport default function ComplexWorkspaceExample() {\n  const frame = useRef(null);\n  const [compact, setCompact] = useState(false);\n  const [layoutMode, setLayoutMode] = useState(\"auto\");\n  const [layouts, setLayouts] = useState(() => ({ wide: makeLayout(false), compact: makeLayout(true) }));\n  const [floats, setFloats] = useState({ wide: [], compact: [] });\n  const [shape, setShape] = useState(\"Circle\");\n  const [color, setColor] = useState(palette[0][1]);\n  const [size, setSize] = useState(48);\n  const [visible, setVisible] = useState(true);\n  const [note, setNote] = useState(\"\");\n  const [events, setEvents] = useState([\"Workspace ready\"]);\n  useEffect(() => {\n    const host = frame.current;\n    if (!host) return;\n    const observer = new ResizeObserver(([entry]) => setCompact(entry.contentRect.width < 590));\n    observer.observe(host);\n    return () => observer.disconnect();\n  }, []);\n  const profile = layoutMode === \"auto\" ? compact ? \"compact\" : \"wide\" : layoutMode;\n  const log = message => setEvents(list => [message, ...list].slice(0, 6));\n  const artwork = <div role=\"img\" aria-label={visible ? shape + \" artwork\" : \"Artwork hidden\"}\n    style={{ minHeight: 75, height: \"100%\", display: \"grid\", placeItems: \"center\" }}>\n    {visible && <span style={{ inlineSize: size, blockSize: size, maxInlineSize: \"60%\",\n      background: color, borderRadius: shape === \"Circle\" ? \"50%\" : 3,\n      transform: shape === \"Diamond\" ? \"rotate(45deg) scale(.75)\" : undefined }} />}\n  </div>;\n  const panels = {\n    assets: { title: \"Assets\", closable: false, content: <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: 4 }}>\n      {shapeNames.map(name => <button key={name} type=\"button\" aria-pressed={shape === name} onClick={() => {\n        setShape(name); log(\"Selected \" + name.toLowerCase());\n      }}>{name}</button>)}\n    </div> },\n    layers: { title: \"Layers\", content: <label><input type=\"checkbox\" checked={visible}\n      onChange={event => { setVisible(event.target.checked); log(event.target.checked ? \"Artwork shown\" : \"Artwork hidden\"); }} /> Show artwork</label> },\n    canvas: { title: \"Canvas\", closable: false, content: artwork },\n    preview: { title: \"Preview\", content: artwork },\n    properties: { title: \"Inspect\", closable: false, content: <label>Size{\" \"}\n      <input type=\"range\" min=\"24\" max=\"100\" value={size} onChange={event => setSize(Number(event.target.value))}\n        style={{ width: \"100%\" }} />\n      <output>{size} px</output>\n    </label> },\n    style: { title: \"Style\", content: <label>Fill{\" \"}\n      <select value={color} onChange={event => { setColor(event.target.value); log(\"Updated fill\"); }}>\n        {palette.map(([name, value]) => <option key={value} value={value}>{name}</option>)}\n      </select>\n    </label> },\n    console: { title: \"Events\", closable: false, content: <ol aria-label=\"Workspace events\" style={{ margin: 0, paddingInlineStart: 20 }}>\n      {events.map((message, index) => <li key={index}>{message}</li>)}\n    </ol> },\n    notes: { title: \"Notes\", content: <label>Project note{\" \"}\n      <input value={note} onChange={event => setNote(event.target.value)} style={{ boxSizing: \"border-box\", maxWidth: \"100%\" }} />\n    </label> },\n  };\n  return <div className=\"demo-complex-dock\">\n    <div style={{ display: \"flex\", flexWrap: \"wrap\", alignItems: \"center\", gap: 8, marginBlockEnd: 8 }}>\n      <label>Arrangement{\" \"}\n        <select value={layoutMode} onChange={event => setLayoutMode(event.target.value)}>\n          <option value=\"auto\">Automatic</option><option value=\"wide\">Wide</option><option value=\"compact\">Stacked</option>\n        </select>\n      </label>\n      <button type=\"button\" onClick={() => {\n        setLayouts(current => ({ ...current, [profile]: makeLayout(profile === \"compact\") }));\n        setFloats(current => ({ ...current, [profile]: [] }));\n      }}>Reset arrangement</button>\n    </div>\n    <div ref={frame} data-arrangement={profile} style={{ height: profile === \"compact\" ? 490 : 365 }}>\n      <Workspace key={profile} layout={layouts[profile]}\n        onLayoutChange={next => setLayouts(current => ({ ...current, [profile]: next }))}\n        panels={panels} closableTabs allowFloating floatOnDrop\n        floatingPanels={floats[profile]} onFloatingPanelsChange={next => setFloats(current => ({ ...current, [profile]: next }))}\n        theme={{ tabPadding: \"4px 7px\", contentPadding: \"8px\", headerHeight: \"31px\", fontSize: \"13px\", dividerSize: \"6px\" }} />\n    </div>\n  </div>;\n}\n";
 
 /***/ },
 
 /***/ 9301
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { Workspace, stack, lightTheme } from \"dear-imreact\";\r\nconst tabs = [\"outline\", \"notes\", \"history\"];\r\nconst panels = {\r\n  outline: {\r\n    title: \"Outline\",\r\n    content: \"A fixed tab for navigating the project.\",\r\n  },\r\n  notes: {\r\n    title: \"Notes\",\r\n    closable: true,\r\n    content: \"A closable notes tab.\",\r\n  },\r\n  history: {\r\n    title: \"History\",\r\n    content: \"A fixed tab for recent changes.\",\r\n  },\r\n};\r\nconst theme = {\r\n  ...lightTheme,\r\n  tabRadius: \"0px\",\r\n};\r\nexport default function Example() {\r\n  const start = () => stack(\"review\", tabs);\r\n  const [layout, setLayout] = useState(start);\r\n  return (\r\n    <>\r\n      <button type=\"button\" onClick={() => setLayout(start())}>\r\n        Reset tabs\r\n      </button>\r\n      <div\r\n        style={{\r\n          height: 140,\r\n          marginTop: 10,\r\n        }}\r\n      >\r\n        <Workspace\r\n          layout={layout}\r\n          onLayoutChange={setLayout}\r\n          panels={panels}\r\n          theme={theme}\r\n          tabShape=\"cut-end\"\r\n        />\r\n      </div>\r\n    </>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { Workspace, stack, lightTheme } from \"dear-imreact\";\nconst tabs = [\"outline\", \"notes\", \"history\"];\nconst panels = {\n  outline: {\n    title: \"Outline\",\n    content: \"A fixed tab for navigating the project.\",\n  },\n  notes: {\n    title: \"Notes\",\n    closable: true,\n    content: \"A closable notes tab.\",\n  },\n  history: {\n    title: \"History\",\n    content: \"A fixed tab for recent changes.\",\n  },\n};\nconst theme = {\n  ...lightTheme,\n  tabRadius: \"0px\",\n};\nexport default function Example() {\n  const start = () => stack(\"review\", tabs);\n  const [layout, setLayout] = useState(start);\n  return (\n    <>\n      <button type=\"button\" onClick={() => setLayout(start())}>\n        Reset tabs\n      </button>\n      <div\n        style={{\n          height: 140,\n          marginTop: 10,\n        }}\n      >\n        <Workspace\n          layout={layout}\n          onLayoutChange={setLayout}\n          panels={panels}\n          theme={theme}\n          tabShape=\"cut-end\"\n        />\n      </div>\n    </>\n  );\n}\n";
 
 /***/ },
 
 /***/ 4064
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { Workspace, stack, lightTheme } from \"dear-imreact\";\r\nconst tabs = [\"outline\", \"notes\", \"history\"];\r\nconst panels = {\r\n  outline: {\r\n    title: \"Outline\",\r\n    content: \"A fixed tab for navigating the project.\",\r\n  },\r\n  notes: {\r\n    title: \"Notes\",\r\n    closable: true,\r\n    content: \"A closable notes tab.\",\r\n  },\r\n  history: {\r\n    title: \"History\",\r\n    content: \"A fixed tab for recent changes.\",\r\n  },\r\n};\r\nconst theme = {\r\n  ...lightTheme,\r\n  tabRadius: \"0px\",\r\n};\r\nexport default function Example() {\r\n  const start = () => stack(\"review\", tabs);\r\n  const [layout, setLayout] = useState(start);\r\n  return (\r\n    <>\r\n      <button type=\"button\" onClick={() => setLayout(start())}>\r\n        Reset tabs\r\n      </button>\r\n      <div\r\n        style={{\r\n          height: 140,\r\n          marginTop: 10,\r\n        }}\r\n      >\r\n        <Workspace\r\n          layout={layout}\r\n          onLayoutChange={setLayout}\r\n          panels={panels}\r\n          theme={theme}\r\n          tabShape=\"cut-start\"\r\n        />\r\n      </div>\r\n    </>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { Workspace, stack, lightTheme } from \"dear-imreact\";\nconst tabs = [\"outline\", \"notes\", \"history\"];\nconst panels = {\n  outline: {\n    title: \"Outline\",\n    content: \"A fixed tab for navigating the project.\",\n  },\n  notes: {\n    title: \"Notes\",\n    closable: true,\n    content: \"A closable notes tab.\",\n  },\n  history: {\n    title: \"History\",\n    content: \"A fixed tab for recent changes.\",\n  },\n};\nconst theme = {\n  ...lightTheme,\n  tabRadius: \"0px\",\n};\nexport default function Example() {\n  const start = () => stack(\"review\", tabs);\n  const [layout, setLayout] = useState(start);\n  return (\n    <>\n      <button type=\"button\" onClick={() => setLayout(start())}>\n        Reset tabs\n      </button>\n      <div\n        style={{\n          height: 140,\n          marginTop: 10,\n        }}\n      >\n        <Workspace\n          layout={layout}\n          onLayoutChange={setLayout}\n          panels={panels}\n          theme={theme}\n          tabShape=\"cut-start\"\n        />\n      </div>\n    </>\n  );\n}\n";
 
 /***/ },
 
 /***/ 7176
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { Workspace, stack } from \"dear-imreact\";\r\nconst start = () => ({\r\n  kind: \"split\",\r\n  id: \"editor-layout\",\r\n  axis: \"horizontal\",\r\n  ratio: 0.62,\r\n  first: stack(\"main\", [\"editor\", \"preview\"]),\r\n  second: stack(\"side\", [\"inspector\", \"notes\"]),\r\n});\r\nconst panels = {\r\n  editor: {\r\n    title: \"Editor\",\r\n    content: \"A fixed tab. Drag Preview to either side of it to change the order.\",\r\n  },\r\n  preview: {\r\n    title: \"Preview\",\r\n    closable: true,\r\n    content:\r\n      \"Drag next to Editor to reorder, or click X to close. Reset restores this tab.\",\r\n  },\r\n  inspector: {\r\n    title: \"Inspector\",\r\n    content: \"Drag the separator to resize the workspace.\",\r\n  },\r\n  notes: {\r\n    title: \"Notes\",\r\n    content: \"Panels can hold any React content.\",\r\n  },\r\n};\r\nexport default function Example() {\r\n  const [layout, setLayout] = useState(start);\r\n  return (\r\n    <>\r\n      <button type=\"button\" onClick={() => setLayout(start())}>\r\n        Reset layout\r\n      </button>\r\n      <div\r\n        style={{\r\n          height: 290,\r\n          marginTop: 10,\r\n        }}\r\n      >\r\n        <Workspace layout={layout} onLayoutChange={setLayout} panels={panels} />\r\n      </div>\r\n    </>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { Workspace, stack } from \"dear-imreact\";\nconst start = () => ({\n  kind: \"split\",\n  id: \"editor-layout\",\n  axis: \"horizontal\",\n  ratio: 0.62,\n  first: stack(\"main\", [\"editor\", \"preview\"]),\n  second: stack(\"side\", [\"inspector\", \"notes\"]),\n});\nconst panels = {\n  editor: {\n    title: \"Editor\",\n    content: \"A fixed tab. Drag Preview to either side of it to change the order.\",\n  },\n  preview: {\n    title: \"Preview\",\n    closable: true,\n    content:\n      \"Drag next to Editor to reorder, or click X to close. Reset restores this tab.\",\n  },\n  inspector: {\n    title: \"Inspector\",\n    content: \"Drag the separator to resize the workspace.\",\n  },\n  notes: {\n    title: \"Notes\",\n    content: \"Panels can hold any React content.\",\n  },\n};\nexport default function Example() {\n  const [layout, setLayout] = useState(start);\n  return (\n    <>\n      <button type=\"button\" onClick={() => setLayout(start())}>\n        Reset layout\n      </button>\n      <div\n        style={{\n          height: 290,\n          marginTop: 10,\n        }}\n      >\n        <Workspace layout={layout} onLayoutChange={setLayout} panels={panels} />\n      </div>\n    </>\n  );\n}\n";
 
 /***/ },
 
 /***/ 5811
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { Workspace, stack } from \"dear-imreact\";\r\n\r\nconst start = {\r\n  kind: \"split\", id: \"floating-example-split\", axis: \"horizontal\", ratio: 0.58,\r\n  first: stack(\"main\", [\"canvas\", \"inspector\"]),\r\n  second: stack(\"side\", [\"notes\"]),\r\n};\r\nconst panels = {\r\n  canvas: { title: \"Canvas\", content: \"Drag Inspector or Notes from its tab into the middle of the workspace to float it.\" },\r\n  inspector: { title: \"Inspector\", content: \"Drag this window by its header. Drop it on a tab strip to join, or near an edge to create a split. Dock returns it to a group.\" },\r\n  notes: { title: \"Notes\", content: \"Float more than one panel and move each independently.\" },\r\n};\r\n\r\nexport default function Example() {\r\n  const [layout, setLayout] = useState(start);\r\n  const [floating, setFloating] = useState([]);\r\n  return (\r\n    <>\r\n      <button type=\"button\" onClick={() => { setLayout(start); setFloating([]); }}>Reset layout</button>\r\n      <div style={{ height: 340, marginTop: 10 }}>\r\n        <Workspace layout={layout} onLayoutChange={setLayout} panels={panels}\r\n          allowFloating floatOnDrop floatingPanels={floating} onFloatingPanelsChange={setFloating} />\r\n      </div>\r\n    </>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { Workspace, stack } from \"dear-imreact\";\n\nconst start = {\n  kind: \"split\", id: \"floating-example-split\", axis: \"horizontal\", ratio: 0.58,\n  first: stack(\"main\", [\"canvas\", \"inspector\"]),\n  second: stack(\"side\", [\"notes\"]),\n};\nconst panels = {\n  canvas: { title: \"Canvas\", content: \"Drag Inspector or Notes from its tab into the middle of the workspace to float it.\" },\n  inspector: { title: \"Inspector\", content: \"Drag this window by its header. Drop it on a tab strip to join, or near an edge to create a split. Dock returns it to a group.\" },\n  notes: { title: \"Notes\", content: \"Float more than one panel and move each independently.\" },\n};\n\nexport default function Example() {\n  const [layout, setLayout] = useState(start);\n  const [floating, setFloating] = useState([]);\n  return (\n    <>\n      <button type=\"button\" onClick={() => { setLayout(start); setFloating([]); }}>Reset layout</button>\n      <div style={{ height: 340, marginTop: 10 }}>\n        <Workspace layout={layout} onLayoutChange={setLayout} panels={panels}\n          allowFloating floatOnDrop floatingPanels={floating} onFloatingPanelsChange={setFloating} />\n      </div>\n    </>\n  );\n}\n";
 
 /***/ },
 
 /***/ 3777
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { Workspace, stack, lightTheme } from \"dear-imreact\";\r\nconst panels = {\r\n  tools: {\r\n    title: \"Tools\",\r\n    closable: false,\r\n    content: \"A fixed tab for project tools.\",\r\n  },\r\n  assets: {\r\n    title: \"Assets\",\r\n    content: \"An example browser for reusable assets.\",\r\n  },\r\n  layers: {\r\n    title: \"Layers\",\r\n    content: \"An example list of scene layers.\",\r\n  },\r\n  scene: {\r\n    title: \"Scene\",\r\n    content: \"This tab inherits closableTabs from its workspace.\",\r\n  },\r\n  inspector: {\r\n    title: \"Inspector\",\r\n    closable: false,\r\n    content: \"A fixed tab for editing properties.\",\r\n  },\r\n  history: {\r\n    title: \"History\",\r\n    content: \"An example history panel.\",\r\n  },\r\n};\r\nconst theme = {\r\n  ...lightTheme,\r\n  accent: \"#6b3ec5\",\r\n  dividerSize: \"10px\",\r\n  headerHeight: \"42px\",\r\n};\r\nconst initialLayout = () => ({\r\n  kind: \"split\",\r\n  id: \"light-split\",\r\n  axis: \"vertical\",\r\n  ratio: 0.42,\r\n  first: stack(\"tools-panel\", [\"tools\", \"assets\", \"layers\"]),\r\n  second: stack(\"scene-panel\", [\"scene\", \"inspector\", \"history\"]),\r\n});\r\nexport default function Example() {\r\n  const [layout, setLayout] = useState(initialLayout);\r\n  return (\r\n    <>\r\n      <button type=\"button\" onClick={() => setLayout(initialLayout())}>\r\n        Reset light inspector\r\n      </button>\r\n      <div\r\n        style={{\r\n          height: 280,\r\n          marginTop: 10,\r\n        }}\r\n      >\r\n        <Workspace\r\n          layout={layout}\r\n          onLayoutChange={setLayout}\r\n          panels={panels}\r\n          theme={theme}\r\n          closableTabs\r\n        />\r\n      </div>\r\n    </>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { Workspace, stack, lightTheme } from \"dear-imreact\";\nconst panels = {\n  tools: {\n    title: \"Tools\",\n    closable: false,\n    content: \"A fixed tab for project tools.\",\n  },\n  assets: {\n    title: \"Assets\",\n    content: \"An example browser for reusable assets.\",\n  },\n  layers: {\n    title: \"Layers\",\n    content: \"An example list of scene layers.\",\n  },\n  scene: {\n    title: \"Scene\",\n    content: \"This tab inherits closableTabs from its workspace.\",\n  },\n  inspector: {\n    title: \"Inspector\",\n    closable: false,\n    content: \"A fixed tab for editing properties.\",\n  },\n  history: {\n    title: \"History\",\n    content: \"An example history panel.\",\n  },\n};\nconst theme = {\n  ...lightTheme,\n  accent: \"#6b3ec5\",\n  dividerSize: \"10px\",\n  headerHeight: \"42px\",\n};\nconst initialLayout = () => ({\n  kind: \"split\",\n  id: \"light-split\",\n  axis: \"vertical\",\n  ratio: 0.42,\n  first: stack(\"tools-panel\", [\"tools\", \"assets\", \"layers\"]),\n  second: stack(\"scene-panel\", [\"scene\", \"inspector\", \"history\"]),\n});\nexport default function Example() {\n  const [layout, setLayout] = useState(initialLayout);\n  return (\n    <>\n      <button type=\"button\" onClick={() => setLayout(initialLayout())}>\n        Reset light inspector\n      </button>\n      <div\n        style={{\n          height: 280,\n          marginTop: 10,\n        }}\n      >\n        <Workspace\n          layout={layout}\n          onLayoutChange={setLayout}\n          panels={panels}\n          theme={theme}\n          closableTabs\n        />\n      </div>\n    </>\n  );\n}\n";
 
 /***/ },
 
 /***/ 6432
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { Workspace, stack } from \"dear-imreact\";\r\n\r\nconst start = {\r\n  kind: \"split\", id: \"position-lock-split\", axis: \"horizontal\", ratio: 0.62,\r\n  first: stack(\"editor\", [\"editor\", \"preview\"]),\r\n  second: stack(\"notes\", [\"notes\"]),\r\n};\r\n\r\nexport default function LockWorkspaceExample() {\r\n  const [layout, setLayout] = useState(start);\r\n  const [floating, setFloating] = useState([]);\r\n  const [locked, setLocked] = useState(false);\r\n  const [notes, setNotes] = useState(\"Keep editing while locked\");\r\n  const panels = {\r\n    editor: { title: \"Editor\", content: \"Drop a tab into the open middle to float it. Drag its title bar onto a tab strip to dock it again.\" },\r\n    preview: { title: \"Preview\", content: \"While locked, select tabs by clicking or with the arrow keys.\", closable:true },\r\n    notes: { title: \"Notes\", content: <label>Session notes <input value={notes} onChange={event => setNotes(event.target.value)} /></label> },\r\n  };\r\n  return <div className=\"demo-position-lock\">\r\n    <button type=\"button\" aria-pressed={locked} onClick={() => setLocked(value => !value)}>\r\n      Lock panel positions\r\n    </button>{\" \"}\r\n    <button type=\"button\" disabled={locked} onClick={() => { setLayout(start); setFloating([]); }}>Reset layout</button>\r\n    <p role=\"status\">{locked ? \"Locked: tab switching and editing still work.\" : \"Unlocked: drag a tab or the Notes header into the open middle. Keyboard: focus a tab and press Alt+Shift+F.\"}</p>\r\n    <div style={{height: 280}}>\r\n      <Workspace layout={layout} onLayoutChange={setLayout} panels={panels} locked={locked}\r\n        allowFloating floatOnDrop floatingPanels={floating} onFloatingPanelsChange={setFloating} />\r\n    </div>\r\n  </div>;\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { Workspace, stack } from \"dear-imreact\";\n\nconst start = {\n  kind: \"split\", id: \"position-lock-split\", axis: \"horizontal\", ratio: 0.62,\n  first: stack(\"editor\", [\"editor\", \"preview\"]),\n  second: stack(\"notes\", [\"notes\"]),\n};\n\nexport default function LockWorkspaceExample() {\n  const [layout, setLayout] = useState(start);\n  const [floating, setFloating] = useState([]);\n  const [locked, setLocked] = useState(false);\n  const [notes, setNotes] = useState(\"Keep editing while locked\");\n  const panels = {\n    editor: { title: \"Editor\", content: \"Drop a tab into the open middle to float it. Drag its title bar onto a tab strip to dock it again.\" },\n    preview: { title: \"Preview\", content: \"While locked, select tabs by clicking or with the arrow keys.\", closable:true },\n    notes: { title: \"Notes\", content: <label>Session notes <input value={notes} onChange={event => setNotes(event.target.value)} /></label> },\n  };\n  return <div className=\"demo-position-lock\">\n    <button type=\"button\" aria-pressed={locked} onClick={() => setLocked(value => !value)}>\n      Lock panel positions\n    </button>{\" \"}\n    <button type=\"button\" disabled={locked} onClick={() => { setLayout(start); setFloating([]); }}>Reset layout</button>\n    <p role=\"status\">{locked ? \"Locked: tab switching and editing still work.\" : \"Unlocked: drag a tab or the Notes header into the open middle. Keyboard: focus a tab and press Alt+Shift+F.\"}</p>\n    <div style={{height: 280}}>\n      <Workspace layout={layout} onLayoutChange={setLayout} panels={panels} locked={locked}\n        allowFloating floatOnDrop floatingPanels={floating} onFloatingPanelsChange={setFloating} />\n    </div>\n  </div>;\n}\n";
 
 /***/ },
 
 /***/ 3524
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { Workspace, stack, lightTheme } from \"dear-imreact\";\r\nconst tabs = [\"outline\", \"notes\", \"history\"];\r\nconst panels = {\r\n  outline: {\r\n    title: \"Outline\",\r\n    content: \"A fixed tab for navigating the project.\",\r\n  },\r\n  notes: {\r\n    title: \"Notes\",\r\n    closable: true,\r\n    content: \"A closable notes tab.\",\r\n  },\r\n  history: {\r\n    title: \"History\",\r\n    content: \"A fixed tab for recent changes.\",\r\n  },\r\n};\r\nconst theme = {\r\n  ...lightTheme,\r\n  tabRadius: \"10px\",\r\n};\r\nexport default function Example() {\r\n  const start = () => stack(\"review\", tabs);\r\n  const [layout, setLayout] = useState(start);\r\n  return (\r\n    <>\r\n      <button type=\"button\" onClick={() => setLayout(start())}>\r\n        Reset tabs\r\n      </button>\r\n      <div\r\n        style={{\r\n          height: 140,\r\n          marginTop: 10,\r\n        }}\r\n      >\r\n        <Workspace\r\n          layout={layout}\r\n          onLayoutChange={setLayout}\r\n          panels={panels}\r\n          theme={theme}\r\n        />\r\n      </div>\r\n    </>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { Workspace, stack, lightTheme } from \"dear-imreact\";\nconst tabs = [\"outline\", \"notes\", \"history\"];\nconst panels = {\n  outline: {\n    title: \"Outline\",\n    content: \"A fixed tab for navigating the project.\",\n  },\n  notes: {\n    title: \"Notes\",\n    closable: true,\n    content: \"A closable notes tab.\",\n  },\n  history: {\n    title: \"History\",\n    content: \"A fixed tab for recent changes.\",\n  },\n};\nconst theme = {\n  ...lightTheme,\n  tabRadius: \"10px\",\n};\nexport default function Example() {\n  const start = () => stack(\"review\", tabs);\n  const [layout, setLayout] = useState(start);\n  return (\n    <>\n      <button type=\"button\" onClick={() => setLayout(start())}>\n        Reset tabs\n      </button>\n      <div\n        style={{\n          height: 140,\n          marginTop: 10,\n        }}\n      >\n        <Workspace\n          layout={layout}\n          onLayoutChange={setLayout}\n          panels={panels}\n          theme={theme}\n        />\n      </div>\n    </>\n  );\n}\n";
 
 /***/ },
 
 /***/ 6488
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { Workspace, stack, lightTheme } from \"dear-imreact\";\r\nconst tabs = [\"outline\", \"notes\", \"history\"];\r\nconst panels = {\r\n  outline: {\r\n    title: \"Outline\",\r\n    content: \"A fixed tab for navigating the project.\",\r\n  },\r\n  notes: {\r\n    title: \"Notes\",\r\n    closable: true,\r\n    content: \"A closable notes tab.\",\r\n  },\r\n  history: {\r\n    title: \"History\",\r\n    content: \"A fixed tab for recent changes.\",\r\n  },\r\n};\r\nconst theme = {\r\n  ...lightTheme,\r\n  tabRadius: \"16px\",\r\n};\r\nexport default function Example() {\r\n  const start = () => stack(\"review\", tabs);\r\n  const [layout, setLayout] = useState(start);\r\n  return (\r\n    <>\r\n      <button type=\"button\" onClick={() => setLayout(start())}>\r\n        Reset tabs\r\n      </button>\r\n      <div\r\n        style={{\r\n          height: 140,\r\n          marginTop: 10,\r\n        }}\r\n      >\r\n        <Workspace\r\n          layout={layout}\r\n          onLayoutChange={setLayout}\r\n          panels={panels}\r\n          theme={theme}\r\n        />\r\n      </div>\r\n    </>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { Workspace, stack, lightTheme } from \"dear-imreact\";\nconst tabs = [\"outline\", \"notes\", \"history\"];\nconst panels = {\n  outline: {\n    title: \"Outline\",\n    content: \"A fixed tab for navigating the project.\",\n  },\n  notes: {\n    title: \"Notes\",\n    closable: true,\n    content: \"A closable notes tab.\",\n  },\n  history: {\n    title: \"History\",\n    content: \"A fixed tab for recent changes.\",\n  },\n};\nconst theme = {\n  ...lightTheme,\n  tabRadius: \"16px\",\n};\nexport default function Example() {\n  const start = () => stack(\"review\", tabs);\n  const [layout, setLayout] = useState(start);\n  return (\n    <>\n      <button type=\"button\" onClick={() => setLayout(start())}>\n        Reset tabs\n      </button>\n      <div\n        style={{\n          height: 140,\n          marginTop: 10,\n        }}\n      >\n        <Workspace\n          layout={layout}\n          onLayoutChange={setLayout}\n          panels={panels}\n          theme={theme}\n        />\n      </div>\n    </>\n  );\n}\n";
 
 /***/ },
 
 /***/ 1690
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { Workspace, stack, lightTheme } from \"dear-imreact\";\r\nconst tabs = [\"outline\", \"notes\", \"history\"];\r\nconst panels = {\r\n  outline: {\r\n    title: \"Outline\",\r\n    content: \"A fixed tab for navigating the project.\",\r\n  },\r\n  notes: {\r\n    title: \"Notes\",\r\n    closable: true,\r\n    content: \"A closable notes tab.\",\r\n  },\r\n  history: {\r\n    title: \"History\",\r\n    content: \"A fixed tab for recent changes.\",\r\n  },\r\n};\r\nconst theme = {\r\n  ...lightTheme,\r\n  tabRadius: \"0px\",\r\n};\r\nexport default function Example() {\r\n  const start = () => stack(\"review\", tabs);\r\n  const [layout, setLayout] = useState(start);\r\n  return (\r\n    <>\r\n      <button type=\"button\" onClick={() => setLayout(start())}>\r\n        Reset tabs\r\n      </button>\r\n      <div\r\n        style={{\r\n          height: 140,\r\n          marginTop: 10,\r\n        }}\r\n      >\r\n        <Workspace\r\n          layout={layout}\r\n          onLayoutChange={setLayout}\r\n          panels={panels}\r\n          theme={theme}\r\n        />\r\n      </div>\r\n    </>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { Workspace, stack, lightTheme } from \"dear-imreact\";\nconst tabs = [\"outline\", \"notes\", \"history\"];\nconst panels = {\n  outline: {\n    title: \"Outline\",\n    content: \"A fixed tab for navigating the project.\",\n  },\n  notes: {\n    title: \"Notes\",\n    closable: true,\n    content: \"A closable notes tab.\",\n  },\n  history: {\n    title: \"History\",\n    content: \"A fixed tab for recent changes.\",\n  },\n};\nconst theme = {\n  ...lightTheme,\n  tabRadius: \"0px\",\n};\nexport default function Example() {\n  const start = () => stack(\"review\", tabs);\n  const [layout, setLayout] = useState(start);\n  return (\n    <>\n      <button type=\"button\" onClick={() => setLayout(start())}>\n        Reset tabs\n      </button>\n      <div\n        style={{\n          height: 140,\n          marginTop: 10,\n        }}\n      >\n        <Workspace\n          layout={layout}\n          onLayoutChange={setLayout}\n          panels={panels}\n          theme={theme}\n        />\n      </div>\n    </>\n  );\n}\n";
 
 /***/ },
 
 /***/ 2271
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { EditableList } from \"dear-imreact\";\r\nconst items = [\r\n  {\r\n    id: \"draft\",\r\n    name: \"Draft\",\r\n  },\r\n  {\r\n    id: \"final\",\r\n    name: \"Final\",\r\n  },\r\n];\r\nexport default function Example() {\r\n  const [open, setOpen] = useState(false);\r\n  const [selectedId, setSelected] = useState(\"draft\");\r\n  return (\r\n    <>\r\n      <button type=\"button\" onClick={() => setOpen((value) => !value)}>\r\n        {open ? \"Close from outside\" : \"Open from outside\"}\r\n      </button>\r\n      <div\r\n        style={{\r\n          marginTop: 10,\r\n        }}\r\n      >\r\n        <EditableList\r\n          label=\"Saved versions\"\r\n          items={items}\r\n          getItemId={(item) => item.id}\r\n          renderItem={(item) => item.name}\r\n          collapsible\r\n          open={open}\r\n          onOpenChange={setOpen}\r\n          selectedId={selectedId}\r\n          onSelectionChange={setSelected}\r\n        />\r\n      </div>\r\n      <p role=\"status\">{\"Selected ID: \" + (selectedId ?? \"none\")}</p>\r\n    </>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { EditableList } from \"dear-imreact\";\nconst items = [\n  {\n    id: \"draft\",\n    name: \"Draft\",\n  },\n  {\n    id: \"final\",\n    name: \"Final\",\n  },\n];\nexport default function Example() {\n  const [open, setOpen] = useState(false);\n  const [selectedId, setSelected] = useState(\"draft\");\n  return (\n    <>\n      <button type=\"button\" onClick={() => setOpen((value) => !value)}>\n        {open ? \"Close from outside\" : \"Open from outside\"}\n      </button>\n      <div\n        style={{\n          marginTop: 10,\n        }}\n      >\n        <EditableList\n          label=\"Saved versions\"\n          items={items}\n          getItemId={(item) => item.id}\n          renderItem={(item) => item.name}\n          collapsible\n          open={open}\n          onOpenChange={setOpen}\n          selectedId={selectedId}\n          onSelectionChange={setSelected}\n        />\n      </div>\n      <p role=\"status\">{\"Selected ID: \" + (selectedId ?? \"none\")}</p>\n    </>\n  );\n}\n";
 
 /***/ },
 
 /***/ 1744
 (module) {
 
-module.exports = "import { useRef, useState } from \"react\";\r\nimport { EditableList } from \"dear-imreact\";\r\nexport default function Example() {\r\n  const nextId = useRef(3);\r\n  const [items, setItems] = useState([\r\n    {\r\n      id: \"1\",\r\n      name: \"Background\",\r\n    },\r\n    {\r\n      id: \"2\",\r\n      name: \"Foreground\",\r\n    },\r\n  ]);\r\n  return (\r\n    <EditableList\r\n      label=\"Layer list\"\r\n      variant=\"tabbed\"\r\n      trayJoin=\"curved\"\r\n      items={items}\r\n      getItemId={(item) => item.id}\r\n      renderItem={(item) => item.name}\r\n      onAdd={() => {\r\n        const id = String(nextId.current++);\r\n        setItems((previous) => [\r\n          ...previous,\r\n          {\r\n            id,\r\n            name: \"New layer \" + id,\r\n          },\r\n        ]);\r\n      }}\r\n      onRemove={(item) =>\r\n        setItems((previous) => previous.filter((entry) => entry.id !== item.id))\r\n      }\r\n    />\r\n  );\r\n}\r\n";
+module.exports = "import { useRef, useState } from \"react\";\nimport { EditableList } from \"dear-imreact\";\nexport default function Example() {\n  const nextId = useRef(3);\n  const [items, setItems] = useState([\n    {\n      id: \"1\",\n      name: \"Background\",\n    },\n    {\n      id: \"2\",\n      name: \"Foreground\",\n    },\n  ]);\n  return (\n    <EditableList\n      label=\"Layer list\"\n      variant=\"tabbed\"\n      trayJoin=\"curved\"\n      items={items}\n      getItemId={(item) => item.id}\n      renderItem={(item) => item.name}\n      onAdd={() => {\n        const id = String(nextId.current++);\n        setItems((previous) => [\n          ...previous,\n          {\n            id,\n            name: \"New layer \" + id,\n          },\n        ]);\n      }}\n      onRemove={(item) =>\n        setItems((previous) => previous.filter((entry) => entry.id !== item.id))\n      }\n    />\n  );\n}\n";
 
 /***/ },
 
 /***/ 5932
 (module) {
 
-module.exports = "import { useRef, useState } from \"react\";\r\nimport { EditableList } from \"dear-imreact\";\r\nexport default function Example() {\r\n  const nextId = useRef(1);\r\n  const [items, setItems] = useState([]);\r\n  return (\r\n    <EditableList\r\n      label=\"Review inbox\"\r\n      items={items}\r\n      getItemId={(item) => item.id}\r\n      renderItem={(item) => item.name}\r\n      addLabel=\"Queue a review\"\r\n      emptyText=\"Nothing queued. Use + to add a review.\"\r\n      onAdd={() => {\r\n        const id = String(nextId.current++);\r\n        setItems((previous) => [\r\n          ...previous,\r\n          {\r\n            id,\r\n            name: \"Review \" + id,\r\n          },\r\n        ]);\r\n      }}\r\n    />\r\n  );\r\n}\r\n";
+module.exports = "import { useRef, useState } from \"react\";\nimport { EditableList } from \"dear-imreact\";\nexport default function Example() {\n  const nextId = useRef(1);\n  const [items, setItems] = useState([]);\n  return (\n    <EditableList\n      label=\"Review inbox\"\n      items={items}\n      getItemId={(item) => item.id}\n      renderItem={(item) => item.name}\n      addLabel=\"Queue a review\"\n      emptyText=\"Nothing queued. Use + to add a review.\"\n      onAdd={() => {\n        const id = String(nextId.current++);\n        setItems((previous) => [\n          ...previous,\n          {\n            id,\n            name: \"Review \" + id,\n          },\n        ]);\n      }}\n    />\n  );\n}\n";
 
 /***/ },
 
 /***/ 3072
 (module) {
 
-module.exports = "import { useRef, useState } from \"react\";\r\nimport { EditableList } from \"dear-imreact\";\r\nexport default function Example() {\r\n  const nextId = useRef(3);\r\n  const [items, setItems] = useState([\r\n    {\r\n      id: \"1\",\r\n      name: \"Draft export\",\r\n    },\r\n    {\r\n      id: \"2\",\r\n      name: \"Thumbnail\",\r\n    },\r\n  ]);\r\n  return (\r\n    <EditableList\r\n      label=\"Export queue\"\r\n      variant=\"header\"\r\n      collapsible\r\n      items={items}\r\n      getItemId={(item) => item.id}\r\n      renderItem={(item) => item.name}\r\n      onAdd={() => {\r\n        const id = String(nextId.current++);\r\n        setItems((previous) => [\r\n          ...previous,\r\n          {\r\n            id,\r\n            name: \"Export \" + id,\r\n          },\r\n        ]);\r\n      }}\r\n      onRemove={(item) =>\r\n        setItems((previous) => previous.filter((entry) => entry.id !== item.id))\r\n      }\r\n    />\r\n  );\r\n}\r\n";
+module.exports = "import { useRef, useState } from \"react\";\nimport { EditableList } from \"dear-imreact\";\nexport default function Example() {\n  const nextId = useRef(3);\n  const [items, setItems] = useState([\n    {\n      id: \"1\",\n      name: \"Draft export\",\n    },\n    {\n      id: \"2\",\n      name: \"Thumbnail\",\n    },\n  ]);\n  return (\n    <EditableList\n      label=\"Export queue\"\n      variant=\"header\"\n      collapsible\n      items={items}\n      getItemId={(item) => item.id}\n      renderItem={(item) => item.name}\n      onAdd={() => {\n        const id = String(nextId.current++);\n        setItems((previous) => [\n          ...previous,\n          {\n            id,\n            name: \"Export \" + id,\n          },\n        ]);\n      }}\n      onRemove={(item) =>\n        setItems((previous) => previous.filter((entry) => entry.id !== item.id))\n      }\n    />\n  );\n}\n";
 
 /***/ },
 
 /***/ 3375
 (module) {
 
-module.exports = "import { useRef, useState } from \"react\";\r\nimport { EditableList } from \"dear-imreact\";\r\nexport default function Example() {\r\n  const nextId = useRef(3);\r\n  const [items, setItems] = useState([\r\n    {\r\n      id: \"1\",\r\n      name: \"Background\",\r\n    },\r\n    {\r\n      id: \"2\",\r\n      name: \"Foreground\",\r\n    },\r\n  ]);\r\n  return (\r\n    <EditableList\r\n      label=\"Layer list\"\r\n      variant=\"tabbed\"\r\n      items={items}\r\n      getItemId={(item) => item.id}\r\n      renderItem={(item) => item.name}\r\n      onAdd={() => {\r\n        const id = String(nextId.current++);\r\n        setItems((previous) => [\r\n          ...previous,\r\n          {\r\n            id,\r\n            name: \"New layer \" + id,\r\n          },\r\n        ]);\r\n      }}\r\n      onRemove={(item) =>\r\n        setItems((previous) => previous.filter((entry) => entry.id !== item.id))\r\n      }\r\n    />\r\n  );\r\n}\r\n";
+module.exports = "import { useRef, useState } from \"react\";\nimport { EditableList } from \"dear-imreact\";\nexport default function Example() {\n  const nextId = useRef(3);\n  const [items, setItems] = useState([\n    {\n      id: \"1\",\n      name: \"Background\",\n    },\n    {\n      id: \"2\",\n      name: \"Foreground\",\n    },\n  ]);\n  return (\n    <EditableList\n      label=\"Layer list\"\n      variant=\"tabbed\"\n      items={items}\n      getItemId={(item) => item.id}\n      renderItem={(item) => item.name}\n      onAdd={() => {\n        const id = String(nextId.current++);\n        setItems((previous) => [\n          ...previous,\n          {\n            id,\n            name: \"New layer \" + id,\n          },\n        ]);\n      }}\n      onRemove={(item) =>\n        setItems((previous) => previous.filter((entry) => entry.id !== item.id))\n      }\n    />\n  );\n}\n";
 
 /***/ },
 
 /***/ 7816
 (module) {
 
-module.exports = "import { useRef, useState } from \"react\";\r\nimport { EditableList } from \"dear-imreact\";\r\nexport default function Example() {\r\n  const nextId = useRef(3);\r\n  const [items, setItems] = useState([\r\n    {\r\n      id: \"1\",\r\n      name: \"Landing page\",\r\n    },\r\n    {\r\n      id: \"2\",\r\n      name: \"Keyboard shortcuts\",\r\n    },\r\n  ]);\r\n  return (\r\n    <EditableList\r\n      label=\"Project checklist\"\r\n      items={items}\r\n      getItemId={(item) => item.id}\r\n      renderItem={(item) => item.name}\r\n      onAdd={() => {\r\n        const id = String(nextId.current++);\r\n        setItems((previous) => [\r\n          ...previous,\r\n          {\r\n            id,\r\n            name: \"New task \" + id,\r\n          },\r\n        ]);\r\n      }}\r\n      onRemove={(item) =>\r\n        setItems((previous) => previous.filter((entry) => entry.id !== item.id))\r\n      }\r\n    />\r\n  );\r\n}\r\n";
+module.exports = "import { useRef, useState } from \"react\";\nimport { EditableList } from \"dear-imreact\";\nexport default function Example() {\n  const nextId = useRef(3);\n  const [items, setItems] = useState([\n    {\n      id: \"1\",\n      name: \"Landing page\",\n    },\n    {\n      id: \"2\",\n      name: \"Keyboard shortcuts\",\n    },\n  ]);\n  return (\n    <EditableList\n      label=\"Project checklist\"\n      items={items}\n      getItemId={(item) => item.id}\n      renderItem={(item) => item.name}\n      onAdd={() => {\n        const id = String(nextId.current++);\n        setItems((previous) => [\n          ...previous,\n          {\n            id,\n            name: \"New task \" + id,\n          },\n        ]);\n      }}\n      onRemove={(item) =>\n        setItems((previous) => previous.filter((entry) => entry.id !== item.id))\n      }\n    />\n  );\n}\n";
 
 /***/ },
 
 /***/ 392
 (module) {
 
-module.exports = "import React, {useState} from \"react\";\r\nimport {FilePicker} from \"../../dist/index.js\";\r\n\r\nconst root = {id:\"root\", name:\"Projects\"};\r\nconst archive = {id:\"archive\", name:\"Archive\"};\r\nconst files = {\r\n  root: [{...archive, kind:\"folder\"}, {id:\"budget\", name:\"Budget.csv\", kind:\"file\"}, {id:\"cover\", name:\"Cover.png\", kind:\"file\"}, {id:\"locked\", name:\"Locked.csv\", kind:\"file\", disabled:true}],\r\n  archive: [{id:\"prior\", name:\"Prior budget.csv\", kind:\"file\"}],\r\n};\r\nexport default function FilePickerDemo() {\r\n  const [mode, setMode] = useState(null);\r\n  const [folderId, setFolder] = useState(root.id);\r\n  const [result, setResult] = useState(\"No file chosen. This example does not access storage.\");\r\n  return <>\r\n    <button type=\"button\" onClick={() => setMode(\"open\")}>Open a file</button>{\" \"}\r\n    <button type=\"button\" onClick={() => setMode(\"save\")}>Save As</button>\r\n    <p role=\"status\">{result}</p>\r\n    <FilePicker open={mode !== null} mode={mode ?? \"open\"}\r\n      folder={folderId === root.id ? root : archive} ancestors={folderId === root.id ? [] : [root]}\r\n      entries={files[folderId]} filters={[{id:\"csv\", label:\"CSV spreadsheets\", extensions:[\".csv\"]}]}\r\n      validateName={name => name.endsWith(\".csv\") ? undefined : \"Use a .csv filename for this example.\"}\r\n      initialName=\"Report.csv\" onNavigate={setFolder} onCancel={() => setMode(null)}\r\n      onChoose={choice => {\r\n        setResult(choice.mode === \"open\" ? \"Selected \" + choice.entry.name : \"Requested save as \" + choice.name);\r\n        setMode(null);\r\n      }}/>\r\n  </>;\r\n}\r\n";
+module.exports = "import React, {useState} from \"react\";\nimport {FilePicker} from \"../../dist/index.js\";\n\nconst root = {id:\"root\", name:\"Projects\"};\nconst archive = {id:\"archive\", name:\"Archive\"};\nconst files = {\n  root: [{...archive, kind:\"folder\"}, {id:\"budget\", name:\"Budget.csv\", kind:\"file\"}, {id:\"cover\", name:\"Cover.png\", kind:\"file\"}, {id:\"locked\", name:\"Locked.csv\", kind:\"file\", disabled:true}],\n  archive: [{id:\"prior\", name:\"Prior budget.csv\", kind:\"file\"}],\n};\nexport default function FilePickerDemo() {\n  const [mode, setMode] = useState(null);\n  const [folderId, setFolder] = useState(root.id);\n  const [result, setResult] = useState(\"No file chosen. This example does not access storage.\");\n  return <>\n    <button type=\"button\" onClick={() => setMode(\"open\")}>Open a file</button>{\" \"}\n    <button type=\"button\" onClick={() => setMode(\"save\")}>Save As</button>\n    <p role=\"status\">{result}</p>\n    <FilePicker open={mode !== null} mode={mode ?? \"open\"}\n      folder={folderId === root.id ? root : archive} ancestors={folderId === root.id ? [] : [root]}\n      entries={files[folderId]} filters={[{id:\"csv\", label:\"CSV spreadsheets\", extensions:[\".csv\"]}]}\n      validateName={name => name.endsWith(\".csv\") ? undefined : \"Use a .csv filename for this example.\"}\n      initialName=\"Report.csv\" onNavigate={setFolder} onCancel={() => setMode(null)}\n      onChoose={choice => {\n        setResult(choice.mode === \"open\" ? \"Selected \" + choice.entry.name : \"Requested save as \" + choice.name);\n        setMode(null);\n      }}/>\n  </>;\n}\n";
 
 /***/ },
 
 /***/ 1169
 (module) {
 
-module.exports = "import React,{useState} from \"react\";\r\nimport {FilterBar} from \"dear-imreact\";\r\n\r\nconst records=[\r\n {name:\"Color pass\",workspace:\"Production\",project:\"Film\",status:\"In progress\"},\r\n {name:\"Draft titles\",workspace:\"Production\",project:\"Film\",status:\"Done\"},\r\n {name:\"Asset audit\",workspace:\"Production\",project:\"Photography\",status:\"Ready\"},\r\n {name:\"Shape studies\",workspace:\"Research\",project:\"Prototypes\",status:\"Ready\"},\r\n {name:\"Voice review\",workspace:\"Research\",project:\"Prototypes\",status:\"Done\"},\r\n];\r\nconst choices=list=>[...new Set(list)].map(label=>({value:label,label}));\r\nconst blank={workspace:null,project:null,status:null};\r\n\r\nexport default function FilterBarDemo(){\r\n const [filters,setFilters]=useState(blank);\r\n const projects=choices(records.filter(row=>!filters.workspace||row.workspace===filters.workspace).map(row=>row.project));\r\n const matching=records.filter(row=>Object.entries(filters).every(([key,value])=>value===null||row[key]===value));\r\n function change(key,value) {\r\n  setFilters(previous=>key===\"workspace\"?{...previous,workspace:value,project:null}:{...previous,[key]:value});\r\n }\r\n return <section>\r\n  <FilterBar label=\"Assignment filters\" values={filters} onChange={change} onClear={()=>setFilters(blank)}\r\n   facets={[\r\n     {id:\"workspace\",label:\"Workspace\",allLabel:\"All workspaces\",options:choices(records.map(row=>row.workspace))},\r\n     {id:\"project\",label:\"Project\",allLabel:\"All projects\",options:projects,searchable:true},\r\n     {id:\"status\",label:\"Status\",allLabel:\"All statuses\",options:choices(records.map(row=>row.status))},\r\n   ]}\r\n   matchingCount={matching.length} totalCount={records.length}\r\n   formatCount={(shown,total)=>`Showing ${shown} of ${total} assignments`}/>\r\n  <div style={{marginBlockStart:\"1rem\",overflowX:\"auto\"}}>\r\n   {matching.length ? <table style={{borderCollapse:\"collapse\",width:\"100%\",textAlign:\"start\"}} aria-label=\"Matching assignments\">\r\n    <thead><tr><th scope=\"col\" style={{textAlign:\"start\",padding:\".45rem\"}}>Assignment</th><th scope=\"col\" style={{textAlign:\"start\",padding:\".45rem\"}}>Project</th><th scope=\"col\" style={{textAlign:\"start\",padding:\".45rem\"}}>Status</th></tr></thead>\r\n    <tbody>{matching.map(row=><tr key={row.name} style={{borderBlockStart:\"1px solid var(--di-border,#b3c3d8)\"}}>\r\n     {[row.name,row.project,row.status].map((value,index)=><td key={index} style={{padding:\".45rem\"}}>{value}</td>)}\r\n    </tr>)}</tbody>\r\n   </table> : <p>No assignments match these filters.</p>}\r\n  </div>\r\n </section>;\r\n}\r\n";
+module.exports = "import React,{useState} from \"react\";\nimport {FilterBar} from \"dear-imreact\";\n\nconst records=[\n {name:\"Color pass\",workspace:\"Production\",project:\"Film\",status:\"In progress\"},\n {name:\"Draft titles\",workspace:\"Production\",project:\"Film\",status:\"Done\"},\n {name:\"Asset audit\",workspace:\"Production\",project:\"Photography\",status:\"Ready\"},\n {name:\"Shape studies\",workspace:\"Research\",project:\"Prototypes\",status:\"Ready\"},\n {name:\"Voice review\",workspace:\"Research\",project:\"Prototypes\",status:\"Done\"},\n];\nconst choices=list=>[...new Set(list)].map(label=>({value:label,label}));\nconst blank={workspace:null,project:null,status:null};\n\nexport default function FilterBarDemo(){\n const [filters,setFilters]=useState(blank);\n const projects=choices(records.filter(row=>!filters.workspace||row.workspace===filters.workspace).map(row=>row.project));\n const matching=records.filter(row=>Object.entries(filters).every(([key,value])=>value===null||row[key]===value));\n function change(key,value) {\n  setFilters(previous=>key===\"workspace\"?{...previous,workspace:value,project:null}:{...previous,[key]:value});\n }\n return <section>\n  <FilterBar label=\"Assignment filters\" values={filters} onChange={change} onClear={()=>setFilters(blank)}\n   facets={[\n     {id:\"workspace\",label:\"Workspace\",allLabel:\"All workspaces\",options:choices(records.map(row=>row.workspace))},\n     {id:\"project\",label:\"Project\",allLabel:\"All projects\",options:projects,searchable:true},\n     {id:\"status\",label:\"Status\",allLabel:\"All statuses\",options:choices(records.map(row=>row.status))},\n   ]}\n   matchingCount={matching.length} totalCount={records.length}\n   formatCount={(shown,total)=>`Showing ${shown} of ${total} assignments`}/>\n  <div style={{marginBlockStart:\"1rem\",overflowX:\"auto\"}}>\n   {matching.length ? <table style={{borderCollapse:\"collapse\",width:\"100%\",textAlign:\"start\"}} aria-label=\"Matching assignments\">\n    <thead><tr><th scope=\"col\" style={{textAlign:\"start\",padding:\".45rem\"}}>Assignment</th><th scope=\"col\" style={{textAlign:\"start\",padding:\".45rem\"}}>Project</th><th scope=\"col\" style={{textAlign:\"start\",padding:\".45rem\"}}>Status</th></tr></thead>\n    <tbody>{matching.map(row=><tr key={row.name} style={{borderBlockStart:\"1px solid var(--di-border,#b3c3d8)\"}}>\n     {[row.name,row.project,row.status].map((value,index)=><td key={index} style={{padding:\".45rem\"}}>{value}</td>)}\n    </tr>)}</tbody>\n   </table> : <p>No assignments match these filters.</p>}\n  </div>\n </section>;\n}\n";
 
 /***/ },
 
 /***/ 1880
 (module) {
 
-module.exports = "import {useState} from \"react\";\r\nimport {GlassPanel} from \"dear-imreact\";\r\n\r\nexport default function GlassPanelDemo(){\r\n\r\n  const [glow,setGlow]=useState(false);\r\n  const [opaque,setOpaque]=useState(false);\r\n  const [showDetails,setShowDetails]=useState(false);\r\n  const [count,setCount]=useState(0);\r\n\r\n  return <div>\r\n    <p className=\"glass-demo-controls\">\r\n\r\n      <button type=\"button\" aria-pressed={glow} onClick={()=>setGlow(!glow)}>Subtle glow</button>\r\n      <button type=\"button\" aria-pressed={opaque} onClick={()=>setOpaque(!opaque)}>Opaque surface</button>\r\n    </p>\r\n    <div className=\"glass-demo-scene\">\r\n      <GlassPanel heading=\"Field notes\" headingLevel={3} description=\"A quiet place to review short project notes.\"\r\n        tone=\"accent\" glow={glow} translucent={!opaque}\r\n        actions={<><button type=\"button\" aria-expanded={showDetails} onClick={()=>setShowDetails(!showDetails)}>{showDetails?\"Hide details\":\"Show details\"}</button>\r\n          <button type=\"button\" onClick={()=>setCount(count+1)}>Mark reviewed</button></>}>\r\n        {showDetails ? <p data-glass-details>Materials, references, and observations are ready to review.</p> : <p>No changes are made by opening a panel.</p>}\r\n        <p role=\"status\" data-glass-count>Reviewed: {count}</p>\r\n      </GlassPanel>\r\n    </div>\r\n  </div>;\r\n}\r\n";
+module.exports = "import {useState} from \"react\";\nimport {GlassPanel} from \"dear-imreact\";\n\nexport default function GlassPanelDemo(){\n\n  const [glow,setGlow]=useState(false);\n  const [opaque,setOpaque]=useState(false);\n  const [showDetails,setShowDetails]=useState(false);\n  const [count,setCount]=useState(0);\n\n  return <div>\n    <p className=\"glass-demo-controls\">\n\n      <button type=\"button\" aria-pressed={glow} onClick={()=>setGlow(!glow)}>Subtle glow</button>\n      <button type=\"button\" aria-pressed={opaque} onClick={()=>setOpaque(!opaque)}>Opaque surface</button>\n    </p>\n    <div className=\"glass-demo-scene\">\n      <GlassPanel heading=\"Field notes\" headingLevel={3} description=\"A quiet place to review short project notes.\"\n        tone=\"accent\" glow={glow} translucent={!opaque}\n        actions={<><button type=\"button\" aria-expanded={showDetails} onClick={()=>setShowDetails(!showDetails)}>{showDetails?\"Hide details\":\"Show details\"}</button>\n          <button type=\"button\" onClick={()=>setCount(count+1)}>Mark reviewed</button></>}>\n        {showDetails ? <p data-glass-details>Materials, references, and observations are ready to review.</p> : <p>No changes are made by opening a panel.</p>}\n        <p role=\"status\" data-glass-count>Reviewed: {count}</p>\n      </GlassPanel>\n    </div>\n  </div>;\n}\n";
 
 /***/ },
 
 /***/ 1427
 (module) {
 
-module.exports = "import React,{useState} from \"react\";\r\nimport {FloatingItemPicker,ItemPicker} from \"dear-imreact\";\r\nconst choices=[\r\n {value:\"ocean\",label:\"Ocean\",description:\"Cool blue\",preview:<span className=\"demo-swatch\" style={{\"--demo-swatch\":\"#2e77b8\"}}/>},\r\n {value:\"amber\",label:\"Amber\",description:\"Warm amber\",preview:<span className=\"demo-swatch\" style={{\"--demo-swatch\":\"#be7218\"}}/>},\r\n {value:\"custom\",label:\"Custom\",description:\"Not available in this demo\",disabled:true}\r\n];\r\nexport default function PickerDemo(){\r\n const [picked,setPicked]=useState(\"ocean\"),[preview,setPreview]=useState(null);\r\n return <><FloatingItemPicker label=\"Palette\" value={picked} onPick={setPicked} onPreviewChange={setPreview} searchable\r\n   sections={[{id:\"palettes\",label:\"Demo palettes\",items:choices}]}/>\r\n   <p role=\"status\">Saved choice: {picked}{preview&&preview!==picked?\"; previewing: \"+preview:\"\"}</p>\r\n   <PickerStateDemo/></>;\r\n}\r\n\r\nfunction PickerStateDemo(){\r\n const [mode,setMode]=useState(\"ready\"),[value,setValue]=useState(null);\r\n return <div className=\"demo-toggle-stack\">\r\n  <label>Example list state <select value={mode} onChange={e=>setMode(e.target.value)}>\r\n   <option value=\"ready\">Ready</option><option value=\"loading\">Loading</option><option value=\"empty\">Empty</option>\r\n  </select></label>\r\n  <ItemPicker label=\"Palette library\" variant=\"rows\" value={value} searchable loading={mode===\"loading\"}\r\n   sections={[{id:\"library\",label:\"Colors\",items:mode===\"ready\"?choices:[]}]} onPick={setValue}/>\r\n </div>;\r\n}\r\n";
+module.exports = "import React,{useState} from \"react\";\nimport {FloatingItemPicker,ItemPicker} from \"dear-imreact\";\nconst choices=[\n {value:\"ocean\",label:\"Ocean\",description:\"Cool blue\",preview:<span className=\"demo-swatch\" style={{\"--demo-swatch\":\"#2e77b8\"}}/>},\n {value:\"amber\",label:\"Amber\",description:\"Warm amber\",preview:<span className=\"demo-swatch\" style={{\"--demo-swatch\":\"#be7218\"}}/>},\n {value:\"custom\",label:\"Custom\",description:\"Not available in this demo\",disabled:true}\n];\nexport default function PickerDemo(){\n const [picked,setPicked]=useState(\"ocean\"),[preview,setPreview]=useState(null);\n return <><FloatingItemPicker label=\"Palette\" value={picked} onPick={setPicked} onPreviewChange={setPreview} searchable\n   sections={[{id:\"palettes\",label:\"Demo palettes\",items:choices}]}/>\n   <p role=\"status\">Saved choice: {picked}{preview&&preview!==picked?\"; previewing: \"+preview:\"\"}</p>\n   <PickerStateDemo/></>;\n}\n\nfunction PickerStateDemo(){\n const [mode,setMode]=useState(\"ready\"),[value,setValue]=useState(null);\n return <div className=\"demo-toggle-stack\">\n  <label>Example list state <select value={mode} onChange={e=>setMode(e.target.value)}>\n   <option value=\"ready\">Ready</option><option value=\"loading\">Loading</option><option value=\"empty\">Empty</option>\n  </select></label>\n  <ItemPicker label=\"Palette library\" variant=\"rows\" value={value} searchable loading={mode===\"loading\"}\n   sections={[{id:\"library\",label:\"Colors\",items:mode===\"ready\"?choices:[]}]} onPick={setValue}/>\n </div>;\n}\n";
 
 /***/ },
 
 /***/ 2556
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { Card, QuickActions } from \"dear-imreact\";\r\nexport default function Example() {\r\n  const [revision, setRevision] = useState(1);\r\n  const [pinned, setPinned] = useState(false);\r\n  return (\r\n    <div\r\n      style={{\r\n        marginInlineStart: 38,\r\n        maxWidth: 340,\r\n      }}\r\n    >\r\n      <QuickActions\r\n        side=\"start\"\r\n        presentation=\"overlay\"\r\n        label=\"Workspace actions\"\r\n        actions={[\r\n          {\r\n            id: \"pin\",\r\n            label: pinned ? \"Unpin workspace\" : \"Pin workspace\",\r\n            icon: \"◆\",\r\n            pressed: pinned,\r\n            onAction: () => setPinned((value) => !value),\r\n          },\r\n          {\r\n            id: \"refresh\",\r\n            label: \"Refresh preview\",\r\n            icon: \"↻\",\r\n            onAction: () => setRevision((value) => value + 1),\r\n          },\r\n        ]}\r\n      >\r\n        <Card heading=\"Workspace preview\">\r\n          <div\r\n            role=\"status\"\r\n            style={{\r\n              minHeight: 48,\r\n              paddingInlineStart: 28,\r\n            }}\r\n          >\r\n            {\"Revision \" + revision + (pinned ? \" · Pinned\" : \" · Not pinned\")}\r\n          </div>\r\n        </Card>\r\n      </QuickActions>\r\n    </div>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { Card, QuickActions } from \"dear-imreact\";\nexport default function Example() {\n  const [revision, setRevision] = useState(1);\n  const [pinned, setPinned] = useState(false);\n  return (\n    <div\n      style={{\n        marginInlineStart: 38,\n        maxWidth: 340,\n      }}\n    >\n      <QuickActions\n        side=\"start\"\n        presentation=\"overlay\"\n        label=\"Workspace actions\"\n        actions={[\n          {\n            id: \"pin\",\n            label: pinned ? \"Unpin workspace\" : \"Pin workspace\",\n            icon: \"◆\",\n            pressed: pinned,\n            onAction: () => setPinned((value) => !value),\n          },\n          {\n            id: \"refresh\",\n            label: \"Refresh preview\",\n            icon: \"↻\",\n            onAction: () => setRevision((value) => value + 1),\n          },\n        ]}\n      >\n        <Card heading=\"Workspace preview\">\n          <div\n            role=\"status\"\n            style={{\n              minHeight: 48,\n              paddingInlineStart: 28,\n            }}\n          >\n            {\"Revision \" + revision + (pinned ? \" · Pinned\" : \" · Not pinned\")}\n          </div>\n        </Card>\n      </QuickActions>\n    </div>\n  );\n}\n";
 
 /***/ },
 
 /***/ 3493
 (module) {
 
-module.exports = "import {useState} from \"react\";\r\nimport {MarkdownViewer} from \"dear-imreact\";\r\n\r\nconst intro=[\r\n  \"# Render checklist\",\r\n  \"\",\r\n  \"Review the **lead narration** before exporting. Open the [component catalog](https://patrick-w-mcmahon.github.io/dear-imreact/) for help.\",\r\n  \"\",\r\n  \"1. Check timing against the animatic.\",\r\n  \"2. Copy the example command.\",\r\n  \"\",\r\n  \"```sh\",\r\n  \"node review-notes.mjs --draft\",\r\n  \"```\",\r\n  \"\",\r\n  \"Literal HTML stays text: <strong>not a real tag</strong>.\",\r\n].join(\"\\n\");\r\n\r\nexport default function MarkdownViewerDemo(){\r\n  const [source,setSource]=useState(intro);\r\n  return <div>\r\n    <label>Markdown source <textarea rows={8} value={source} onChange={event=>setSource(event.target.value)}\r\n      style={{display:\"block\",width:\"100%\",boxSizing:\"border-box\"}}/></label>\r\n    <MarkdownViewer label=\"Markdown preview\" source={source}/>\r\n  </div>;\r\n}\r\n";
+module.exports = "import {useState} from \"react\";\nimport {MarkdownViewer} from \"dear-imreact\";\n\nconst intro=[\n  \"# Render checklist\",\n  \"\",\n  \"Review the **lead narration** before exporting. Open the [component catalog](https://patrick-w-mcmahon.github.io/dear-imreact/) for help.\",\n  \"\",\n  \"1. Check timing against the animatic.\",\n  \"2. Copy the example command.\",\n  \"\",\n  \"```sh\",\n  \"node review-notes.mjs --draft\",\n  \"```\",\n  \"\",\n  \"Literal HTML stays text: <strong>not a real tag</strong>.\",\n].join(\"\\n\");\n\nexport default function MarkdownViewerDemo(){\n  const [source,setSource]=useState(intro);\n  return <div>\n    <label>Markdown source <textarea rows={8} value={source} onChange={event=>setSource(event.target.value)}\n      style={{display:\"block\",width:\"100%\",boxSizing:\"border-box\"}}/></label>\n    <MarkdownViewer label=\"Markdown preview\" source={source}/>\n  </div>;\n}\n";
 
 /***/ },
 
 /***/ 8300
 (module) {
 
-module.exports = "import React, {useState} from \"react\";\r\nimport {MediaGallery} from \"dear-imreact\";\r\nimport motionSample from \"../media/motion-sample.webm\";\r\n\r\nconst scenes = [\r\n  [\"Dawn ridge\", \"#334974\", \"#efad82\", \"#303557\"],\r\n  [\"Juniper lake\", \"#355e54\", \"#78bdab\", \"#263e56\"],\r\n  [\"Copper canyon\", \"#9f4831\", \"#ffd38a\", \"#7d3130\"],\r\n  [\"Snow line\", \"#5a6da5\", \"#e0effb\", \"#414975\"],\r\n  [\"Blue inlet\", \"#1c4f73\", \"#8ed6e1\", \"#293c72\"],\r\n  [\"Lavender dusk\", \"#544078\", \"#e6b1d4\", \"#302557\"],\r\n  [\"Moss valley\", \"#445e37\", \"#cfde97\", \"#324944\"],\r\n  [\"Silver dunes\", \"#536075\", \"#cce2ec\", \"#435467\"],\r\n  [\"Cedar hills\", \"#395346\", \"#c3cb99\", \"#293c47\"],\r\n  [\"Rose horizon\", \"#783f69\", \"#eeb7aa\", \"#4d3159\"],\r\n  [\"Frost harbor\", \"#385b74\", \"#b0d6e8\", \"#30385f\"],\r\n  [\"Gold plateau\", \"#886348\", \"#ffce77\", \"#5d3a45\"],\r\n  [\"Indigo plain\", \"#3e4777\", \"#9aaaf1\", \"#292352\"],\r\n  [\"Twilight coast\", \"#34416b\", \"#ffbdb0\", \"#3a3353\"],\r\n];\r\nconst makeLandscape = ([label, sky, sun, ground], index, prefix = \"scene\") => ({\r\n  id: prefix + \"-\" + index, label, alt: label + \", a stylized landscape with layered ridges and a round sun\",\r\n  src: \"data:image/svg+xml,\" + encodeURIComponent(\r\n    '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\">' +\r\n    '<path fill=\"' + sky + '\" d=\"M0 0h640v360H0z\"/><circle fill=\"' + sun +\r\n    '\" cx=\"' + (146 + (index % 8) * 49) + '\" cy=\"121\" r=\"55\"/><path fill=\"' + sun +\r\n    '\" opacity=\".37\" d=\"M0 220 130 144 237 207 337 132 505 224 640 158v202H0z\"/>' +\r\n    '<path fill=\"' + ground + '\" d=\"M0 273 110 205 204 254 383 185 502 261 640 203v157H0z\"/>' +\r\n    '<path fill=\"#111827\" opacity=\".4\" d=\"M0 322 161 273 344 313 493 254 640 297v63H0z\"/></svg>'),\r\n});\r\nconst landscapes = scenes.map((scene,index)=>makeLandscape(scene,index));\r\nconst fieldPlates = [\r\n  [\"Morning headland\", \"#244655\", \"#c4e7dd\", \"#233448\"],\r\n  [\"High meadow\", \"#3d6664\", \"#ffe3aa\", \"#2b4753\"],\r\n  [\"Salt marsh\", \"#355975\", \"#b8eddd\", \"#263b59\"],\r\n  [\"Apricot valley\", \"#a45146\", \"#ffe0ae\", \"#69434f\"],\r\n  [\"Clouded summit\", \"#535272\", \"#ffe4e6\", \"#2d3454\"],\r\n  [\"Reed shore\", \"#3b675d\", \"#dcebb1\", \"#29444c\"],\r\n  [\"Starfall basin\", \"#343365\", \"#e6ccfb\", \"#252c53\"],\r\n].map((scene,index)=>makeLandscape(scene,index+2,\"field-plate\"));\r\n\r\nconst items = [landscapes[0], {\r\n  id: \"motion\", kind: \"video\", label: \"Motion study\", src: motionSample,\r\n  poster: \"data:image/svg+xml,\" + encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><path fill=\"#292948\" d=\"M0 0h160v90H0z\"/><circle fill=\"#f39360\" cx=\"80\" cy=\"45\" r=\"27\"/><path fill=\"#fff\" d=\"m74 32 22 13-22 13z\"/></svg>'),\r\n}, ...landscapes.slice(1,7)];\r\nconst storefrontItems = [...items,...landscapes.slice(7)];\r\nconst landscapeItems = [...items,...fieldPlates];\r\n\r\nexport default function MediaGalleryDemo() {\r\n  const [selectedId, setSelectedId] = useState(landscapeItems[0].id);\r\n  const selectedIndex=Math.max(0,landscapeItems.findIndex(item=>item.id===selectedId));\r\n  const selected=landscapeItems[selectedIndex], motion=selected.kind===\"video\";\r\n  return <div className=\"demo-media-landscape\">\r\n    <MediaGallery label=\"Landscape previews\" presentation=\"storefront\" items={landscapeItems}\r\n      selectedId={selectedId} onSelectionChange={setSelectedId}/>\r\n    <aside className=\"demo-landscape-inspector\" aria-label=\"Landscape scene inspector\">\r\n      <p className=\"demo-landscape-kicker\">Landscape field notes</p>\r\n      <h3>{selected.label}</h3>\r\n      <p className=\"demo-landscape-description\">{motion?\"Short motion study. Use the player controls to start playback.\":selected.alt}</p>\r\n      <dl>\r\n        <dt>{motion?\"Clip\":\"Plate\"}</dt><dd>{String(selectedIndex+1).padStart(2,\"0\")} of {landscapeItems.length}</dd>\r\n        <dt>Medium</dt><dd>{motion?\"Video\":\"Digital illustration\"}</dd>\r\n      </dl>\r\n    </aside>\r\n  </div>;\r\n}\r\n\r\nexport function StorefrontMediaGalleryDemo() {\r\n  const [selectedId,setSelectedId]=useState(items[0].id);\r\n  return <div className=\"demo-media-storefront\">\r\n    <MediaGallery label=\"Landscape Collection media\" presentation=\"storefront\" items={storefrontItems}\r\n      selectedId={selectedId} onSelectionChange={setSelectedId}/>\r\n    <aside className=\"demo-media-storefront-summary\" aria-label=\"Example package details\">\r\n      <strong>Landscape Collection</strong>\r\n      <p>A sample package of illustrated landscapes and a short motion study.</p>\r\n      <dl><dt>Type</dt><dd>Media assets</dd><dt>Version</dt><dd>1.0</dd></dl>\r\n    </aside>\r\n  </div>;\r\n}\r\n";
+module.exports = "import React, {useState} from \"react\";\nimport {MediaGallery} from \"dear-imreact\";\nimport motionSample from \"../media/motion-sample.webm\";\n\nconst scenes = [\n  [\"Dawn ridge\", \"#334974\", \"#efad82\", \"#303557\"],\n  [\"Juniper lake\", \"#355e54\", \"#78bdab\", \"#263e56\"],\n  [\"Copper canyon\", \"#9f4831\", \"#ffd38a\", \"#7d3130\"],\n  [\"Snow line\", \"#5a6da5\", \"#e0effb\", \"#414975\"],\n  [\"Blue inlet\", \"#1c4f73\", \"#8ed6e1\", \"#293c72\"],\n  [\"Lavender dusk\", \"#544078\", \"#e6b1d4\", \"#302557\"],\n  [\"Moss valley\", \"#445e37\", \"#cfde97\", \"#324944\"],\n  [\"Silver dunes\", \"#536075\", \"#cce2ec\", \"#435467\"],\n  [\"Cedar hills\", \"#395346\", \"#c3cb99\", \"#293c47\"],\n  [\"Rose horizon\", \"#783f69\", \"#eeb7aa\", \"#4d3159\"],\n  [\"Frost harbor\", \"#385b74\", \"#b0d6e8\", \"#30385f\"],\n  [\"Gold plateau\", \"#886348\", \"#ffce77\", \"#5d3a45\"],\n  [\"Indigo plain\", \"#3e4777\", \"#9aaaf1\", \"#292352\"],\n  [\"Twilight coast\", \"#34416b\", \"#ffbdb0\", \"#3a3353\"],\n];\nconst makeLandscape = ([label, sky, sun, ground], index, prefix = \"scene\") => ({\n  id: prefix + \"-\" + index, label, alt: label + \", a stylized landscape with layered ridges and a round sun\",\n  src: \"data:image/svg+xml,\" + encodeURIComponent(\n    '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\">' +\n    '<path fill=\"' + sky + '\" d=\"M0 0h640v360H0z\"/><circle fill=\"' + sun +\n    '\" cx=\"' + (146 + (index % 8) * 49) + '\" cy=\"121\" r=\"55\"/><path fill=\"' + sun +\n    '\" opacity=\".37\" d=\"M0 220 130 144 237 207 337 132 505 224 640 158v202H0z\"/>' +\n    '<path fill=\"' + ground + '\" d=\"M0 273 110 205 204 254 383 185 502 261 640 203v157H0z\"/>' +\n    '<path fill=\"#111827\" opacity=\".4\" d=\"M0 322 161 273 344 313 493 254 640 297v63H0z\"/></svg>'),\n});\nconst landscapes = scenes.map((scene,index)=>makeLandscape(scene,index));\nconst fieldPlates = [\n  [\"Morning headland\", \"#244655\", \"#c4e7dd\", \"#233448\"],\n  [\"High meadow\", \"#3d6664\", \"#ffe3aa\", \"#2b4753\"],\n  [\"Salt marsh\", \"#355975\", \"#b8eddd\", \"#263b59\"],\n  [\"Apricot valley\", \"#a45146\", \"#ffe0ae\", \"#69434f\"],\n  [\"Clouded summit\", \"#535272\", \"#ffe4e6\", \"#2d3454\"],\n  [\"Reed shore\", \"#3b675d\", \"#dcebb1\", \"#29444c\"],\n  [\"Starfall basin\", \"#343365\", \"#e6ccfb\", \"#252c53\"],\n].map((scene,index)=>makeLandscape(scene,index+2,\"field-plate\"));\n\nconst items = [landscapes[0], {\n  id: \"motion\", kind: \"video\", label: \"Motion study\", src: motionSample,\n  poster: \"data:image/svg+xml,\" + encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><path fill=\"#292948\" d=\"M0 0h160v90H0z\"/><circle fill=\"#f39360\" cx=\"80\" cy=\"45\" r=\"27\"/><path fill=\"#fff\" d=\"m74 32 22 13-22 13z\"/></svg>'),\n}, ...landscapes.slice(1,7)];\nconst storefrontItems = [...items,...landscapes.slice(7)];\nconst landscapeItems = [...items,...fieldPlates];\n\nexport default function MediaGalleryDemo() {\n  const [selectedId, setSelectedId] = useState(landscapeItems[0].id);\n  const selectedIndex=Math.max(0,landscapeItems.findIndex(item=>item.id===selectedId));\n  const selected=landscapeItems[selectedIndex], motion=selected.kind===\"video\";\n  return <div className=\"demo-media-landscape\">\n    <MediaGallery label=\"Landscape previews\" presentation=\"storefront\" items={landscapeItems}\n      selectedId={selectedId} onSelectionChange={setSelectedId}/>\n    <aside className=\"demo-landscape-inspector\" aria-label=\"Landscape scene inspector\">\n      <p className=\"demo-landscape-kicker\">Landscape field notes</p>\n      <h3>{selected.label}</h3>\n      <p className=\"demo-landscape-description\">{motion?\"Short motion study. Use the player controls to start playback.\":selected.alt}</p>\n      <dl>\n        <dt>{motion?\"Clip\":\"Plate\"}</dt><dd>{String(selectedIndex+1).padStart(2,\"0\")} of {landscapeItems.length}</dd>\n        <dt>Medium</dt><dd>{motion?\"Video\":\"Digital illustration\"}</dd>\n      </dl>\n    </aside>\n  </div>;\n}\n\nexport function StorefrontMediaGalleryDemo() {\n  const [selectedId,setSelectedId]=useState(items[0].id);\n  return <div className=\"demo-media-storefront\">\n    <MediaGallery label=\"Landscape Collection media\" presentation=\"storefront\" items={storefrontItems}\n      selectedId={selectedId} onSelectionChange={setSelectedId}/>\n    <aside className=\"demo-media-storefront-summary\" aria-label=\"Example package details\">\n      <strong>Landscape Collection</strong>\n      <p>A sample package of illustrated landscapes and a short motion study.</p>\n      <dl><dt>Type</dt><dd>Media assets</dd><dt>Version</dt><dd>1.0</dd></dl>\n    </aside>\n  </div>;\n}\n";
 
 /***/ },
 
 /***/ 9534
 (module) {
 
-module.exports = "import {useState} from \"react\";\r\nimport {FloatingItemPicker,ItemPickerPreviewVideo} from \"dear-imreact\";\r\nimport motionSample from \"../media/motion-sample.webm\";\r\n\r\nconst artwork=(color,shine,portrait=false)=>\"data:image/svg+xml,\"+encodeURIComponent(\r\n '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"'+color+'\"/>'+\r\n (portrait?'<circle cx=\"160\" cy=\"72\" r=\"28\" fill=\"'+shine+'\"/><path d=\"M92 171a68 68 0 0 1 136 0\" fill=\"'+shine+'\"/>':\r\n '<circle cx=\"204\" cy=\"60\" r=\"30\" fill=\"'+shine+'\"/><path fill=\"'+shine+'\" opacity=\".52\" d=\"M0 150 96 76l56 44 68-30 100 56v34H0z\"/>')+'</svg>');\r\nconst aurora=artwork(\"#2a5163\",\"#82f0cf\",true),mint=artwork(\"#142658\",\"#87d4f4\",true);\r\nconst dunes=artwork(\"#664137\",\"#ffd9a2\"),lake=artwork(\"#19375d\",\"#a1dff7\"),moon=artwork(\"#312957\",\"#e0c0fa\");\r\nconst assets={\r\n avatar:[{value:\"av-still\",label:\"Mint portrait\",poster:mint,source:\"Installed\"},\r\n {value:\"av-glow\",label:\"Aurora avatar\",poster:aurora,source:\"Installed\",animate:true},\r\n {value:\"av-workspace\",label:\"Workspace portrait\",poster:artwork(\"#401e4e\",\"#ffc3de\",true),source:\"Workspace\"},\r\n {value:\"av-upload\",label:\"Imported portrait\",poster:artwork(\"#234141\",\"#e4ed92\",true),source:\"Mock import\"}],\r\n background:[{value:\"bg-dunes\",label:\"Evening dunes\",poster:dunes,source:\"Installed\"},\r\n {value:\"bg-lake\",label:\"Lake illustration\",poster:lake,source:\"Workspace\"},\r\n {value:\"bg-clip\",label:\"Workspace motion clip\",poster:moon,video:motionSample,source:\"Workspace\"},\r\n {value:\"bg-upload\",label:\"Imported landscape\",poster:artwork(\"#54254f\",\"#fac2ac\"),source:\"Mock import\"}],\r\n};\r\nfunction DemoMediaCard({kind,title}){\r\n const data=assets[kind];\r\n const [value,setValue]=useState(data[0].value),[browse,setBrowse]=useState(false),[uploaded,setUploaded]=useState(false);\r\n const [notice,setNotice]=useState(\"\");\r\n const visible=data.filter(o=>o.source===\"Installed\"||o.source===\"Workspace\"&&browse||o.source===\"Mock import\"&&uploaded);\r\n const items=visible.map(o=>({...o,description:o.source,preview:<img src={o.poster} alt=\"\"/>}));\r\n const sections=[{id:\"assets\",label:\"Example media\",items}];\r\n return <section aria-label={title+\" mock card\"} className=\"demo-item-media-card\">\r\n  <h3>{title}</h3>\r\n  <FloatingItemPicker label={title} value={value} sections={sections} onPick={v=>{setValue(v);setNotice(\"\");}}\r\n   renderSelectedPreview={(item,{motionAllowed})=>item.video\r\n    ? <ItemPickerPreviewVideo src={item.video} poster={item.poster} label={item.label} motionAllowed={motionAllowed}/>\r\n    : <div className=\"demo-item-media-art\" data-avatar-motion={item.animate&&motionAllowed||undefined}>\r\n       <img className=\"di-item-picker-preview-media\" src={item.poster} alt={item.label}/></div>}\r\n   contextActions={[\r\n    {id:\"browse\",label:\"Browse workspace\",onAction:()=>{setBrowse(true);setNotice(\"Sample workspace items are now available in the picker.\");}},\r\n    {id:\"upload\",label:\"Upload\",disabled:uploaded,onAction:()=>{setUploaded(true);setNotice(\"A sample item was imported. No files were uploaded.\");}},\r\n   ]}/>\r\n  <p role=\"status\" className=\"demo-item-media-status\">{notice}</p>\r\n </section>;\r\n}\r\nconst splitChoices=Array.from({length:20},(_,index)=>{\r\n const label=index===1?\"No thumbnail\":\"Scene \"+(index+1),src=index===1?undefined:[dunes,lake,moon][index%3];\r\n return {value:index,label,src,description:\"Sample scene\",preview:src?<img src={src} alt=\"\"/>:undefined};\r\n});\r\nfunction SplitPickerDemo(){\r\n const [value,setValue]=useState(0),[commits,setCommits]=useState(0);\r\n return <section className=\"demo-item-media-card demo-item-media-split\" aria-label=\"Split picker example\">\r\n  <h3>Keep open while choosing</h3>\r\n  <p>Compare sample scenes without reopening the picker. The paired media pickers above close after a choice.</p>\r\n  <FloatingItemPicker label=\"Scene library\" value={value} sections={[{id:\"scenes\",items:splitChoices}]} searchable\r\n   layout=\"split\" closeOnSelect={false}\r\n   onPick={id=>{setValue(id);setCommits(count=>count+1);}}\r\n   renderSelectedPreview={item=>item.src?<img className=\"di-item-picker-preview-media\" src={item.src} alt={item.label}/>:null}/>\r\n  <p role=\"status\">Selected {splitChoices[value].label}. Choices made: {commits}.</p>\r\n </section>;\r\n}\r\nexport default function MediaItemPickerDemo(){\r\n return <div className=\"demo-item-media\"><DemoMediaCard kind=\"avatar\" title=\"Avatar\"/><DemoMediaCard kind=\"background\" title=\"Background\"/>\r\n  <SplitPickerDemo/>\\n  <p>Sample media only. Browse and Upload illustrate host actions without accessing files.</p></div>;\r\n}\r\n";
+module.exports = "import {useState} from \"react\";\nimport {FloatingItemPicker,ItemPickerPreviewVideo} from \"dear-imreact\";\nimport motionSample from \"../media/motion-sample.webm\";\n\nconst artwork=(color,shine,portrait=false)=>\"data:image/svg+xml,\"+encodeURIComponent(\n '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"'+color+'\"/>'+\n (portrait?'<circle cx=\"160\" cy=\"72\" r=\"28\" fill=\"'+shine+'\"/><path d=\"M92 171a68 68 0 0 1 136 0\" fill=\"'+shine+'\"/>':\n '<circle cx=\"204\" cy=\"60\" r=\"30\" fill=\"'+shine+'\"/><path fill=\"'+shine+'\" opacity=\".52\" d=\"M0 150 96 76l56 44 68-30 100 56v34H0z\"/>')+'</svg>');\nconst aurora=artwork(\"#2a5163\",\"#82f0cf\",true),mint=artwork(\"#142658\",\"#87d4f4\",true);\nconst dunes=artwork(\"#664137\",\"#ffd9a2\"),lake=artwork(\"#19375d\",\"#a1dff7\"),moon=artwork(\"#312957\",\"#e0c0fa\");\nconst assets={\n avatar:[{value:\"av-still\",label:\"Mint portrait\",poster:mint,source:\"Installed\"},\n {value:\"av-glow\",label:\"Aurora avatar\",poster:aurora,source:\"Installed\",animate:true},\n {value:\"av-workspace\",label:\"Workspace portrait\",poster:artwork(\"#401e4e\",\"#ffc3de\",true),source:\"Workspace\"},\n {value:\"av-upload\",label:\"Imported portrait\",poster:artwork(\"#234141\",\"#e4ed92\",true),source:\"Mock import\"}],\n background:[{value:\"bg-dunes\",label:\"Evening dunes\",poster:dunes,source:\"Installed\"},\n {value:\"bg-lake\",label:\"Lake illustration\",poster:lake,source:\"Workspace\"},\n {value:\"bg-clip\",label:\"Workspace motion clip\",poster:moon,video:motionSample,source:\"Workspace\"},\n {value:\"bg-upload\",label:\"Imported landscape\",poster:artwork(\"#54254f\",\"#fac2ac\"),source:\"Mock import\"}],\n};\nfunction DemoMediaCard({kind,title}){\n const data=assets[kind];\n const [value,setValue]=useState(data[0].value),[browse,setBrowse]=useState(false),[uploaded,setUploaded]=useState(false);\n const [notice,setNotice]=useState(\"\");\n const visible=data.filter(o=>o.source===\"Installed\"||o.source===\"Workspace\"&&browse||o.source===\"Mock import\"&&uploaded);\n const items=visible.map(o=>({...o,description:o.source,preview:<img src={o.poster} alt=\"\"/>}));\n const sections=[{id:\"assets\",label:\"Example media\",items}];\n return <section aria-label={title+\" mock card\"} className=\"demo-item-media-card\">\n  <h3>{title}</h3>\n  <FloatingItemPicker label={title} value={value} sections={sections} onPick={v=>{setValue(v);setNotice(\"\");}}\n   renderSelectedPreview={(item,{motionAllowed})=>item.video\n    ? <ItemPickerPreviewVideo src={item.video} poster={item.poster} label={item.label} motionAllowed={motionAllowed}/>\n    : <div className=\"demo-item-media-art\" data-avatar-motion={item.animate&&motionAllowed||undefined}>\n       <img className=\"di-item-picker-preview-media\" src={item.poster} alt={item.label}/></div>}\n   contextActions={[\n    {id:\"browse\",label:\"Browse workspace\",onAction:()=>{setBrowse(true);setNotice(\"Sample workspace items are now available in the picker.\");}},\n    {id:\"upload\",label:\"Upload\",disabled:uploaded,onAction:()=>{setUploaded(true);setNotice(\"A sample item was imported. No files were uploaded.\");}},\n   ]}/>\n  <p role=\"status\" className=\"demo-item-media-status\">{notice}</p>\n </section>;\n}\nconst splitChoices=Array.from({length:20},(_,index)=>{\n const label=index===1?\"No thumbnail\":\"Scene \"+(index+1),src=index===1?undefined:[dunes,lake,moon][index%3];\n return {value:index,label,src,description:\"Sample scene\",preview:src?<img src={src} alt=\"\"/>:undefined};\n});\nfunction SplitPickerDemo(){\n const [value,setValue]=useState(0),[commits,setCommits]=useState(0);\n return <section className=\"demo-item-media-card demo-item-media-split\" aria-label=\"Split picker example\">\n  <h3>Keep open while choosing</h3>\n  <p>Compare sample scenes without reopening the picker. The paired media pickers above close after a choice.</p>\n  <FloatingItemPicker label=\"Scene library\" value={value} sections={[{id:\"scenes\",items:splitChoices}]} searchable\n   layout=\"split\" closeOnSelect={false}\n   onPick={id=>{setValue(id);setCommits(count=>count+1);}}\n   renderSelectedPreview={item=>item.src?<img className=\"di-item-picker-preview-media\" src={item.src} alt={item.label}/>:null}/>\n  <p role=\"status\">Selected {splitChoices[value].label}. Choices made: {commits}.</p>\n </section>;\n}\nexport default function MediaItemPickerDemo(){\n return <div className=\"demo-item-media\"><DemoMediaCard kind=\"avatar\" title=\"Avatar\"/><DemoMediaCard kind=\"background\" title=\"Background\"/>\n  <SplitPickerDemo/>\\n  <p>Sample media only. Browse and Upload illustrate host actions without accessing files.</p></div>;\n}\n";
 
 /***/ },
 
 /***/ 8508
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { MenuBar } from \"dear-imreact\";\r\n\r\nexport default function Example() {\r\n  const [status, setStatus] = useState(\"No command selected.\");\r\n  const [grid, setGrid] = useState(true);\r\n  return (\r\n    <>\r\n      <MenuBar\r\n        title=\"Document Editor\"\r\n        label=\"Editor menu\"\r\n        sections={[\r\n          { id: \"file\", label: \"File\", items: [\r\n            { id: \"new\", label: \"New document\", shortcut: \"Ctrl+N\", onAction: () => setStatus(\"New document created.\") },\r\n            { id: \"line\", kind: \"separator\" },\r\n            { id: \"save\", label: \"Save\", shortcut: \"Ctrl+S\", onAction: () => setStatus(\"Document saved.\") },\r\n          ] },\r\n          { id: \"edit\", label: \"Edit\", items: [\r\n            { id: \"undo\", label: \"Undo\", disabled: true, onAction: () => {} },\r\n            { id: \"copy\", label: \"Copy\", onAction: () => setStatus(\"Selection copied.\") },\r\n          ] },\r\n          { id: \"view\", label: \"View\", items: [\r\n            { id: \"grid\", label: \"Show grid\", checked: grid, onAction: () => {\r\n              setStatus(grid ? \"Grid hidden.\" : \"Grid shown.\");\r\n              setGrid(!grid);\r\n            } },\r\n          ] },\r\n        ]}\r\n      />\r\n      <p role=\"status\">{status}</p>\r\n    </>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { MenuBar } from \"dear-imreact\";\n\nexport default function Example() {\n  const [status, setStatus] = useState(\"No command selected.\");\n  const [grid, setGrid] = useState(true);\n  return (\n    <>\n      <MenuBar\n        title=\"Document Editor\"\n        label=\"Editor menu\"\n        sections={[\n          { id: \"file\", label: \"File\", items: [\n            { id: \"new\", label: \"New document\", shortcut: \"Ctrl+N\", onAction: () => setStatus(\"New document created.\") },\n            { id: \"line\", kind: \"separator\" },\n            { id: \"save\", label: \"Save\", shortcut: \"Ctrl+S\", onAction: () => setStatus(\"Document saved.\") },\n          ] },\n          { id: \"edit\", label: \"Edit\", items: [\n            { id: \"undo\", label: \"Undo\", disabled: true, onAction: () => {} },\n            { id: \"copy\", label: \"Copy\", onAction: () => setStatus(\"Selection copied.\") },\n          ] },\n          { id: \"view\", label: \"View\", items: [\n            { id: \"grid\", label: \"Show grid\", checked: grid, onAction: () => {\n              setStatus(grid ? \"Grid hidden.\" : \"Grid shown.\");\n              setGrid(!grid);\n            } },\n          ] },\n        ]}\n      />\n      <p role=\"status\">{status}</p>\n    </>\n  );\n}\n";
 
 /***/ },
 
 /***/ 8875
 (module) {
 
-module.exports = "import { useRef, useState } from \"react\";\r\nimport { Modal } from \"dear-imreact\";\r\n\r\nexport default function Example() {\r\n  const [open, setOpen] = useState(false);\r\n  const [result, setResult] = useState(\"Draft kept\");\r\n  const cancel = useRef(null);\r\n  return (\r\n    <div>\r\n      <button type=\"button\" onClick={() => setOpen(true)}>Discard draft</button>\r\n      <p aria-live=\"polite\">{result}</p>\r\n      <Modal title=\"Discard this draft?\" description=\"This demo only updates the preview above.\"\r\n        open={open} onOpenChange={setOpen} initialFocusRef={cancel} size=\"compact\"\r\n        footer={<>\r\n          <button type=\"button\" ref={cancel} onClick={() => setOpen(false)}>Cancel</button>\r\n          <button type=\"button\" data-primary onClick={() => { setResult(\"Draft discarded\"); setOpen(false); }}>Discard</button>\r\n        </>} />\r\n    </div>\r\n  );\r\n}\r\n";
+module.exports = "import { useRef, useState } from \"react\";\nimport { Modal } from \"dear-imreact\";\n\nexport default function Example() {\n  const [open, setOpen] = useState(false);\n  const [result, setResult] = useState(\"Draft kept\");\n  const cancel = useRef(null);\n  return (\n    <div>\n      <button type=\"button\" onClick={() => setOpen(true)}>Discard draft</button>\n      <p aria-live=\"polite\">{result}</p>\n      <Modal title=\"Discard this draft?\" description=\"This demo only updates the preview above.\"\n        open={open} onOpenChange={setOpen} initialFocusRef={cancel} size=\"compact\"\n        footer={<>\n          <button type=\"button\" ref={cancel} onClick={() => setOpen(false)}>Cancel</button>\n          <button type=\"button\" data-primary onClick={() => { setResult(\"Draft discarded\"); setOpen(false); }}>Discard</button>\n        </>} />\n    </div>\n  );\n}\n";
 
 /***/ },
 
 /***/ 3966
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { Modal, SchemaForm } from \"dear-imreact\";\r\n\r\nconst sections = [{\r\n  id: \"display\",\r\n  fields: [\r\n    { type: \"text\", name: \"project\", label: \"Project name\" },\r\n    { type: \"checkbox\", name: \"grid\", label: \"Show grid\" },\r\n    { type: \"text\", name: \"accent\", label: \"Accent\", control: \"color\" },\r\n  ],\r\n}];\r\n\r\nexport default function Example() {\r\n  const [open, setOpen] = useState(false);\r\n  const [values, setValues] = useState({ project: \"Studio\", grid: true, accent: \"#2563eb\" });\r\n  return (\r\n    <div>\r\n      <button type=\"button\" onClick={() => setOpen(true)}>Open display settings</button>\r\n      <p>Project: {values.project}. Grid {values.grid ? \"on\" : \"off\"}.</p>\r\n      <Modal title=\"Display settings\" open={open} onOpenChange={setOpen} closeOnBackdrop\r\n        footer={<button type=\"button\" data-primary onClick={() => setOpen(false)}>Done</button>}>\r\n        <SchemaForm label=\"Display fields\" sections={sections} values={values} onChange={setValues} />\r\n      </Modal>\r\n    </div>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { Modal, SchemaForm } from \"dear-imreact\";\n\nconst sections = [{\n  id: \"display\",\n  fields: [\n    { type: \"text\", name: \"project\", label: \"Project name\" },\n    { type: \"checkbox\", name: \"grid\", label: \"Show grid\" },\n    { type: \"text\", name: \"accent\", label: \"Accent\", control: \"color\" },\n  ],\n}];\n\nexport default function Example() {\n  const [open, setOpen] = useState(false);\n  const [values, setValues] = useState({ project: \"Studio\", grid: true, accent: \"#2563eb\" });\n  return (\n    <div>\n      <button type=\"button\" onClick={() => setOpen(true)}>Open display settings</button>\n      <p>Project: {values.project}. Grid {values.grid ? \"on\" : \"off\"}.</p>\n      <Modal title=\"Display settings\" open={open} onOpenChange={setOpen} closeOnBackdrop\n        footer={<button type=\"button\" data-primary onClick={() => setOpen(false)}>Done</button>}>\n        <SchemaForm label=\"Display fields\" sections={sections} values={values} onChange={setValues} />\n      </Modal>\n    </div>\n  );\n}\n";
+
+/***/ },
+
+/***/ 1010
+(module) {
+
+module.exports = "import {useRef,useState} from \"react\";\nimport {NodeGraphEditor} from \"dear-imreact\";\n\nconst initialNodes=[\n {id:\"source\",label:\"Number source\",x:32,y:32,width:220,height:158,inputs:[],outputs:[{id:\"value\",label:\"Value\",type:\"number\"}]},\n {id:\"second\",label:\"Second number source\",x:32,y:256,width:220,height:126,inputs:[],outputs:[{id:\"value\",label:\"Value\",type:\"number\"}]},\n {id:\"sink\",label:\"Number sink\",x:384,y:32,width:240,height:164,inputs:[{id:\"number\",label:\"Number\",type:\"number\"},{id:\"alternate\",label:\"Alternate\",type:\"number\"}],outputs:[]},\n {id:\"text\",label:\"Text sink\",x:384,y:256,width:220,height:126,inputs:[{id:\"text\",label:\"Text\",type:\"text\"}],outputs:[]},\n];\nconst freshNodes=()=>initialNodes.map(n=>({...n,inputs:n.inputs.map(p=>({...p})),outputs:n.outputs.map(p=>({...p}))}));\nexport default function NodeGraphDemo(){\n const [nodes,setNodes]=useState(freshNodes),[edges,setEdges]=useState([]),[selectedNode,setSelectedNode]=useState(\"source\"),[selectedEdge,setSelectedEdge]=useState(\"\");\n const [value,setValue]=useState(12),[snap,setSnap]=useState(true),serial=useRef(0);\n const change=(id,rect)=>setNodes(current=>current.map(n=>n.id===id?{...n,...rect}:n));\n return <div>\n  <p>Typed connections are editable data only. This example does not execute a graph.</p>\n  <label><input type=\"checkbox\" checked={snap} onChange={e=>setSnap(e.target.checked)}/> Snap to grid</label>{\" \"}\n  <button type=\"button\" onClick={()=>{setNodes(freshNodes());setEdges([]);setSelectedNode(\"source\");setSelectedEdge(\"\");setValue(12)}}>Reset graph</button>\n  <NodeGraphEditor label=\"Typed signal graph\" nodes={nodes} edges={edges} width={800} height={560} viewportHeight={460} grid={snap?16:0}\n    selectedNodeId={selectedNode} selectedEdgeId={selectedEdge} onSelectNode={setSelectedNode} onSelectEdge={setSelectedEdge}\n    onMove={change} onResize={change}\n    onConnect={({from,to,replaceEdgeIds})=>{const id=\"demo-wire-\"+(++serial.current);setEdges(current=>[...current.filter(edge=>!replaceEdgeIds.includes(edge.id)),{id,from,to}]);setSelectedEdge(id);}}\n    onDisconnect={id=>{setEdges(current=>current.filter(edge=>edge.id!==id));setSelectedEdge(current=>current===id?\"\":current)}}\n    renderBody={n=>n.id===\"source\"?<label>Sample value <input aria-label=\"Sample value\" type=\"number\" value={value} onChange={event=>setValue(Number(event.target.value))}/></label>:<small>Host-owned controls</small>}/>\n  <p role=\"status\">Selected node: {nodes.find(n=>n.id===selectedNode)?.label??\"None\"}; {edges.length} wires.</p>\n </div>;\n}\n";
 
 /***/ },
 
 /***/ 6501
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { NumberDial, NumberInput, NumberScrub, NumberSlider } from \"dear-imreact\";\r\n\r\nexport default function Example() {\r\n  const [value, setValue] = useState(42);\r\n  const controls = { value, onChange: setValue, min: 0, max: 100, step: 1 };\r\n  return (\r\n    <div className=\"di-schema-form\">\r\n      <label htmlFor=\"standalone-input\">Number input</label>\r\n      <NumberInput id=\"standalone-input\" {...controls} />\r\n      <label htmlFor=\"standalone-slider\">Slider</label>\r\n      <NumberSlider id=\"standalone-slider\" {...controls} />\r\n      <label htmlFor=\"standalone-scrub\">Scrub field</label>\r\n      <NumberScrub id=\"standalone-scrub\" {...controls} />\r\n      <label htmlFor=\"standalone-dial\">Dial</label>\r\n      <NumberDial id=\"standalone-dial\" {...controls} />\r\n    </div>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { NumberDial, NumberInput, NumberScrub, NumberSlider } from \"dear-imreact\";\n\nexport default function Example() {\n  const [value, setValue] = useState(42);\n  const controls = { value, onChange: setValue, min: 0, max: 100, step: 1 };\n  return (\n    <div className=\"di-schema-form\">\n      <label htmlFor=\"standalone-input\">Number input</label>\n      <NumberInput id=\"standalone-input\" {...controls} />\n      <label htmlFor=\"standalone-slider\">Slider</label>\n      <NumberSlider id=\"standalone-slider\" {...controls} />\n      <label htmlFor=\"standalone-scrub\">Scrub field</label>\n      <NumberScrub id=\"standalone-scrub\" {...controls} />\n      <label htmlFor=\"standalone-dial\">Dial</label>\n      <NumberDial id=\"standalone-dial\" {...controls} />\n    </div>\n  );\n}\n";
 
 /***/ },
 
 /***/ 3012
 (module) {
 
-module.exports = "import {useState} from \"react\";\r\nimport {OrgChart} from \"dear-imreact\";\r\n\r\nconst people=[\r\n  {id:\"director\",label:\"Avery Morgan\",detail:\"Managing director\",team:\"Leadership\",tone:\"accent\"},\r\n  {id:\"product\",parentId:\"director\",label:\"Casey Reed\",detail:\"Product director\",team:\"Product\",tone:\"accent\"},\r\n  {id:\"ops\",parentId:\"director\",label:\"Jordan Ellis\",detail:\"Operations director\",team:\"Operations\",tone:\"positive\"},\r\n  {id:\"research\",parentId:\"product\",label:\"Sam Chen\",detail:\"Research lead\",team:\"Product\"},\r\n  {id:\"delivery\",parentId:\"ops\",label:\"Morgan Lee\",detail:\"Delivery lead\",team:\"Operations\"},\r\n  {id:\"board\",label:\"Riley Hart\",detail:\"Board liaison\",team:\"Advisory\",tone:\"warning\"},\r\n];\r\nconst light={\r\n  \"--di-viewport-bg\":\"#f7faff\",\"--di-viewport-text\":\"#263c55\",\"--di-viewport-border\":\"#a6b5c8\",\"--di-viewport-dot\":\"#c0cadb\",\r\n  \"--di-surface-raised\":\"#fff\",\"--di-text\":\"#1a2f49\",\"--di-muted\":\"#3a526e\",\"--di-border\":\"#90a4bd\",\"--di-accent\":\"#205e9d\",\r\n};\r\n\r\nexport default function OrgChartDemo(){\r\n  const [selected,setSelected]=useState();\r\n  const [collapsed,setCollapsed]=useState([]);\r\n  const [lightMode,setLightMode]=useState(false);\r\n  const [showTeam,setShowTeam]=useState(false);\r\n  const person=people.find(p=>p.id===selected);\r\n  return <div style={lightMode?light:undefined}>\r\n    <p><button type=\"button\" aria-pressed={lightMode} onClick={()=>setLightMode(!lightMode)}>Light canvas</button>{\" \"}\r\n      <button type=\"button\" aria-pressed={showTeam} onClick={()=>setShowTeam(!showTeam)}>Show team badges</button></p>\r\n    <OrgChart nodes={people} label=\"Example corporate chart\" selectedId={selected} onSelect={setSelected}\r\n      collapsedIds={collapsed} onCollapsedChange={setCollapsed}\r\n      renderNode={showTeam?node=><><strong>{node.label}</strong><small>{node.detail}</small><small data-org-team>{node.team}</small></>:undefined}/>\r\n    <p>Selected: <output data-org-selection>{person?.label??\"None\"}</output>{person?\" / \"+person.team:\"\"}</p>\r\n  </div>;\r\n}\r\n";
+module.exports = "import {useState} from \"react\";\nimport {OrgChart} from \"dear-imreact\";\n\nconst people=[\n  {id:\"director\",label:\"Avery Morgan\",detail:\"Managing director\",team:\"Leadership\",tone:\"accent\"},\n  {id:\"product\",parentId:\"director\",label:\"Casey Reed\",detail:\"Product director\",team:\"Product\",tone:\"accent\"},\n  {id:\"ops\",parentId:\"director\",label:\"Jordan Ellis\",detail:\"Operations director\",team:\"Operations\",tone:\"positive\"},\n  {id:\"research\",parentId:\"product\",label:\"Sam Chen\",detail:\"Research lead\",team:\"Product\"},\n  {id:\"delivery\",parentId:\"ops\",label:\"Morgan Lee\",detail:\"Delivery lead\",team:\"Operations\"},\n  {id:\"board\",label:\"Riley Hart\",detail:\"Board liaison\",team:\"Advisory\",tone:\"warning\"},\n];\nconst light={\n  \"--di-viewport-bg\":\"#f7faff\",\"--di-viewport-text\":\"#263c55\",\"--di-viewport-border\":\"#a6b5c8\",\"--di-viewport-dot\":\"#c0cadb\",\n  \"--di-surface-raised\":\"#fff\",\"--di-text\":\"#1a2f49\",\"--di-muted\":\"#3a526e\",\"--di-border\":\"#90a4bd\",\"--di-accent\":\"#205e9d\",\n};\n\nexport default function OrgChartDemo(){\n  const [selected,setSelected]=useState();\n  const [collapsed,setCollapsed]=useState([]);\n  const [lightMode,setLightMode]=useState(false);\n  const [showTeam,setShowTeam]=useState(false);\n  const person=people.find(p=>p.id===selected);\n  return <div style={lightMode?light:undefined}>\n    <p><button type=\"button\" aria-pressed={lightMode} onClick={()=>setLightMode(!lightMode)}>Light canvas</button>{\" \"}\n      <button type=\"button\" aria-pressed={showTeam} onClick={()=>setShowTeam(!showTeam)}>Show team badges</button></p>\n    <OrgChart nodes={people} label=\"Example corporate chart\" selectedId={selected} onSelect={setSelected}\n      collapsedIds={collapsed} onCollapsedChange={setCollapsed}\n      renderNode={showTeam?node=><><strong>{node.label}</strong><small>{node.detail}</small><small data-org-team>{node.team}</small></>:undefined}/>\n    <p>Selected: <output data-org-selection>{person?.label??\"None\"}</output>{person?\" / \"+person.team:\"\"}</p>\n  </div>;\n}\n";
 
 /***/ },
 
 /***/ 5023
 (module) {
 
-module.exports = "import React,{useState} from \"react\";\r\nimport {Pagination} from \"dear-imreact\";\r\n\r\nexport default function PaginationDemo(){\r\n  const [page,setPage]=useState(1);\r\n  const [pageCount,setPageCount]=useState(24);\r\n  const [variant,setVariant]=useState(\"numbered\");\r\n  const [showFirstLast,setShowFirstLast]=useState(true);\r\n  return <div>\r\n    <label>Pagination style <select value={variant} onChange={event=>setVariant(event.target.value)}>\r\n      <option value=\"numbered\">Numbered</option><option value=\"compact\">Compact</option>\r\n      <option value=\"jump\">Jump to page</option>\r\n    </select></label>{\" \"}\r\n    <label><input type=\"checkbox\" checked={showFirstLast} onChange={event=>setShowFirstLast(event.target.checked)}/>\r\n      First and Last buttons</label>{\" \"}\r\n    <label>Page count <select value={pageCount} onChange={event=>{\r\n      setPageCount(Number(event.target.value));setPage(1);\r\n    }}>{[1,5,24,100].map(count=><option key={count}>{count}</option>)}</select></label>\r\n    <p role=\"status\">Showing results for page {page} of {pageCount}.</p>\r\n    <Pagination page={page} pageCount={pageCount} onPageChange={setPage} variant={variant} showFirstLast={showFirstLast} ariaLabel=\"Results pages\"/>\r\n  </div>;\r\n}\r\n";
+module.exports = "import React,{useState} from \"react\";\nimport {Pagination} from \"dear-imreact\";\n\nexport default function PaginationDemo(){\n  const [page,setPage]=useState(1);\n  const [pageCount,setPageCount]=useState(24);\n  const [variant,setVariant]=useState(\"numbered\");\n  const [showFirstLast,setShowFirstLast]=useState(true);\n  return <div>\n    <label>Pagination style <select value={variant} onChange={event=>setVariant(event.target.value)}>\n      <option value=\"numbered\">Numbered</option><option value=\"compact\">Compact</option>\n      <option value=\"jump\">Jump to page</option>\n    </select></label>{\" \"}\n    <label><input type=\"checkbox\" checked={showFirstLast} onChange={event=>setShowFirstLast(event.target.checked)}/>\n      First and Last buttons</label>{\" \"}\n    <label>Page count <select value={pageCount} onChange={event=>{\n      setPageCount(Number(event.target.value));setPage(1);\n    }}>{[1,5,24,100].map(count=><option key={count}>{count}</option>)}</select></label>\n    <p role=\"status\">Showing results for page {page} of {pageCount}.</p>\n    <Pagination page={page} pageCount={pageCount} onPageChange={setPage} variant={variant} showFirstLast={showFirstLast} ariaLabel=\"Results pages\"/>\n  </div>;\n}\n";
 
 /***/ },
 
 /***/ 5001
 (module) {
 
-module.exports = "import { CollapsiblePanel } from \"dear-imreact\";\r\nexport default function Example() {\r\n  return (\r\n    <CollapsiblePanel title=\"Display options\" headingLevel={4}>\r\n      <label>\r\n        <input type=\"checkbox\" />\r\n        {\" Show grid\"}\r\n      </label>{\" \"}\r\n      <label>\r\n        <input type=\"checkbox\" />\r\n        {\" Show guides\"}\r\n      </label>\r\n    </CollapsiblePanel>\r\n  );\r\n}\r\n";
+module.exports = "import { CollapsiblePanel } from \"dear-imreact\";\nexport default function Example() {\n  return (\n    <CollapsiblePanel title=\"Display options\" headingLevel={4}>\n      <label>\n        <input type=\"checkbox\" />\n        {\" Show grid\"}\n      </label>{\" \"}\n      <label>\n        <input type=\"checkbox\" />\n        {\" Show guides\"}\n      </label>\n    </CollapsiblePanel>\n  );\n}\n";
 
 /***/ },
 
 /***/ 808
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { CollapsiblePanel, lightPanelTheme } from \"dear-imreact\";\r\nexport default function Example() {\r\n  const [open, setOpen] = useState(false);\r\n  return (\r\n    <>\r\n      <button type=\"button\" onClick={() => setOpen(!open)}>\r\n        {open ? \"Close externally\" : \"Open externally\"}\r\n      </button>\r\n      <div\r\n        style={{\r\n          marginTop: 10,\r\n        }}\r\n      >\r\n        <CollapsiblePanel\r\n          title=\"Preview settings\"\r\n          headingLevel={4}\r\n          open={open}\r\n          onOpenChange={setOpen}\r\n          theme={{\r\n            ...lightPanelTheme,\r\n            radius: \"4px\",\r\n            maxBodyHeight: \"110px\",\r\n          }}\r\n          renderIndicator={(expanded) => (expanded ? \"−\" : \"+\")}\r\n        >\r\n          <label>\r\n            <input type=\"checkbox\" />\r\n            {\" Show preview labels\"}\r\n          </label>\r\n        </CollapsiblePanel>\r\n      </div>\r\n    </>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { CollapsiblePanel, lightPanelTheme } from \"dear-imreact\";\nexport default function Example() {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <button type=\"button\" onClick={() => setOpen(!open)}>\n        {open ? \"Close externally\" : \"Open externally\"}\n      </button>\n      <div\n        style={{\n          marginTop: 10,\n        }}\n      >\n        <CollapsiblePanel\n          title=\"Preview settings\"\n          headingLevel={4}\n          open={open}\n          onOpenChange={setOpen}\n          theme={{\n            ...lightPanelTheme,\n            radius: \"4px\",\n            maxBodyHeight: \"110px\",\n          }}\n          renderIndicator={(expanded) => (expanded ? \"−\" : \"+\")}\n        >\n          <label>\n            <input type=\"checkbox\" />\n            {\" Show preview labels\"}\n          </label>\n        </CollapsiblePanel>\n      </div>\n    </>\n  );\n}\n";
 
 /***/ },
 
 /***/ 2036
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { QuickActions } from \"dear-imreact\";\r\nexport default function Example() {\r\n  const [saved, setSaved] = useState(false);\r\n  return (\r\n    <QuickActions\r\n      label=\"Pop-out actions\"\r\n      presentation=\"adjacent\"\r\n      actions={[\r\n        {\r\n          id: \"pin\",\r\n          label: \"Pin note\",\r\n          icon: \"◆\",\r\n          pressed: saved,\r\n          onAction: () => setSaved((value) => !value),\r\n        },\r\n      ]}\r\n    >\r\n      <section\r\n        aria-label=\"Note preview\"\r\n        style={{\r\n          minHeight: 98,\r\n          padding: \"14px 44px 14px 14px\",\r\n          border: \"1px solid #7893b8\",\r\n          borderRadius: \"var(--di-action-frame-radius)\",\r\n          background: \"#244664\",\r\n          color: \"#f5fbff\",\r\n        }}\r\n      >\r\n        <strong>Note preview</strong>\r\n        <div role=\"status\">\r\n          {saved ? \"Note pinned\" : \"The controls extend from the side.\"}\r\n        </div>\r\n      </section>\r\n    </QuickActions>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { QuickActions } from \"dear-imreact\";\nexport default function Example() {\n  const [saved, setSaved] = useState(false);\n  return (\n    <QuickActions\n      label=\"Pop-out actions\"\n      presentation=\"adjacent\"\n      actions={[\n        {\n          id: \"pin\",\n          label: \"Pin note\",\n          icon: \"◆\",\n          pressed: saved,\n          onAction: () => setSaved((value) => !value),\n        },\n      ]}\n    >\n      <section\n        aria-label=\"Note preview\"\n        style={{\n          minHeight: 98,\n          padding: \"14px 44px 14px 14px\",\n          border: \"1px solid #7893b8\",\n          borderRadius: \"var(--di-action-frame-radius)\",\n          background: \"#244664\",\n          color: \"#f5fbff\",\n        }}\n      >\n        <strong>Note preview</strong>\n        <div role=\"status\">\n          {saved ? \"Note pinned\" : \"The controls extend from the side.\"}\n        </div>\n      </section>\n    </QuickActions>\n  );\n}\n";
 
 /***/ },
 
@@ -4834,140 +4870,140 @@ module.exports = "import React,{useState} from \"react\";\nimport {ResponsiveNav
 /***/ 5453
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { Ribbon } from \"dear-imreact\";\r\n\r\nconst grid = \"grid\";\r\nexport default function MixedRibbon() {\r\n  const [status, setStatus] = useState(\"Ready to edit.\");\r\n  const [guides, setGuides] = useState(true);\r\n  const [snap, setSnap] = useState(false);\r\n  const report = label => () => setStatus(label);\r\n  const command = (id, label, icon, size = \"compact\") =>\r\n    ({ id, label, icon, size, onAction: report(label + \" selected.\") });\r\n  return <>\r\n    <Ribbon label=\"Studio ribbon\" overflow=\"scroll\" menuSections={[\r\n      { id:\"file\", label:\"File\", items:[\r\n        { id:\"new\", label:\"New project\", onAction:report(\"New project selected.\") },\r\n        { id:\"open\", label:\"Open project\", onAction:report(\"Open project selected.\") },\r\n        { id:\"sep\", kind:\"separator\" },\r\n        { id:\"export\", label:\"Export PNG\", onAction:report(\"Export PNG selected.\") },\r\n      ] },\r\n    ]} tabs={[\r\n      { id:\"design\", label:\"Design\", groups:[\r\n        { id:\"create\", label:\"Create\", layout:grid, rows:3, commands:[\r\n          command(\"select\", \"Select\", \"↖\", \"large\"),\r\n          command(\"brush\", \"Brush\", \"✎\"), command(\"text\", \"Text\", \"T\"), command(\"shape\", \"Shape\", \"◇\"),\r\n          command(\"photo\", \"Place image\", \"▧\"), command(\"fill\", \"Fill\", \"◈\"), command(\"crop\", \"Crop\", \"⌗\"),\r\n        ] },\r\n        { id:\"arrange\", label:\"Arrange\", layout:grid, rows:2, commands:[\r\n          command(\"align\", \"Align\", \"≡\", \"large\"),\r\n          command(\"front\", \"Bring forward\", \"↑\"), command(\"back\", \"Send back\", \"↓\"),\r\n          command(\"group\", \"Group\", \"▣\"), command(\"distribute\", \"Distribute\", \"⋮\"),\r\n        ] },\r\n        { id:\"history\", label:\"History\", layout:grid, rows:3, commands:[\r\n          command(\"undo\", \"Undo\", \"↶\"), { ...command(\"redo\", \"Redo\", \"↷\"), disabled:true },\r\n        ] },\r\n      ] },\r\n      { id:\"view\", label:\"View\", groups:[\r\n        { id:\"zoom\", label:\"Zoom\", layout:grid, rows:2, commands:[\r\n          command(\"fit\",\"Fit canvas\",\"⛶\",\"large\"), command(\"in\",\"Zoom in\",\"+\"), command(\"out\",\"Zoom out\",\"−\"),\r\n        ] },\r\n        { id:\"display\", label:\"Display\", commands:[\r\n          { id:\"guides\", label:\"Guides\", icon:\"⌗\", pressed:guides, onAction:() => {\r\n            setGuides(!guides); setStatus(guides ? \"Guides hidden.\" : \"Guides shown.\");\r\n          } },\r\n          { id:\"snap\", label:\"Snap\", icon:\"⊹\", pressed:snap, onAction:() => {\r\n            setSnap(!snap); setStatus(snap ? \"Snap off.\" : \"Snap on.\");\r\n          } },\r\n        ] },\r\n      ] },\r\n    ]}/>\r\n    <p role=\"status\">{status}</p>\r\n    <small>On narrow panels, scroll across the command groups or tab through the tools.</small>\r\n  </>;\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { Ribbon } from \"dear-imreact\";\n\nconst grid = \"grid\";\nexport default function MixedRibbon() {\n  const [status, setStatus] = useState(\"Ready to edit.\");\n  const [guides, setGuides] = useState(true);\n  const [snap, setSnap] = useState(false);\n  const report = label => () => setStatus(label);\n  const command = (id, label, icon, size = \"compact\") =>\n    ({ id, label, icon, size, onAction: report(label + \" selected.\") });\n  return <>\n    <Ribbon label=\"Studio ribbon\" overflow=\"scroll\" menuSections={[\n      { id:\"file\", label:\"File\", items:[\n        { id:\"new\", label:\"New project\", onAction:report(\"New project selected.\") },\n        { id:\"open\", label:\"Open project\", onAction:report(\"Open project selected.\") },\n        { id:\"sep\", kind:\"separator\" },\n        { id:\"export\", label:\"Export PNG\", onAction:report(\"Export PNG selected.\") },\n      ] },\n    ]} tabs={[\n      { id:\"design\", label:\"Design\", groups:[\n        { id:\"create\", label:\"Create\", layout:grid, rows:3, commands:[\n          command(\"select\", \"Select\", \"↖\", \"large\"),\n          command(\"brush\", \"Brush\", \"✎\"), command(\"text\", \"Text\", \"T\"), command(\"shape\", \"Shape\", \"◇\"),\n          command(\"photo\", \"Place image\", \"▧\"), command(\"fill\", \"Fill\", \"◈\"), command(\"crop\", \"Crop\", \"⌗\"),\n        ] },\n        { id:\"arrange\", label:\"Arrange\", layout:grid, rows:2, commands:[\n          command(\"align\", \"Align\", \"≡\", \"large\"),\n          command(\"front\", \"Bring forward\", \"↑\"), command(\"back\", \"Send back\", \"↓\"),\n          command(\"group\", \"Group\", \"▣\"), command(\"distribute\", \"Distribute\", \"⋮\"),\n        ] },\n        { id:\"history\", label:\"History\", layout:grid, rows:3, commands:[\n          command(\"undo\", \"Undo\", \"↶\"), { ...command(\"redo\", \"Redo\", \"↷\"), disabled:true },\n        ] },\n      ] },\n      { id:\"view\", label:\"View\", groups:[\n        { id:\"zoom\", label:\"Zoom\", layout:grid, rows:2, commands:[\n          command(\"fit\",\"Fit canvas\",\"⛶\",\"large\"), command(\"in\",\"Zoom in\",\"+\"), command(\"out\",\"Zoom out\",\"−\"),\n        ] },\n        { id:\"display\", label:\"Display\", commands:[\n          { id:\"guides\", label:\"Guides\", icon:\"⌗\", pressed:guides, onAction:() => {\n            setGuides(!guides); setStatus(guides ? \"Guides hidden.\" : \"Guides shown.\");\n          } },\n          { id:\"snap\", label:\"Snap\", icon:\"⊹\", pressed:snap, onAction:() => {\n            setSnap(!snap); setStatus(snap ? \"Snap off.\" : \"Snap on.\");\n          } },\n        ] },\n      ] },\n    ]}/>\n    <p role=\"status\">{status}</p>\n    <small>On narrow panels, scroll across the command groups or tab through the tools.</small>\n  </>;\n}\n";
 
 /***/ },
 
 /***/ 3994
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { Ribbon } from \"dear-imreact\";\r\n\r\nconst grid = \"grid\";\r\nexport default function ResponsiveRibbon() {\r\n  const [status, setStatus] = useState(\"Ready to edit.\");\r\n  const [guides, setGuides] = useState(true);\r\n  const [snap, setSnap] = useState(false);\r\n  const [constrained, setConstrained] = useState(true);\r\n  const report = label => () => setStatus(label);\r\n  const command = (id, label, icon, size = \"compact\") =>\r\n    ({ id, label, icon, size, onAction: report(label + \" selected.\") });\r\n  return <>\r\n    <button type=\"button\" onClick={() => setConstrained(!constrained)} aria-pressed={constrained}>Constrain ribbon</button>\r\n    <div style={{maxWidth:constrained ? 420 : \"none\"}}>\r\n    <Ribbon label=\"Responsive ribbon\" overflow=\"menu\" menuSections={[\r\n      { id:\"file\", label:\"File\", items:[\r\n        { id:\"new\", label:\"New project\", onAction:report(\"New project selected.\") },\r\n        { id:\"open\", label:\"Open project\", onAction:report(\"Open project selected.\") },\r\n        { id:\"sep\", kind:\"separator\" },\r\n        { id:\"export\", label:\"Export PNG\", onAction:report(\"Export PNG selected.\") },\r\n      ] },\r\n    ]} tabs={[\r\n      { id:\"design\", label:\"Design\", groups:[\r\n        { id:\"create\", label:\"Create\", layout:grid, rows:3, commands:[\r\n          command(\"select\", \"Select\", \"↖\", \"large\"),\r\n          command(\"brush\", \"Brush\", \"✎\"), command(\"text\", \"Text\", \"T\"), command(\"shape\", \"Shape\", \"◇\"),\r\n          command(\"photo\", \"Place image\", \"▧\"), command(\"fill\", \"Fill\", \"◈\"), command(\"crop\", \"Crop\", \"⌗\"),\r\n        ] },\r\n        { id:\"arrange\", label:\"Arrange\", layout:grid, rows:2, commands:[\r\n          command(\"align\", \"Align\", \"≡\", \"large\"),\r\n          command(\"front\", \"Bring forward\", \"↑\"), command(\"back\", \"Send back\", \"↓\"),\r\n          command(\"group\", \"Group\", \"▣\"), command(\"distribute\", \"Distribute\", \"⋮\"),\r\n        ] },\r\n        { id:\"history\", label:\"History\", layout:grid, rows:3, commands:[\r\n          command(\"undo\", \"Undo\", \"↶\"), { ...command(\"redo\", \"Redo\", \"↷\"), disabled:true },\r\n        ] },\r\n      ] },\r\n      { id:\"view\", label:\"View\", groups:[\r\n        { id:\"zoom\", label:\"Zoom\", layout:grid, rows:2, commands:[\r\n          command(\"fit\",\"Fit canvas\",\"⛶\",\"large\"), command(\"in\",\"Zoom in\",\"+\"), command(\"out\",\"Zoom out\",\"−\"),\r\n        ] },\r\n        { id:\"display\", label:\"Display\", commands:[\r\n          { id:\"guides\", label:\"Guides\", icon:\"⌗\", pressed:guides, onAction:() => {\r\n            setGuides(!guides); setStatus(guides ? \"Guides hidden.\" : \"Guides shown.\");\r\n          } },\r\n          { id:\"snap\", label:\"Snap\", icon:\"⊹\", pressed:snap, onAction:() => {\r\n            setSnap(!snap); setStatus(snap ? \"Snap off.\" : \"Snap on.\");\r\n          } },\r\n        ] },\r\n      ] },\r\n    ]}/>\r\n    </div>\r\n    <p role=\"status\">{status}</p>\r\n    <small>Shrink the demo to reveal More. Widen it to restore the original command groups.</small>\r\n  </>;\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { Ribbon } from \"dear-imreact\";\n\nconst grid = \"grid\";\nexport default function ResponsiveRibbon() {\n  const [status, setStatus] = useState(\"Ready to edit.\");\n  const [guides, setGuides] = useState(true);\n  const [snap, setSnap] = useState(false);\n  const [constrained, setConstrained] = useState(true);\n  const report = label => () => setStatus(label);\n  const command = (id, label, icon, size = \"compact\") =>\n    ({ id, label, icon, size, onAction: report(label + \" selected.\") });\n  return <>\n    <button type=\"button\" onClick={() => setConstrained(!constrained)} aria-pressed={constrained}>Constrain ribbon</button>\n    <div style={{maxWidth:constrained ? 420 : \"none\"}}>\n    <Ribbon label=\"Responsive ribbon\" overflow=\"menu\" menuSections={[\n      { id:\"file\", label:\"File\", items:[\n        { id:\"new\", label:\"New project\", onAction:report(\"New project selected.\") },\n        { id:\"open\", label:\"Open project\", onAction:report(\"Open project selected.\") },\n        { id:\"sep\", kind:\"separator\" },\n        { id:\"export\", label:\"Export PNG\", onAction:report(\"Export PNG selected.\") },\n      ] },\n    ]} tabs={[\n      { id:\"design\", label:\"Design\", groups:[\n        { id:\"create\", label:\"Create\", layout:grid, rows:3, commands:[\n          command(\"select\", \"Select\", \"↖\", \"large\"),\n          command(\"brush\", \"Brush\", \"✎\"), command(\"text\", \"Text\", \"T\"), command(\"shape\", \"Shape\", \"◇\"),\n          command(\"photo\", \"Place image\", \"▧\"), command(\"fill\", \"Fill\", \"◈\"), command(\"crop\", \"Crop\", \"⌗\"),\n        ] },\n        { id:\"arrange\", label:\"Arrange\", layout:grid, rows:2, commands:[\n          command(\"align\", \"Align\", \"≡\", \"large\"),\n          command(\"front\", \"Bring forward\", \"↑\"), command(\"back\", \"Send back\", \"↓\"),\n          command(\"group\", \"Group\", \"▣\"), command(\"distribute\", \"Distribute\", \"⋮\"),\n        ] },\n        { id:\"history\", label:\"History\", layout:grid, rows:3, commands:[\n          command(\"undo\", \"Undo\", \"↶\"), { ...command(\"redo\", \"Redo\", \"↷\"), disabled:true },\n        ] },\n      ] },\n      { id:\"view\", label:\"View\", groups:[\n        { id:\"zoom\", label:\"Zoom\", layout:grid, rows:2, commands:[\n          command(\"fit\",\"Fit canvas\",\"⛶\",\"large\"), command(\"in\",\"Zoom in\",\"+\"), command(\"out\",\"Zoom out\",\"−\"),\n        ] },\n        { id:\"display\", label:\"Display\", commands:[\n          { id:\"guides\", label:\"Guides\", icon:\"⌗\", pressed:guides, onAction:() => {\n            setGuides(!guides); setStatus(guides ? \"Guides hidden.\" : \"Guides shown.\");\n          } },\n          { id:\"snap\", label:\"Snap\", icon:\"⊹\", pressed:snap, onAction:() => {\n            setSnap(!snap); setStatus(snap ? \"Snap off.\" : \"Snap on.\");\n          } },\n        ] },\n      ] },\n    ]}/>\n    </div>\n    <p role=\"status\">{status}</p>\n    <small>Shrink the demo to reveal More. Widen it to restore the original command groups.</small>\n  </>;\n}\n";
 
 /***/ },
 
 /***/ 7303
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { Ribbon } from \"dear-imreact\";\r\n\r\nexport default function Example() {\r\n  const [bold, setBold] = useState(false);\r\n  const [status, setStatus] = useState(\"Choose a ribbon command.\");\r\n  return (\r\n    <>\r\n      <Ribbon\r\n        title=\"Document Editor\"\r\n        label=\"Document ribbon\"\r\n        defaultTab=\"home\"\r\n        tabs={[\r\n          { id: \"home\", label: \"Home\", groups: [\r\n            { id: \"clipboard\", label: \"Clipboard\", commands: [\r\n              { id: \"paste\", label: \"Paste\", icon: \"▣\", onAction: () => setStatus(\"Content pasted.\") },\r\n              { id: \"copy\", label: \"Copy\", icon: \"▧\", onAction: () => setStatus(\"Selection copied.\") },\r\n            ] },\r\n            { id: \"format\", label: \"Formatting\", commands: [\r\n              { id: \"bold\", label: \"Bold\", icon: \"B\", pressed: bold, onAction: () => {\r\n                setStatus(bold ? \"Bold turned off.\" : \"Bold turned on.\");\r\n                setBold(!bold);\r\n              } },\r\n            ] },\r\n          ] },\r\n          { id: \"insert\", label: \"Insert\", groups: [\r\n            { id: \"objects\", label: \"Objects\", commands: [\r\n              { id: \"table\", label: \"Table\", icon: \"▦\", onAction: () => setStatus(\"Table inserted.\") },\r\n              { id: \"picture\", label: \"Picture\", icon: \"▨\", onAction: () => setStatus(\"Picture inserted.\") },\r\n            ] },\r\n          ] },\r\n        ]}\r\n      />\r\n      <p role=\"status\">{status}</p>\r\n    </>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { Ribbon } from \"dear-imreact\";\n\nexport default function Example() {\n  const [bold, setBold] = useState(false);\n  const [status, setStatus] = useState(\"Choose a ribbon command.\");\n  return (\n    <>\n      <Ribbon\n        title=\"Document Editor\"\n        label=\"Document ribbon\"\n        defaultTab=\"home\"\n        tabs={[\n          { id: \"home\", label: \"Home\", groups: [\n            { id: \"clipboard\", label: \"Clipboard\", commands: [\n              { id: \"paste\", label: \"Paste\", icon: \"▣\", onAction: () => setStatus(\"Content pasted.\") },\n              { id: \"copy\", label: \"Copy\", icon: \"▧\", onAction: () => setStatus(\"Selection copied.\") },\n            ] },\n            { id: \"format\", label: \"Formatting\", commands: [\n              { id: \"bold\", label: \"Bold\", icon: \"B\", pressed: bold, onAction: () => {\n                setStatus(bold ? \"Bold turned off.\" : \"Bold turned on.\");\n                setBold(!bold);\n              } },\n            ] },\n          ] },\n          { id: \"insert\", label: \"Insert\", groups: [\n            { id: \"objects\", label: \"Objects\", commands: [\n              { id: \"table\", label: \"Table\", icon: \"▦\", onAction: () => setStatus(\"Table inserted.\") },\n              { id: \"picture\", label: \"Picture\", icon: \"▨\", onAction: () => setStatus(\"Picture inserted.\") },\n            ] },\n          ] },\n        ]}\n      />\n      <p role=\"status\">{status}</p>\n    </>\n  );\n}\n";
 
 /***/ },
 
 /***/ 9109
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { QuickActions } from \"dear-imreact\";\r\nexport default function Example() {\r\n  const [muted, setMuted] = useState(false);\r\n  return (\r\n    <QuickActions\r\n      label=\"Notification actions\"\r\n      presentation=\"overlay\"\r\n      actions={[\r\n        {\r\n          id: \"mute\",\r\n          label: \"Mute notifications\",\r\n          icon: \"◐\",\r\n          pressed: muted,\r\n          onAction: () => setMuted((value) => !value),\r\n        },\r\n        {\r\n          id: \"archive\",\r\n          label: \"Archive (unavailable)\",\r\n          icon: \"▣\",\r\n          disabled: true,\r\n          onAction: () => {},\r\n        },\r\n      ]}\r\n    >\r\n      <div\r\n        style={{\r\n          border: \"1px solid currentColor\",\r\n          borderRadius: \"var(--di-action-frame-radius)\",\r\n          minHeight: 78,\r\n          padding: \"12px 42px 12px 12px\",\r\n        }}\r\n      >\r\n        <strong>Release alerts</strong>\r\n        <div role=\"status\">\r\n          {muted ? \"Notifications muted\" : \"Notifications on\"}\r\n        </div>\r\n      </div>\r\n    </QuickActions>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { QuickActions } from \"dear-imreact\";\nexport default function Example() {\n  const [muted, setMuted] = useState(false);\n  return (\n    <QuickActions\n      label=\"Notification actions\"\n      presentation=\"overlay\"\n      actions={[\n        {\n          id: \"mute\",\n          label: \"Mute notifications\",\n          icon: \"◐\",\n          pressed: muted,\n          onAction: () => setMuted((value) => !value),\n        },\n        {\n          id: \"archive\",\n          label: \"Archive (unavailable)\",\n          icon: \"▣\",\n          disabled: true,\n          onAction: () => {},\n        },\n      ]}\n    >\n      <div\n        style={{\n          border: \"1px solid currentColor\",\n          borderRadius: \"var(--di-action-frame-radius)\",\n          minHeight: 78,\n          padding: \"12px 42px 12px 12px\",\n        }}\n      >\n        <strong>Release alerts</strong>\n        <div role=\"status\">\n          {muted ? \"Notifications muted\" : \"Notifications on\"}\n        </div>\n      </div>\n    </QuickActions>\n  );\n}\n";
 
 /***/ },
 
 /***/ 2067
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { SchemaForm } from \"dear-imreact\";\r\n\r\nexport default function Example() {\r\n  const [settings, setSettings] = useState({ volume: 70, cue: true, balance: 0, limiter: true });\r\n  const [advanced, setAdvanced] = useState(false);\r\n  const [locked, setLocked] = useState(false);\r\n  const sections = [\r\n    {\r\n      id: \"playback\",\r\n      label: \"Playback\",\r\n      fields: [\r\n        { name: \"volume\", type: \"number\", control: \"slider\", label: \"Master volume\", min: 0, max: 100 },\r\n        { name: \"cue\", type: \"checkbox\", label: \"Play cue sounds\" },\r\n      ],\r\n    },\r\n    {\r\n      id: \"mix\",\r\n      label: \"Advanced mix\",\r\n      disclosure: { open: advanced, onOpenChange: setAdvanced },\r\n      fields: [\r\n        { name: \"balance\", type: \"number\", control: \"slider\", label: \"Stereo balance\", min: -50, max: 50 },\r\n        { name: \"limiter\", type: \"checkbox\", label: \"Prevent clipping\" },\r\n      ],\r\n    },\r\n  ];\r\n  return (\r\n    <div>\r\n      <p>\r\n        <button type=\"button\" onClick={() => setAdvanced(!advanced)}>\r\n          {advanced ? \"Hide advanced mix\" : \"Show advanced mix\"}\r\n        </button>{\" \"}\r\n        <label><input type=\"checkbox\" checked={locked} onChange={(event) => setLocked(event.target.checked)} /> Lock settings</label>\r\n      </p>\r\n      <SchemaForm label=\"Audio settings\" sections={sections} values={settings} disabled={locked} onChange={setSettings} />\r\n    </div>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { SchemaForm } from \"dear-imreact\";\n\nexport default function Example() {\n  const [settings, setSettings] = useState({ volume: 70, cue: true, balance: 0, limiter: true });\n  const [advanced, setAdvanced] = useState(false);\n  const [locked, setLocked] = useState(false);\n  const sections = [\n    {\n      id: \"playback\",\n      label: \"Playback\",\n      fields: [\n        { name: \"volume\", type: \"number\", control: \"slider\", label: \"Master volume\", min: 0, max: 100 },\n        { name: \"cue\", type: \"checkbox\", label: \"Play cue sounds\" },\n      ],\n    },\n    {\n      id: \"mix\",\n      label: \"Advanced mix\",\n      disclosure: { open: advanced, onOpenChange: setAdvanced },\n      fields: [\n        { name: \"balance\", type: \"number\", control: \"slider\", label: \"Stereo balance\", min: -50, max: 50 },\n        { name: \"limiter\", type: \"checkbox\", label: \"Prevent clipping\" },\n      ],\n    },\n  ];\n  return (\n    <div>\n      <p>\n        <button type=\"button\" onClick={() => setAdvanced(!advanced)}>\n          {advanced ? \"Hide advanced mix\" : \"Show advanced mix\"}\n        </button>{\" \"}\n        <label><input type=\"checkbox\" checked={locked} onChange={(event) => setLocked(event.target.checked)} /> Lock settings</label>\n      </p>\n      <SchemaForm label=\"Audio settings\" sections={sections} values={settings} disabled={locked} onChange={setSettings} />\n    </div>\n  );\n}\n";
 
 /***/ },
 
 /***/ 1315
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { EditableList, SchemaForm } from \"dear-imreact\";\r\n\r\nconst sections = [\r\n  {\r\n    id: \"light\",\r\n    label: \"Studio light\",\r\n    fields: [\r\n      { name: \"name\", type: \"text\", label: \"Name\" },\r\n      { name: \"intensity\", type: \"number\", control: \"slider\", label: \"Intensity\", min: 0, max: 100 },\r\n\r\n      { name: \"channels\", type: \"number\", label: \"Channels\", min: 1, max: 16 },\r\n      { name: \"shadows\", type: \"checkbox\", label: \"Cast shadows\" },\r\n    ],\r\n  },\r\n  {\r\n    id: \"advanced\",\r\n    label: \"Advanced properties\",\r\n    disclosure: { defaultOpen: false },\r\n    fields: [\r\n      { name: \"offset\", type: \"number\", control: \"scrub\", label: \"Offset\", min: -30, max: 30,\r\n        description: \"Drag the number box left or right, or click to type.\" },\r\n      { name: \"rotation\", type: \"number\", control: \"dial\", label: \"Rotation\", min: 0, max: 360,\r\n        description: \"Drag the dial or use the arrow keys.\" },\r\n    ],\r\n  },\r\n  {\r\n    id: \"groups\",\r\n    label: \"Organization\",\r\n    fields: [\r\n      { name: \"tags\", type: \"custom\", label: \"Tags\", render: ({ values, setValue, disabled }) => (\r\n        <EditableList\r\n          label=\"Light tags\"\r\n          items={values.tags}\r\n          getItemId={(item) => item.id}\r\n          renderItem={(item) => item.name}\r\n          onAdd={disabled ? undefined : () => setValue(\"tags\", [\r\n            ...values.tags, { id: crypto.randomUUID(), name: \"New tag\" },\r\n          ])}\r\n          onRemove={disabled ? undefined : (item) => setValue(\"tags\", values.tags.filter((tag) => tag.id !== item.id))}\r\n        />\r\n      ) },\r\n    ],\r\n  },\r\n];\r\n\r\nexport default function Example() {\r\n  const [values, setValues] = useState({\r\n    name: \"\",\r\n    intensity: 65,\r\n    offset: 8,\r\n    rotation: 245,\r\n    channels: 3,\r\n    shadows: true,\r\n    tags: [{ id: \"key\", name: \"Key light\" }],\r\n  });\r\n  const [validated,setValidated] = useState(false);\r\n  const errors = validated ? {\r\n    name: values.name.trim() ? undefined : \"Enter a name for this light.\",\r\n    rotation: values.rotation <= 180 ? undefined : \"Set a rotation of 180° or less for this rig.\",\r\n  } : undefined;\r\n  return <form noValidate onSubmit={event=>{event.preventDefault();setValidated(true);}}>\r\n    <p>Submit the settings to see missing or out-of-range fields, then use the summary to jump to them.</p>\r\n    <SchemaForm label=\"Light settings\" sections={sections} values={values} onChange={setValues} errors={errors} />\r\n    <button type=\"submit\">Validate settings</button>\r\n  </form>;\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { EditableList, SchemaForm } from \"dear-imreact\";\n\nconst sections = [\n  {\n    id: \"light\",\n    label: \"Studio light\",\n    fields: [\n      { name: \"name\", type: \"text\", label: \"Name\" },\n      { name: \"intensity\", type: \"number\", control: \"slider\", label: \"Intensity\", min: 0, max: 100 },\n\n      { name: \"channels\", type: \"number\", label: \"Channels\", min: 1, max: 16 },\n      { name: \"shadows\", type: \"checkbox\", label: \"Cast shadows\" },\n    ],\n  },\n  {\n    id: \"advanced\",\n    label: \"Advanced properties\",\n    disclosure: { defaultOpen: false },\n    fields: [\n      { name: \"offset\", type: \"number\", control: \"scrub\", label: \"Offset\", min: -30, max: 30,\n        description: \"Drag the number box left or right, or click to type.\" },\n      { name: \"rotation\", type: \"number\", control: \"dial\", label: \"Rotation\", min: 0, max: 360,\n        description: \"Drag the dial or use the arrow keys.\" },\n    ],\n  },\n  {\n    id: \"groups\",\n    label: \"Organization\",\n    fields: [\n      { name: \"tags\", type: \"custom\", label: \"Tags\", render: ({ values, setValue, disabled }) => (\n        <EditableList\n          label=\"Light tags\"\n          items={values.tags}\n          getItemId={(item) => item.id}\n          renderItem={(item) => item.name}\n          onAdd={disabled ? undefined : () => setValue(\"tags\", [\n            ...values.tags, { id: crypto.randomUUID(), name: \"New tag\" },\n          ])}\n          onRemove={disabled ? undefined : (item) => setValue(\"tags\", values.tags.filter((tag) => tag.id !== item.id))}\n        />\n      ) },\n    ],\n  },\n];\n\nexport default function Example() {\n  const [values, setValues] = useState({\n    name: \"\",\n    intensity: 65,\n    offset: 8,\n    rotation: 245,\n    channels: 3,\n    shadows: true,\n    tags: [{ id: \"key\", name: \"Key light\" }],\n  });\n  const [validated,setValidated] = useState(false);\n  const errors = validated ? {\n    name: values.name.trim() ? undefined : \"Enter a name for this light.\",\n    rotation: values.rotation <= 180 ? undefined : \"Set a rotation of 180° or less for this rig.\",\n  } : undefined;\n  return <form noValidate onSubmit={event=>{event.preventDefault();setValidated(true);}}>\n    <p>Submit the settings to see missing or out-of-range fields, then use the summary to jump to them.</p>\n    <SchemaForm label=\"Light settings\" sections={sections} values={values} onChange={setValues} errors={errors} />\n    <button type=\"submit\">Validate settings</button>\n  </form>;\n}\n";
 
 /***/ },
 
 /***/ 3636
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { SchemaForm } from \"dear-imreact\";\r\n\r\nconst sections = [{\r\n  id: \"public-profile\",\r\n  label: \"Public profile\",\r\n  fields: [\r\n    { name: \"displayName\", type: \"text\", label: \"Display name\" },\r\n    { name: \"bio\", type: \"text\", control: \"textarea\", label: \"Bio\" },\r\n    { name: \"showStatus\", type: \"checkbox\", label: \"Show online status\" },\r\n  ],\r\n}];\r\n\r\nexport default function Example() {\r\n  const [values, setValues] = useState({ displayName: \"Morgan\", bio: \"I build games.\", showStatus: true });\r\n  const [saved, setSaved] = useState(\"\");\r\n  return (\r\n    <form onSubmit={(event) => { event.preventDefault(); setSaved(JSON.stringify(values)); }}>\r\n      <SchemaForm label=\"Profile fields\" sections={sections} values={values} onChange={setValues} />\r\n      <p><button type=\"submit\">Save preview</button></p>\r\n      <output aria-live=\"polite\">{saved}</output>\r\n    </form>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { SchemaForm } from \"dear-imreact\";\n\nconst sections = [{\n  id: \"public-profile\",\n  label: \"Public profile\",\n  fields: [\n    { name: \"displayName\", type: \"text\", label: \"Display name\" },\n    { name: \"bio\", type: \"text\", control: \"textarea\", label: \"Bio\" },\n    { name: \"showStatus\", type: \"checkbox\", label: \"Show online status\" },\n  ],\n}];\n\nexport default function Example() {\n  const [values, setValues] = useState({ displayName: \"Morgan\", bio: \"I build games.\", showStatus: true });\n  const [saved, setSaved] = useState(\"\");\n  return (\n    <form onSubmit={(event) => { event.preventDefault(); setSaved(JSON.stringify(values)); }}>\n      <SchemaForm label=\"Profile fields\" sections={sections} values={values} onChange={setValues} />\n      <p><button type=\"submit\">Save preview</button></p>\n      <output aria-live=\"polite\">{saved}</output>\n    </form>\n  );\n}\n";
 
 /***/ },
 
 /***/ 1233
 (module) {
 
-module.exports = "import React, {useRef,useState} from \"react\";\r\nimport {Modal,SearchablePalette} from \"../../dist/index.js\";\r\n\r\nconst commands = [\r\n  {id:\"navigation\", label:\"Navigation\", items:[\r\n    {id:\"outline\", label:\"Go to Outline\", keywords:[\"symbol\",\"jump\"]},\r\n    {id:\"recent\", label:\"Open Recent\", keywords:[\"history\"], description:\"Show recently opened work\"}\r\n  ]},\r\n  {id:\"editing\", label:\"Editing\", items:[\r\n    {id:\"format\", label:\"Format Draft\", keywords:[\"indent\",\"style\"]},\r\n    {id:\"publish\", label:\"Publish Draft\", disabled:true, description:\"Unavailable in this preview\"}\r\n  ]}\r\n];\r\n\r\nconst widgets = [\r\n  {id:\"data\", label:\"Data\", items:[\r\n    {id:\"chart\", label:\"Line Chart\", keywords:[\"trend\",\"time series\"], description:\"Show a trend over time\"},\r\n    {id:\"table\", label:\"Table\", keywords:[\"grid\",\"rows\"]}\r\n  ]},\r\n  {id:\"notes\", label:\"Notes\", items:[\r\n    {id:\"note\", label:\"Text Card\", keywords:[\"annotation\",\"notes\"]},\r\n    {id:\"picture\", label:\"Image Card\", disabled:true, description:\"Demo asset source unavailable\"}\r\n  ]}\r\n];\r\n\r\nfunction Example({groups, label, noun}) {\r\n  const [result, setResult] = useState(\"Nothing selected yet.\");\r\n  return <>\r\n    <SearchablePalette label={label} groups={groups}\r\n      onActivate={id => {\r\n        const item = groups.flatMap(group => group.items).find(item => item.id === id);\r\n        setResult(noun + \": \" + item.label);\r\n      }}/>\r\n    <p role=\"status\">{result}</p>\r\n  </>;\r\n}\r\nexport default function CommandPaletteDemo() {\r\n  const [open, setOpen] = useState(false);\r\n  const [result, setResult] = useState(\"Nothing selected yet.\");\r\n  const search = useRef(null);\r\n  return <>\r\n    <button type=\"button\" onClick={() => setOpen(true)}>Open command palette</button>\r\n    <p role=\"status\">{result}</p>\r\n    <Modal open={open} title=\"Command palette\" onOpenChange={setOpen} initialFocusRef={search}>\r\n      {open && <SearchablePalette label=\"Search commands\" groups={commands} inputRef={search}\r\n        onEscape={() => setOpen(false)}\r\n        onActivate={id => {\r\n          const item = commands.flatMap(group => group.items).find(item => item.id === id);\r\n          setResult(\"Host received command: \" + item.label);\r\n          setOpen(false);\r\n        }}/>}\r\n    </Modal>\r\n  </>;\r\n}\r\nexport function WidgetPaletteDemo() {\r\n  return <Example groups={widgets} label=\"Search widgets\" noun=\"Host received widget\"/>;\r\n}\r\n";
+module.exports = "import React, {useRef,useState} from \"react\";\nimport {Modal,SearchablePalette} from \"../../dist/index.js\";\n\nconst commands = [\n  {id:\"navigation\", label:\"Navigation\", items:[\n    {id:\"outline\", label:\"Go to Outline\", keywords:[\"symbol\",\"jump\"]},\n    {id:\"recent\", label:\"Open Recent\", keywords:[\"history\"], description:\"Show recently opened work\"}\n  ]},\n  {id:\"editing\", label:\"Editing\", items:[\n    {id:\"format\", label:\"Format Draft\", keywords:[\"indent\",\"style\"]},\n    {id:\"publish\", label:\"Publish Draft\", disabled:true, description:\"Unavailable in this preview\"}\n  ]}\n];\n\nconst widgets = [\n  {id:\"data\", label:\"Data\", items:[\n    {id:\"chart\", label:\"Line Chart\", keywords:[\"trend\",\"time series\"], description:\"Show a trend over time\"},\n    {id:\"table\", label:\"Table\", keywords:[\"grid\",\"rows\"]}\n  ]},\n  {id:\"notes\", label:\"Notes\", items:[\n    {id:\"note\", label:\"Text Card\", keywords:[\"annotation\",\"notes\"]},\n    {id:\"picture\", label:\"Image Card\", disabled:true, description:\"Demo asset source unavailable\"}\n  ]}\n];\n\nfunction Example({groups, label, noun}) {\n  const [result, setResult] = useState(\"Nothing selected yet.\");\n  return <>\n    <SearchablePalette label={label} groups={groups}\n      onActivate={id => {\n        const item = groups.flatMap(group => group.items).find(item => item.id === id);\n        setResult(noun + \": \" + item.label);\n      }}/>\n    <p role=\"status\">{result}</p>\n  </>;\n}\nexport default function CommandPaletteDemo() {\n  const [open, setOpen] = useState(false);\n  const [result, setResult] = useState(\"Nothing selected yet.\");\n  const search = useRef(null);\n  return <>\n    <button type=\"button\" onClick={() => setOpen(true)}>Open command palette</button>\n    <p role=\"status\">{result}</p>\n    <Modal open={open} title=\"Command palette\" onOpenChange={setOpen} initialFocusRef={search}>\n      {open && <SearchablePalette label=\"Search commands\" groups={commands} inputRef={search}\n        onEscape={() => setOpen(false)}\n        onActivate={id => {\n          const item = commands.flatMap(group => group.items).find(item => item.id === id);\n          setResult(\"Host received command: \" + item.label);\n          setOpen(false);\n        }}/>}\n    </Modal>\n  </>;\n}\nexport function WidgetPaletteDemo() {\n  return <Example groups={widgets} label=\"Search widgets\" noun=\"Host received widget\"/>;\n}\n";
 
 /***/ },
 
 /***/ 1940
 (module) {
 
-module.exports = "import React,{useState} from \"react\";\r\nimport {SplitButton} from \"dear-imreact\";\r\n\r\nexport default function SplitButtonDemo(){\r\n  const [result,setResult]=useState(\"No export requested.\");\r\n  return <div className=\"demo-toggle-stack\">\r\n    <SplitButton label=\"Export PNG\" menuLabel=\"Export formats\" onAction={()=>setResult(\"PNG selected.\")}\r\n      items={[\r\n        {id:\"svg\",label:\"Export SVG\",onSelect:()=>setResult(\"SVG selected.\")},\r\n        {id:\"pdf\",label:\"Export PDF\",disabled:true,onSelect:()=>{}},\r\n        {id:\"webp\",label:\"Export WebP\",onSelect:()=>setResult(\"WebP selected.\")},\r\n      ]} />\r\n    <small>Press the main button for PNG, or open Export formats. Use the arrow keys to pick a format and Escape to close.</small>\r\n    <p role=\"status\">{result}</p>\r\n  </div>;\r\n}\r\n";
+module.exports = "import React,{useState} from \"react\";\nimport {SplitButton} from \"dear-imreact\";\n\nexport default function SplitButtonDemo(){\n  const [result,setResult]=useState(\"No export requested.\");\n  return <div className=\"demo-toggle-stack\">\n    <SplitButton label=\"Export PNG\" menuLabel=\"Export formats\" onAction={()=>setResult(\"PNG selected.\")}\n      items={[\n        {id:\"svg\",label:\"Export SVG\",onSelect:()=>setResult(\"SVG selected.\")},\n        {id:\"pdf\",label:\"Export PDF\",disabled:true,onSelect:()=>{}},\n        {id:\"webp\",label:\"Export WebP\",onSelect:()=>setResult(\"WebP selected.\")},\n      ]} />\n    <small>Press the main button for PNG, or open Export formats. Use the arrow keys to pick a format and Escape to close.</small>\n    <p role=\"status\">{result}</p>\n  </div>;\n}\n";
 
 /***/ },
 
 /***/ 761
 (module) {
 
-module.exports = "import {useState} from \"react\";\r\nimport {SpreadsheetViewport,spreadsheetColumnName} from \"dear-imreact\";\r\n\r\nconst data=[\r\n [\"Region\",\"Revenue\",\"Margin\",\"Closed\"],\r\n [\"North\",12950.5,.237,new Date(Date.UTC(2026,0,15))],\r\n [\"West\",8791.25,.086,new Date(Date.UTC(2026,2,1))],\r\n [\"South\",16220,.31,new Date(Date.UTC(2026,3,9))],\r\n];\r\nconst format=[undefined,{kind:\"currency\",currency:\"USD\",locale:\"en-US\"},{kind:\"percent\",digits:1,locale:\"en-US\"},{kind:\"date\",locale:\"en-US\",timeZone:\"UTC\"}];\r\nconst palette={lagoon:\"Lagoon\",orchid:\"Orchid\",amber:\"Amber\"};\r\nconst borders={solid:\"Solid\",dashed:\"Dashed\",double:\"Double\"};\r\nconst families={sans:\"System sans\",serif:\"Georgia / serif\",mono:\"System monospace\"};\r\nconst font={sans:\"system-ui,sans-serif\",serif:\"Georgia,serif\",mono:\"ui-monospace,Consolas,monospace\"};\r\nconst defaults=[\r\n {color:\"lagoon\",border:\"solid\",family:\"sans\",weight:600,size:15},\r\n {color:\"orchid\",border:\"dashed\",family:\"serif\",weight:400,size:17},\r\n {color:\"amber\",border:\"double\",family:\"mono\",weight:700,size:13},\r\n];\r\n\r\nexport default function SpreadsheetCellStyles(){\r\n const [active,setActive]=useState({row:1,column:1});\r\n const [styles,setStyles]=useState({});\r\n const [formatted,setFormatted]=useState(true);\r\n const key=(r,c)=>r+\":\"+c;\r\n const styleFor=(r,c)=>styles[key(r,c)]??defaults[r-1];\r\n const current=styleFor(active.row,active.column);\r\n const name=spreadsheetColumnName(active.column)+(active.row+1);\r\n const change=(field,value)=>setStyles(prev=>({...prev,[key(active.row,active.column)]:{...current,[field]:value}}));\r\n return <section aria-label=\"Spreadsheet cell styles lab\" className=\"demo-sheet-styles\">\r\n  <fieldset>\r\n   <legend>Style cell <output aria-label=\"Styled cell\" data-sheet-style-cell>{name}</output></legend>\r\n   <label>Fill palette <select value={current.color} onChange={e=>change(\"color\",e.target.value)}>{Object.entries(palette).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>\r\n   <label>Border <select value={current.border} onChange={e=>change(\"border\",e.target.value)}>{Object.entries(borders).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>\r\n   <label>Typeface <select value={current.family} onChange={e=>change(\"family\",e.target.value)}>{Object.entries(families).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>\r\n   <label>Weight <select value={current.weight} onChange={e=>change(\"weight\",+e.target.value)}><option value={400}>Regular</option><option value={600}>Semibold</option><option value={700}>Bold</option></select></label>\r\n   <label>Size <select value={current.size} onChange={e=>change(\"size\",+e.target.value)}>{[13,15,17,19].map(size=><option key={size} value={size}>{size} px</option>)}</select></label>\r\n   <label><input type=\"checkbox\" checked={formatted} onChange={e=>setFormatted(e.target.checked)}/> Format values</label>\r\n  </fieldset>\r\n  <SpreadsheetViewport ariaLabel=\"Cell style example worksheet\" rowCount={data.length} columnCount={4}\r\n   className=\"demo-sheet-format-viewport\" rowHeight={42} columnWidth={126} active={active}\r\n   onCellMouseDown={(cell,e)=>{if(e.button!==0||cell.row===0)return;e.preventDefault();setActive(cell);e.currentTarget.focus({preventScroll:true});}}\r\n   onKeyDown={e=>{const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(!d)return;\r\n    e.preventDefault();setActive({row:Math.max(1,Math.min(data.length-1,active.row+d[0])),column:Math.max(0,Math.min(3,active.column+d[1]))});}}\r\n   getCell={(r,c)=>{\r\n    const value=data[r][c];\r\n    if(!r)return {value,className:\"demo-sheet-style-heading\"};\r\n    const visual=styleFor(r,c);\r\n    return {value,format:formatted?format[c]:undefined,\r\n      className:\"demo-sheet-style-cell\",\r\n      style:{backgroundColor:`var(--sheet-${visual.color}-fill)`,color:`var(--sheet-${visual.color}-ink)`,\r\n       borderBottom:`3px ${visual.border} var(--sheet-${visual.color}-edge)`,\r\n       fontFamily:font[visual.family],fontWeight:visual.weight,fontSize:visual.size}};\r\n   }}/>\r\n  <p>Click a data cell or use the arrow keys to pick one. Styling affects only that cell, not the stored value.</p>\r\n </section>;\r\n}\r\n";
+module.exports = "import {useState} from \"react\";\nimport {SpreadsheetViewport,spreadsheetColumnName} from \"dear-imreact\";\n\nconst data=[\n [\"Region\",\"Revenue\",\"Margin\",\"Closed\"],\n [\"North\",12950.5,.237,new Date(Date.UTC(2026,0,15))],\n [\"West\",8791.25,.086,new Date(Date.UTC(2026,2,1))],\n [\"South\",16220,.31,new Date(Date.UTC(2026,3,9))],\n];\nconst format=[undefined,{kind:\"currency\",currency:\"USD\",locale:\"en-US\"},{kind:\"percent\",digits:1,locale:\"en-US\"},{kind:\"date\",locale:\"en-US\",timeZone:\"UTC\"}];\nconst palette={lagoon:\"Lagoon\",orchid:\"Orchid\",amber:\"Amber\"};\nconst borders={solid:\"Solid\",dashed:\"Dashed\",double:\"Double\"};\nconst families={sans:\"System sans\",serif:\"Georgia / serif\",mono:\"System monospace\"};\nconst font={sans:\"system-ui,sans-serif\",serif:\"Georgia,serif\",mono:\"ui-monospace,Consolas,monospace\"};\nconst defaults=[\n {color:\"lagoon\",border:\"solid\",family:\"sans\",weight:600,size:15},\n {color:\"orchid\",border:\"dashed\",family:\"serif\",weight:400,size:17},\n {color:\"amber\",border:\"double\",family:\"mono\",weight:700,size:13},\n];\n\nexport default function SpreadsheetCellStyles(){\n const [active,setActive]=useState({row:1,column:1});\n const [styles,setStyles]=useState({});\n const [formatted,setFormatted]=useState(true);\n const key=(r,c)=>r+\":\"+c;\n const styleFor=(r,c)=>styles[key(r,c)]??defaults[r-1];\n const current=styleFor(active.row,active.column);\n const name=spreadsheetColumnName(active.column)+(active.row+1);\n const change=(field,value)=>setStyles(prev=>({...prev,[key(active.row,active.column)]:{...current,[field]:value}}));\n return <section aria-label=\"Spreadsheet cell styles lab\" className=\"demo-sheet-styles\">\n  <fieldset>\n   <legend>Style cell <output aria-label=\"Styled cell\" data-sheet-style-cell>{name}</output></legend>\n   <label>Fill palette <select value={current.color} onChange={e=>change(\"color\",e.target.value)}>{Object.entries(palette).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>\n   <label>Border <select value={current.border} onChange={e=>change(\"border\",e.target.value)}>{Object.entries(borders).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>\n   <label>Typeface <select value={current.family} onChange={e=>change(\"family\",e.target.value)}>{Object.entries(families).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>\n   <label>Weight <select value={current.weight} onChange={e=>change(\"weight\",+e.target.value)}><option value={400}>Regular</option><option value={600}>Semibold</option><option value={700}>Bold</option></select></label>\n   <label>Size <select value={current.size} onChange={e=>change(\"size\",+e.target.value)}>{[13,15,17,19].map(size=><option key={size} value={size}>{size} px</option>)}</select></label>\n   <label><input type=\"checkbox\" checked={formatted} onChange={e=>setFormatted(e.target.checked)}/> Format values</label>\n  </fieldset>\n  <SpreadsheetViewport ariaLabel=\"Cell style example worksheet\" rowCount={data.length} columnCount={4}\n   className=\"demo-sheet-format-viewport\" rowHeight={42} columnWidth={126} active={active}\n   onCellMouseDown={(cell,e)=>{if(e.button!==0||cell.row===0)return;e.preventDefault();setActive(cell);e.currentTarget.focus({preventScroll:true});}}\n   onKeyDown={e=>{const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(!d)return;\n    e.preventDefault();setActive({row:Math.max(1,Math.min(data.length-1,active.row+d[0])),column:Math.max(0,Math.min(3,active.column+d[1]))});}}\n   getCell={(r,c)=>{\n    const value=data[r][c];\n    if(!r)return {value,className:\"demo-sheet-style-heading\"};\n    const visual=styleFor(r,c);\n    return {value,format:formatted?format[c]:undefined,\n      className:\"demo-sheet-style-cell\",\n      style:{backgroundColor:`var(--sheet-${visual.color}-fill)`,color:`var(--sheet-${visual.color}-ink)`,\n       borderBottom:`3px ${visual.border} var(--sheet-${visual.color}-edge)`,\n       fontFamily:font[visual.family],fontWeight:visual.weight,fontSize:visual.size}};\n   }}/>\n  <p>Click a data cell or use the arrow keys to pick one. Styling affects only that cell, not the stored value.</p>\n </section>;\n}\n";
 
 /***/ },
 
 /***/ 3309
 (module) {
 
-module.exports = "import {useState} from \"react\";\r\nimport {SpreadsheetViewport} from \"dear-imreact\";\r\n\r\nconst data=[\r\n [\"Period\",\"Revenue\",\"Margin\",\"Closed\"],\r\n [\"North\",12950.5,.237,new Date(Date.UTC(2026,0,15))],\r\n [\"West\",8791.25,.086,new Date(Date.UTC(2026,2,1))],\r\n [\"South\",16220,.31,new Date(Date.UTC(2026,3,9))],\r\n [\"Total\",37961.75,.220,new Date(Date.UTC(2026,3,30))],\r\n];\r\nconst formats=[\r\n {kind:\"custom\",name:\"period\"}, {kind:\"currency\",currency:\"USD\",locale:\"en-US\"},\r\n {kind:\"percent\",digits:1,locale:\"en-US\"}, {kind:\"date\",dateStyle:\"medium\",locale:\"en-US\",timeZone:\"UTC\"},\r\n];\r\nexport default function SpreadsheetFormatting(){\r\n const [formatted,setFormatted]=useState(true);\r\n return <section className=\"demo-sheet-formatting\" aria-label=\"Spreadsheet formatting lab\">\r\n  <label><input type=\"checkbox\" checked={formatted} onChange={e=>setFormatted(e.target.checked)}/> Show formatting</label>\r\n  <SpreadsheetViewport ariaLabel=\"Formatting example worksheet\" rowCount={data.length} columnCount={4}\r\n    className=\"demo-sheet-format-viewport\" rowHeight={32} columnWidth={120} frozenRows={1}\r\n    formatCell={(value,meta)=>meta.kind===\"custom\"&&meta.name===\"period\"?\"Region: \"+value:undefined}\r\n    getCell={(r,c)=>{\r\n      const v=data[r][c], low=r>0&&c===2&&typeof v===\"number\"&&v<.1;\r\n      return {value:v,format:formatted&&r>0?formats[c]:undefined,\r\n        className:formatted?(r===0?\"demo-sheet-format-head\":r===data.length-1?\"demo-sheet-format-total\":low?\"demo-sheet-format-alert\":undefined):undefined};\r\n    }}/>\r\n  <p>The underlying values stay numbers and dates. Formatting changes only what the sheet displays.</p>\r\n </section>;\r\n}\r\n";
+module.exports = "import {useState} from \"react\";\nimport {SpreadsheetViewport} from \"dear-imreact\";\n\nconst data=[\n [\"Period\",\"Revenue\",\"Margin\",\"Closed\"],\n [\"North\",12950.5,.237,new Date(Date.UTC(2026,0,15))],\n [\"West\",8791.25,.086,new Date(Date.UTC(2026,2,1))],\n [\"South\",16220,.31,new Date(Date.UTC(2026,3,9))],\n [\"Total\",37961.75,.220,new Date(Date.UTC(2026,3,30))],\n];\nconst formats=[\n {kind:\"custom\",name:\"period\"}, {kind:\"currency\",currency:\"USD\",locale:\"en-US\"},\n {kind:\"percent\",digits:1,locale:\"en-US\"}, {kind:\"date\",dateStyle:\"medium\",locale:\"en-US\",timeZone:\"UTC\"},\n];\nexport default function SpreadsheetFormatting(){\n const [formatted,setFormatted]=useState(true);\n return <section className=\"demo-sheet-formatting\" aria-label=\"Spreadsheet formatting lab\">\n  <label><input type=\"checkbox\" checked={formatted} onChange={e=>setFormatted(e.target.checked)}/> Show formatting</label>\n  <SpreadsheetViewport ariaLabel=\"Formatting example worksheet\" rowCount={data.length} columnCount={4}\n    className=\"demo-sheet-format-viewport\" rowHeight={32} columnWidth={120} frozenRows={1}\n    formatCell={(value,meta)=>meta.kind===\"custom\"&&meta.name===\"period\"?\"Region: \"+value:undefined}\n    getCell={(r,c)=>{\n      const v=data[r][c], low=r>0&&c===2&&typeof v===\"number\"&&v<.1;\n      return {value:v,format:formatted&&r>0?formats[c]:undefined,\n        className:formatted?(r===0?\"demo-sheet-format-head\":r===data.length-1?\"demo-sheet-format-total\":low?\"demo-sheet-format-alert\":undefined):undefined};\n    }}/>\n  <p>The underlying values stay numbers and dates. Formatting changes only what the sheet displays.</p>\n </section>;\n}\n";
 
 /***/ },
 
 /***/ 489
 (module) {
 
-module.exports = "import {useState} from \"react\";\r\nimport {SpreadsheetViewport, spreadsheetColumnName} from \"dear-imreact\";\r\n\r\nconst rowCount=1200, columnCount=14, rowHeight=26, columnWidth=106;\r\nconst title=(r,c)=>r===0?[\"Week\",\"Channel\",\"Units\",\"Status\"][c]||\"Metric \"+(c+1):\r\n  c===0?\"Week \"+r:c===1?[\"Email\",\"Partner\",\"Store\"][r%3]:c===2?String((r*23)%640):c===3?(r%7?\"Ready\":\"Review\"):String((r*7+c*3)%100);\r\nconst key=(r,c)=>r+\":\"+c;\r\nconst bound=(v,max)=>Math.max(0,Math.min(max-1,v));\r\nexport default function SpreadsheetExample({example=\"sales\"}={}){\r\n const [freezeRow,setFreezeRow]=useState(true),[freezeColumn,setFreezeColumn]=useState(true);\r\n const [cell,setCell]=useState({row:1,column:0}),[anchor,setAnchor]=useState({row:1,column:0});\r\n const [headerRange,setHeaderRange]=useState();\r\n const [values,setValues]=useState({}),[draft,setDraft]=useState(\"Week 1\");\r\n const label=spreadsheetColumnName(cell.column)+(cell.row+1);\r\n const val=(r,c)=>values[key(r,c)]??title(r,c);\r\n const pick=(next,extend)=>{\r\n  setHeaderRange(undefined);setCell(next);if(!extend)setAnchor(next);setDraft(val(next.row,next.column));\r\n };\r\n const sel=headerRange??{firstRow:Math.min(cell.row,anchor.row),lastRow:Math.max(cell.row,anchor.row),\r\n firstColumn:Math.min(cell.column,anchor.column),lastColumn:Math.max(cell.column,anchor.column)};\r\n const rangeText=spreadsheetColumnName(sel.firstColumn)+(sel.firstRow+1)+\":\"+spreadsheetColumnName(sel.lastColumn)+(sel.lastRow+1);\r\n return <section className=\"demo-sheet-example\" aria-label={example===\"freeze\"?\"Frozen panes lab\":example===\"selection\"?\"Area selection lab\":\"Spreadsheet example\"}>\r\n  {example===\"freeze\"&&<fieldset className=\"demo-sheet-controls\"><legend>Freeze panes</legend>\r\n    <label><input type=\"checkbox\" checked={freezeRow} onChange={e=>setFreezeRow(e.target.checked)}/> Freeze first row</label>{\" \"}\r\n    <label><input type=\"checkbox\" checked={freezeColumn} onChange={e=>setFreezeColumn(e.target.checked)}/> Freeze first column</label>\r\n  </fieldset>}\r\n  {example===\"selection\"&&<p>Selected area: <output aria-label=\"Selected area\" data-demo-sheet-range>{rangeText}</output>{\" \"}\r\n    <small>{sel.lastRow-sel.firstRow+1} rows by {sel.lastColumn-sel.firstColumn+1} columns</small></p>}\r\n  <div className=\"demo-sheet-edit\"><label>Value for <strong>{label}</strong> <input aria-label=\"Selected cell value\" value={draft}\r\n    onChange={e=>setDraft(e.target.value)}/></label>\r\n    <button type=\"button\" onClick={()=>setValues(m=>({...m,[key(cell.row,cell.column)]:draft}))}>Apply cell</button></div>\r\n  <SpreadsheetViewport ariaLabel=\"Synthetic sales spreadsheet\" className=\"demo-sheet-viewport\" rowCount={rowCount} columnCount={columnCount}\r\n    rowHeight={rowHeight} columnWidth={columnWidth} frozenRows={freezeRow?1:0} frozenColumns={freezeColumn?1:0} selection={sel} active={cell}\r\n    getCell={(row,column)=>({text:val(row,column)})}\r\n    onHeaderSelect={(range,target)=>{\r\n      const next={row:target.kind===\"row\"?target.index:cell.row,column:target.kind===\"column\"?target.index:cell.column};\r\n      setCell(next);setAnchor(next);setDraft(val(next.row,next.column));setHeaderRange(range);\r\n    }}\r\n    onCellMouseDown={(c,e)=>{if(e.button!==0)return;e.preventDefault();pick(c,e.shiftKey);e.currentTarget.focus({preventScroll:true});}}\r\n    onCellDragExtend={c=>pick(c,true)}\r\n    onCellDoubleClick={(c,e)=>{pick(c,false);e.currentTarget.closest(\"section\").querySelector(\"input\").focus();}}\r\n    onKeyDown={e=>{\r\n      const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];\r\n      if(!d)return;e.preventDefault();\r\n      const next={row:bound(cell.row+d[0],rowCount),column:bound(cell.column+d[1],columnCount)};\r\n      const host=e.currentTarget;\r\n      if(next.row>0){const y=next.row*rowHeight;if(y<host.scrollTop+rowHeight)host.scrollTop=Math.max(0,y-rowHeight);\r\n      else if(y+rowHeight*2>host.scrollTop+host.clientHeight)host.scrollTop=y+rowHeight*2-host.clientHeight;}\r\n      if(next.column>0){const x=46+next.column*columnWidth;if(x<host.scrollLeft+46+columnWidth)host.scrollLeft=Math.max(0,x-46-columnWidth);\r\n      else if(x+columnWidth>host.scrollLeft+host.clientWidth)host.scrollLeft=x+columnWidth-host.clientWidth;}\r\n      pick(next,e.shiftKey);\r\n    }}/>\r\n  <p className=\"demo-sheet-hint\">Select a column letter, row number, or top-left corner for a whole column, row, or sheet. Drag cells or use Shift with the arrow keys for a range. The first row and column stay frozen when you scroll.</p>\r\n </section>;\r\n}\r\nexport const FreezeSpreadsheetExample=()=> <SpreadsheetExample example=\"freeze\"/>;\r\nexport const SelectSpreadsheetExample=()=> <SpreadsheetExample example=\"selection\"/>;";
+module.exports = "import {useState} from \"react\";\nimport {SpreadsheetViewport, spreadsheetColumnName} from \"dear-imreact\";\n\nconst rowCount=1200, columnCount=14, rowHeight=26, columnWidth=106;\nconst title=(r,c)=>r===0?[\"Week\",\"Channel\",\"Units\",\"Status\"][c]||\"Metric \"+(c+1):\n  c===0?\"Week \"+r:c===1?[\"Email\",\"Partner\",\"Store\"][r%3]:c===2?String((r*23)%640):c===3?(r%7?\"Ready\":\"Review\"):String((r*7+c*3)%100);\nconst key=(r,c)=>r+\":\"+c;\nconst bound=(v,max)=>Math.max(0,Math.min(max-1,v));\nexport default function SpreadsheetExample({example=\"sales\"}={}){\n const [freezeRow,setFreezeRow]=useState(true),[freezeColumn,setFreezeColumn]=useState(true);\n const [cell,setCell]=useState({row:1,column:0}),[anchor,setAnchor]=useState({row:1,column:0});\n const [headerRange,setHeaderRange]=useState();\n const [values,setValues]=useState({}),[draft,setDraft]=useState(\"Week 1\");\n const label=spreadsheetColumnName(cell.column)+(cell.row+1);\n const val=(r,c)=>values[key(r,c)]??title(r,c);\n const pick=(next,extend)=>{\n  setHeaderRange(undefined);setCell(next);if(!extend)setAnchor(next);setDraft(val(next.row,next.column));\n };\n const sel=headerRange??{firstRow:Math.min(cell.row,anchor.row),lastRow:Math.max(cell.row,anchor.row),\n firstColumn:Math.min(cell.column,anchor.column),lastColumn:Math.max(cell.column,anchor.column)};\n const rangeText=spreadsheetColumnName(sel.firstColumn)+(sel.firstRow+1)+\":\"+spreadsheetColumnName(sel.lastColumn)+(sel.lastRow+1);\n return <section className=\"demo-sheet-example\" aria-label={example===\"freeze\"?\"Frozen panes lab\":example===\"selection\"?\"Area selection lab\":\"Spreadsheet example\"}>\n  {example===\"freeze\"&&<fieldset className=\"demo-sheet-controls\"><legend>Freeze panes</legend>\n    <label><input type=\"checkbox\" checked={freezeRow} onChange={e=>setFreezeRow(e.target.checked)}/> Freeze first row</label>{\" \"}\n    <label><input type=\"checkbox\" checked={freezeColumn} onChange={e=>setFreezeColumn(e.target.checked)}/> Freeze first column</label>\n  </fieldset>}\n  {example===\"selection\"&&<p>Selected area: <output aria-label=\"Selected area\" data-demo-sheet-range>{rangeText}</output>{\" \"}\n    <small>{sel.lastRow-sel.firstRow+1} rows by {sel.lastColumn-sel.firstColumn+1} columns</small></p>}\n  <div className=\"demo-sheet-edit\"><label>Value for <strong>{label}</strong> <input aria-label=\"Selected cell value\" value={draft}\n    onChange={e=>setDraft(e.target.value)}/></label>\n    <button type=\"button\" onClick={()=>setValues(m=>({...m,[key(cell.row,cell.column)]:draft}))}>Apply cell</button></div>\n  <SpreadsheetViewport ariaLabel=\"Synthetic sales spreadsheet\" className=\"demo-sheet-viewport\" rowCount={rowCount} columnCount={columnCount}\n    rowHeight={rowHeight} columnWidth={columnWidth} frozenRows={freezeRow?1:0} frozenColumns={freezeColumn?1:0} selection={sel} active={cell}\n    getCell={(row,column)=>({text:val(row,column)})}\n    onHeaderSelect={(range,target)=>{\n      const next={row:target.kind===\"row\"?target.index:cell.row,column:target.kind===\"column\"?target.index:cell.column};\n      setCell(next);setAnchor(next);setDraft(val(next.row,next.column));setHeaderRange(range);\n    }}\n    onCellMouseDown={(c,e)=>{if(e.button!==0)return;e.preventDefault();pick(c,e.shiftKey);e.currentTarget.focus({preventScroll:true});}}\n    onCellDragExtend={c=>pick(c,true)}\n    onCellDoubleClick={(c,e)=>{pick(c,false);e.currentTarget.closest(\"section\").querySelector(\"input\").focus();}}\n    onKeyDown={e=>{\n      const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];\n      if(!d)return;e.preventDefault();\n      const next={row:bound(cell.row+d[0],rowCount),column:bound(cell.column+d[1],columnCount)};\n      const host=e.currentTarget;\n      if(next.row>0){const y=next.row*rowHeight;if(y<host.scrollTop+rowHeight)host.scrollTop=Math.max(0,y-rowHeight);\n      else if(y+rowHeight*2>host.scrollTop+host.clientHeight)host.scrollTop=y+rowHeight*2-host.clientHeight;}\n      if(next.column>0){const x=46+next.column*columnWidth;if(x<host.scrollLeft+46+columnWidth)host.scrollLeft=Math.max(0,x-46-columnWidth);\n      else if(x+columnWidth>host.scrollLeft+host.clientWidth)host.scrollLeft=x+columnWidth-host.clientWidth;}\n      pick(next,e.shiftKey);\n    }}/>\n  <p className=\"demo-sheet-hint\">Select a column letter, row number, or top-left corner for a whole column, row, or sheet. Drag cells or use Shift with the arrow keys for a range. The first row and column stay frozen when you scroll.</p>\n </section>;\n}\nexport const FreezeSpreadsheetExample=()=> <SpreadsheetExample example=\"freeze\"/>;\nexport const SelectSpreadsheetExample=()=> <SpreadsheetExample example=\"selection\"/>;";
 
 /***/ },
 
 /***/ 194
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { QuickActions } from \"dear-imreact\";\r\nexport default function Example() {\r\n  const [message, setMessage] = useState(\"No action yet.\");\r\n  return (\r\n    <>\r\n      <QuickActions\r\n        label=\"Preview actions\"\r\n        presentation=\"overlay\"\r\n        actions={[\r\n          {\r\n            id: \"save\",\r\n            label: \"Save preview\",\r\n            icon: \"↓\",\r\n            onAction: () => setMessage(\"Save action selected.\"),\r\n          },\r\n          {\r\n            id: \"info\",\r\n            label: \"Preview details\",\r\n            icon: \"ⓘ\",\r\n            onAction: () => setMessage(\"Details action selected.\"),\r\n          },\r\n        ]}\r\n      >\r\n        <section\r\n          aria-label=\"Preview panel\"\r\n          style={{\r\n            minHeight: 128,\r\n            border: \"1px solid #7397bf\",\r\n            borderRadius: \"var(--di-action-frame-radius)\",\r\n            padding: \"18px 46px 18px 16px\",\r\n            background: \"linear-gradient(115deg,#16395e,#346d91)\",\r\n            color: \"#f6fbff\",\r\n          }}\r\n        >\r\n          <strong>Preview panel</strong>\r\n          <p>The action strip overlaps this panel and stays inside its height.</p>\r\n        </section>\r\n      </QuickActions>\r\n      <p role=\"status\">{message}</p>\r\n    </>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { QuickActions } from \"dear-imreact\";\nexport default function Example() {\n  const [message, setMessage] = useState(\"No action yet.\");\n  return (\n    <>\n      <QuickActions\n        label=\"Preview actions\"\n        presentation=\"overlay\"\n        actions={[\n          {\n            id: \"save\",\n            label: \"Save preview\",\n            icon: \"↓\",\n            onAction: () => setMessage(\"Save action selected.\"),\n          },\n          {\n            id: \"info\",\n            label: \"Preview details\",\n            icon: \"ⓘ\",\n            onAction: () => setMessage(\"Details action selected.\"),\n          },\n        ]}\n      >\n        <section\n          aria-label=\"Preview panel\"\n          style={{\n            minHeight: 128,\n            border: \"1px solid #7397bf\",\n            borderRadius: \"var(--di-action-frame-radius)\",\n            padding: \"18px 46px 18px 16px\",\n            background: \"linear-gradient(115deg,#16395e,#346d91)\",\n            color: \"#f6fbff\",\n          }}\n        >\n          <strong>Preview panel</strong>\n          <p>The action strip overlaps this panel and stays inside its height.</p>\n        </section>\n      </QuickActions>\n      <p role=\"status\">{message}</p>\n    </>\n  );\n}\n";
 
 /***/ },
 
 /***/ 3225
 (module) {
 
-module.exports = "import {useState} from \"react\";\r\nimport {RelationshipGraph} from \"dear-imreact\";\r\n\r\nconst nodes = [\r\n  {id:\"root\", label:\"Example workspace\", detail:\"Synthetic system\", level:0, tone:\"accent\"},\r\n  {id:\"capture\", label:\"Capture pipeline\", detail:\"Collect events\", level:1},\r\n  {id:\"delivery\", label:\"Delivery pipeline\", detail:\"Publish results\", level:1},\r\n  {id:\"worker\", label:\"Worker\", detail:\"Ready\", level:2, tone:\"positive\"},\r\n  {id:\"review\", label:\"Review queue\", detail:\"Needs approval\", level:2, tone:\"warning\"},\r\n];\r\nconst edges = [\r\n  {from:\"root\", to:\"capture\"}, {from:\"root\", to:\"delivery\"},\r\n  {from:\"capture\", to:\"worker\"}, {from:\"delivery\", to:\"review\"},\r\n];\r\nconst lightTokens = {\r\n  \"--di-viewport-bg\":\"#f8fbff\", \"--di-viewport-text\":\"#17263d\", \"--di-viewport-border\":\"#a6b5c8\", \"--di-viewport-dot\":\"#a6b5c8\",\r\n  \"--panel-solid\":\"#fff\", \"--field\":\"#d9e8fc\", \"--line-strong\":\"#697e9a\",\r\n  \"--ink\":\"#162a44\", \"--muted\":\"#304964\", \"--cyan\":\"#2166a4\", \"--accent\":\"#2166a4\",\r\n};\r\n\r\nexport default function SystemMapExample() {\r\n  const [light,setLight] = useState(false);\r\n  const [labels,setLabels] = useState(false);\r\n  const [selected,setSelected] = useState();\r\n  const [last,setLast] = useState(\"\");\r\n  const [viewport,setViewport] = useState({x:0,y:0,zoom:1});\r\n  const name = nodes.find(node=>node.id===selected)?.label;\r\n  return <div style={light ? lightTokens : undefined}>\r\n    <p>\r\n      <button type=\"button\" aria-pressed={light} onClick={()=>setLight(!light)}>Light canvas</button>{\" \"}\r\n      <button type=\"button\" aria-pressed={labels} onClick={()=>setLabels(!labels)}>Alternate labels</button>\r\n    </p>\r\n    <RelationshipGraph label=\"Example system map\" nodes={nodes} edges={edges}\r\n      columns={labels ? [\"Entry\",\"Pipeline\",\"Step\"] : [\"Workspace\",\"Project\",\"Task\"]}\r\n      selectedId={selected} onSelect={setSelected} onActivate={setLast}\r\n      viewport={viewport} onViewportChange={setViewport} />\r\n    <p>Selected: <output data-map-selection>{name || \"None\"}</output>{\" \"}\r\n      <span data-map-last>{last ? \"Activated: \"+last : \"No activation\"}</span></p>\r\n    <p data-map-viewport>Pan {Math.round(viewport.x)}, {Math.round(viewport.y)} · Zoom {Math.round(viewport.zoom*100)}%</p>\r\n  </div>;\r\n}\r\n";
+module.exports = "import {useState} from \"react\";\nimport {RelationshipGraph} from \"dear-imreact\";\n\nconst nodes = [\n  {id:\"root\", label:\"Example workspace\", detail:\"Synthetic system\", level:0, tone:\"accent\"},\n  {id:\"capture\", label:\"Capture pipeline\", detail:\"Collect events\", level:1},\n  {id:\"delivery\", label:\"Delivery pipeline\", detail:\"Publish results\", level:1},\n  {id:\"worker\", label:\"Worker\", detail:\"Ready\", level:2, tone:\"positive\"},\n  {id:\"review\", label:\"Review queue\", detail:\"Needs approval\", level:2, tone:\"warning\"},\n];\nconst edges = [\n  {from:\"root\", to:\"capture\"}, {from:\"root\", to:\"delivery\"},\n  {from:\"capture\", to:\"worker\"}, {from:\"delivery\", to:\"review\"},\n];\nconst lightTokens = {\n  \"--di-viewport-bg\":\"#f8fbff\", \"--di-viewport-text\":\"#17263d\", \"--di-viewport-border\":\"#a6b5c8\", \"--di-viewport-dot\":\"#a6b5c8\",\n  \"--panel-solid\":\"#fff\", \"--field\":\"#d9e8fc\", \"--line-strong\":\"#697e9a\",\n  \"--ink\":\"#162a44\", \"--muted\":\"#304964\", \"--cyan\":\"#2166a4\", \"--accent\":\"#2166a4\",\n};\n\nexport default function SystemMapExample() {\n  const [light,setLight] = useState(false);\n  const [labels,setLabels] = useState(false);\n  const [selected,setSelected] = useState();\n  const [last,setLast] = useState(\"\");\n  const [viewport,setViewport] = useState({x:0,y:0,zoom:1});\n  const name = nodes.find(node=>node.id===selected)?.label;\n  return <div style={light ? lightTokens : undefined}>\n    <p>\n      <button type=\"button\" aria-pressed={light} onClick={()=>setLight(!light)}>Light canvas</button>{\" \"}\n      <button type=\"button\" aria-pressed={labels} onClick={()=>setLabels(!labels)}>Alternate labels</button>\n    </p>\n    <RelationshipGraph label=\"Example system map\" nodes={nodes} edges={edges}\n      columns={labels ? [\"Entry\",\"Pipeline\",\"Step\"] : [\"Workspace\",\"Project\",\"Task\"]}\n      selectedId={selected} onSelect={setSelected} onActivate={setLast}\n      viewport={viewport} onViewportChange={setViewport} />\n    <p>Selected: <output data-map-selection>{name || \"None\"}</output>{\" \"}\n      <span data-map-last>{last ? \"Activated: \"+last : \"No activation\"}</span></p>\n    <p data-map-viewport>Pan {Math.round(viewport.x)}, {Math.round(viewport.y)} · Zoom {Math.round(viewport.zoom*100)}%</p>\n  </div>;\n}\n";
 
 /***/ },
 
 /***/ 1804
 (module) {
 
-module.exports = "import React from \"react\";\r\nimport {ModelCapabilityCard,TelemetryGauge} from \"dear-imreact\";\r\n\r\nexport default function TelemetryDemo(){\r\n return <div style={{display:\"grid\",gridTemplateColumns:\"repeat(auto-fit,minmax(min(100%,155px),1fr))\",gap:10,maxWidth:600}}>\r\n  <TelemetryGauge label=\"Compute load\" value={34} unit=\"%\" status=\"normal\"/>\r\n  <TelemetryGauge label=\"Memory pressure\" variant=\"radial\" value={82} unit=\"%\" status=\"warning\"/>\r\n  <TelemetryGauge label=\"Network capacity\" variant=\"bar\" value={5.6} max={10} unit=\"Gbps\" status=\"normal\"/>\r\n  <TelemetryGauge label=\"GPU budget\" variant=\"segmented\" value={67} unit=\"%\" status=\"normal\"/>\r\n  <TelemetryGauge label=\"Accelerator usage\" value={null} unit=\"%\" description=\"This sample has no connected device.\"/>\r\n </div>;\r\n}\r\nexport function CapabilityDemo(){\r\n return <ModelCapabilityCard name=\"Demonstration model\" provider=\"Sample local runtime\" placement=\"local\"\r\n  description=\"Synthetic capabilities. This card makes no network requests and does not infer model features.\"\r\n  capabilities={[{id:\"chat\",label:\"Chat\",state:\"supported\"},{id:\"tools\",label:\"Tool calls\",state:\"supported\"},\r\n   {id:\"images\",label:\"Image output\",state:\"unsupported\"},{id:\"vision\",label:\"Image input\",state:\"unverified\"}]}/>;\r\n}\r\n";
+module.exports = "import React from \"react\";\nimport {ModelCapabilityCard,TelemetryGauge} from \"dear-imreact\";\n\nexport default function TelemetryDemo(){\n return <div style={{display:\"grid\",gridTemplateColumns:\"repeat(auto-fit,minmax(min(100%,155px),1fr))\",gap:10,maxWidth:600}}>\n  <TelemetryGauge label=\"Compute load\" value={34} unit=\"%\" status=\"normal\"/>\n  <TelemetryGauge label=\"Memory pressure\" variant=\"radial\" value={82} unit=\"%\" status=\"warning\"/>\n  <TelemetryGauge label=\"Network capacity\" variant=\"bar\" value={5.6} max={10} unit=\"Gbps\" status=\"normal\"/>\n  <TelemetryGauge label=\"GPU budget\" variant=\"segmented\" value={67} unit=\"%\" status=\"normal\"/>\n  <TelemetryGauge label=\"Accelerator usage\" value={null} unit=\"%\" description=\"This sample has no connected device.\"/>\n </div>;\n}\nexport function CapabilityDemo(){\n return <ModelCapabilityCard name=\"Demonstration model\" provider=\"Sample local runtime\" placement=\"local\"\n  description=\"Synthetic capabilities. This card makes no network requests and does not infer model features.\"\n  capabilities={[{id:\"chat\",label:\"Chat\",state:\"supported\"},{id:\"tools\",label:\"Tool calls\",state:\"supported\"},\n   {id:\"images\",label:\"Image output\",state:\"unsupported\"},{id:\"vision\",label:\"Image input\",state:\"unverified\"}]}/>;\n}\n";
 
 /***/ },
 
 /***/ 4342
 (module) {
 
-module.exports = "import React,{useRef,useState} from \"react\";\r\nimport {ToastViewport,ToastPositionPicker} from \"dear-imreact\";\r\nexport default function ToastDemo(){\r\n const [pos,setPos]=useState(\"top-center\"),[items,setItems]=useState([]);\r\n const sequence=useRef(0);\r\n function add(severity,title,timeoutMs){const id=\"demo-\"+(++sequence.current);setItems(prev=>[...prev.slice(-2),{id,title,severity,timeoutMs}]);}\r\n return <div className=\"demo-toggle-stack\">\r\n   <ToastPositionPicker value={pos} onChange={setPos}/>\r\n   <div><button type=\"button\" onClick={()=>add(\"success\",\"Preview saved\",0)}>Show success</button>\r\n   {\" \"}<button type=\"button\" onClick={()=>add(\"warning\",\"Temporary preview\",2000)}>Show timed toast</button></div>\r\n   <ToastViewport label=\"Demo notifications\" items={items} position={pos} onDismiss={id=>setItems(prev=>prev.filter(i=>i.id!==id))}/>\r\n </div>;\r\n}\r\n";
+module.exports = "import React,{useRef,useState} from \"react\";\nimport {ToastViewport,ToastPositionPicker} from \"dear-imreact\";\nexport default function ToastDemo(){\n const [pos,setPos]=useState(\"top-center\"),[items,setItems]=useState([]);\n const sequence=useRef(0);\n function add(severity,title,timeoutMs){const id=\"demo-\"+(++sequence.current);setItems(prev=>[...prev.slice(-2),{id,title,severity,timeoutMs}]);}\n return <div className=\"demo-toggle-stack\">\n   <ToastPositionPicker value={pos} onChange={setPos}/>\n   <div><button type=\"button\" onClick={()=>add(\"success\",\"Preview saved\",0)}>Show success</button>\n   {\" \"}<button type=\"button\" onClick={()=>add(\"warning\",\"Temporary preview\",2000)}>Show timed toast</button></div>\n   <ToastViewport label=\"Demo notifications\" items={items} position={pos} onDismiss={id=>setItems(prev=>prev.filter(i=>i.id!==id))}/>\n </div>;\n}\n";
 
 /***/ },
 
 /***/ 9679
 (module) {
 
-module.exports = "import React,{useRef,useState} from \"react\";\r\nimport {ToastViewport} from \"dear-imreact\";\r\n\r\nfunction DocumentIcon(){\r\n return <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.7\" strokeLinecap=\"round\" strokeLinejoin=\"round\"><path d=\"M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6\"/></svg>;\r\n}\r\n\r\nexport default function ToastRichDemo(){\r\n const [items,setItems]=useState([]),[outcomes,setOutcomes]=useState([]);\r\n const sequence=useRef(0);\r\n function show(){\r\n  setItems([{id:\"rich-\"+(++sequence.current),title:\"Workspace export ready\",severity:\"success\",timeoutMs:0,\r\n    icon:{kind:\"custom\",content:<DocumentIcon/>},announcement:\"Three files are ready. The export only contains your selected project files.\",\r\n    content:<><p>Three files are ready for review. The export only includes files you selected for this project.</p><ul><li><strong>Project brief:</strong> final review copy</li><li><strong>Layout:</strong> includes the latest board changes</li><li><strong>Readme:</strong> lists export options and next steps</li></ul><p>The originals were not moved or modified.</p></>}]);\r\n }\r\n return <div className=\"demo-toggle-stack\">\r\n   <div><button type=\"button\" onClick={show}>Show rich message with custom icon</button></div>\r\n   <p role=\"status\">{outcomes.length?outcomes.at(-1):\"Rich example stays until dismissed.\"}</p>\r\n   <ToastViewport label=\"Rich demo notification\" items={items} position=\"top-right\" onDismiss={(id,why)=>{setOutcomes(v=>[...v.slice(-2),why===\"manual\"?\"Dismissed the rich message.\":\"Rich message expired.\"]);setItems(v=>v.filter(x=>x.id!==id));}}/>\r\n </div>;\r\n}\r\n\r\nexport function ToastProgressDemo(){\r\n const [items,setItems]=useState([]),[events,setEvents]=useState([]);\r\n const sequence=useRef(0);\r\n function show(placement,style){\r\n   const title=placement===\"top\"?\"Preview saved\":\"Sync needs attention\";\r\n   setItems([{id:\"bar-\"+(++sequence.current),title,timeoutMs:3600,severity:placement===\"top\"?\"success\":\"warning\",\r\n     icon:{kind:\"severity\"},detail:\"Hover or focus inside the toast to pause the countdown.\",progress:{placement,style}}]);\r\n }\r\n return <div className=\"demo-toggle-stack\">\r\n   <div><button type=\"button\" onClick={()=>show(\"top\",\"solid\")}>Show top solid countdown</button>\r\n   {\" \"}<button type=\"button\" onClick={()=>show(\"bottom\",\"segments\")}>Show bottom segmented countdown</button>\r\n   {\" \"}<button type=\"button\" onClick={()=>show(\"bottom\",\"numeric\")}>Show numeric countdown</button></div>\r\n   <p role=\"status\">{events.length?\"Dismissal history: \"+events.join(\", \"):\"Try a solid bar, whole segments, or a seconds badge that reaches 0s.\"}</p>\r\n   <ToastViewport label=\"Countdown demo notification\" items={items} position=\"bottom-right\" onDismiss={(id,reason)=>{setEvents(v=>[...v.slice(-3),reason]);setItems(v=>v.filter(x=>x.id!==id));}}/>\r\n </div>;\r\n}\r\n";
+module.exports = "import React,{useRef,useState} from \"react\";\nimport {ToastViewport} from \"dear-imreact\";\n\nfunction DocumentIcon(){\n return <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.7\" strokeLinecap=\"round\" strokeLinejoin=\"round\"><path d=\"M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6\"/></svg>;\n}\n\nexport default function ToastRichDemo(){\n const [items,setItems]=useState([]),[outcomes,setOutcomes]=useState([]);\n const sequence=useRef(0);\n function show(){\n  setItems([{id:\"rich-\"+(++sequence.current),title:\"Workspace export ready\",severity:\"success\",timeoutMs:0,\n    icon:{kind:\"custom\",content:<DocumentIcon/>},announcement:\"Three files are ready. The export only contains your selected project files.\",\n    content:<><p>Three files are ready for review. The export only includes files you selected for this project.</p><ul><li><strong>Project brief:</strong> final review copy</li><li><strong>Layout:</strong> includes the latest board changes</li><li><strong>Readme:</strong> lists export options and next steps</li></ul><p>The originals were not moved or modified.</p></>}]);\n }\n return <div className=\"demo-toggle-stack\">\n   <div><button type=\"button\" onClick={show}>Show rich message with custom icon</button></div>\n   <p role=\"status\">{outcomes.length?outcomes.at(-1):\"Rich example stays until dismissed.\"}</p>\n   <ToastViewport label=\"Rich demo notification\" items={items} position=\"top-right\" onDismiss={(id,why)=>{setOutcomes(v=>[...v.slice(-2),why===\"manual\"?\"Dismissed the rich message.\":\"Rich message expired.\"]);setItems(v=>v.filter(x=>x.id!==id));}}/>\n </div>;\n}\n\nexport function ToastProgressDemo(){\n const [items,setItems]=useState([]),[events,setEvents]=useState([]);\n const sequence=useRef(0);\n function show(placement,style){\n   const title=placement===\"top\"?\"Preview saved\":\"Sync needs attention\";\n   setItems([{id:\"bar-\"+(++sequence.current),title,timeoutMs:3600,severity:placement===\"top\"?\"success\":\"warning\",\n     icon:{kind:\"severity\"},detail:\"Hover or focus inside the toast to pause the countdown.\",progress:{placement,style}}]);\n }\n return <div className=\"demo-toggle-stack\">\n   <div><button type=\"button\" onClick={()=>show(\"top\",\"solid\")}>Show top solid countdown</button>\n   {\" \"}<button type=\"button\" onClick={()=>show(\"bottom\",\"segments\")}>Show bottom segmented countdown</button>\n   {\" \"}<button type=\"button\" onClick={()=>show(\"bottom\",\"numeric\")}>Show numeric countdown</button></div>\n   <p role=\"status\">{events.length?\"Dismissal history: \"+events.join(\", \"):\"Try a solid bar, whole segments, or a seconds badge that reaches 0s.\"}</p>\n   <ToastViewport label=\"Countdown demo notification\" items={items} position=\"bottom-right\" onDismiss={(id,reason)=>{setEvents(v=>[...v.slice(-3),reason]);setItems(v=>v.filter(x=>x.id!==id));}}/>\n </div>;\n}\n";
 
 /***/ },
 
 /***/ 9954
 (module) {
 
-module.exports = "import React,{useId,useState} from \"react\";\r\nimport {Switch,ButtonGroup} from \"dear-imreact\";\r\n\r\nconst views=[{id:\"list\",label:\"List\"},{id:\"split\",label:\"Split\",disabled:true},{id:\"cards\",label:\"Cards\"}];\r\nconst overlays=[{id:\"labels\",label:\"Labels\"},{id:\"guides\",label:\"Guides\"},{id:\"snap\",label:\"Snap\",disabled:true}];\r\n\r\nexport default function ToggleDemo(){\r\n const prefix=useId();\r\n const [grid,setGrid]=useState(false),[slide,setSlide]=useState(false),[mode,setMode]=useState(\"list\"),[layers,setLayers]=useState([\"labels\"]);\r\n return <div className=\"demo-toggle-stack\">\r\n   <section aria-label=\"Switch states\">\r\n     <strong>Switches</strong>\r\n     <div style={{display:\"flex\",flexWrap:\"wrap\",gap:\"0.25rem 1rem\"}}>\r\n       <Switch label=\"Standard switch\" checked={grid} onCheckedChange={setGrid} aria-describedby={prefix+\"-switch\"}/>\r\n       <Switch label=\"Sliding switch\" animation=\"slide\" checked={slide} onCheckedChange={setSlide} aria-describedby={prefix+\"-switch\"}/>\r\n       <Switch label=\"Workspace sync\" checked disabled onCheckedChange={()=>{}}/>\r\n       <Switch label=\"Guest editing\" checked={false} disabled onCheckedChange={()=>{}}/>\r\n     </div>\r\n     <small id={prefix+\"-switch\"}>Try immediate and sliding switches with Space, Enter, or a click. Sliding respects reduced motion. Workspace sync and guest editing are locked.</small>\r\n   </section>\r\n   <section aria-label=\"Single selection\">\r\n     <strong>Choose one layout</strong>\r\n     <p style={{margin:\"0.25rem 0\"}}><small id={prefix+\"-layout\"}>Use arrow keys to change layout. Split is unavailable.</small></p>\r\n     <ButtonGroup label=\"View style\" aria-describedby={prefix+\"-layout\"} options={views} value={mode} onValueChange={setMode}/>\r\n   </section>\r\n   <section aria-label=\"Multiple selections\">\r\n     <strong>Choose any overlays</strong>\r\n     <p style={{margin:\"0.25rem 0\"}}><small id={prefix+\"-overlays\"}>Tab between buttons, then use Space or Enter. Snap is unavailable.</small></p>\r\n     <ButtonGroup label=\"Overlays\" aria-describedby={prefix+\"-overlays\"} mode=\"multiple\" options={overlays} value={layers} onValueChange={setLayers}/>\r\n   </section>\r\n   <p role=\"status\">Standard {grid?\"on\":\"off\"} · Sliding {slide?\"on\":\"off\"} · {views.find(view=>view.id===mode)?.label} layout · {overlays.filter(option=>layers.includes(option.id)).map(option=>option.label).join(\", \")||\"No overlays\"}</p>\r\n </div>;\r\n}\r\n";
+module.exports = "import React,{useId,useState} from \"react\";\nimport {Switch,ButtonGroup} from \"dear-imreact\";\n\nconst views=[{id:\"list\",label:\"List\"},{id:\"split\",label:\"Split\",disabled:true},{id:\"cards\",label:\"Cards\"}];\nconst overlays=[{id:\"labels\",label:\"Labels\"},{id:\"guides\",label:\"Guides\"},{id:\"snap\",label:\"Snap\",disabled:true}];\n\nexport default function ToggleDemo(){\n const prefix=useId();\n const [grid,setGrid]=useState(false),[slide,setSlide]=useState(false),[mode,setMode]=useState(\"list\"),[layers,setLayers]=useState([\"labels\"]);\n return <div className=\"demo-toggle-stack\">\n   <section aria-label=\"Switch states\">\n     <strong>Switches</strong>\n     <div style={{display:\"flex\",flexWrap:\"wrap\",gap:\"0.25rem 1rem\"}}>\n       <Switch label=\"Standard switch\" checked={grid} onCheckedChange={setGrid} aria-describedby={prefix+\"-switch\"}/>\n       <Switch label=\"Sliding switch\" animation=\"slide\" checked={slide} onCheckedChange={setSlide} aria-describedby={prefix+\"-switch\"}/>\n       <Switch label=\"Workspace sync\" checked disabled onCheckedChange={()=>{}}/>\n       <Switch label=\"Guest editing\" checked={false} disabled onCheckedChange={()=>{}}/>\n     </div>\n     <small id={prefix+\"-switch\"}>Try immediate and sliding switches with Space, Enter, or a click. Sliding respects reduced motion. Workspace sync and guest editing are locked.</small>\n   </section>\n   <section aria-label=\"Single selection\">\n     <strong>Choose one layout</strong>\n     <p style={{margin:\"0.25rem 0\"}}><small id={prefix+\"-layout\"}>Use arrow keys to change layout. Split is unavailable.</small></p>\n     <ButtonGroup label=\"View style\" aria-describedby={prefix+\"-layout\"} options={views} value={mode} onValueChange={setMode}/>\n   </section>\n   <section aria-label=\"Multiple selections\">\n     <strong>Choose any overlays</strong>\n     <p style={{margin:\"0.25rem 0\"}}><small id={prefix+\"-overlays\"}>Tab between buttons, then use Space or Enter. Snap is unavailable.</small></p>\n     <ButtonGroup label=\"Overlays\" aria-describedby={prefix+\"-overlays\"} mode=\"multiple\" options={overlays} value={layers} onValueChange={setLayers}/>\n   </section>\n   <p role=\"status\">Standard {grid?\"on\":\"off\"} · Sliding {slide?\"on\":\"off\"} · {views.find(view=>view.id===mode)?.label} layout · {overlays.filter(option=>layers.includes(option.id)).map(option=>option.label).join(\", \")||\"No overlays\"}</p>\n </div>;\n}\n";
 
 /***/ },
 
 /***/ 8758
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { TreeView, lightTreeTheme } from \"dear-imreact\";\r\n\r\nconst nodes = [\r\n  { id:\"computer\", label:\"My Computer\", children:[\r\n    { id:\"disk\", label:\"Local Disk (C:)\", children:[\r\n      { id:\"projects\", label:\"Projects\", children:[\r\n        { id:\"studio\", label:\"Studio\", children:[\r\n          { id:\"draft\", label:\"Drafts\", children:[\r\n            { id:\"sketch\", label:\"Storyboard sketches and reference notes.txt\" },\r\n            { id:\"palette\", label:\"Palette.png\" },\r\n          ] },\r\n          { id:\"readme\", label:\"Readme.txt\" },\r\n        ] },\r\n        { id:\"archive\", label:\"Archive\", children:[{ id:\"old\", label:\"Old versions\" }] },\r\n      ] },\r\n      { id:\"system\", label:\"System\", children:[{ id:\"fonts\", label:\"Fonts\" }] },\r\n    ] },\r\n    { id:\"media\", label:\"Removable Media\", children:[{ id:\"pictures\", label:\"Pictures\" }] },\r\n  ] },\r\n  { id:\"network\", label:\"Network\", children:[{ id:\"shared\", label:\"Shared folders\", disabled:true }] },\r\n];\r\nconst expanded = [\"computer\", \"disk\", \"projects\", \"studio\", \"draft\"];\r\nconst compact = { rowHeight:\"28px\", iconSize:\"14px\", indent:\"17px\", radius:\"2px\", fontSize:\"13px\" };\r\n\r\nfunction ClassicToggle(open) {\r\n  return <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.2\">\r\n    <rect x=\"2.5\" y=\"2.5\" width=\"11\" height=\"11\" rx=\".5\" />\r\n    <path d={open ? \"M5 8h6\" : \"M5 8h6m-3-3v6\"} />\r\n  </svg>;\r\n}\r\n\r\nexport default function ClassicFolders() {\r\n  const [chosen, setChosen] = useState(\"\");\r\n  return <div className=\"demo-classic-tree\">\r\n    <div style={{display:\"grid\", gridTemplateColumns:\"repeat(auto-fit,minmax(min(100%,16rem),1fr))\", gap:12}}>\r\n      {[[\"Dark\", { ...compact, guide:\"#7089a9\" }], [\"Light\", { ...lightTreeTheme, ...compact, guide:\"#7a8da8\" }]]\r\n        .map(([name, theme]) => <div key={name} style={{minWidth:0}}>\r\n          <p style={{marginBlock:\"0 5px\"}}>{name}</p>\r\n          <TreeView nodes={nodes} label={name + \" classic folders\"} defaultExpandedIds={expanded}\r\n            defaultSelectedId=\"readme\" guideStyle=\"branches\" renderToggle={ClassicToggle} theme={theme}\r\n            onSelect={node => setChosen(node.label)} />\r\n        </div>)}\r\n    </div>\r\n    <p role=\"status\">{chosen ? \"Selected: \" + chosen : \"Expand a folder or choose a file.\"}</p>\r\n  </div>;\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { TreeView, lightTreeTheme } from \"dear-imreact\";\n\nconst nodes = [\n  { id:\"computer\", label:\"My Computer\", children:[\n    { id:\"disk\", label:\"Local Disk (C:)\", children:[\n      { id:\"projects\", label:\"Projects\", children:[\n        { id:\"studio\", label:\"Studio\", children:[\n          { id:\"draft\", label:\"Drafts\", children:[\n            { id:\"sketch\", label:\"Storyboard sketches and reference notes.txt\" },\n            { id:\"palette\", label:\"Palette.png\" },\n          ] },\n          { id:\"readme\", label:\"Readme.txt\" },\n        ] },\n        { id:\"archive\", label:\"Archive\", children:[{ id:\"old\", label:\"Old versions\" }] },\n      ] },\n      { id:\"system\", label:\"System\", children:[{ id:\"fonts\", label:\"Fonts\" }] },\n    ] },\n    { id:\"media\", label:\"Removable Media\", children:[{ id:\"pictures\", label:\"Pictures\" }] },\n  ] },\n  { id:\"network\", label:\"Network\", children:[{ id:\"shared\", label:\"Shared folders\", disabled:true }] },\n];\nconst expanded = [\"computer\", \"disk\", \"projects\", \"studio\", \"draft\"];\nconst compact = { rowHeight:\"28px\", iconSize:\"14px\", indent:\"17px\", radius:\"2px\", fontSize:\"13px\" };\n\nfunction ClassicToggle(open) {\n  return <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.2\">\n    <rect x=\"2.5\" y=\"2.5\" width=\"11\" height=\"11\" rx=\".5\" />\n    <path d={open ? \"M5 8h6\" : \"M5 8h6m-3-3v6\"} />\n  </svg>;\n}\n\nexport default function ClassicFolders() {\n  const [chosen, setChosen] = useState(\"\");\n  return <div className=\"demo-classic-tree\">\n    <div style={{display:\"grid\", gridTemplateColumns:\"repeat(auto-fit,minmax(min(100%,16rem),1fr))\", gap:12}}>\n      {[[\"Dark\", { ...compact, guide:\"#7089a9\" }], [\"Light\", { ...lightTreeTheme, ...compact, guide:\"#7a8da8\" }]]\n        .map(([name, theme]) => <div key={name} style={{minWidth:0}}>\n          <p style={{marginBlock:\"0 5px\"}}>{name}</p>\n          <TreeView nodes={nodes} label={name + \" classic folders\"} defaultExpandedIds={expanded}\n            defaultSelectedId=\"readme\" guideStyle=\"branches\" renderToggle={ClassicToggle} theme={theme}\n            onSelect={node => setChosen(node.label)} />\n        </div>)}\n    </div>\n    <p role=\"status\">{chosen ? \"Selected: \" + chosen : \"Expand a folder or choose a file.\"}</p>\n  </div>;\n}\n";
 
 /***/ },
 
 /***/ 6151
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { TreeView } from \"dear-imreact\";\r\nconst nodes = [\r\n  {\r\n    id: \"docs\",\r\n    label: \"Documentation\",\r\n    children: [\r\n      {\r\n        id: \"start\",\r\n        label: \"Getting started\",\r\n      },\r\n      {\r\n        id: \"api\",\r\n        label: \"API reference\",\r\n        children: [\r\n          {\r\n            id: \"layout\",\r\n            label: \"Layout model\",\r\n          },\r\n          {\r\n            id: \"themes\",\r\n            label: \"Design tokens\",\r\n          },\r\n        ],\r\n      },\r\n    ],\r\n  },\r\n  {\r\n    id: \"examples\",\r\n    label: \"Examples\",\r\n    children: [\r\n      {\r\n        id: \"editor\",\r\n        label: \"Editor layout\",\r\n      },\r\n    ],\r\n  },\r\n];\r\nexport default function Example() {\r\n  const [item, choose] = useState(null);\r\n  return (\r\n    <>\r\n      <TreeView\r\n        nodes={nodes}\r\n        label=\"Example library\"\r\n        defaultExpandedIds={[\"docs\"]}\r\n        showGuides\r\n        onSelect={choose}\r\n      />\r\n      <p role=\"status\">\r\n        {item ? \"Selected: \" + item.label : \"Select a node to see its name.\"}\r\n      </p>\r\n    </>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { TreeView } from \"dear-imreact\";\nconst nodes = [\n  {\n    id: \"docs\",\n    label: \"Documentation\",\n    children: [\n      {\n        id: \"start\",\n        label: \"Getting started\",\n      },\n      {\n        id: \"api\",\n        label: \"API reference\",\n        children: [\n          {\n            id: \"layout\",\n            label: \"Layout model\",\n          },\n          {\n            id: \"themes\",\n            label: \"Design tokens\",\n          },\n        ],\n      },\n    ],\n  },\n  {\n    id: \"examples\",\n    label: \"Examples\",\n    children: [\n      {\n        id: \"editor\",\n        label: \"Editor layout\",\n      },\n    ],\n  },\n];\nexport default function Example() {\n  const [item, choose] = useState(null);\n  return (\n    <>\n      <TreeView\n        nodes={nodes}\n        label=\"Example library\"\n        defaultExpandedIds={[\"docs\"]}\n        showGuides\n        onSelect={choose}\n      />\n      <p role=\"status\">\n        {item ? \"Selected: \" + item.label : \"Select a node to see its name.\"}\n      </p>\n    </>\n  );\n}\n";
 
 /***/ },
 
@@ -4981,56 +5017,56 @@ module.exports = "import { useState } from \"react\";\nimport { SchemaForm, Tree
 /***/ 5452
 (module) {
 
-module.exports = "import { useId, useMemo, useState } from \"react\";\r\nimport { TreeView } from \"dear-imreact\";\r\nconst nodes = [\r\n  {\r\n    id: \"docs\",\r\n    label: \"Documentation\",\r\n    children: [\r\n      {\r\n        id: \"start\",\r\n        label: \"Getting started\",\r\n      },\r\n      {\r\n        id: \"api\",\r\n        label: \"API reference\",\r\n        children: [\r\n          {\r\n            id: \"tokens\",\r\n            label: \"Design tokens\",\r\n          },\r\n          {\r\n            id: \"schema\",\r\n            label: \"Layout schema\",\r\n          },\r\n        ],\r\n      },\r\n    ],\r\n  },\r\n  {\r\n    id: \"examples\",\r\n    label: \"Examples\",\r\n    children: [\r\n      {\r\n        id: \"editor\",\r\n        label: \"Editor layout\",\r\n      },\r\n      {\r\n        id: \"theme\",\r\n        label: \"Theme switcher\",\r\n      },\r\n    ],\r\n  },\r\n];\r\nfunction filterTree(nodes, query) {\r\n  const expanded = [];\r\n  let count = 0;\r\n  function visit(list) {\r\n    return list.flatMap((node) => {\r\n      const direct = node.label.toLowerCase().includes(query);\r\n      const children = visit(node.children ?? []);\r\n      if (!direct && !children.length) return [];\r\n      if (direct) count++;\r\n      if (children.length) expanded.push(node.id);\r\n      return [\r\n        {\r\n          ...node,\r\n          children: children.length ? children : undefined,\r\n        },\r\n      ];\r\n    });\r\n  }\r\n  return {\r\n    nodes: visit(nodes),\r\n    expanded,\r\n    count,\r\n  };\r\n}\r\nexport default function Example() {\r\n  const id = useId();\r\n  const [text, setText] = useState(\"\");\r\n  const [normalExpansion, setNormalExpansion] = useState([\"docs\"]);\r\n  const [searchExpansion, setSearchExpansion] = useState(null);\r\n  const query = text.trim().toLowerCase();\r\n  const results = useMemo(() => (query ? filterTree(nodes, query) : null), [query]);\r\n  return (\r\n    <div className=\"tree-search-example\">\r\n      <label htmlFor={id}>Filter tree</label>\r\n      <input\r\n        id={id}\r\n        type=\"search\"\r\n        value={text}\r\n        placeholder=\"Try layout or tokens\"\r\n        onChange={(e) => {\r\n          setText(e.currentTarget.value);\r\n          setSearchExpansion(null);\r\n        }}\r\n      />\r\n      <p role=\"status\">\r\n        {results\r\n          ? results.count\r\n            ? results.count + (results.count === 1 ? \" match\" : \" matches\")\r\n            : \"No matching items.\"\r\n          : \"Type to show matching items and their parent folders.\"}\r\n      </p>\r\n      {(results?.nodes ?? nodes).length > 0 && (\r\n        <TreeView\r\n          nodes={results?.nodes ?? nodes}\r\n          label=\"Searchable documentation tree\"\r\n          showGuides\r\n          expandedIds={\r\n            results ? searchExpansion ?? results.expanded : normalExpansion\r\n          }\r\n          onExpandedChange={results ? setSearchExpansion : setNormalExpansion}\r\n        />\r\n      )}\r\n    </div>\r\n  );\r\n}\r\n";
+module.exports = "import { useId, useMemo, useState } from \"react\";\nimport { TreeView } from \"dear-imreact\";\nconst nodes = [\n  {\n    id: \"docs\",\n    label: \"Documentation\",\n    children: [\n      {\n        id: \"start\",\n        label: \"Getting started\",\n      },\n      {\n        id: \"api\",\n        label: \"API reference\",\n        children: [\n          {\n            id: \"tokens\",\n            label: \"Design tokens\",\n          },\n          {\n            id: \"schema\",\n            label: \"Layout schema\",\n          },\n        ],\n      },\n    ],\n  },\n  {\n    id: \"examples\",\n    label: \"Examples\",\n    children: [\n      {\n        id: \"editor\",\n        label: \"Editor layout\",\n      },\n      {\n        id: \"theme\",\n        label: \"Theme switcher\",\n      },\n    ],\n  },\n];\nfunction filterTree(nodes, query) {\n  const expanded = [];\n  let count = 0;\n  function visit(list) {\n    return list.flatMap((node) => {\n      const direct = node.label.toLowerCase().includes(query);\n      const children = visit(node.children ?? []);\n      if (!direct && !children.length) return [];\n      if (direct) count++;\n      if (children.length) expanded.push(node.id);\n      return [\n        {\n          ...node,\n          children: children.length ? children : undefined,\n        },\n      ];\n    });\n  }\n  return {\n    nodes: visit(nodes),\n    expanded,\n    count,\n  };\n}\nexport default function Example() {\n  const id = useId();\n  const [text, setText] = useState(\"\");\n  const [normalExpansion, setNormalExpansion] = useState([\"docs\"]);\n  const [searchExpansion, setSearchExpansion] = useState(null);\n  const query = text.trim().toLowerCase();\n  const results = useMemo(() => (query ? filterTree(nodes, query) : null), [query]);\n  return (\n    <div className=\"tree-search-example\">\n      <label htmlFor={id}>Filter tree</label>\n      <input\n        id={id}\n        type=\"search\"\n        value={text}\n        placeholder=\"Try layout or tokens\"\n        onChange={(e) => {\n          setText(e.currentTarget.value);\n          setSearchExpansion(null);\n        }}\n      />\n      <p role=\"status\">\n        {results\n          ? results.count\n            ? results.count + (results.count === 1 ? \" match\" : \" matches\")\n            : \"No matching items.\"\n          : \"Type to show matching items and their parent folders.\"}\n      </p>\n      {(results?.nodes ?? nodes).length > 0 && (\n        <TreeView\n          nodes={results?.nodes ?? nodes}\n          label=\"Searchable documentation tree\"\n          showGuides\n          expandedIds={\n            results ? searchExpansion ?? results.expanded : normalExpansion\n          }\n          onExpandedChange={results ? setSearchExpansion : setNormalExpansion}\n        />\n      )}\n    </div>\n  );\n}\n";
 
 /***/ },
 
 /***/ 4776
 (module) {
 
-module.exports = "import { TreeView } from \"dear-imreact\";\r\nconst nodes = [\r\n  {\r\n    id: \"source\",\r\n    label: \"Source\",\r\n    children: [\r\n      {\r\n        id: \"ui\",\r\n        label: \"UI\",\r\n      },\r\n      {\r\n        id: \"test\",\r\n        label: \"Tests\",\r\n      },\r\n    ],\r\n  },\r\n  {\r\n    id: \"archive\",\r\n    label: \"Archive\",\r\n    children: [\r\n      {\r\n        id: \"legacy\",\r\n        label: \"Old examples\",\r\n        disabled: true,\r\n      },\r\n    ],\r\n  },\r\n];\r\nconst theme = {\r\n  background: \"#0d201b\",\r\n  text: \"#ddfdec\",\r\n  hover: \"#193a2e\",\r\n  selected: \"#22533d\",\r\n  selectedText: \"#e4ffef\",\r\n  focus: \"#82f9b4\",\r\n  guide: \"#376e54\",\r\n  icon: \"#a4ffbe\",\r\n  fontFamily: \"monospace\",\r\n  indent: \"23px\",\r\n  rowHeight: \"27px\",\r\n  radius: \"2px\",\r\n};\r\nexport default function Example() {\r\n  return (\r\n    <TreeView\r\n      nodes={nodes}\r\n      label=\"Terminal folder tree\"\r\n      theme={theme}\r\n      showGuides\r\n      defaultExpandedIds={[\"source\"]}\r\n      renderIcon={(node) => (node.children ? \"▣\" : \"◦\")}\r\n      renderToggle={(open) => (open ? \"−\" : \"+\")}\r\n    />\r\n  );\r\n}\r\n";
+module.exports = "import { TreeView } from \"dear-imreact\";\nconst nodes = [\n  {\n    id: \"source\",\n    label: \"Source\",\n    children: [\n      {\n        id: \"ui\",\n        label: \"UI\",\n      },\n      {\n        id: \"test\",\n        label: \"Tests\",\n      },\n    ],\n  },\n  {\n    id: \"archive\",\n    label: \"Archive\",\n    children: [\n      {\n        id: \"legacy\",\n        label: \"Old examples\",\n        disabled: true,\n      },\n    ],\n  },\n];\nconst theme = {\n  background: \"#0d201b\",\n  text: \"#ddfdec\",\n  hover: \"#193a2e\",\n  selected: \"#22533d\",\n  selectedText: \"#e4ffef\",\n  focus: \"#82f9b4\",\n  guide: \"#376e54\",\n  icon: \"#a4ffbe\",\n  fontFamily: \"monospace\",\n  indent: \"23px\",\n  rowHeight: \"27px\",\n  radius: \"2px\",\n};\nexport default function Example() {\n  return (\n    <TreeView\n      nodes={nodes}\n      label=\"Terminal folder tree\"\n      theme={theme}\n      showGuides\n      defaultExpandedIds={[\"source\"]}\n      renderIcon={(node) => (node.children ? \"▣\" : \"◦\")}\n      renderToggle={(open) => (open ? \"−\" : \"+\")}\n    />\n  );\n}\n";
 
 /***/ },
 
 /***/ 9259
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { Card, CardGrid, PanZoomViewport } from \"dear-imreact\";\r\n\r\nconst start = { x: 16, y: 16, zoom: 1 };\r\n\r\nexport default function Example() {\r\n  const [view, setView] = useState(start);\r\n  return (\r\n    <div>\r\n      <PanZoomViewport label=\"Storyboard\" value={view} defaultValue={start} onChange={setView} minZoom={0.5} maxZoom={2}>\r\n        <CardGrid className=\"demo-storyboard\">\r\n          <Card heading=\"Opening\">Set the scene.</Card>\r\n          <Card heading=\"Conflict\">Raise the stakes.</Card>\r\n          <Card heading=\"Resolution\">Close the loop.</Card>\r\n        </CardGrid>\r\n      </PanZoomViewport>\r\n      <p>Zoom tracked by the app: <strong>{Math.round(view.zoom * 100)}%</strong></p>\r\n    </div>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { Card, CardGrid, PanZoomViewport } from \"dear-imreact\";\n\nconst start = { x: 16, y: 16, zoom: 1 };\n\nexport default function Example() {\n  const [view, setView] = useState(start);\n  return (\n    <div>\n      <PanZoomViewport label=\"Storyboard\" value={view} defaultValue={start} onChange={setView} minZoom={0.5} maxZoom={2}>\n        <CardGrid className=\"demo-storyboard\">\n          <Card heading=\"Opening\">Set the scene.</Card>\n          <Card heading=\"Conflict\">Raise the stakes.</Card>\n          <Card heading=\"Resolution\">Close the loop.</Card>\n        </CardGrid>\n      </PanZoomViewport>\n      <p>Zoom tracked by the app: <strong>{Math.round(view.zoom * 100)}%</strong></p>\n    </div>\n  );\n}\n";
 
 /***/ },
 
 /***/ 6373
 (module) {
 
-module.exports = "import { useState } from \"react\";\r\nimport { PanZoomViewport } from \"dear-imreact\";\r\n\r\nexport default function Example() {\r\n  const [selected, setSelected] = useState(\"Input\");\r\n  return (\r\n    <div>\r\n      <PanZoomViewport label=\"Signal routing\" wheelZoom defaultValue={{ x: 20, y: 18, zoom: 1 }}>\r\n        <div className=\"demo-flow\">\r\n          {[\"Input\", \"Mixer\", \"Output\"].map((name) => (\r\n            <button key={name} type=\"button\" aria-pressed={selected === name} onClick={() => setSelected(name)}>\r\n              {name}\r\n            </button>\r\n          ))}\r\n        </div>\r\n      </PanZoomViewport>\r\n      <p>Selected: <strong>{selected}</strong></p>\r\n    </div>\r\n  );\r\n}\r\n";
+module.exports = "import { useState } from \"react\";\nimport { PanZoomViewport } from \"dear-imreact\";\n\nexport default function Example() {\n  const [selected, setSelected] = useState(\"Input\");\n  return (\n    <div>\n      <PanZoomViewport label=\"Signal routing\" wheelZoom defaultValue={{ x: 20, y: 18, zoom: 1 }}>\n        <div className=\"demo-flow\">\n          {[\"Input\", \"Mixer\", \"Output\"].map((name) => (\n            <button key={name} type=\"button\" aria-pressed={selected === name} onClick={() => setSelected(name)}>\n              {name}\n            </button>\n          ))}\n        </div>\n      </PanZoomViewport>\n      <p>Selected: <strong>{selected}</strong></p>\n    </div>\n  );\n}\n";
 
 /***/ },
 
 /***/ 9081
 (module) {
 
-module.exports = "import React from \"react\";\r\nimport {ColorPicker, FloatingItemPicker, VolumeMeter} from \"dear-imreact\";\r\n\r\nfunction imageBackground(pattern, color){\r\n return 'url(\"data:image/svg+xml,'+encodeURIComponent(\r\n  '<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"320\" height=\"150\"><defs><pattern id=\"p\" patternUnits=\"userSpaceOnUse\" width=\"20\" height=\"20\">' +\r\n  pattern+'</pattern></defs><rect width=\"320\" height=\"150\" fill=\"'+color+'\"/><rect width=\"320\" height=\"150\" fill=\"url(#p)\"/></svg>'\r\n )+'\")';\r\n}\r\nconst sampleImages = {\r\n steel: {label:\"Brushed steel\", image:imageBackground('<path d=\"M0 20L20 0 M-10 10L10 -10 M10 30L30 10\" stroke=\"#9eafb9\" stroke-opacity=\".19\"/>',\"#263942\")},\r\n circuit: {label:\"Circuit traces\", image:imageBackground('<path d=\"M-3 5H8L15 12H22 M4 0V9L13 18V23\" fill=\"none\" stroke=\"#6fe5b4\" stroke-opacity=\".28\"/><circle cx=\"8\" cy=\"5\" r=\"1.6\" fill=\"#a8ead1\"/>',\"#102e2b\")},\r\n speckle: {label:\"Speckled resin\", image:imageBackground('<circle cx=\"3\" cy=\"7\" r=\"1\" fill=\"#ded4c2\" opacity=\".4\"/><circle cx=\"14\" cy=\"16\" r=\"1.2\" fill=\"#957754\"/><circle cx=\"18\" cy=\"3\" r=\".8\" fill=\"#efe0cb\" opacity=\".25\"/>',\"#362a29\")},\r\n};\r\n\r\nconst sampleSections = [{id:\"face-textures\",items:Object.entries(sampleImages).map(([value, item])=>({\r\n value, label:item.label, preview:<span style={{display:\"block\",width:\"100%\",minHeight:32,backgroundImage:item.image,backgroundSize:\"cover\",borderRadius:4}}/>,\r\n}))}];\r\n\r\nfunction LiveFaceCanvas(){\r\n const canvas = React.useRef(null);\r\n React.useEffect(() => {\r\n   const node = canvas.current;\r\n   const ctx = node?.getContext(\"2d\");\r\n   if(!ctx) return;\r\n   const reduced = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\r\n   let request = 0, last = -Infinity;\r\n   function draw(time){\r\n     const w = node.width, h = node.height;\r\n     ctx.fillStyle = \"#071a21\";\r\n     ctx.fillRect(0,0,w,h);\r\n     const center = h*(.52+.32*Math.sin(time*.0018));\r\n     const sweep = ctx.createLinearGradient(0,center-26,0,center+26);\r\n     sweep.addColorStop(0,\"transparent\");\r\n     sweep.addColorStop(.5,\"#157b88\");\r\n     sweep.addColorStop(1,\"transparent\");\r\n     ctx.fillStyle = sweep;\r\n     ctx.fillRect(0,0,w,h);\r\n     ctx.fillStyle = \"#4ce8bd29\";\r\n     for(let i=0;i<24;i++){\r\n       const height = 10 + 76*Math.abs(Math.sin(time*.003 + i*.46)*Math.cos(time*.0014 + i*.19));\r\n       ctx.fillRect(5+i*13,h-height,7,height);\r\n     }\r\n     ctx.fillStyle = \"#050e1690\";\r\n     for(let y=0;y<h;y+=4)ctx.fillRect(0,y,w,1);\r\n   }\r\n   function frame(time){\r\n     if(!document.hidden && time-last>=33){draw(time);last=time;}\r\n     request=requestAnimationFrame(frame);\r\n   }\r\n   function update(){\r\n     cancelAnimationFrame(request);\r\n     draw(0);\r\n     if(!reduced.matches)request=requestAnimationFrame(frame);\r\n   }\r\n   update();\r\n   reduced.addEventListener(\"change\",update);\r\n   return () => {cancelAnimationFrame(request);reduced.removeEventListener(\"change\",update);};\r\n },[]);\r\n return <canvas ref={canvas} width=\"320\" height=\"150\"/>;\r\n}\r\n\r\nexport default function VolumeMeterDemo(){\r\n const [level,setLevel]=React.useState(.35);\r\n const [variant,setVariant]=React.useState(\"needle\");\r\n const [theme,setTheme]=React.useState(\"inherit\");\r\n const [face,setFace]=React.useState(\"default\");\r\n const [faceColor,setFaceColor]=React.useState(\"#23404c\");\r\n const [source,setSource]=React.useState(\"built-in\");\r\n const [image,setImage]=React.useState(\"steel\");\r\n const [needleColor,setNeedleColor]=React.useState();\r\n const hasNeedle=[\"needle\",\"tuner\",\"speedometer\",\"ham-radio\"].includes(variant);\r\n return <div style={{display:\"grid\",gap:10,maxWidth:320}}>\r\n   <VolumeMeter level={level} onLevelChange={setLevel}\r\n     label={variant.startsWith(\"color-\") ? \"Demo volume\" : \"Voice level\"} variant={variant} theme={theme} face={source===\"built-in\"?face:\"ice\"}\r\n     faceColor={source===\"color\"?faceColor:undefined} faceImage={source===\"image\"?sampleImages[image].image:undefined}\r\n     faceContent={source===\"canvas\"?<LiveFaceCanvas/>:undefined} needleColor={needleColor}/>\r\n   <label>Meter style <select value={variant} onChange={e=>setVariant(e.target.value)}>\r\n     <option value=\"needle\">Needle</option><option value=\"bar\">Bar</option><option value=\"segments\">Segments</option>\r\n     <option value=\"tuner\">Radio tuner</option><option value=\"speedometer\">Speedometer</option><option value=\"ham-radio\">Ham Radio</option>\r\n     <option value=\"color-horizontal\">Color Meter (Horizontal)</option><option value=\"color-vertical\">Color Meter (Vertical)</option>\r\n   </select></label>\r\n   <label>Sample level <input type=\"range\" min=\"0\" max=\"1\" step=\".01\" value={level} onChange={e=>setLevel(Number(e.target.value))}/></label>\r\n   <label>Meter theme <select value={theme} onChange={e=>setTheme(e.target.value)}>\r\n     <option value=\"inherit\">Follow catalog</option><option value=\"light\">Light</option><option value=\"dark\">Dark</option>\r\n   </select></label>\r\n   {hasNeedle && <div style={{display:\"flex\",alignItems:\"center\",gap:8,flexWrap:\"wrap\"}}>\r\n     <ColorPicker label=\"Needle color\" layout=\"compact\" value={needleColor??(variant===\"ham-radio\"?\"#56f07c\":\"#8f2721\")} onChange={setNeedleColor}/>\r\n     {needleColor!=null && <button type=\"button\" onClick={()=>setNeedleColor(undefined)}>Reset needle color</button>}\r\n   </div>}\r\n   <label>Background source <select value={source} onChange={e=>setSource(e.target.value)}>\r\n     <option value=\"built-in\">Built-in finish</option><option value=\"color\">Custom color</option>\r\n     <option value=\"image\">Sample image</option><option value=\"canvas\">Live canvas</option>\r\n   </select></label>\r\n   {source===\"built-in\" && <label>Meter face <select value={face} onChange={e=>setFace(e.target.value)}>\r\n     <option value=\"default\">Original (follows meter style)</option><option value=\"amber\">Classic amber</option>\r\n     <option value=\"phosphor\">Green phosphor</option><option value=\"ice\">Ice-blue backlight</option>\r\n     <option value=\"ruby\">Ruby glow</option><option value=\"matte\">Matte graphite</option>\r\n     <option value=\"plastic-black\">Black plastic</option><option value=\"plastic-yellow\">Yellowed plastic</option><option value=\"plastic-white\">White plastic</option>\r\n   </select></label>}\r\n   {source===\"color\" && <ColorPicker label=\"Face color\" layout=\"compact\" value={faceColor} onChange={setFaceColor}/>}\r\n   {source===\"image\" && <FloatingItemPicker label=\"Sample texture\" value={image} sections={sampleSections} onPick={setImage} variant=\"cards\"/>}\r\n   <small>Drag either Color Meter or use the arrow keys. The demo changes a sample value, not system audio.</small>\r\n </div>;\r\n}\r\n";
+module.exports = "import React from \"react\";\nimport {ColorPicker, FloatingItemPicker, VolumeMeter} from \"dear-imreact\";\n\nfunction imageBackground(pattern, color){\n return 'url(\"data:image/svg+xml,'+encodeURIComponent(\n  '<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"320\" height=\"150\"><defs><pattern id=\"p\" patternUnits=\"userSpaceOnUse\" width=\"20\" height=\"20\">' +\n  pattern+'</pattern></defs><rect width=\"320\" height=\"150\" fill=\"'+color+'\"/><rect width=\"320\" height=\"150\" fill=\"url(#p)\"/></svg>'\n )+'\")';\n}\nconst sampleImages = {\n steel: {label:\"Brushed steel\", image:imageBackground('<path d=\"M0 20L20 0 M-10 10L10 -10 M10 30L30 10\" stroke=\"#9eafb9\" stroke-opacity=\".19\"/>',\"#263942\")},\n circuit: {label:\"Circuit traces\", image:imageBackground('<path d=\"M-3 5H8L15 12H22 M4 0V9L13 18V23\" fill=\"none\" stroke=\"#6fe5b4\" stroke-opacity=\".28\"/><circle cx=\"8\" cy=\"5\" r=\"1.6\" fill=\"#a8ead1\"/>',\"#102e2b\")},\n speckle: {label:\"Speckled resin\", image:imageBackground('<circle cx=\"3\" cy=\"7\" r=\"1\" fill=\"#ded4c2\" opacity=\".4\"/><circle cx=\"14\" cy=\"16\" r=\"1.2\" fill=\"#957754\"/><circle cx=\"18\" cy=\"3\" r=\".8\" fill=\"#efe0cb\" opacity=\".25\"/>',\"#362a29\")},\n};\n\nconst sampleSections = [{id:\"face-textures\",items:Object.entries(sampleImages).map(([value, item])=>({\n value, label:item.label, preview:<span style={{display:\"block\",width:\"100%\",minHeight:32,backgroundImage:item.image,backgroundSize:\"cover\",borderRadius:4}}/>,\n}))}];\n\nfunction LiveFaceCanvas(){\n const canvas = React.useRef(null);\n React.useEffect(() => {\n   const node = canvas.current;\n   const ctx = node?.getContext(\"2d\");\n   if(!ctx) return;\n   const reduced = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n   let request = 0, last = -Infinity;\n   function draw(time){\n     const w = node.width, h = node.height;\n     ctx.fillStyle = \"#071a21\";\n     ctx.fillRect(0,0,w,h);\n     const center = h*(.52+.32*Math.sin(time*.0018));\n     const sweep = ctx.createLinearGradient(0,center-26,0,center+26);\n     sweep.addColorStop(0,\"transparent\");\n     sweep.addColorStop(.5,\"#157b88\");\n     sweep.addColorStop(1,\"transparent\");\n     ctx.fillStyle = sweep;\n     ctx.fillRect(0,0,w,h);\n     ctx.fillStyle = \"#4ce8bd29\";\n     for(let i=0;i<24;i++){\n       const height = 10 + 76*Math.abs(Math.sin(time*.003 + i*.46)*Math.cos(time*.0014 + i*.19));\n       ctx.fillRect(5+i*13,h-height,7,height);\n     }\n     ctx.fillStyle = \"#050e1690\";\n     for(let y=0;y<h;y+=4)ctx.fillRect(0,y,w,1);\n   }\n   function frame(time){\n     if(!document.hidden && time-last>=33){draw(time);last=time;}\n     request=requestAnimationFrame(frame);\n   }\n   function update(){\n     cancelAnimationFrame(request);\n     draw(0);\n     if(!reduced.matches)request=requestAnimationFrame(frame);\n   }\n   update();\n   reduced.addEventListener(\"change\",update);\n   return () => {cancelAnimationFrame(request);reduced.removeEventListener(\"change\",update);};\n },[]);\n return <canvas ref={canvas} width=\"320\" height=\"150\"/>;\n}\n\nexport default function VolumeMeterDemo(){\n const [level,setLevel]=React.useState(.35);\n const [variant,setVariant]=React.useState(\"needle\");\n const [theme,setTheme]=React.useState(\"inherit\");\n const [face,setFace]=React.useState(\"default\");\n const [faceColor,setFaceColor]=React.useState(\"#23404c\");\n const [source,setSource]=React.useState(\"built-in\");\n const [image,setImage]=React.useState(\"steel\");\n const [needleColor,setNeedleColor]=React.useState();\n const hasNeedle=[\"needle\",\"tuner\",\"speedometer\",\"ham-radio\"].includes(variant);\n return <div style={{display:\"grid\",gap:10,maxWidth:320}}>\n   <VolumeMeter level={level} onLevelChange={setLevel}\n     label={variant.startsWith(\"color-\") ? \"Demo volume\" : \"Voice level\"} variant={variant} theme={theme} face={source===\"built-in\"?face:\"ice\"}\n     faceColor={source===\"color\"?faceColor:undefined} faceImage={source===\"image\"?sampleImages[image].image:undefined}\n     faceContent={source===\"canvas\"?<LiveFaceCanvas/>:undefined} needleColor={needleColor}/>\n   <label>Meter style <select value={variant} onChange={e=>setVariant(e.target.value)}>\n     <option value=\"needle\">Needle</option><option value=\"bar\">Bar</option><option value=\"segments\">Segments</option>\n     <option value=\"tuner\">Radio tuner</option><option value=\"speedometer\">Speedometer</option><option value=\"ham-radio\">Ham Radio</option>\n     <option value=\"color-horizontal\">Color Meter (Horizontal)</option><option value=\"color-vertical\">Color Meter (Vertical)</option>\n   </select></label>\n   <label>Sample level <input type=\"range\" min=\"0\" max=\"1\" step=\".01\" value={level} onChange={e=>setLevel(Number(e.target.value))}/></label>\n   <label>Meter theme <select value={theme} onChange={e=>setTheme(e.target.value)}>\n     <option value=\"inherit\">Follow catalog</option><option value=\"light\">Light</option><option value=\"dark\">Dark</option>\n   </select></label>\n   {hasNeedle && <div style={{display:\"flex\",alignItems:\"center\",gap:8,flexWrap:\"wrap\"}}>\n     <ColorPicker label=\"Needle color\" layout=\"compact\" value={needleColor??(variant===\"ham-radio\"?\"#56f07c\":\"#8f2721\")} onChange={setNeedleColor}/>\n     {needleColor!=null && <button type=\"button\" onClick={()=>setNeedleColor(undefined)}>Reset needle color</button>}\n   </div>}\n   <label>Background source <select value={source} onChange={e=>setSource(e.target.value)}>\n     <option value=\"built-in\">Built-in finish</option><option value=\"color\">Custom color</option>\n     <option value=\"image\">Sample image</option><option value=\"canvas\">Live canvas</option>\n   </select></label>\n   {source===\"built-in\" && <label>Meter face <select value={face} onChange={e=>setFace(e.target.value)}>\n     <option value=\"default\">Original (follows meter style)</option><option value=\"amber\">Classic amber</option>\n     <option value=\"phosphor\">Green phosphor</option><option value=\"ice\">Ice-blue backlight</option>\n     <option value=\"ruby\">Ruby glow</option><option value=\"matte\">Matte graphite</option>\n     <option value=\"plastic-black\">Black plastic</option><option value=\"plastic-yellow\">Yellowed plastic</option><option value=\"plastic-white\">White plastic</option>\n   </select></label>}\n   {source===\"color\" && <ColorPicker label=\"Face color\" layout=\"compact\" value={faceColor} onChange={setFaceColor}/>}\n   {source===\"image\" && <FloatingItemPicker label=\"Sample texture\" value={image} sections={sampleSections} onPick={setImage} variant=\"cards\"/>}\n   <small>Drag either Color Meter or use the arrow keys. The demo changes a sample value, not system audio.</small>\n </div>;\n}\n";
 
 /***/ },
 
 /***/ 3330
 (module) {
 
-module.exports = "import React,{useLayoutEffect,useRef,useState} from \"react\";\r\nimport {createWindowChrome,Modal} from \"dear-imreact\";\r\nexport default function FloatingChromeDemo(){\r\n const host=useRef(null),chrome=useRef(null),show=useRef(null);\r\n const [mode,setMode]=useState(\"normal\");\r\n useLayoutEffect(()=>{\r\n   chrome.current=createWindowChrome(host.current,{title:\"Notes\"},{variant:\"floating-widget\",resize:false,\r\n    onAction:action=>{\r\n     setMode(({minimize:\"minimized\",maximize:\"maximized\",restore:\"normal\",close:\"closed\"})[action]);\r\n     if(action===\"minimize\"||action===\"close\")requestAnimationFrame(()=>show.current?.focus());\r\n    }});\r\n   chrome.current.body.textContent=\"This is a nonmodal window. The caller owns layout and visibility.\";\r\n   return ()=>{host.current?.replaceChildren();chrome.current=null;};\r\n },[]);\r\n useLayoutEffect(()=>{chrome.current?.update({title:\"Notes\",maximized:mode===\"maximized\",hidden:mode===\"minimized\"||mode===\"closed\"});},[mode]);\r\n return <div className=\"demo-window-tools\">\r\n   <button ref={show} type=\"button\" onClick={()=>setMode(\"normal\")}>{mode===\"minimized\"?\"Restore window\":\"Show window\"}</button>\r\n   <div className=\"demo-window-frame\"><section ref={host}/></div>\r\n </div>;\r\n}\r\nexport function CaptionDemo(){\r\n const [open,setOpen]=useState(false),[max,setMax]=useState(false);\r\n return <><button type=\"button\" onClick={()=>setOpen(true)}>Open caption dialog</button>\r\n   <Modal className=\"demo-native-caption\" title=\"Settings demo\" open={open} onOpenChange={setOpen} headerVariant=\"window-caption\"\r\n    maximized={max} onMaximizedChange={setMax}>\r\n    <p>Native Modal behavior with optional shared caption controls. This is not a floating window.</p>\r\n   </Modal></>;\r\n}\r\n";
+module.exports = "import React,{useLayoutEffect,useRef,useState} from \"react\";\nimport {createWindowChrome,Modal} from \"dear-imreact\";\nexport default function FloatingChromeDemo(){\n const host=useRef(null),chrome=useRef(null),show=useRef(null);\n const [mode,setMode]=useState(\"normal\");\n useLayoutEffect(()=>{\n   chrome.current=createWindowChrome(host.current,{title:\"Notes\"},{variant:\"floating-widget\",resize:false,\n    onAction:action=>{\n     setMode(({minimize:\"minimized\",maximize:\"maximized\",restore:\"normal\",close:\"closed\"})[action]);\n     if(action===\"minimize\"||action===\"close\")requestAnimationFrame(()=>show.current?.focus());\n    }});\n   chrome.current.body.textContent=\"This is a nonmodal window. The caller owns layout and visibility.\";\n   return ()=>{host.current?.replaceChildren();chrome.current=null;};\n },[]);\n useLayoutEffect(()=>{chrome.current?.update({title:\"Notes\",maximized:mode===\"maximized\",hidden:mode===\"minimized\"||mode===\"closed\"});},[mode]);\n return <div className=\"demo-window-tools\">\n   <button ref={show} type=\"button\" onClick={()=>setMode(\"normal\")}>{mode===\"minimized\"?\"Restore window\":\"Show window\"}</button>\n   <div className=\"demo-window-frame\"><section ref={host}/></div>\n </div>;\n}\nexport function CaptionDemo(){\n const [open,setOpen]=useState(false),[max,setMax]=useState(false);\n return <><button type=\"button\" onClick={()=>setOpen(true)}>Open caption dialog</button>\n   <Modal className=\"demo-native-caption\" title=\"Settings demo\" open={open} onOpenChange={setOpen} headerVariant=\"window-caption\"\n    maximized={max} onMaximizedChange={setMax}>\n    <p>Native Modal behavior with optional shared caption controls. This is not a floating window.</p>\n   </Modal></>;\n}\n";
 
 /***/ },
 
 /***/ 9552
 (module) {
 
-module.exports = "import React,{useId,useLayoutEffect,useRef,useState} from \"react\";\r\nimport {createPortal} from \"react-dom\";\r\nimport {createWindowChrome,WorkspaceTaskbar} from \"dear-imreact\";\r\n\r\nconst apps=[\r\n {id:\"notes\",label:\"Notes\",glyph:<svg viewBox=\"0 0 24 24\"><path d=\"M6 4h12v16H6zM9 8h6M9 12h6M9 16h4\"/></svg>},\r\n {id:\"counter\",label:\"Counter\",glyph:<svg viewBox=\"0 0 24 24\"><path d=\"M5 4h14v16H5zM8 8h8M9 13h2m-1-1v2m3 2h3\"/></svg>}\r\n];\r\nconst defaults={notes:{status:\"closed\",maximized:false},counter:{status:\"closed\",maximized:false}};\r\nfunction DemoWindow({id,app,value,onAction,active,onFocus,children}){\r\n const host=useRef(null),chrome=useRef(null),current=useRef(null),[body,mountBody]=useState(null);\r\n const [position,setPosition]=useState(null),[moving,setMoving]=useState(false);\r\n current.current={value,onAction};\r\n useLayoutEffect(()=>{\r\n  const el=host.current;\r\n  let drag=null;\r\n  const view=el.ownerDocument.defaultView;\r\n  function placement(){\r\n   const stage=el.parentElement;\r\n   if(!stage||el.hidden||current.current.value.maximized)return null;\r\n   return {x:el.offsetLeft,y:el.offsetTop,maxX:Math.max(0,stage.clientWidth-el.offsetWidth),\r\n    maxY:Math.max(0,stage.clientHeight-el.offsetHeight)};\r\n  }\r\n  function place(x,y,p){setPosition({x:Math.min(p.maxX,Math.max(0,x)),y:Math.min(p.maxY,Math.max(0,y))});}\r\n  const c=createWindowChrome(el,{title:app.label,hidden:true},{variant:\"floating-widget\",resize:false,keyboardMove:true,\r\n    dragLabel:app.label+\" window. Use arrow keys to move; hold Shift for larger steps.\",\r\n    onAction:action=>current.current.onAction(action),\r\n    onTitlePointerDown:event=>{\r\n     const p=placement();\r\n     if(!p||event.button!==0||!event.isPrimary||drag)return;\r\n     c.header.focus({preventScroll:true});\r\n     c.header.setPointerCapture(event.pointerId);\r\n     drag={id:event.pointerId,x:event.clientX,y:event.clientY,p};\r\n     setMoving(true);event.preventDefault();\r\n    },\r\n    onTitleKeyDown:event=>{\r\n     if(event.altKey||event.ctrlKey||event.metaKey)return;\r\n     const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];\r\n     const p=delta&&placement();\r\n     if(!p)return;\r\n     event.preventDefault();\r\n     const step=event.shiftKey?24:8;\r\n     place(p.x+delta[0]*step,p.y+delta[1]*step,p);\r\n    }\r\n  });\r\n  function cancelDrag(){\r\n   if(!drag)return;\r\n   drag=null;setMoving(false);\r\n  }\r\n  function move(event){\r\n   if(event.pointerId!==drag?.id)return;\r\n   if(event.type===\"pointermove\"&&event.pointerType===\"mouse\"&&!(event.buttons&1)){\r\n    cancelDrag();return;\r\n   }\r\n   const p=placement();\r\n   if(p)place(drag.p.x+event.clientX-drag.x,drag.p.y+event.clientY-drag.y,p);\r\n  }\r\n  function stop(event){\r\n   if(drag?.id!==event.pointerId)return;\r\n   if(event.type===\"pointerup\")move(event);\r\n   cancelDrag();\r\n  }\r\n  // Keep tracking the pointer if capture drops while the primary button is held.\r\n  view.addEventListener(\"pointermove\",move,true);\r\n  view.addEventListener(\"pointerup\",stop,true);\r\n  view.addEventListener(\"pointercancel\",stop,true);\r\n  view.addEventListener(\"blur\",cancelDrag);\r\n  const glyph=document.createElement(\"span\");glyph.className=\"demo-taskbar-window-icon\";\r\n  // The caption uses platform-authored glyph nodes, never interpolated markup.\r\n  glyph.textContent=app.id===\"notes\"?\"✎\":\"＋\";\r\n  chrome.current={c,glyph};mountBody(c.body);\r\n  return()=>{\r\n   view.removeEventListener(\"pointermove\",move,true);\r\n   view.removeEventListener(\"pointerup\",stop,true);\r\n   view.removeEventListener(\"pointercancel\",stop,true);\r\n   view.removeEventListener(\"blur\",cancelDrag);\r\n   el.replaceChildren();chrome.current=null;\r\n  };\r\n },[app]);\r\n useLayoutEffect(()=>{\r\n  const state=chrome.current;\r\n  state?.c.update({title:app.label,icon:state.glyph,hidden:value.status!==\"open\",maximized:value.maximized,moving});\r\n },[app,value,moving]);\r\n return <section id={id} className={[\"demo-taskbar-window\",\"di-window\",\"di-window--floating-widget\",active&&\"demo-taskbar-active\",moving&&\"di-window-moving\",value.maximized&&\"di-window-maximized\"].filter(Boolean).join(\" \")} data-app={app.id} style={position?{\"--demo-window-x\":position.x+\"px\",\"--demo-window-y\":position.y+\"px\"}:undefined} ref={host} onPointerDown={onFocus} onFocusCapture={onFocus}>{body&&createPortal(children,body)}</section>;\r\n}\r\nexport default function TaskbarWindows(){\r\n const shell=useRef(null),uid=useId(),[windows,setWindows]=useState(defaults),[active,setActive]=useState(\"\");\r\n const [note,setNote]=useState(\"Write a note here. Minimize and restore it.\"),[count,setCount]=useState(0);\r\n const ids=Object.fromEntries(apps.map(a=>[a.id,uid+\"-taskbar-\"+a.id]));\r\n function focusApp(id,target){\r\n  requestAnimationFrame(()=>{\r\n   if(target===\"launcher\")shell.current?.querySelector('[data-di-taskbar-app=\"'+id+'\"]')?.focus();\r\n   else shell.current?.ownerDocument.getElementById(ids[id])?.querySelector(\".di-window-head\")?.focus({preventScroll:true});\r\n  });\r\n }\r\n function launch(id){\r\n  setWindows(prev=>({...prev,[id]:{...prev[id],status:\"open\"}}));setActive(id);focusApp(id,\"header\");\r\n }\r\n function act(id,action){\r\n  setWindows(prev=>{\r\n   const v=prev[id];\r\n   return {...prev,[id]:action===\"minimize\"?{...v,status:\"minimized\"}:\r\n     action===\"close\"?{status:\"closed\",maximized:false}: {...v,maximized:action===\"maximize\"}};\r\n  });\r\n  if(action===\"minimize\"||action===\"close\"){\r\n   setActive(id===active?(apps.find(a=>a.id!==id&&windows[a.id].status===\"open\")?.id||\"\"):active);\r\n   focusApp(id,\"launcher\");\r\n  }else setActive(id);\r\n }\r\n return <div ref={shell} className=\"demo-taskbar-workspace\" aria-label=\"Taskbar workspace\">\r\n  <div className=\"demo-taskbar-stage\">\r\n   <p className=\"demo-taskbar-hint\">Launch Notes or Counter below. Drag the title bar, or focus it and use the arrow keys. Minimize either app to the taskbar without losing your work.</p>\r\n   {apps.map(a=><DemoWindow key={a.id} id={ids[a.id]} app={a} value={windows[a.id]} active={active===a.id}\r\n    onAction={x=>act(a.id,x)} onFocus={()=>setActive(a.id)}>\r\n     {a.id===\"notes\"?<label className=\"demo-taskbar-app-content\">Notes<textarea aria-label=\"Workspace note\" value={note} onChange={e=>setNote(e.target.value)}/></label>:\r\n      <div className=\"demo-taskbar-app-content\"><output aria-live=\"polite\" aria-label=\"Current count\">{count}</output><div>\r\n       <button type=\"button\" onClick={()=>setCount(v=>v+1)}>Add one</button>{\" \"}\r\n       <button type=\"button\" onClick={()=>setCount(0)}>Reset</button>\r\n      </div></div>}\r\n   </DemoWindow>)}\r\n  </div>\r\n  <WorkspaceTaskbar label=\"Demo workspace apps\" activeId={active}\r\n   items={apps.map(a=>({id:a.id,label:a.label,icon:a.glyph,windowId:ids[a.id],status:windows[a.id].status}))}\r\n   onActivate={item=>launch(item.id)}/>\r\n </div>;\r\n}\r\n";
+module.exports = "import React,{useId,useLayoutEffect,useRef,useState} from \"react\";\nimport {createPortal} from \"react-dom\";\nimport {createWindowChrome,WorkspaceTaskbar} from \"dear-imreact\";\n\nconst apps=[\n {id:\"notes\",label:\"Notes\",glyph:<svg viewBox=\"0 0 24 24\"><path d=\"M6 4h12v16H6zM9 8h6M9 12h6M9 16h4\"/></svg>},\n {id:\"counter\",label:\"Counter\",glyph:<svg viewBox=\"0 0 24 24\"><path d=\"M5 4h14v16H5zM8 8h8M9 13h2m-1-1v2m3 2h3\"/></svg>}\n];\nconst defaults={notes:{status:\"closed\",maximized:false},counter:{status:\"closed\",maximized:false}};\nfunction DemoWindow({id,app,value,onAction,active,onFocus,children}){\n const host=useRef(null),chrome=useRef(null),current=useRef(null),[body,mountBody]=useState(null);\n const [position,setPosition]=useState(null),[moving,setMoving]=useState(false);\n current.current={value,onAction};\n useLayoutEffect(()=>{\n  const el=host.current;\n  let drag=null;\n  const view=el.ownerDocument.defaultView;\n  function placement(){\n   const stage=el.parentElement;\n   if(!stage||el.hidden||current.current.value.maximized)return null;\n   return {x:el.offsetLeft,y:el.offsetTop,maxX:Math.max(0,stage.clientWidth-el.offsetWidth),\n    maxY:Math.max(0,stage.clientHeight-el.offsetHeight)};\n  }\n  function place(x,y,p){setPosition({x:Math.min(p.maxX,Math.max(0,x)),y:Math.min(p.maxY,Math.max(0,y))});}\n  const c=createWindowChrome(el,{title:app.label,hidden:true},{variant:\"floating-widget\",resize:false,keyboardMove:true,\n    dragLabel:app.label+\" window. Use arrow keys to move; hold Shift for larger steps.\",\n    onAction:action=>current.current.onAction(action),\n    onTitlePointerDown:event=>{\n     const p=placement();\n     if(!p||event.button!==0||!event.isPrimary||drag)return;\n     c.header.focus({preventScroll:true});\n     c.header.setPointerCapture(event.pointerId);\n     drag={id:event.pointerId,x:event.clientX,y:event.clientY,p};\n     setMoving(true);event.preventDefault();\n    },\n    onTitleKeyDown:event=>{\n     if(event.altKey||event.ctrlKey||event.metaKey)return;\n     const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];\n     const p=delta&&placement();\n     if(!p)return;\n     event.preventDefault();\n     const step=event.shiftKey?24:8;\n     place(p.x+delta[0]*step,p.y+delta[1]*step,p);\n    }\n  });\n  function cancelDrag(){\n   if(!drag)return;\n   drag=null;setMoving(false);\n  }\n  function move(event){\n   if(event.pointerId!==drag?.id)return;\n   if(event.type===\"pointermove\"&&event.pointerType===\"mouse\"&&!(event.buttons&1)){\n    cancelDrag();return;\n   }\n   const p=placement();\n   if(p)place(drag.p.x+event.clientX-drag.x,drag.p.y+event.clientY-drag.y,p);\n  }\n  function stop(event){\n   if(drag?.id!==event.pointerId)return;\n   if(event.type===\"pointerup\")move(event);\n   cancelDrag();\n  }\n  // Keep tracking the pointer if capture drops while the primary button is held.\n  view.addEventListener(\"pointermove\",move,true);\n  view.addEventListener(\"pointerup\",stop,true);\n  view.addEventListener(\"pointercancel\",stop,true);\n  view.addEventListener(\"blur\",cancelDrag);\n  const glyph=document.createElement(\"span\");glyph.className=\"demo-taskbar-window-icon\";\n  // The caption uses platform-authored glyph nodes, never interpolated markup.\n  glyph.textContent=app.id===\"notes\"?\"✎\":\"＋\";\n  chrome.current={c,glyph};mountBody(c.body);\n  return()=>{\n   view.removeEventListener(\"pointermove\",move,true);\n   view.removeEventListener(\"pointerup\",stop,true);\n   view.removeEventListener(\"pointercancel\",stop,true);\n   view.removeEventListener(\"blur\",cancelDrag);\n   el.replaceChildren();chrome.current=null;\n  };\n },[app]);\n useLayoutEffect(()=>{\n  const state=chrome.current;\n  state?.c.update({title:app.label,icon:state.glyph,hidden:value.status!==\"open\",maximized:value.maximized,moving});\n },[app,value,moving]);\n return <section id={id} className={[\"demo-taskbar-window\",\"di-window\",\"di-window--floating-widget\",active&&\"demo-taskbar-active\",moving&&\"di-window-moving\",value.maximized&&\"di-window-maximized\"].filter(Boolean).join(\" \")} data-app={app.id} style={position?{\"--demo-window-x\":position.x+\"px\",\"--demo-window-y\":position.y+\"px\"}:undefined} ref={host} onPointerDown={onFocus} onFocusCapture={onFocus}>{body&&createPortal(children,body)}</section>;\n}\nexport default function TaskbarWindows(){\n const shell=useRef(null),uid=useId(),[windows,setWindows]=useState(defaults),[active,setActive]=useState(\"\");\n const [note,setNote]=useState(\"Write a note here. Minimize and restore it.\"),[count,setCount]=useState(0);\n const ids=Object.fromEntries(apps.map(a=>[a.id,uid+\"-taskbar-\"+a.id]));\n function focusApp(id,target){\n  requestAnimationFrame(()=>{\n   if(target===\"launcher\")shell.current?.querySelector('[data-di-taskbar-app=\"'+id+'\"]')?.focus();\n   else shell.current?.ownerDocument.getElementById(ids[id])?.querySelector(\".di-window-head\")?.focus({preventScroll:true});\n  });\n }\n function launch(id){\n  setWindows(prev=>({...prev,[id]:{...prev[id],status:\"open\"}}));setActive(id);focusApp(id,\"header\");\n }\n function act(id,action){\n  setWindows(prev=>{\n   const v=prev[id];\n   return {...prev,[id]:action===\"minimize\"?{...v,status:\"minimized\"}:\n     action===\"close\"?{status:\"closed\",maximized:false}: {...v,maximized:action===\"maximize\"}};\n  });\n  if(action===\"minimize\"||action===\"close\"){\n   setActive(id===active?(apps.find(a=>a.id!==id&&windows[a.id].status===\"open\")?.id||\"\"):active);\n   focusApp(id,\"launcher\");\n  }else setActive(id);\n }\n return <div ref={shell} className=\"demo-taskbar-workspace\" aria-label=\"Taskbar workspace\">\n  <div className=\"demo-taskbar-stage\">\n   <p className=\"demo-taskbar-hint\">Launch Notes or Counter below. Drag the title bar, or focus it and use the arrow keys. Minimize either app to the taskbar without losing your work.</p>\n   {apps.map(a=><DemoWindow key={a.id} id={ids[a.id]} app={a} value={windows[a.id]} active={active===a.id}\n    onAction={x=>act(a.id,x)} onFocus={()=>setActive(a.id)}>\n     {a.id===\"notes\"?<label className=\"demo-taskbar-app-content\">Notes<textarea aria-label=\"Workspace note\" value={note} onChange={e=>setNote(e.target.value)}/></label>:\n      <div className=\"demo-taskbar-app-content\"><output aria-live=\"polite\" aria-label=\"Current count\">{count}</output><div>\n       <button type=\"button\" onClick={()=>setCount(v=>v+1)}>Add one</button>{\" \"}\n       <button type=\"button\" onClick={()=>setCount(0)}>Reset</button>\n      </div></div>}\n   </DemoWindow>)}\n  </div>\n  <WorkspaceTaskbar label=\"Demo workspace apps\" activeId={active}\n   items={apps.map(a=>({id:a.id,label:a.label,icon:a.glyph,windowId:ids[a.id],status:windows[a.id].status}))}\n   onActivate={item=>launch(item.id)}/>\n </div>;\n}\n";
 
 /***/ },
 
 /***/ 7095
 (module) {
 
-module.exports = "/* Dear ImReact: docking panels.\r\n * Every color and size is a CSS custom property, so a theme is just a set of\r\n * overrides on .imr-dock (or any ancestor). */\r\n\r\n.imr-dock {\r\n  --imr-font: 13px/1.4 system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\r\n  --imr-bg: #15171c;\r\n  --imr-panel-bg: #1e2128;\r\n  --imr-text: #e6e8ee;\r\n  --imr-text-muted: #9aa1b1;\r\n  --imr-border: #2c313c;\r\n  --imr-focus-border: #4f8cff;\r\n  --imr-tab-bg: #191c22;\r\n  --imr-tab-hover-bg: #262a33;\r\n  --imr-tab-active-bg: #1e2128;\r\n  --imr-tab-active-accent: #4f8cff;\r\n  --imr-tab-height: 28px;\r\n  --imr-divider-size: 4px;\r\n  --imr-divider-hover: #4f8cff;\r\n  --imr-window-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);\r\n  --imr-preview-bg: rgba(79, 140, 255, 0.22);\r\n  --imr-preview-border: #4f8cff;\r\n  --imr-compass-bg: rgba(30, 33, 40, 0.92);\r\n  --imr-compass-hot: #4f8cff;\r\n  --imr-radius: 6px;\r\n\r\n  position: relative;\r\n  width: 100%;\r\n  height: 100%;\r\n  overflow: hidden;\r\n  box-sizing: border-box;\r\n  background: var(--imr-bg);\r\n  color: var(--imr-text);\r\n  font: var(--imr-font);\r\n  isolation: isolate;\r\n}\r\n\r\n.imr-dock *,\r\n.imr-dock *::before,\r\n.imr-dock *::after {\r\n  box-sizing: border-box;\r\n}\r\n\r\n.imr-theme-light {\r\n  --imr-bg: #e9ebf0;\r\n  --imr-panel-bg: #ffffff;\r\n  --imr-text: #1d2130;\r\n  --imr-text-muted: #5c6477;\r\n  --imr-border: #cfd4de;\r\n  --imr-tab-bg: #e2e5ec;\r\n  --imr-tab-hover-bg: #d6dae3;\r\n  --imr-tab-active-bg: #ffffff;\r\n  --imr-compass-bg: rgba(255, 255, 255, 0.95);\r\n  --imr-window-shadow: 0 10px 30px rgba(20, 30, 60, 0.22);\r\n}\r\n\r\n.imr-dock-root {\r\n  position: absolute;\r\n  inset: 0;\r\n  display: flex;\r\n}\r\n\r\n.imr-dock-root > .imr-group,\r\n.imr-dock-root > .imr-split,\r\n.imr-dock-root > .imr-empty {\r\n  flex: 1 1 auto;\r\n}\r\n\r\n.imr-empty {\r\n  display: grid;\r\n  place-items: center;\r\n  color: var(--imr-text-muted);\r\n}\r\n\r\n/* Splits */\r\n.imr-split {\r\n  display: flex;\r\n  width: 100%;\r\n  height: 100%;\r\n  min-width: 0;\r\n  min-height: 0;\r\n}\r\n.imr-split-row { flex-direction: row; }\r\n.imr-split-column { flex-direction: column; }\r\n\r\n.imr-split-child {\r\n  display: flex;\r\n  min-width: 0;\r\n  min-height: 0;\r\n  overflow: hidden;\r\n}\r\n\r\n.imr-divider {\r\n  flex: 0 0 var(--imr-divider-size);\r\n  background: var(--imr-bg);\r\n  touch-action: none;\r\n  outline: none;\r\n  transition: background-color 120ms;\r\n}\r\n.imr-split-row > .imr-divider { cursor: col-resize; }\r\n.imr-split-column > .imr-divider { cursor: row-resize; }\r\n.imr-divider:hover,\r\n.imr-divider:focus-visible,\r\n.imr-divider:active {\r\n  background: var(--imr-divider-hover);\r\n}\r\n\r\n/* Tab groups */\r\n.imr-group {\r\n  display: flex;\r\n  flex-direction: column;\r\n  width: 100%;\r\n  height: 100%;\r\n  min-width: 0;\r\n  min-height: 0;\r\n  background: var(--imr-panel-bg);\r\n  border: 1px solid var(--imr-border);\r\n}\r\n.imr-group-focused {\r\n  border-color: var(--imr-focus-border);\r\n}\r\n\r\n.imr-tabbar {\r\n  display: flex;\r\n  flex: 0 0 var(--imr-tab-height);\r\n  align-items: stretch;\r\n  overflow-x: auto;\r\n  overflow-y: hidden;\r\n  background: var(--imr-tab-bg);\r\n  scrollbar-width: thin;\r\n  touch-action: none;\r\n  user-select: none;\r\n  cursor: grab;\r\n}\r\n\r\n.imr-tab {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  max-width: 220px;\r\n  padding: 0 6px 0 10px;\r\n  color: var(--imr-text-muted);\r\n  border-right: 1px solid var(--imr-border);\r\n  border-top: 2px solid transparent;\r\n  white-space: nowrap;\r\n  cursor: pointer;\r\n  touch-action: none;\r\n  outline: none;\r\n}\r\n.imr-tab:hover { background: var(--imr-tab-hover-bg); color: var(--imr-text); }\r\n.imr-tab:focus-visible { box-shadow: inset 0 0 0 1px var(--imr-focus-border); }\r\n.imr-tab-active {\r\n  background: var(--imr-tab-active-bg);\r\n  color: var(--imr-text);\r\n  border-top-color: var(--imr-tab-active-accent);\r\n}\r\n.imr-tab-title {\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n}\r\n.imr-tab-icon { display: inline-flex; }\r\n.imr-tab-close {\r\n  display: inline-grid;\r\n  place-items: center;\r\n  width: 18px;\r\n  height: 18px;\r\n  padding: 0;\r\n  border: 0;\r\n  border-radius: 4px;\r\n  background: transparent;\r\n  color: inherit;\r\n  font: inherit;\r\n  line-height: 1;\r\n  opacity: 0;\r\n  cursor: pointer;\r\n}\r\n.imr-tab:hover .imr-tab-close,\r\n.imr-tab-active .imr-tab-close,\r\n.imr-tab:focus-visible .imr-tab-close { opacity: 0.75; }\r\n.imr-tab-close:hover { opacity: 1; background: var(--imr-tab-hover-bg); }\r\n\r\n.imr-group-body {\r\n  position: relative;\r\n  flex: 1 1 auto;\r\n  min-height: 0;\r\n}\r\n\r\n.imr-panel-host {\r\n  position: absolute;\r\n  inset: 0;\r\n  overflow: auto;\r\n}\r\n.imr-panel-host[hidden] { display: none; }\r\n\r\n.imr-missing {\r\n  padding: 12px;\r\n  color: var(--imr-text-muted);\r\n}\r\n\r\n/* Floating windows */\r\n.imr-window {\r\n  position: absolute;\r\n  display: flex;\r\n  flex-direction: column;\r\n  border-radius: var(--imr-radius);\r\n  box-shadow: var(--imr-window-shadow);\r\n  background: var(--imr-panel-bg);\r\n}\r\n.imr-window-content {\r\n  position: relative;\r\n  display: flex;\r\n  flex: 1 1 auto;\r\n  min-height: 0;\r\n  border-radius: var(--imr-radius);\r\n  overflow: hidden;\r\n}\r\n.imr-window-grip {\r\n  flex: 0 0 8px;\r\n  background: var(--imr-tab-bg);\r\n  border-radius: var(--imr-radius) var(--imr-radius) 0 0;\r\n  cursor: grab;\r\n  touch-action: none;\r\n}\r\n.imr-window .imr-group { border-radius: var(--imr-radius); }\r\n.imr-window-top .imr-group { border-color: var(--imr-border); }\r\n\r\n.imr-resize {\r\n  position: absolute;\r\n  z-index: 2;\r\n  touch-action: none;\r\n}\r\n.imr-resize-n, .imr-resize-s { left: 8px; right: 8px; height: 8px; cursor: ns-resize; }\r\n.imr-resize-e, .imr-resize-w { top: 8px; bottom: 8px; width: 8px; cursor: ew-resize; }\r\n.imr-resize-n { top: -4px; }\r\n.imr-resize-s { bottom: -4px; }\r\n.imr-resize-e { right: -4px; }\r\n.imr-resize-w { left: -4px; }\r\n.imr-resize-ne, .imr-resize-nw, .imr-resize-se, .imr-resize-sw { width: 14px; height: 14px; }\r\n.imr-resize-ne { top: -5px; right: -5px; cursor: nesw-resize; }\r\n.imr-resize-sw { bottom: -5px; left: -5px; cursor: nesw-resize; }\r\n.imr-resize-nw { top: -5px; left: -5px; cursor: nwse-resize; }\r\n.imr-resize-se { bottom: -5px; right: -5px; cursor: nwse-resize; }\r\n\r\n/* Drag feedback */\r\n.imr-dragging,\r\n.imr-dragging * {\r\n  cursor: grabbing !important;\r\n  user-select: none !important;\r\n}\r\n.imr-dragging iframe { pointer-events: none; }\r\n\r\n.imr-overlay {\r\n  position: absolute;\r\n  inset: 0;\r\n  z-index: 1000;\r\n  pointer-events: none;\r\n}\r\n.imr-preview {\r\n  position: absolute;\r\n  border: 2px solid var(--imr-preview-border);\r\n  border-radius: 4px;\r\n  background: var(--imr-preview-bg);\r\n  transition: left 90ms ease-out, top 90ms ease-out, width 90ms ease-out, height 90ms ease-out;\r\n}\r\n.imr-preview-float {\r\n  border-style: dashed;\r\n  transition: none;\r\n}\r\n.imr-insert-marker {\r\n  position: absolute;\r\n  width: 3px;\r\n  border-radius: 2px;\r\n  background: var(--imr-preview-border);\r\n}\r\n.imr-compass {\r\n  position: absolute;\r\n  border: 1px solid var(--imr-preview-border);\r\n  border-radius: 5px;\r\n  background: var(--imr-compass-bg);\r\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);\r\n}\r\n.imr-compass::after {\r\n  content: \"\";\r\n  position: absolute;\r\n  background: var(--imr-preview-border);\r\n  opacity: 0.55;\r\n  border-radius: 2px;\r\n}\r\n.imr-compass-center::after { inset: 6px; }\r\n.imr-compass-left::after { inset: 6px 50% 6px 6px; }\r\n.imr-compass-right::after { inset: 6px 6px 6px 50%; }\r\n.imr-compass-top::after { inset: 6px 6px 50% 6px; }\r\n.imr-compass-bottom::after { inset: 50% 6px 6px 6px; }\r\n.imr-compass-hot { background: var(--imr-compass-hot); }\r\n.imr-compass-hot::after { background: #fff; opacity: 0.9; }\r\n.imr-drag-chip {\r\n  position: absolute;\r\n  padding: 3px 8px;\r\n  border-radius: 4px;\r\n  background: var(--imr-tab-active-accent);\r\n  color: #fff;\r\n  font-size: 12px;\r\n  white-space: nowrap;\r\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  .imr-preview,\r\n  .imr-divider { transition: none; }\r\n}\r\n";
+module.exports = "/* Dear ImReact: docking panels.\n * Every color and size is a CSS custom property, so a theme is just a set of\n * overrides on .imr-dock (or any ancestor). */\n\n.imr-dock {\n  --imr-font: 13px/1.4 system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n  --imr-bg: #15171c;\n  --imr-panel-bg: #1e2128;\n  --imr-text: #e6e8ee;\n  --imr-text-muted: #9aa1b1;\n  --imr-border: #2c313c;\n  --imr-focus-border: #4f8cff;\n  --imr-tab-bg: #191c22;\n  --imr-tab-hover-bg: #262a33;\n  --imr-tab-active-bg: #1e2128;\n  --imr-tab-active-accent: #4f8cff;\n  --imr-tab-height: 28px;\n  --imr-divider-size: 4px;\n  --imr-divider-hover: #4f8cff;\n  --imr-window-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);\n  --imr-preview-bg: rgba(79, 140, 255, 0.22);\n  --imr-preview-border: #4f8cff;\n  --imr-compass-bg: rgba(30, 33, 40, 0.92);\n  --imr-compass-hot: #4f8cff;\n  --imr-radius: 6px;\n\n  position: relative;\n  width: 100%;\n  height: 100%;\n  overflow: hidden;\n  box-sizing: border-box;\n  background: var(--imr-bg);\n  color: var(--imr-text);\n  font: var(--imr-font);\n  isolation: isolate;\n}\n\n.imr-dock *,\n.imr-dock *::before,\n.imr-dock *::after {\n  box-sizing: border-box;\n}\n\n.imr-theme-light {\n  --imr-bg: #e9ebf0;\n  --imr-panel-bg: #ffffff;\n  --imr-text: #1d2130;\n  --imr-text-muted: #5c6477;\n  --imr-border: #cfd4de;\n  --imr-tab-bg: #e2e5ec;\n  --imr-tab-hover-bg: #d6dae3;\n  --imr-tab-active-bg: #ffffff;\n  --imr-compass-bg: rgba(255, 255, 255, 0.95);\n  --imr-window-shadow: 0 10px 30px rgba(20, 30, 60, 0.22);\n}\n\n.imr-dock-root {\n  position: absolute;\n  inset: 0;\n  display: flex;\n}\n\n.imr-dock-root > .imr-group,\n.imr-dock-root > .imr-split,\n.imr-dock-root > .imr-empty {\n  flex: 1 1 auto;\n}\n\n.imr-empty {\n  display: grid;\n  place-items: center;\n  color: var(--imr-text-muted);\n}\n\n/* Splits */\n.imr-split {\n  display: flex;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  min-height: 0;\n}\n.imr-split-row { flex-direction: row; }\n.imr-split-column { flex-direction: column; }\n\n.imr-split-child {\n  display: flex;\n  min-width: 0;\n  min-height: 0;\n  overflow: hidden;\n}\n\n.imr-divider {\n  flex: 0 0 var(--imr-divider-size);\n  background: var(--imr-bg);\n  touch-action: none;\n  outline: none;\n  transition: background-color 120ms;\n}\n.imr-split-row > .imr-divider { cursor: col-resize; }\n.imr-split-column > .imr-divider { cursor: row-resize; }\n.imr-divider:hover,\n.imr-divider:focus-visible,\n.imr-divider:active {\n  background: var(--imr-divider-hover);\n}\n\n/* Tab groups */\n.imr-group {\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  min-height: 0;\n  background: var(--imr-panel-bg);\n  border: 1px solid var(--imr-border);\n}\n.imr-group-focused {\n  border-color: var(--imr-focus-border);\n}\n\n.imr-tabbar {\n  display: flex;\n  flex: 0 0 var(--imr-tab-height);\n  align-items: stretch;\n  overflow-x: auto;\n  overflow-y: hidden;\n  background: var(--imr-tab-bg);\n  scrollbar-width: thin;\n  touch-action: none;\n  user-select: none;\n  cursor: grab;\n}\n\n.imr-tab {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  max-width: 220px;\n  padding: 0 6px 0 10px;\n  color: var(--imr-text-muted);\n  border-right: 1px solid var(--imr-border);\n  border-top: 2px solid transparent;\n  white-space: nowrap;\n  cursor: pointer;\n  touch-action: none;\n  outline: none;\n}\n.imr-tab:hover { background: var(--imr-tab-hover-bg); color: var(--imr-text); }\n.imr-tab:focus-visible { box-shadow: inset 0 0 0 1px var(--imr-focus-border); }\n.imr-tab-active {\n  background: var(--imr-tab-active-bg);\n  color: var(--imr-text);\n  border-top-color: var(--imr-tab-active-accent);\n}\n.imr-tab-title {\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.imr-tab-icon { display: inline-flex; }\n.imr-tab-close {\n  display: inline-grid;\n  place-items: center;\n  width: 18px;\n  height: 18px;\n  padding: 0;\n  border: 0;\n  border-radius: 4px;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  line-height: 1;\n  opacity: 0;\n  cursor: pointer;\n}\n.imr-tab:hover .imr-tab-close,\n.imr-tab-active .imr-tab-close,\n.imr-tab:focus-visible .imr-tab-close { opacity: 0.75; }\n.imr-tab-close:hover { opacity: 1; background: var(--imr-tab-hover-bg); }\n\n.imr-group-body {\n  position: relative;\n  flex: 1 1 auto;\n  min-height: 0;\n}\n\n.imr-panel-host {\n  position: absolute;\n  inset: 0;\n  overflow: auto;\n}\n.imr-panel-host[hidden] { display: none; }\n\n.imr-missing {\n  padding: 12px;\n  color: var(--imr-text-muted);\n}\n\n/* Floating windows */\n.imr-window {\n  position: absolute;\n  display: flex;\n  flex-direction: column;\n  border-radius: var(--imr-radius);\n  box-shadow: var(--imr-window-shadow);\n  background: var(--imr-panel-bg);\n}\n.imr-window-content {\n  position: relative;\n  display: flex;\n  flex: 1 1 auto;\n  min-height: 0;\n  border-radius: var(--imr-radius);\n  overflow: hidden;\n}\n.imr-window-grip {\n  flex: 0 0 8px;\n  background: var(--imr-tab-bg);\n  border-radius: var(--imr-radius) var(--imr-radius) 0 0;\n  cursor: grab;\n  touch-action: none;\n}\n.imr-window .imr-group { border-radius: var(--imr-radius); }\n.imr-window-top .imr-group { border-color: var(--imr-border); }\n\n.imr-resize {\n  position: absolute;\n  z-index: 2;\n  touch-action: none;\n}\n.imr-resize-n, .imr-resize-s { left: 8px; right: 8px; height: 8px; cursor: ns-resize; }\n.imr-resize-e, .imr-resize-w { top: 8px; bottom: 8px; width: 8px; cursor: ew-resize; }\n.imr-resize-n { top: -4px; }\n.imr-resize-s { bottom: -4px; }\n.imr-resize-e { right: -4px; }\n.imr-resize-w { left: -4px; }\n.imr-resize-ne, .imr-resize-nw, .imr-resize-se, .imr-resize-sw { width: 14px; height: 14px; }\n.imr-resize-ne { top: -5px; right: -5px; cursor: nesw-resize; }\n.imr-resize-sw { bottom: -5px; left: -5px; cursor: nesw-resize; }\n.imr-resize-nw { top: -5px; left: -5px; cursor: nwse-resize; }\n.imr-resize-se { bottom: -5px; right: -5px; cursor: nwse-resize; }\n\n/* Drag feedback */\n.imr-dragging,\n.imr-dragging * {\n  cursor: grabbing !important;\n  user-select: none !important;\n}\n.imr-dragging iframe { pointer-events: none; }\n\n.imr-overlay {\n  position: absolute;\n  inset: 0;\n  z-index: 1000;\n  pointer-events: none;\n}\n.imr-preview {\n  position: absolute;\n  border: 2px solid var(--imr-preview-border);\n  border-radius: 4px;\n  background: var(--imr-preview-bg);\n  transition: left 90ms ease-out, top 90ms ease-out, width 90ms ease-out, height 90ms ease-out;\n}\n.imr-preview-float {\n  border-style: dashed;\n  transition: none;\n}\n.imr-insert-marker {\n  position: absolute;\n  width: 3px;\n  border-radius: 2px;\n  background: var(--imr-preview-border);\n}\n.imr-compass {\n  position: absolute;\n  border: 1px solid var(--imr-preview-border);\n  border-radius: 5px;\n  background: var(--imr-compass-bg);\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);\n}\n.imr-compass::after {\n  content: \"\";\n  position: absolute;\n  background: var(--imr-preview-border);\n  opacity: 0.55;\n  border-radius: 2px;\n}\n.imr-compass-center::after { inset: 6px; }\n.imr-compass-left::after { inset: 6px 50% 6px 6px; }\n.imr-compass-right::after { inset: 6px 6px 6px 50%; }\n.imr-compass-top::after { inset: 6px 6px 50% 6px; }\n.imr-compass-bottom::after { inset: 50% 6px 6px 6px; }\n.imr-compass-hot { background: var(--imr-compass-hot); }\n.imr-compass-hot::after { background: #fff; opacity: 0.9; }\n.imr-drag-chip {\n  position: absolute;\n  padding: 3px 8px;\n  border-radius: 4px;\n  background: var(--imr-tab-active-accent);\n  color: #fff;\n  font-size: 12px;\n  white-space: nowrap;\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .imr-preview,\n  .imr-divider { transition: none; }\n}\n";
 
 /***/ },
 
@@ -5063,8 +5099,8 @@ function catalogRelease(document,baseUrl){
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   m: () => (/* binding */ AdaptiveSplitView)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 /** Keeps both host-owned panes mounted, including when a narrow layout hides one. */
@@ -5131,9 +5167,10 @@ function AdaptiveSplitView({ label, primary, secondary, activePane, defaultActiv
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   M: () => (/* binding */ audioVisualizerPresets),
 /* harmony export */   t: () => (/* binding */ AudioVisualizer)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
 
 function clamp(value, min = 0, max = 1) {
     return Number.isFinite(value) ? Math.max(min, Math.min(max, value)) : 0;
@@ -5273,10 +5310,6 @@ function AudioVisualizer({ frame = {}, preset = "retro-bars", label, className, 
     return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", { className: ["di-audio-visualizer", className].filter(Boolean).join(" "), viewBox: "0 0 300 100", width: "300", height: "100", focusable: "false", role: label ? "img" : undefined, "aria-label": label, "aria-hidden": label ? undefined : true, style: style, children: draw(frame) });
 }
 
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "M", 0, /* binding */ audioVisualizerPresets
-/* harmony export */ ]);
-
 
 /***/ },
 
@@ -5293,9 +5326,9 @@ function AudioVisualizer({ frame = {}, preset = "retro-bars", label, className, 
 /* unused harmony import specifier */ var ChartDataViewport;
 /* unused harmony import specifier */ var useId;
 /* unused harmony import specifier */ var useState;
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
 /* harmony import */ var _ChartDataViewport_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9003);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(3650);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(6540);
 
 
 
@@ -5357,8 +5390,8 @@ function BasicChart({ data, kind, title, description, unit, formatValue = format
 /* harmony export */   Es: () => (/* binding */ BeforeAfterViewer)
 /* harmony export */ });
 /* unused harmony exports normalizeComparisonPosition, comparisonPositionAt */
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 function normalizeComparisonPosition(position) {
@@ -5422,8 +5455,8 @@ function BeforeAfterViewer({ before, after, beforeLabel = "Before", afterLabel =
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   B: () => (/* binding */ Breadcrumbs)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 const primary = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
@@ -5530,8 +5563,8 @@ function Breadcrumbs({ items, label = "Breadcrumb", maxVisible = 5, separator, o
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   r: () => (/* binding */ BreakdownBar)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 const palette = ["var(--di-breakdown-a,#3178bd)", "var(--di-breakdown-b,#7954b4)", "var(--di-breakdown-c,#198175)", "var(--di-breakdown-d,#ac6929)", "var(--di-breakdown-e,#a83c71)"];
@@ -5565,9 +5598,9 @@ function BreakdownBar({ label, segments, formatValue = (n) => defaultFormat.form
 /* harmony export */   MV: () => (/* binding */ CandlestickChart)
 /* harmony export */ });
 /* unused harmony exports classifyOhlc, candlestickDomain */
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
 /* harmony import */ var _ChartDataViewport_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9003);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(3650);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(6540);
 
 
 
@@ -5638,8 +5671,8 @@ function CandlestickChart({ data, title, description, categoryLabel = "Period", 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   $: () => (/* binding */ Canvas2D)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 const dimension = (value) => Number.isFinite(value) ? Math.min(8192, Math.max(1, value)) : 1;
@@ -5825,10 +5858,10 @@ function Canvas2D({ label, width, height, sprites, paused = false, revision, onH
 /* unused harmony import specifier */ var useState;
 /* unused harmony import specifier */ var useEffect;
 /* unused harmony import specifier */ var useImperativeHandle;
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
 /* harmony import */ var _Canvas3DTransport_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(7005);
 /* harmony import */ var _Canvas3DActions_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4043);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(3650);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(6540);
 
 
 
@@ -6135,8 +6168,8 @@ function Canvas3D({ label, createRenderer, features, defaultView, view, onViewCh
 /* unused harmony import specifier */ var useState;
 /* unused harmony import specifier */ var useId;
 /* unused harmony import specifier */ var useRef;
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 const canvas3DActionSpeeds = (/* unused pure expression or super */ null && ([.1, .5, 1, 2]));
@@ -6196,7 +6229,7 @@ function Canvas3DActions({ clips, commands, onCommand, idle, value, onChange, on
 /* unused harmony import specifier */ var _jsxs;
 /* unused harmony import specifier */ var _jsx;
 /* unused harmony import specifier */ var _Fragment;
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
 
 function canvas3DSeek(time, duration) {
     return Math.min(Number.isFinite(duration) ? Math.max(0, duration) : 0, Number.isFinite(time) ? Math.max(0, time) : 0);
@@ -6222,7 +6255,7 @@ function Canvas3DTransport({ time, duration, playing, skipSeconds = 5, onPlayCha
 /* harmony export */   Z: () => (/* binding */ Card),
 /* harmony export */   p: () => (/* binding */ CardGrid)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
 
 function Card({ heading, media, children, className }) {
     return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("article", { className: ["di-card", className].filter(Boolean).join(" "), children: [media != null && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: "di-card-media", children: media }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: "di-card-body", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: "di-card-heading", children: heading }), children != null && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: "di-card-detail", children: children })] })] });
@@ -6240,8 +6273,8 @@ function CardGrid({ children, className }) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   t: () => (/* binding */ ChartDataViewport)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _SpreadsheetViewport_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(1469);
 
 
@@ -6321,8 +6354,8 @@ function ChartDataViewport({ label, caption, categoryHeader, headers, rowCount, 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   x: () => (/* binding */ CodeView)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _codeNavigation_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(8582);
 /* harmony import */ var _codeSyntax_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(439);
 
@@ -6341,9 +6374,9 @@ function CodeView({ value, mode = "view", onChange, label = "Code", language, sy
     const version = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(0);
     const aids = lineNumbers || minimap, showNumbers = lineNumbers && (!wrap || value.length <= MAX_WRAPPED_GUTTER_CHARS);
     const measuredSource = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => showNumbers && wrap && mode === "edit" ? value.replace(/\r\n?/g, "\n") : value, [mode, showNumbers, value, wrap]);
-    const offsets = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => aids ? (0,_codeNavigation_js__WEBPACK_IMPORTED_MODULE_2__/* .lineStarts */ ._$)(measuredSource) : [0], [aids, measuredSource]);
-    const outline = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => minimap ? (0,_codeNavigation_js__WEBPACK_IMPORTED_MODULE_2__/* .minimapPath */ .xZ)(measuredSource, offsets) : "", [measuredSource, minimap, offsets]);
-    const tokens = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => mode === "view" ? (0,_codeSyntax_js__WEBPACK_IMPORTED_MODULE_3__/* .tokenizeCode */ .d)(value, language) : null, [mode, value, language]);
+    const offsets = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => aids ? _codeNavigation_js__WEBPACK_IMPORTED_MODULE_2__/* .lineStarts */ ._$(measuredSource) : [0], [aids, measuredSource]);
+    const outline = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => minimap ? _codeNavigation_js__WEBPACK_IMPORTED_MODULE_2__/* .minimapPath */ .xZ(measuredSource, offsets) : "", [measuredSource, minimap, offsets]);
+    const tokens = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => mode === "view" ? _codeSyntax_js__WEBPACK_IMPORTED_MODULE_3__/* .tokenizeCode */ .d(value, language) : null, [mode, value, language]);
     const palette = syntaxColors ? Object.fromEntries(Object.entries(syntaxColors).map(([key, color]) => ["--di-code-syntax-" + key, color])) : undefined;
     const scrollElement = () => mode === "edit" ? editor.current : viewer.current;
     (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => { version.current++; setStatus(""); }, [value, mode]);
@@ -6450,7 +6483,7 @@ function CodeView({ value, mode = "view", onChange, label = "Code", language, sy
     function jump(clientY) {
         const target = scrollElement(), track = rail.current?.getBoundingClientRect();
         if (target && track && track.height) {
-            target.scrollTop = (0,_codeNavigation_js__WEBPACK_IMPORTED_MODULE_2__/* .clampUnit */ .yn)((clientY - track.top) / track.height) * Math.max(0, target.scrollHeight - target.clientHeight);
+            target.scrollTop = _codeNavigation_js__WEBPACK_IMPORTED_MODULE_2__/* .clampUnit */ .yn((clientY - track.top) / track.height) * Math.max(0, target.scrollHeight - target.clientHeight);
         }
     }
     async function copy() {
@@ -6507,10 +6540,11 @@ function CodeView({ value, mode = "view", onChange, label = "Code", language, sy
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   i: () => (/* binding */ lightPanelTheme),
 /* harmony export */   j: () => (/* binding */ CollapsiblePanel)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 const tokens = { background: "bg", header: "header", hover: "hover", text: "text", muted: "muted", accent: "accent",
@@ -6530,10 +6564,6 @@ function CollapsiblePanel({ title, children, open, defaultOpen = true, onOpenCha
                         setInnerOpen(!expanded); onOpenChange?.(!expanded); }, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", { className: "di-panel-title", children: title }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", { className: "di-panel-indicator", "aria-hidden": "true", children: renderIndicator ? renderIndicator(expanded) : (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("svg", { viewBox: "0 0 18 18", fill: "none", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round", strokeLinejoin: "round", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", { d: expanded ? "m4.5 7 4.5 4.5L13.5 7" : "m7 4.5 4.5 4.5L7 13.5" }) }) })] }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: "di-panel-body", id: bodyId, hidden: !expanded, role: landmark ? "region" : undefined, "aria-labelledby": landmark ? headerId : undefined, children: children })] });
 }
 
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "i", 0, /* binding */ lightPanelTheme
-/* harmony export */ ]);
-
 
 /***/ },
 
@@ -6543,9 +6573,9 @@ function CollapsiblePanel({ title, children, open, defaultOpen = true, onOpenCha
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   s: () => (/* binding */ ColorPicker)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
-/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(227);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
+/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(961);
 /* harmony import */ var _NumberControls_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(2430);
 /* harmony import */ var _colorMath_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(3656);
 
@@ -6571,17 +6601,17 @@ function ColorPicker({ id, label = "Color", value, onChange, formats = ["hex", "
     const [position, setPosition] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({ left: 8, top: 8, maxHeight: 340, side: "below" });
     const options = formats.length ? [...new Set(formats)] : ["hex"];
     const format = options.includes(selectedFormat) ? selectedFormat : options[0];
-    const parsed = (0,_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .parsePickerColor */ .P)(value) ?? { h: 210, s: 70, l: 50 };
-    const color = last?.key === (0,_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .formatColor */ .Z)(parsed, "hex") ? last.color : parsed;
-    const hex = (0,_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .formatColor */ .Z)(color, "hex");
-    const text = (0,_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .formatColor */ .Z)(color, format);
+    const parsed = _colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .parsePickerColor */ .P(value) ?? { h: 210, s: 70, l: 50 };
+    const color = last?.key === _colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .formatColor */ .Z(parsed, "hex") ? last.color : parsed;
+    const hex = _colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .formatColor */ .Z(color, "hex");
+    const text = _colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .formatColor */ .Z(color, format);
     const open = opened && !disabled;
     const saved = savedColors ?? stored;
     function select(next) {
-        setLast({ key: (0,_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .formatColor */ .Z)(next, "hex"), color: next });
+        setLast({ key: _colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .formatColor */ .Z(next, "hex"), color: next });
         setEditing(null);
         setInvalid(false);
-        onChange((0,_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .formatColor */ .Z)(next, format));
+        onChange(_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .formatColor */ .Z(next, format));
     }
     function close(restore = false) {
         dismissing.current = true;
@@ -6687,9 +6717,9 @@ function ColorPicker({ id, label = "Color", value, onChange, formats = ["hex", "
         onSavedColorsChange?.(colors);
     }
     function grid(items, savedGrid = false) {
-        const swatches = [...new Set(items.map(entry => (0,_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .parsePickerColor */ .P)(entry)).filter((entry) => !!entry)
-                .map(entry => (0,_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .formatColor */ .Z)(entry, "hex")))];
-        return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: "di-color-grid", role: "group", "aria-label": savedGrid ? "Saved colors" : "Preset colors", children: swatches.map(entry => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", "aria-label": (savedGrid ? "Saved " : "Preset ") + entry, "aria-pressed": entry === hex, title: entry, style: { background: entry }, onClick: () => select((0,_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .parsePickerColor */ .P)(entry)) }, entry)) });
+        const swatches = [...new Set(items.map(entry => _colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .parsePickerColor */ .P(entry)).filter((entry) => !!entry)
+                .map(entry => _colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .formatColor */ .Z(entry, "hex")))];
+        return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: "di-color-grid", role: "group", "aria-label": savedGrid ? "Saved colors" : "Preset colors", children: swatches.map(entry => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", "aria-label": (savedGrid ? "Saved " : "Preset ") + entry, "aria-pressed": entry === hex, title: entry, style: { background: entry }, onClick: () => select(_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .parsePickerColor */ .P(entry)) }, entry)) });
     }
     const theta = color.h * Math.PI / 180;
     const l = color.l / 100;
@@ -6707,8 +6737,8 @@ function ColorPicker({ id, label = "Color", value, onChange, formats = ["hex", "
             : layout === "spectrum" ? { left: color.h / 3.6 + "%", top: 100 - color.s + "%" }
                 : { left: 50 + Math.cos(theta) * color.s / 2 + "%", top: 50 + Math.sin(theta) * color.s / 2 + "%" };
     const currentSaved = saved.find(entry => {
-        const match = (0,_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .parsePickerColor */ .P)(entry);
-        return match && (0,_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .formatColor */ .Z)(match, "hex") === hex;
+        const match = _colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .parsePickerColor */ .P(entry);
+        return match && _colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .formatColor */ .Z(match, "hex") === hex;
     });
     return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { id: id, ref: trigger, type: "button", className: "di-color-trigger", "data-layout": layout, disabled: disabled, "aria-label": label + ": " + (valueLabel ?? text), "aria-describedby": describedBy, "aria-invalid": externallyInvalid, "aria-haspopup": "dialog", "aria-expanded": open, "aria-controls": open ? panelId : undefined, title: valueLabel ?? text, style: { background: valueLabel ? undefined : hex }, onClick: () => { if (open)
                     close();
@@ -6725,16 +6755,16 @@ function ColorPicker({ id, label = "Color", value, onChange, formats = ["hex", "
                                     setSelectedFormat(next);
                                     setEditing(null);
                                     setInvalid(false);
-                                    onChange((0,_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .formatColor */ .Z)(color, next));
+                                    onChange(_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .formatColor */ .Z(color, next));
                                 }, children: options.map(option => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("option", { value: option, children: option.toUpperCase() }, option)) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", { "aria-label": "Color value", value: editing ?? text, "aria-invalid": invalid || undefined, onChange: event => { setEditing(event.currentTarget.value); setInvalid(false); }, onBlur: () => { if (editing !== null) {
-                                    const next = (0,_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .parsePickerColor */ .P)(editing);
+                                    const next = _colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .parsePickerColor */ .P(editing);
                                     if (next)
                                         select(next);
                                     else
                                         setEditing(null);
                                 } }, onKeyDown: event => { if (event.key === "Enter") {
                                     event.preventDefault();
-                                    const next = (0,_colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .parsePickerColor */ .P)(editing ?? text);
+                                    const next = _colorMath_js__WEBPACK_IMPORTED_MODULE_4__/* .parsePickerColor */ .P(editing ?? text);
                                     if (next)
                                         select(next);
                                     else
@@ -6752,16 +6782,16 @@ function ColorPicker({ id, label = "Color", value, onChange, formats = ["hex", "
 /* harmony export */   G: () => (/* binding */ Combobox)
 /* harmony export */ });
 /* unused harmony export filterComboboxOptions */
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _searchText_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4390);
 
 
 
 /** Filters option labels while preserving their source order. */
 function filterComboboxOptions(options, query) {
-    const search = (0,_searchText_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeSearchText */ .F)(query.trim());
-    return search ? options.filter(option => (0,_searchText_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeSearchText */ .F)(option.label).includes(search)) : options;
+    const search = _searchText_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeSearchText */ .F(query.trim());
+    return search ? options.filter(option => _searchText_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeSearchText */ .F(option.label).includes(search)) : options;
 }
 /** A controlled single-select dropdown. Typing filters; it does not commit an arbitrary value. */
 function Combobox({ label, options, value, onChange, id, disabled = false, placeholder = "Search options", className, "aria-describedby": describedBy, "aria-invalid": invalid, }) {
@@ -6856,9 +6886,9 @@ function Combobox({ label, options, value, onChange, id, disabled = false, place
 /* harmony export */   LC: () => (/* binding */ CompositionChart)
 /* harmony export */ });
 /* unused harmony exports compositionShares, bubbleRadius */
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
 /* harmony import */ var _ChartDataViewport_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9003);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(3650);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(6540);
 /* harmony import */ var _BasicChart_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(5659);
 
 
@@ -6917,8 +6947,8 @@ function bubbleRadius(size, maximum) {
 function BubbleChart({ title, description, data, xLabel, yLabel, sizeLabel }) {
     const { id, index, setInspected } = useInspection(data.length);
     const drawable = data.map(d => Number.isFinite(d.x) && Number.isFinite(d.y) && positive(d.size));
-    const x = (0,_BasicChart_js__WEBPACK_IMPORTED_MODULE_3__/* .chartGeometry */ .Z)(data.map(({ label, x }, i) => ({ label, value: drawable[i] ? x : null })));
-    const y = (0,_BasicChart_js__WEBPACK_IMPORTED_MODULE_3__/* .chartGeometry */ .Z)(data.map(({ label, y }, i) => ({ label, value: drawable[i] ? y : null })));
+    const x = _BasicChart_js__WEBPACK_IMPORTED_MODULE_3__/* .chartGeometry */ .Z(data.map(({ label, x }, i) => ({ label, value: drawable[i] ? x : null })));
+    const y = _BasicChart_js__WEBPACK_IMPORTED_MODULE_3__/* .chartGeometry */ .Z(data.map(({ label, y }, i) => ({ label, value: drawable[i] ? y : null })));
     let maximum = 0;
     const categories = new Map();
     data.forEach(({ size, category }, i) => {
@@ -6948,9 +6978,9 @@ function BubbleChart({ title, description, data, xLabel, yLabel, sizeLabel }) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   t: () => (/* binding */ ContextMenu)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
-/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(227);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
+/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(961);
 
 
 
@@ -7088,8 +7118,8 @@ function ContextMenu({ children, items, label = "Context menu", className }) {
 /* harmony export */   q$: () => (/* binding */ CountdownDisplay)
 /* harmony export */ });
 /* unused harmony exports getCountdownParts, formatCountdown */
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 function getCountdownParts(remainingMs) {
@@ -7135,8 +7165,8 @@ function CountdownDisplay({ remainingMs, label = "Time remaining", showHours, cl
 /* harmony export */   z: () => (/* binding */ DataGrid)
 /* harmony export */ });
 /* unused harmony export parseGridDraft */
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 function parseGridDraft(editor, text) {
@@ -7216,8 +7246,8 @@ function DataGrid({ label, rows, columns, getRowId, onCellChange, getRowLabel, c
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   g: () => (/* binding */ DiagramCanvas)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 const nodeWidth = 128, nodeHeight = 64;
@@ -7348,8 +7378,8 @@ function DiagramCanvas({ label, nodes, edges, width = 640, height = 320, selecte
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   V: () => (/* binding */ EditableList)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 function EditableList({ items, getItemId, renderItem, label = "Items", emptyText = "No items yet.", className, variant = "default", trayJoin = "square", collapsible = false, defaultOpen = true, open, onOpenChange, selectedId, onSelectionChange, onAdd, onRemove, addLabel = "Add item", removeLabel = "Remove selected item", }) {
@@ -7392,8 +7422,8 @@ function EditableList({ items, getItemId, renderItem, label = "Items", emptyText
 /* harmony export */   Nk: () => (/* binding */ FilePicker)
 /* harmony export */ });
 /* unused harmony exports filePickerMatches, filePickerNameError */
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _Modal_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(1308);
 
 
@@ -7470,8 +7500,8 @@ function PickerDialog({ open, mode, folder, ancestors = [], entries, filters = [
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   Q: () => (/* binding */ FilterBar)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _Combobox_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(8434);
 
 
@@ -7517,8 +7547,8 @@ function FilterBar({ label, facets, values, onChange, onClear, matchingCount, to
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   b: () => (/* binding */ GlassPanel)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 /** Opt-in surface only. It never takes ownership of input, focus, dialog behavior or actions. */
@@ -7540,8 +7570,8 @@ function GlassPanel({ heading, headingLevel = 2, description, children, actions,
 /* harmony export */   pR: () => (/* binding */ ItemPickerPreviewVideo),
 /* harmony export */   yF: () => (/* binding */ FloatingItemPicker)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 const key = (x) => typeof x + ":" + String(x);
@@ -7792,8 +7822,8 @@ function FloatingItemPicker({ placeholder = "Choose an item", renderSelectedPrev
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   G: () => (/* binding */ MarkdownViewer)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _CodeView_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4697);
 
 
@@ -7927,8 +7957,8 @@ function MarkdownViewer({ source, className, label, renderers }) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   x: () => (/* binding */ MediaGallery)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 function GalleryVideo({ item }) {
@@ -8028,8 +8058,8 @@ function MediaGallery({ items, selectedId, onSelectionChange, onImageActivate, l
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   R: () => (/* binding */ MenuBar)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _NavigationTitle_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(8229);
 
 
@@ -8231,8 +8261,8 @@ function MenuBar({ sections, title, label = "Application menu", className }) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   a: () => (/* binding */ Modal)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _WindowChrome_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(8271);
 
 
@@ -8294,12 +8324,437 @@ function Modal({ open, onOpenChange, title, description, children, footer, size 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   z: () => (/* binding */ NavigationTitle)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
 
 /** A display label, not a command, so it never takes keyboard focus. */
 function NavigationTitle({ title }) {
     const text = title?.trim();
     return text ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", { className: "di-navigation-title", title: text, children: text }) : null;
+}
+
+
+/***/ },
+
+/***/ 1888
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   _: () => (/* binding */ NodeGraphEditor)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
+/* harmony import */ var _PanZoomViewport_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(9243);
+/* harmony import */ var _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(5828);
+
+
+
+
+const bound = (x, fallback, min, max) => typeof x === "number" && Number.isFinite(x) ? Math.max(min, Math.min(max, x)) : fallback;
+const editableSelector = "input,textarea,select,[contenteditable=true]";
+const arrows = { ArrowLeft: { x: -1, y: 0 }, ArrowRight: { x: 1, y: 0 }, ArrowUp: { x: 0, y: -1 }, ArrowDown: { x: 0, y: 1 } };
+function describeRef(nodes, ref) {
+    const n = nodes.find(x => x.id === ref.nodeId);
+    return n ? n.label + " / " + ([...n.inputs, ...n.outputs].find(p => p.id === ref.portId)?.label ?? ref.portId) : ref.nodeId + " / " + ref.portId;
+}
+function sameGeometry(a, b) {
+    return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height && a.bodyHeight === b.bodyHeight;
+}
+function NodeGraphEditor({ label, nodes, edges, width = 1200, height = 800, grid = 16, viewportHeight = 480, viewport, onViewportChange, selectedNodeId, selectedEdgeId, onSelectNode, onSelectEdge, onMove, onResize, onConnect, onDisconnect, renderBody, className }) {
+    const id = (0,react__WEBPACK_IMPORTED_MODULE_1__.useId)(), helpId = id + "-graph-help";
+    const validator = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .createNodeGraphValidator */ .Bz(nodes, edges), [nodes, edges]);
+    const issues = validator.issues;
+    const w = bound(width, 1200, 640, 8192), h = Math.max(bound(height, 800, 320, 8192), issues.length ? 320 : Math.max(320, ...nodes.map(n => _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .nodeGraphSize */ .eT(n).height)));
+    const step = bound(grid, 16, 0, 256);
+    const placed = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => new Map(issues.length ? [] : nodes.map(n => [n.id, _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .placeNodeGraphNode */ .WS(n, w, h)])), [nodes, issues, w, h]);
+    const stage = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null), gesture = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+    const suppressClick = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+    const [draft, setDraft] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null);
+    const [armed, setArmed] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null);
+    const armedSnapshot = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+    const [shift, setShift] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false);
+    const snapshot = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => issues.length ? "invalid" : _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .nodeGraphGestureSnapshot */ .Q6(nodes, edges, w, h, step), [nodes, edges, w, h, step, issues]);
+    const committedSnapshot = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+    (0,react__WEBPACK_IMPORTED_MODULE_1__.useLayoutEffect)(() => {
+        committedSnapshot.current = snapshot;
+        return () => { committedSnapshot.current = null; };
+    }, [snapshot]);
+    const setArmedCurrent = (ref) => { armedSnapshot.current = ref ? snapshot : null; setArmed(ref); };
+    const eligibility = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => { const valid = new Set(); if (armed && armedSnapshot.current === snapshot && !issues.length)
+        for (const n of nodes)
+            for (const p of n.inputs) {
+                const ref = { nodeId: n.id, portId: p.id };
+                if (validator.propose(armed, ref, shift).ok)
+                    valid.add(_nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .nodeGraphRefKey */ .Xc(ref));
+            } return valid; }, [armed, snapshot, issues, nodes, validator, shift]);
+    const [preview, setPreview] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null);
+    const [message, setMessage] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)("Choose an output to start a connection.");
+    const [pendingResize, setPendingResize] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false);
+    const shown = (n) => draft?.id === n.id && gesture.current?.snapshot === snapshot ? draft : n;
+    const portAt = (ref, side) => {
+        const n = placed.get(ref.nodeId);
+        return n ? _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .nodeGraphAnchor */ .k8(shown(n), ref.portId, side) : undefined;
+    };
+    const point = (clientX, clientY) => {
+        const box = stage.current?.getBoundingClientRect();
+        if (!box || box.width <= 0 || box.height <= 0)
+            return;
+        return { x: (clientX - box.left) * w / box.width, y: (clientY - box.top) * h / box.height };
+    };
+    function release(g) {
+        try {
+            if (g.capture.hasPointerCapture(g.pointer))
+                g.capture.releasePointerCapture(g.pointer);
+        }
+        catch { /* removed target */ }
+    }
+    function clearGesture() {
+        const g = gesture.current;
+        gesture.current = null;
+        setDraft(null);
+        setPreview(null);
+        setPendingResize(false);
+        if (g)
+            release(g);
+    }
+    function cancel() {
+        clearGesture();
+        setArmed(null);
+        setMessage("Connection or edit cancelled.");
+    }
+    (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
+        function blur() {
+            const active = gesture.current;
+            gesture.current = null;
+            if (active)
+                release(active);
+            setDraft(null);
+            setPreview(null);
+            setPendingResize(false);
+            setArmed(null);
+            armedSnapshot.current = null;
+            setShift(false);
+        }
+        const keys = (e) => setShift(e.shiftKey);
+        window.addEventListener("blur", blur);
+        window.addEventListener("keydown", keys);
+        window.addEventListener("keyup", keys);
+        return () => { window.removeEventListener("blur", blur); window.removeEventListener("keydown", keys); window.removeEventListener("keyup", keys); const active = gesture.current; gesture.current = null; if (active)
+            release(active); };
+    }, []);
+    (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
+        const g = gesture.current;
+        if (issues.length || (g && g.snapshot !== snapshot) || (armed && armedSnapshot.current !== snapshot)) {
+            gesture.current = null;
+            if (g) {
+                suppressClick.current = g.kind === "wire" ? _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .nodeGraphRefKey */ .Xc(g.from) : g.id;
+                release(g);
+            }
+            setDraft(null);
+            setPreview(null);
+            setPendingResize(false);
+            setArmed(null);
+            armedSnapshot.current = null;
+            setMessage("Edit cancelled because the controlled graph changed.");
+        }
+    }, [issues, snapshot, armed]);
+    function inputAt(clientX, clientY) {
+        const hit = document.elementFromPoint(clientX, clientY)?.closest("[data-di-graph-port='input']");
+        if (!hit || !stage.current?.contains(hit) || hit.dataset.nodeId === undefined || hit.dataset.portId === undefined)
+            return;
+        const ref = { nodeId: hit.dataset.nodeId, portId: hit.dataset.portId };
+        return placed.get(ref.nodeId)?.inputs.some(p => p.id === ref.portId) ? ref : undefined;
+    }
+    function connect(from, to, replace, input) {
+        if (!onConnect) {
+            setMessage("Connections are read-only.");
+            return;
+        }
+        const result = validator.propose(from, to, replace);
+        if (!result.ok) {
+            setMessage(result.reason);
+            return;
+        }
+        onConnect({ ...result.connection, replaceEdgeIds: result.replaceEdgeIds, input });
+        setArmed(null);
+        setMessage(result.replaceEdgeIds.length ? "Replacement proposed." : "Connection proposed.");
+    }
+    function activatePort(ref, side, replace, input) {
+        if (!onConnect || issues.length)
+            return;
+        if (side === "output") {
+            if (armed && _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .nodeGraphRefEqual */ .Q1(armed, ref)) {
+                setArmed(null);
+                setMessage("Connection cancelled.");
+            }
+            else {
+                setArmedCurrent(ref);
+                setMessage("Output selected: " + describeRef(nodes, ref) + ". Choose a compatible input.");
+            }
+        }
+        else if (armed && armedSnapshot.current === snapshot)
+            connect(armed, ref, replace, input);
+        else
+            setMessage("Choose an output first.");
+    }
+    function startWire(e, ref) {
+        if (e.button !== 0 || !e.isPrimary || e.altKey || e.ctrlKey || e.metaKey || gesture.current || !onConnect)
+            return;
+        const at = point(e.clientX, e.clientY);
+        if (!at)
+            return;
+        e.stopPropagation();
+        suppressClick.current = null;
+        gesture.current = { kind: "wire", from: ref, pointer: e.pointerId, capture: e.currentTarget, start: at, moved: false, snapshot };
+        try {
+            e.currentTarget.setPointerCapture(e.pointerId);
+        }
+        catch { /* window routing remains active */ }
+    }
+    function moveWire(e) {
+        const g = gesture.current;
+        if (g?.kind !== "wire" || g.pointer !== e.pointerId)
+            return;
+        const at = point(e.clientX, e.clientY);
+        if (!at)
+            return;
+        if (!g.moved && Math.hypot(at.x - g.start.x, at.y - g.start.y) < 4)
+            return;
+        if (g.snapshot !== snapshot) {
+            cancel();
+            return;
+        }
+        g.moved = true;
+        setShift(e.shiftKey);
+        setArmedCurrent(g.from);
+        setPreview({ from: g.from, point: { x: Math.max(0, Math.min(w, at.x)), y: Math.max(0, Math.min(h, at.y)) }, target: inputAt(e.clientX, e.clientY) });
+    }
+    function endWire(e, commit) {
+        const g = gesture.current;
+        if (g?.kind !== "wire" || g.pointer !== e.pointerId)
+            return;
+        const at = point(e.clientX, e.clientY), moved = g.moved || !!at && Math.hypot(at.x - g.start.x, at.y - g.start.y) >= 4;
+        if (g.snapshot !== snapshot) {
+            suppressClick.current = _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .nodeGraphRefKey */ .Xc(g.from);
+            cancel();
+            return;
+        }
+        const target = commit && moved ? inputAt(e.clientX, e.clientY) : undefined;
+        clearGesture();
+        if (!commit) {
+            setArmed(null);
+            setMessage("Connection cancelled.");
+            return;
+        }
+        if (moved) {
+            suppressClick.current = _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .nodeGraphRefKey */ .Xc(g.from);
+            if (target)
+                connect(g.from, target, e.shiftKey, "pointer");
+            else {
+                setArmed(null);
+                setMessage("Wire cancelled: drop on an input.");
+            }
+        }
+    }
+    function portClick(e, ref, side) {
+        if (e.altKey || e.ctrlKey || e.metaKey)
+            return;
+        if (e.detail > 0 && suppressClick.current === _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .nodeGraphRefKey */ .Xc(ref)) {
+            suppressClick.current = null;
+            return;
+        }
+        activatePort(ref, side, e.shiftKey, e.detail === 0 ? "keyboard" : "pointer");
+    }
+    function portKey(e, ref, side) {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            e.stopPropagation();
+            activatePort(ref, side, e.shiftKey, "keyboard");
+        }
+    }
+    function startLayout(e, n, kind, corner) {
+        if (e.button !== 0 || !e.isPrimary || e.altKey || e.ctrlKey || e.metaKey || gesture.current ||
+            (kind === "move" ? !onMove : !onResize))
+            return;
+        const at = point(e.clientX, e.clientY), source = nodes.find(q => q.id === n.id);
+        if (!at || !source)
+            return;
+        e.stopPropagation();
+        suppressClick.current = null;
+        gesture.current = { kind, id: n.id, pointer: e.pointerId, capture: e.currentTarget, start: at, initial: n, original: { ...source }, next: n, moved: false, snapshot, corner };
+        try {
+            e.currentTarget.setPointerCapture(e.pointerId);
+        }
+        catch { /* window routing remains active */ }
+        setPendingResize(kind === "resize");
+    }
+    function layoutStillCurrent(g) {
+        if (gesture.current !== g)
+            return false;
+        if (g.snapshot === snapshot && committedSnapshot.current === g.snapshot)
+            return true;
+        suppressClick.current = g.id;
+        // A synchronous host callback may unmount before passive cleanup runs.
+        if (committedSnapshot.current === null) {
+            gesture.current = null;
+            release(g);
+        }
+        else
+            cancel();
+        return false;
+    }
+    function moveLayout(e) {
+        const g = gesture.current;
+        if (!g || g.kind === "wire" || g.pointer !== e.pointerId)
+            return;
+        const at = point(e.clientX, e.clientY);
+        if (!at)
+            return;
+        if (!layoutStillCurrent(g))
+            return;
+        const dx = at.x - g.start.x, dy = at.y - g.start.y;
+        if (!g.moved && Math.hypot(dx, dy) < 4)
+            return;
+        if (!g.moved && g.kind === "move") {
+            suppressClick.current = g.id;
+            onSelectNode?.(g.id);
+            if (!layoutStillCurrent(g))
+                return;
+        }
+        g.moved = true;
+        const next = g.kind === "move" ? _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .placeNodeGraphNode */ .WS({ ...g.initial, x: g.initial.x + dx, y: g.initial.y + dy }, w, h, step) :
+            { ...g.initial, ..._nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .resizeNodeGraphNode */ .dv(g.initial, g.corner ?? "se", { x: dx, y: dy }, w, h) };
+        g.next = next;
+        setDraft(next);
+    }
+    function endLayout(e, commit) {
+        const g = gesture.current;
+        if (!g || g.kind === "wire" || g.pointer !== e.pointerId)
+            return;
+        if (!layoutStillCurrent(g))
+            return;
+        if (commit) {
+            const at = point(e.clientX, e.clientY);
+            if (at) {
+                const dx = at.x - g.start.x, dy = at.y - g.start.y;
+                if (g.moved || Math.hypot(dx, dy) >= 4) {
+                    if (!g.moved && g.kind === "move") {
+                        suppressClick.current = g.id;
+                        onSelectNode?.(g.id);
+                        if (!layoutStillCurrent(g))
+                            return;
+                    }
+                    g.moved = true;
+                    g.next = g.kind === "move" ? _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .placeNodeGraphNode */ .WS({ ...g.initial, x: g.initial.x + dx, y: g.initial.y + dy }, w, h, step) : { ...g.initial, ..._nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .resizeNodeGraphNode */ .dv(g.initial, g.corner ?? "se", { x: dx, y: dy }, w, h) };
+                }
+            }
+        }
+        clearGesture();
+        const current = placed.get(g.id), source = nodes.find(q => q.id === g.id);
+        if (g.moved && g.kind === "move")
+            suppressClick.current = g.id;
+        if (!commit || !g.moved || !current || !source || !sameGeometry(source, g.original) || !sameGeometry(current, g.initial))
+            return;
+        if (g.kind === "move") {
+            if (g.next.x !== current.x || g.next.y !== current.y)
+                onMove?.(g.id, { x: g.next.x, y: g.next.y }, "pointer");
+        }
+        else if (!sameGeometry(g.next, current)) {
+            const size = _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .nodeGraphSize */ .eT(g.next);
+            onResize?.(g.id, { x: g.next.x, y: g.next.y, width: size.width, height: size.height }, "pointer");
+        }
+    }
+    // Route an active gesture once, even when native pointer capture silently disappears.
+    // The registered handlers are from the latest committed render, including controlled snapshot.
+    // Actual lostpointercapture, cancellation, blur, stale data and unmount still cancel.
+    (0,react__WEBPACK_IMPORTED_MODULE_1__.useLayoutEffect)(() => {
+        function routeMove(e) {
+            const active = gesture.current;
+            if (!active || active.pointer !== e.pointerId)
+                return;
+            if (active.kind === "wire")
+                moveWire(e);
+            else
+                moveLayout(e);
+        }
+        function routeEnd(e) {
+            const active = gesture.current;
+            if (!active || active.pointer !== e.pointerId)
+                return;
+            const commit = e.type === "pointerup";
+            if (active.kind === "wire")
+                endWire(e, commit);
+            else
+                endLayout(e, commit);
+        }
+        window.addEventListener("pointermove", routeMove, true);
+        window.addEventListener("pointerup", routeEnd, true);
+        window.addEventListener("pointercancel", routeEnd, true);
+        return () => {
+            window.removeEventListener("pointermove", routeMove, true);
+            window.removeEventListener("pointerup", routeEnd, true);
+            window.removeEventListener("pointercancel", routeEnd, true);
+        };
+    });
+    function headerKey(e, n) {
+        if (!onMove || gesture.current || e.altKey || e.ctrlKey || e.metaKey || !Object.hasOwn(arrows, e.key))
+            return;
+        e.preventDefault();
+        e.stopPropagation();
+        const a = arrows[e.key], amount = (step || 4) * (e.shiftKey ? 4 : 1);
+        const nudge = (v, sign) => !sign ? v : step ? ((sign > 0 ? Math.floor(v / step) : Math.ceil(v / step)) + sign * (e.shiftKey ? 4 : 1)) * step : v + sign * amount;
+        const next = _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .placeNodeGraphNode */ .WS({ ...n, x: nudge(n.x, a.x), y: nudge(n.y, a.y) }, w, h);
+        if (next.x !== n.x || next.y !== n.y)
+            onMove(n.id, { x: next.x, y: next.y }, "keyboard");
+    }
+    function resizeKey(e, n, corner) {
+        if (!onResize || gesture.current || e.altKey || e.ctrlKey || e.metaKey || !Object.hasOwn(arrows, e.key))
+            return;
+        e.preventDefault();
+        e.stopPropagation();
+        const amount = e.shiftKey ? 32 : 8, a = arrows[e.key], size = _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .nodeGraphSize */ .eT(n);
+        const next = _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .resizeNodeGraphNode */ .dv(n, corner, { x: a.x * amount, y: a.y * amount }, w, h);
+        if (next.x !== n.x || next.y !== n.y || next.width !== size.width || next.height !== size.height)
+            onResize(n.id, next, "keyboard");
+    }
+    function disconnect(edgeId, input) {
+        if (!onDisconnect || !edges.some(e => e.id === edgeId))
+            return;
+        onDisconnect(edgeId, input);
+        setMessage("Disconnection proposed.");
+    }
+    const canvasStyle = { width: w, height: h, position: "relative", isolation: "isolate",
+        backgroundSize: step ? step + "px " + step + "px" : undefined, backgroundImage: step ? undefined : "none" };
+    const css = { "--di-node-viewport-height": bound(viewportHeight, 480, 180, 1500) + "px" };
+    const shownPreview = preview && gesture.current?.snapshot === snapshot && portAt(preview.from, "output");
+    function renderPort(node, port, side) {
+        const ref = { nodeId: node.id, portId: port.id };
+        const active = side === "output" && armed !== null && armedSnapshot.current === snapshot && _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .nodeGraphRefEqual */ .Q1(armed, ref);
+        const compatible = side === "input" && eligibility.has(_nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .nodeGraphRefKey */ .Xc(ref));
+        return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("button", { type: "button", className: "di-node-graph-port", "data-side": side, "data-di-graph-port": side, "data-node-id": node.id, "data-port-id": port.id, "data-panzoom-interactive": "", "data-compatible": compatible || undefined, "aria-label": node.label + " " + side + " " + port.label + ", " + port.type, "aria-pressed": side === "output" ? active : undefined, disabled: !onConnect, onClick: e => portClick(e, ref, side), onKeyDown: e => portKey(e, ref, side), onPointerDown: side === "output" ? e => startWire(e, ref) : undefined, onLostPointerCapture: side === "output" ? e => endWire(e, false) : undefined, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", { className: "di-node-graph-socket", "aria-hidden": "true" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", { className: "di-node-graph-port-name", children: port.label }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("small", { className: "di-node-graph-port-type", children: port.type })] }, port.id);
+    }
+    if (issues.length)
+        return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", { "aria-label": label, className: "di-node-graph", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", { role: "alert", children: "Invalid graph. Fix the controlled data before editing." }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("ul", { children: issues.map((issue, i) => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("li", { children: issue }, i)) })] });
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", { "aria-label": label, className: ["di-node-graph", className].filter(Boolean).join(" "), style: css, onKeyDown: e => { if (e.key === "Escape" && (gesture.current || armed) && !(e.target instanceof Element && e.target.closest(editableSelector))) {
+            e.preventDefault();
+            e.stopPropagation();
+            cancel();
+        } }, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", { id: helpId, className: "di-node-graph-help", children: "Drag a header or use its arrow keys. Drag an output to an input, or activate an output then an input. Shift-activate the input to replace a single wire. Escape cancels." }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", { role: "status", "aria-live": "polite", className: "di-node-graph-status", children: message }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_PanZoomViewport_js__WEBPACK_IMPORTED_MODULE_2__/* .PanZoomViewport */ .rD, { label: label + " viewport", value: viewport, onChange: onViewportChange, wheelZoom: true, className: "di-node-graph-viewport", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { ref: stage, className: "di-node-graph-stage", style: canvasStyle, "aria-describedby": helpId, "data-resizing": pendingResize || undefined, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("svg", { className: "di-node-graph-wires", width: w, height: h, "aria-hidden": "true", children: [edges.map(edge => {
+                                    const from = portAt(edge.from, "output"), to = portAt(edge.to, "input");
+                                    if (!from || !to)
+                                        return null;
+                                    const curve = _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .nodeGraphWire */ .yD(from, to), selected = selectedEdgeId === edge.id;
+                                    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("g", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", { d: curve, className: "di-node-graph-wire", "data-selected": selected || undefined }), onSelectEdge && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", { d: curve, className: "di-node-graph-wire-hit", "data-panzoom-interactive": "", onPointerDown: e => { if (e.button === 0 && !e.altKey)
+                                                    e.stopPropagation(); }, onClick: e => { if (!e.altKey && !e.ctrlKey && !e.metaKey)
+                                                    onSelectEdge(edge.id); } })] }, edge.id);
+                                }), shownPreview && preview && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", { className: "di-node-graph-wire di-node-graph-preview", d: _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .nodeGraphWire */ .yD(shownPreview, preview.target ? portAt(preview.target, "input") ?? preview.point : preview.point), "data-valid": preview.target && eligibility.has(_nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .nodeGraphRefKey */ .Xc(preview.target)) || undefined })] }), [...placed.values()].map(n => {
+                            const node = shown(n), size = _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .nodeGraphSize */ .eT(node), selected = selectedNodeId === node.id;
+                            return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("article", { className: "di-node-graph-node", "aria-label": node.label, "data-panzoom-interactive": "", "data-selected": selected || undefined, style: { left: node.x, top: node.y, width: size.width, height: size.height, zIndex: selected ? 3 : 2 }, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", className: "di-node-graph-header", "aria-label": "Select or move " + node.label, "aria-pressed": selected, onClick: e => { if (e.altKey || e.ctrlKey || e.metaKey)
+                                            return; if (e.detail > 0 && suppressClick.current === node.id) {
+                                            suppressClick.current = null;
+                                            return;
+                                        } onSelectNode?.(node.id); }, onKeyDown: e => headerKey(e, node), onPointerDown: e => startLayout(e, node, "move"), onLostPointerCapture: e => endLayout(e, false), children: node.label }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: "di-node-graph-ports", style: { height: size.rows * _nodeGraphModel_js__WEBPACK_IMPORTED_MODULE_3__/* .nodeGraphMetrics */ .wh.row }, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: "di-node-graph-port-column", role: "group", "aria-label": node.label + " inputs", children: node.inputs.map(p => renderPort(node, p, "input")) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: "di-node-graph-port-column", role: "group", "aria-label": node.label + " outputs", children: node.outputs.map(p => renderPort(node, p, "output")) })] }), size.bodyHeight > 0 && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: "di-node-graph-body", style: { height: size.bodyHeight }, "data-panzoom-interactive": "", children: renderBody?.(node) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: "di-node-graph-footer", "aria-hidden": "true" }), onResize && ["nw", "ne", "sw", "se"].map(corner => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", className: "di-node-graph-resize", "data-corner": corner, "aria-label": "Resize " + node.label + " from " + ({ nw: "top left", ne: "top right", sw: "bottom left", se: "bottom right" }[corner]) + " corner", onKeyDown: e => resizeKey(e, node, corner), onPointerDown: e => startLayout(e, node, "resize", corner), onLostPointerCapture: e => endLayout(e, false), children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", { "aria-hidden": "true" }) }, corner))] }, node.id);
+                        })] }) }), edges.length > 0 && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("details", { className: "di-node-graph-connections", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("summary", { children: ["Connections (", edges.length, ")"] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("ul", { children: edges.map(edge => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("li", { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("span", { children: [describeRef(nodes, edge.from), " to ", describeRef(nodes, edge.to)] }), onSelectEdge && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", "aria-pressed": selectedEdgeId === edge.id, onClick: e => { if (!e.altKey && !e.ctrlKey && !e.metaKey)
+                                        onSelectEdge(edge.id); }, children: "Select wire" }), onDisconnect && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", "aria-label": "Disconnect " + describeRef(nodes, edge.from) + " to " + describeRef(nodes, edge.to), onClick: e => disconnect(edge.id, e.detail === 0 ? "keyboard" : "pointer"), children: "Disconnect" })] }, edge.id)) })] })] });
 }
 
 
@@ -8314,8 +8769,8 @@ function NavigationTitle({ title }) {
 /* harmony export */   Q7: () => (/* binding */ NumberInput),
 /* harmony export */   iL: () => (/* binding */ NumberDial)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 function NumberInput({ value, onChange, ...props }) {
@@ -8397,8 +8852,8 @@ function NumberDial({ value, min, max, step = 1, onChange, ...props }) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   F: () => (/* binding */ OrgChart)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _orgChartLayout_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(6861);
 /* harmony import */ var _PanZoomViewport_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(9243);
 
@@ -8412,7 +8867,7 @@ function OrgChart({ label, nodes, selectedId, onSelect, onActivate, collapsedIds
     const outer = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
     const effective = collapsedIds ?? collapsed;
     const graph = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => { try {
-        return (0,_orgChartLayout_js__WEBPACK_IMPORTED_MODULE_2__/* .layoutOrgChart */ .Z)(nodes, new Set(effective), { nodeWidth, nodeHeight });
+        return _orgChartLayout_js__WEBPACK_IMPORTED_MODULE_2__/* .layoutOrgChart */ .Z(nodes, new Set(effective), { nodeWidth, nodeHeight });
     }
     catch {
         return null;
@@ -8462,8 +8917,8 @@ function OrgChart({ label, nodes, selectedId, onSelect, onActivate, collapsedIds
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   d: () => (/* binding */ Pagination)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 const integer = (value, fallback) => Number.isFinite(value) ? Math.min(Number.MAX_SAFE_INTEGER, Math.trunc(value)) : fallback;
@@ -8528,8 +8983,8 @@ function Pagination({ page, pageCount, onPageChange, siblingCount = 1, variant =
 /* harmony export */   rD: () => (/* binding */ PanZoomViewport)
 /* harmony export */ });
 /* unused harmony exports defaultViewportTransform, zoomViewport */
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 const defaultViewportTransform = { x: 0, y: 0, zoom: 1 };
@@ -8647,8 +9102,8 @@ function PanZoomViewport({ label, children, value, defaultValue = defaultViewpor
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   Z: () => (/* binding */ QuickActions)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 /** Wrap any content to attach an independent, accessible action rail. */
@@ -8692,8 +9147,8 @@ function QuickActions({ children, actions, label = "Quick actions", side = "end"
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   t: () => (/* binding */ RelationshipGraph)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _PanZoomViewport_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(9243);
 /* harmony import */ var _relationshipLayout_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(2581);
 
@@ -8705,7 +9160,7 @@ function RelationshipGraph({ label, nodes, edges, columns = [], geometry, select
     const [focused, setFocused] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)();
     const [hovered, setHovered] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)();
     const graph = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => { try {
-        return (0,_relationshipLayout_js__WEBPACK_IMPORTED_MODULE_3__/* .layoutRelationships */ .S$)(nodes, edges, geometry);
+        return _relationshipLayout_js__WEBPACK_IMPORTED_MODULE_3__/* .layoutRelationships */ .S$(nodes, edges, geometry);
     }
     catch {
         return null;
@@ -8724,14 +9179,14 @@ function RelationshipGraph({ label, nodes, edges, columns = [], geometry, select
     }
     const interactive = !!(onSelect || onActivate);
     const activate = (id, key) => {
-        if (!(0,_relationshipLayout_js__WEBPACK_IMPORTED_MODULE_3__/* .isRelationshipActivation */ .P4)(key))
+        if (!_relationshipLayout_js__WEBPACK_IMPORTED_MODULE_3__/* .isRelationshipActivation */ .P4(key))
             return false;
         onSelect?.(id);
         onActivate?.(id);
         return true;
     };
     const clip = (s, n) => s.length > n ? s.slice(0, n - 2) + "…" : s;
-    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_PanZoomViewport_js__WEBPACK_IMPORTED_MODULE_2__/* .PanZoomViewport */ .rD, { label: label, value: viewport, onChange: onViewportChange, className: fit ? "di-relationship di-relationship-fit" : "di-relationship", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("svg", { viewBox: `0 0 ${graph.width} ${graph.height}`, width: graph.width, height: graph.height, style: fit ? { width: `clamp(${graph.width * .9}px, 100%, ${graph.width}px)`, height: "auto" } : undefined, role: "group", "aria-label": label, children: [columns.slice(0, 13).map((title, i) => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("text", { x: 16 + i * graph.step, y: 16, className: "di-relationship-column", children: title }, i)), graph.curves.map(e => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", { d: e.path, className: "di-relationship-edge", "data-hot": e.from === hot || e.to === hot || undefined, "aria-hidden": "true" }, e.to)), graph.nodes.map(n => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("g", { role: interactive ? "button" : "group", tabIndex: interactive ? 0 : undefined, "aria-label": n.detail ? n.label + ", " + n.detail : n.label, "aria-pressed": onSelect ? n.id === selectedId : undefined, "data-selected": n.id === selectedId || undefined, "data-hot": neighbors.has(n.id) || undefined, "data-tone": n.tone || "neutral", "data-panzoom-interactive": interactive || undefined, className: "di-relationship-node", transform: `translate(${n.x},${n.y})`, onClick: interactive ? () => { activate(n.id); } : undefined, onKeyDown: interactive ? e => { if (!e.repeat && (0,_relationshipLayout_js__WEBPACK_IMPORTED_MODULE_3__/* .isRelationshipActivation */ .P4)(e.key)) {
+    return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_PanZoomViewport_js__WEBPACK_IMPORTED_MODULE_2__/* .PanZoomViewport */ .rD, { label: label, value: viewport, onChange: onViewportChange, className: fit ? "di-relationship di-relationship-fit" : "di-relationship", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("svg", { viewBox: `0 0 ${graph.width} ${graph.height}`, width: graph.width, height: graph.height, style: fit ? { width: `clamp(${graph.width * .9}px, 100%, ${graph.width}px)`, height: "auto" } : undefined, role: "group", "aria-label": label, children: [columns.slice(0, 13).map((title, i) => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("text", { x: 16 + i * graph.step, y: 16, className: "di-relationship-column", children: title }, i)), graph.curves.map(e => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("path", { d: e.path, className: "di-relationship-edge", "data-hot": e.from === hot || e.to === hot || undefined, "aria-hidden": "true" }, e.to)), graph.nodes.map(n => (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("g", { role: interactive ? "button" : "group", tabIndex: interactive ? 0 : undefined, "aria-label": n.detail ? n.label + ", " + n.detail : n.label, "aria-pressed": onSelect ? n.id === selectedId : undefined, "data-selected": n.id === selectedId || undefined, "data-hot": neighbors.has(n.id) || undefined, "data-tone": n.tone || "neutral", "data-panzoom-interactive": interactive || undefined, className: "di-relationship-node", transform: `translate(${n.x},${n.y})`, onClick: interactive ? () => { activate(n.id); } : undefined, onKeyDown: interactive ? e => { if (!e.repeat && _relationshipLayout_js__WEBPACK_IMPORTED_MODULE_3__/* .isRelationshipActivation */ .P4(e.key)) {
                         e.preventDefault();
                         activate(n.id, e.key);
                     } } : undefined, onMouseEnter: () => setHovered(n.id), onMouseLeave: () => setHovered(undefined), onFocus: () => setFocused(n.id), onBlur: () => setFocused(undefined), children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("title", { children: [n.label, n.detail ? " · " + n.detail : ""] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("rect", { width: graph.nodeWidth, height: graph.nodeHeight, rx: 4 }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("rect", { className: "di-relationship-pin", width: 3, height: graph.nodeHeight }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("text", { x: 14, y: 15, children: clip(n.label, 28) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("text", { x: 14, y: 29, className: "di-relationship-detail", children: clip(n.detail || "", 34) })] }, n.id))] }) });
@@ -8746,8 +9201,8 @@ function RelationshipGraph({ label, nodes, edges, columns = [], geometry, select
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   F: () => (/* binding */ ResponsiveNavigation)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 function threshold(value, fallback) {
@@ -8831,8 +9286,8 @@ function ResponsiveNavigation({ items, activeId, appName, children, collapsed, o
 /* harmony export */   f: () => (/* binding */ Ribbon)
 /* harmony export */ });
 /* unused harmony export fitRibbonGroups */
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _MenuBar_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(6057);
 /* harmony import */ var _NavigationTitle_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(8229);
 
@@ -8967,8 +9422,8 @@ function Ribbon({ tabs, defaultTab, title, label = "Application ribbon", classNa
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   q: () => (/* binding */ SchemaForm)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _ColorPicker_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(3448);
 /* harmony import */ var _Combobox_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(8434);
 /* harmony import */ var _CollapsiblePanel_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(9631);
@@ -9099,15 +9554,15 @@ function SchemaForm({ label, sections, values, onChange, disabled = false, class
 /* harmony export */   u: () => (/* binding */ SearchablePalette)
 /* harmony export */ });
 /* unused harmony export filterSearchablePalette */
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _searchText_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4390);
 
 
 
 /** Match every query word across the item's label, description, keywords and group. */
 function filterSearchablePalette(groups, query) {
-    const terms = (0,_searchText_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeSearchText */ .F)(query).trim().split(/\s+/u).filter(Boolean);
+    const terms = _searchText_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeSearchText */ .F(query).trim().split(/\s+/u).filter(Boolean);
     return groups.map(group => ({ ...group, items: group.items.filter(item => {
             if (!terms.length)
                 return true;
@@ -9188,9 +9643,9 @@ function SearchablePalette({ label, groups, onActivate, onEscape, placeholder = 
 /* harmony export */   oN: () => (/* binding */ SeriesChart)
 /* harmony export */ });
 /* unused harmony exports buildSeriesPlot, columnRuns */
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
 /* harmony import */ var _ChartDataViewport_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9003);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(3650);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(6540);
 
 
 
@@ -9295,9 +9750,9 @@ function SeriesChart({ kind, title, description, categories, series, categoryLab
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   f: () => (/* binding */ SplitButton)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
-/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(227);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
+/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(961);
 
 
 
@@ -9411,8 +9866,8 @@ function SplitButton({ label, onAction, items, menuLabel = label + " options", d
 /* harmony export */   i: () => (/* binding */ spreadsheetColumnName)
 /* harmony export */ });
 /* unused harmony exports spreadsheetHeaderRange, spreadsheetDisplayCell, SpreadsheetTableSections */
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 /** Header selection addresses the logical sheet, regardless of scroll, filtering or frozen panes. */
@@ -9622,8 +10077,8 @@ function SpreadsheetViewport({ ariaLabel = "Spreadsheet", readOnly = false, clas
 /* harmony export */   nk: () => (/* binding */ TelemetryGauge)
 /* harmony export */ });
 /* unused harmony export normalizeGauge */
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 const fmt = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
@@ -9667,8 +10122,8 @@ function ModelCapabilityCard({ name, provider, placement, description, capabilit
 /* harmony export */   tE: () => (/* binding */ ToastProvider)
 /* harmony export */ });
 /* unused harmony exports toastPositions, normalizeToastPosition, toastDuration */
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 const toastPositions = [
@@ -9877,8 +10332,8 @@ function useToast() {
 /* harmony export */   d: () => (/* binding */ Switch),
 /* harmony export */   e: () => (/* binding */ ButtonGroup)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 function Switch({ label, checked, onCheckedChange, disabled, id, className, style, animation = "none", "aria-describedby": description }) {
@@ -9942,8 +10397,8 @@ function ButtonGroup(props) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   G: () => (/* binding */ TreeView)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _treeState_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(5076);
 
 
@@ -9969,7 +10424,7 @@ function TreeView({ nodes, label = "Navigation tree", className, theme, selected
     const typeahead = react__WEBPACK_IMPORTED_MODULE_1__.useRef({ term: "", stamp: 0 });
     const elements = react__WEBPACK_IMPORTED_MODULE_1__.useRef(new Map());
     const expanded = react__WEBPACK_IMPORTED_MODULE_1__.useMemo(() => new Set(expandedIds ?? innerExpanded), [expandedIds, innerExpanded]);
-    const rows = react__WEBPACK_IMPORTED_MODULE_1__.useMemo(() => (0,_treeState_js__WEBPACK_IMPORTED_MODULE_2__/* .visibleTreeRows */ .A)(nodes, expanded), [nodes, expanded]);
+    const rows = react__WEBPACK_IMPORTED_MODULE_1__.useMemo(() => _treeState_js__WEBPACK_IMPORTED_MODULE_2__/* .visibleTreeRows */ .A(nodes, expanded), [nodes, expanded]);
     const branchGuides = guideStyle === "branches";
     const rowsById = react__WEBPACK_IMPORTED_MODULE_1__.useMemo(() => branchGuides ? new Map(rows.map(row => [row.node.id, row])) : null, [rows, branchGuides]);
     const selected = selectedId === undefined ? innerSelected : selectedId;
@@ -9995,7 +10450,7 @@ function TreeView({ nodes, label = "Navigation tree", className, theme, selected
         onSelect?.(row.node);
     };
     function keyDown(event, row) {
-        const action = (0,_treeState_js__WEBPACK_IMPORTED_MODULE_2__/* .treeKeyAction */ .M)(rows, expanded, row.node.id, event.key);
+        const action = _treeState_js__WEBPACK_IMPORTED_MODULE_2__/* .treeKeyAction */ .M(rows, expanded, row.node.id, event.key);
         if (action) {
             event.preventDefault();
             if (action.kind === "focus")
@@ -10074,8 +10529,8 @@ function TreeView({ nodes, label = "Navigation tree", className, theme, selected
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   o: () => (/* binding */ VolumeMeter)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 const mark = (radius, ratio) => {
@@ -10115,6 +10570,7 @@ function VolumeMeter({ level, onLevelChange, label = "Voice level", variant = "n
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   F: () => (/* binding */ WINDOW_GLYPHS),
 /* harmony export */   V: () => (/* binding */ createWindowChrome)
 /* harmony export */ });
 const WINDOW_GLYPHS = {
@@ -10216,10 +10672,6 @@ function createWindowChrome(root, initial, options = {}) {
     return { header, icon, title, actions, buttons, body, grip, update };
 }
 
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "F", 0, /* binding */ WINDOW_GLYPHS
-/* harmony export */ ]);
-
 
 /***/ },
 
@@ -10227,10 +10679,11 @@ function createWindowChrome(root, initial, options = {}) {
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   _: () => (/* binding */ lightTheme),
 /* harmony export */   a: () => (/* binding */ Workspace)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _layout_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(9807);
 
 
@@ -10275,7 +10728,7 @@ function Workspace({ layout, onLayoutChange, panels, className, theme, tabShape,
         if (locked || !allowFloating || (floatingPanels !== undefined && !onFloatingPanelsChange) ||
             floating.some(panel => panel.tab === tab))
             return;
-        const latest = current.current.layout, updated = (0,_layout_js__WEBPACK_IMPORTED_MODULE_2__/* .closeTab */ .mR)(latest, group, tab);
+        const latest = current.current.layout, updated = _layout_js__WEBPACK_IMPORTED_MODULE_2__/* .closeTab */ .mR(latest, group, tab);
         if (updated === latest)
             return;
         const offset = 20 + floating.length * 24;
@@ -10288,7 +10741,7 @@ function Workspace({ layout, onLayoutChange, panels, className, theme, tabShape,
     function dockTab(panel, group = panel.group, edge = "center") {
         if (locked || floatingPanels !== undefined && !onFloatingPanelsChange)
             return;
-        const latest = current.current.layout, updated = (0,_layout_js__WEBPACK_IMPORTED_MODULE_2__/* .restoreTab */ .Ij)(latest, group, panel.tab, edge, scope + "-restored-" + (++counter.current));
+        const latest = current.current.layout, updated = _layout_js__WEBPACK_IMPORTED_MODULE_2__/* .restoreTab */ .Ij(latest, group, panel.tab, edge, scope + "-restored-" + (++counter.current));
         if (updated === latest)
             return;
         updateFloating(floating.filter(item => item !== panel));
@@ -10484,14 +10937,14 @@ function Workspace({ layout, onLayoutChange, panels, className, theme, tabShape,
             const newId = scope + "-panel-" + (++counter.current);
             let updated = latest;
             if (job.tab === undefined)
-                updated = (0,_layout_js__WEBPACK_IMPORTED_MODULE_2__/* .moveStack */ .Qx)(latest, job.source, next.stack, next.edge, newId + ":split");
+                updated = _layout_js__WEBPACK_IMPORTED_MODULE_2__/* .moveStack */ .Qx(latest, job.source, next.stack, next.edge, newId + ":split");
             else if (next.anchor) {
-                const joined = job.source === next.stack ? latest : (0,_layout_js__WEBPACK_IMPORTED_MODULE_2__/* .moveTab */ .HC)(latest, job.source, job.tab, next.stack, "center", newId);
+                const joined = job.source === next.stack ? latest : _layout_js__WEBPACK_IMPORTED_MODULE_2__/* .moveTab */ .HC(latest, job.source, job.tab, next.stack, "center", newId);
                 if (joined !== latest || job.source === next.stack)
-                    updated = (0,_layout_js__WEBPACK_IMPORTED_MODULE_2__/* .reorderTab */ .Lq)(joined, next.stack, job.tab, next.anchor, next.after);
+                    updated = _layout_js__WEBPACK_IMPORTED_MODULE_2__/* .reorderTab */ .Lq(joined, next.stack, job.tab, next.anchor, next.after);
             }
             else
-                updated = (0,_layout_js__WEBPACK_IMPORTED_MODULE_2__/* .moveTab */ .HC)(latest, job.source, job.tab, next.stack, next.edge, newId);
+                updated = _layout_js__WEBPACK_IMPORTED_MODULE_2__/* .moveTab */ .HC(latest, job.source, job.tab, next.stack, next.edge, newId);
             if (updated !== latest) {
                 apply(updated);
                 say(job.label + (next.anchor ? " tab moved" : " docked " + next.edge));
@@ -10512,12 +10965,12 @@ function Workspace({ layout, onLayoutChange, panels, className, theme, tabShape,
     function dismiss(group, tab) {
         if (locked || !(panels[tab]?.closable ?? closableTabs))
             return;
-        const next = (0,_layout_js__WEBPACK_IMPORTED_MODULE_2__/* .closeTab */ .mR)(current.current.layout, group, tab);
+        const next = _layout_js__WEBPACK_IMPORTED_MODULE_2__/* .closeTab */ .mR(current.current.layout, group, tab);
         if (next === current.current.layout)
             return;
         current.current.onLayoutChange(next);
         say((panels[tab]?.title ?? tab) + " closed");
-        const currentStack = (0,_layout_js__WEBPACK_IMPORTED_MODULE_2__/* .findStack */ .eF)(next, group);
+        const currentStack = _layout_js__WEBPACK_IMPORTED_MODULE_2__/* .findStack */ .eF(next, group);
         requestAnimationFrame(() => {
             const workspace = root.current;
             const active = currentStack?.active;
@@ -10536,7 +10989,7 @@ function Workspace({ layout, onLayoutChange, panels, className, theme, tabShape,
                                 const closable = !locked && (panels[id]?.closable ?? closableTabs);
                                 const mark = target?.stack === node.id && target.anchor === id ? (target.after ? "after" : "before") : undefined;
                                 return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("span", { className: "di-tab-item", role: "presentation", "data-di-tab": id, "data-shape": tabShape, "data-insert": mark, "data-selected": id === node.active, children: [tabShape && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", { className: "di-tab-skin", "aria-hidden": "true" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { id: tabId, type: "button", role: "tab", "aria-controls": panelId, "aria-selected": id === node.active, "data-layout-locked": locked || undefined, "aria-keyshortcuts": !locked && allowFloating ? "Alt+Shift+F" : undefined, tabIndex: id === node.active ? 0 : -1, onClick: e => { if (locked || !skipClick.current || e.detail === 0)
-                                                onLayoutChange((0,_layout_js__WEBPACK_IMPORTED_MODULE_2__/* .selectTab */ .cN)(layout, node.id, id)); }, onKeyDown: e => {
+                                                onLayoutChange(_layout_js__WEBPACK_IMPORTED_MODULE_2__/* .selectTab */ .cN(layout, node.id, id)); }, onKeyDown: e => {
                                                 if (!locked && allowFloating && e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === "KeyF") {
                                                     e.preventDefault();
                                                     floatTab(node.id, id);
@@ -10553,7 +11006,7 @@ function Workspace({ layout, onLayoutChange, panels, className, theme, tabShape,
                                                     e.preventDefault();
                                                     const next = node.tabs[indexTo];
                                                     e.currentTarget.ownerDocument.getElementById(scope + "-tab-" + encodeURIComponent(next))?.focus();
-                                                    onLayoutChange((0,_layout_js__WEBPACK_IMPORTED_MODULE_2__/* .selectTab */ .cN)(layout, node.id, next));
+                                                    onLayoutChange(_layout_js__WEBPACK_IMPORTED_MODULE_2__/* .selectTab */ .cN(layout, node.id, next));
                                                 }
                                             }, onPointerDown: e => begin(e, node, id), children: panels[id]?.title ?? id }), closable && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", className: "di-tab-close", "aria-label": "Close " + (panels[id]?.title ?? id), onPointerDown: e => e.stopPropagation(), onClick: () => dismiss(node.id, id), children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", { "aria-hidden": "true", children: "\u00D7" }) })] }, id);
                             }) }), !locked && allowFloating && !floatOnDrop && node.active && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", { type: "button", className: "di-float-action", "aria-label": "Float " + (panels[node.active]?.title ?? node.active), onPointerDown: e => e.stopPropagation(), onClick: () => floatTab(node.id, node.active), children: "Float" }), !locked && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: "di-grip", title: headerTab === undefined ? "Drag the whole panel" : "Drag to move or float this panel", "aria-hidden": "true", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", {}) })] }), node.tabs.length ? (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: "di-content", role: hideSingle ? "region" : "tabpanel", tabIndex: 0, id: scope + "-tab-" + encodeURIComponent(node.active) + "-panel", "aria-labelledby": hideSingle ? undefined : scope + "-tab-" + encodeURIComponent(node.active), "aria-label": hideSingle ? (panels[node.active]?.title ?? node.active) : undefined, children: panels[node.active]?.content })
@@ -10569,7 +11022,7 @@ function Workspace({ layout, onLayoutChange, panels, className, theme, tabShape,
                         const delta = (horizontal ? e.key === "ArrowRight" : e.key === "ArrowDown") ? .04 : (horizontal ? e.key === "ArrowLeft" : e.key === "ArrowUp") ? -.04 : 0;
                         if (delta) {
                             e.preventDefault();
-                            onLayoutChange((0,_layout_js__WEBPACK_IMPORTED_MODULE_2__/* .resizeSplit */ .De)(layout, node.id, node.ratio + delta));
+                            onLayoutChange(_layout_js__WEBPACK_IMPORTED_MODULE_2__/* .resizeSplit */ .De(layout, node.id, node.ratio + delta));
                         }
                     }, onPointerDown: e => { if (!locked && e.isPrimary && e.button === 0)
                         e.currentTarget.setPointerCapture(e.pointerId); }, onPointerMove: e => {
@@ -10581,7 +11034,7 @@ function Workspace({ layout, onLayoutChange, panels, className, theme, tabShape,
                             return;
                         const ratio = horizontal ? (e.clientX - box.left) / Math.max(1, box.width) : (e.clientY - box.top) / Math.max(1, box.height);
                         const { layout: latest, onLayoutChange: apply } = current.current;
-                        const updated = (0,_layout_js__WEBPACK_IMPORTED_MODULE_2__/* .resizeSplit */ .De)(latest, node.id, ratio);
+                        const updated = _layout_js__WEBPACK_IMPORTED_MODULE_2__/* .resizeSplit */ .De(latest, node.id, ratio);
                         if (updated !== latest)
                             apply(updated);
                     } }), render(node.second)] });
@@ -10605,10 +11058,6 @@ function Workspace({ layout, onLayoutChange, panels, className, theme, tabShape,
             floatingDrag.current = null; cancel(); }, children: [render(layout), allowFloating && floating.map(renderFloating), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: "di-drag-ghost", ref: ghost, hidden: true, "aria-hidden": "true" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", { className: "di-sr", role: "status", children: announcement })] });
 }
 
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "_", 0, /* binding */ lightTheme
-/* harmony export */ ]);
-
 
 /***/ },
 
@@ -10618,8 +11067,8 @@ function Workspace({ layout, onLayoutChange, panels, className, theme, tabShape,
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   k: () => (/* binding */ WorkspaceTaskbar)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 /** Controlled workspace app launcher/switcher. Does not own or create windows. */
@@ -10814,9 +11263,9 @@ function parsePickerColor(value) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   j: () => (/* binding */ DockArea)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
-/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(227);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
+/* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(961);
 /* harmony import */ var _model_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(4686);
 /* harmony import */ var _hitTest_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(5198);
 /* harmony import */ var _context_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(4968);
@@ -10837,7 +11286,7 @@ function parsePickerColor(value) {
 const DEFAULT_FLOAT = { width: 360, height: 260 };
 function useStableId() {
     const id = react__WEBPACK_IMPORTED_MODULE_1__.useId();
-    return `imr${(0,_ids_js__WEBPACK_IMPORTED_MODULE_9__/* .domSafe */ .E)(id)}`;
+    return `imr${_ids_js__WEBPACK_IMPORTED_MODULE_9__/* .domSafe */ .E(id)}`;
 }
 function labelOf(def, fallback) {
     return def && typeof def.title === "string" ? def.title : fallback;
@@ -10850,7 +11299,7 @@ function labelOf(def, fallback) {
 function DockArea(props) {
     const { panels, onLayoutChange, dockRatio = 0.5, dragThreshold = 4 } = props;
     const controlled = props.layout !== undefined;
-    const [internal, setInternal] = react__WEBPACK_IMPORTED_MODULE_1__.useState(() => props.defaultLayout ?? props.layout ?? (0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .createLayout */ .Vz)(null));
+    const [internal, setInternal] = react__WEBPACK_IMPORTED_MODULE_1__.useState(() => props.defaultLayout ?? props.layout ?? _model_js__WEBPACK_IMPORTED_MODULE_3__/* .createLayout */ .Vz(null));
     const layout = controlled ? props.layout : internal;
     const layoutRef = react__WEBPACK_IMPORTED_MODULE_1__.useRef(layout);
     layoutRef.current = layout;
@@ -10869,7 +11318,7 @@ function DockArea(props) {
     const [focusedGroup, setFocusedGroup] = react__WEBPACK_IMPORTED_MODULE_1__.useState(null);
     const idPrefix = useStableId();
     const containerRef = react__WEBPACK_IMPORTED_MODULE_1__.useRef(null);
-    const storeRef = react__WEBPACK_IMPORTED_MODULE_1__.useRef((0,_dragStore_js__WEBPACK_IMPORTED_MODULE_6__/* .createDragStore */ .m)());
+    const storeRef = react__WEBPACK_IMPORTED_MODULE_1__.useRef(_dragStore_js__WEBPACK_IMPORTED_MODULE_6__/* .createDragStore */ .m());
     const store = storeRef.current;
     // ---------------------------------------------------------------- hosts
     // Each panel renders into its own element that moves between groups, so
@@ -10887,7 +11336,7 @@ function DockArea(props) {
         }
         return host;
     }, [mounted]);
-    const panelIds = (0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .getPanelIds */ .Jj)(layout);
+    const panelIds = _model_js__WEBPACK_IMPORTED_MODULE_3__/* .getPanelIds */ .Jj(layout);
     react__WEBPACK_IMPORTED_MODULE_1__.useEffect(() => {
         const live = new Set(panelIds);
         for (const [id, host] of hostsRef.current) {
@@ -10901,10 +11350,10 @@ function DockArea(props) {
     const api = react__WEBPACK_IMPORTED_MODULE_1__.useMemo(() => ({
         getLayout: () => layoutRef.current,
         setLayout: (l) => commit(l),
-        addPanel: (id, target) => commit((0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .addPanel */ .Ak)(layoutRef.current, id, target, { ratio: dockRatio })),
-        closePanel: (id) => commit((0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .removePanel */ .FC)(layoutRef.current, id)),
-        activatePanel: (id) => commit((0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .activatePanel */ .id)(layoutRef.current, id)),
-        movePanel: (id, target) => commit((0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .movePanel */ .c_)(layoutRef.current, id, target, { ratio: dockRatio })),
+        addPanel: (id, target) => commit(_model_js__WEBPACK_IMPORTED_MODULE_3__/* .addPanel */ .Ak(layoutRef.current, id, target, { ratio: dockRatio })),
+        closePanel: (id) => commit(_model_js__WEBPACK_IMPORTED_MODULE_3__/* .removePanel */ .FC(layoutRef.current, id)),
+        activatePanel: (id) => commit(_model_js__WEBPACK_IMPORTED_MODULE_3__/* .activatePanel */ .id(layoutRef.current, id)),
+        movePanel: (id, target) => commit(_model_js__WEBPACK_IMPORTED_MODULE_3__/* .movePanel */ .c_(layoutRef.current, id, target, { ratio: dockRatio })),
         floatPanel: (id, rect) => {
             const el = containerRef.current;
             const w = el?.clientWidth ?? 800;
@@ -10916,7 +11365,7 @@ function DockArea(props) {
             };
             const l = layoutRef.current;
             const target = { kind: "float", rect: r };
-            commit((0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .findPanel */ .UN)(l, id) ? (0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .movePanel */ .c_)(l, id, target) : (0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .addPanel */ .Ak)(l, id, target));
+            commit(_model_js__WEBPACK_IMPORTED_MODULE_3__/* .findPanel */ .UN(l, id) ? _model_js__WEBPACK_IMPORTED_MODULE_3__/* .movePanel */ .c_(l, id, target) : _model_js__WEBPACK_IMPORTED_MODULE_3__/* .addPanel */ .Ak(l, id, target));
         },
     }), [commit, dockRatio]);
     // ---------------------------------------------------------------- drag
@@ -10964,7 +11413,7 @@ function DockArea(props) {
     };
     const groupsInside = (nodeId) => {
         const set = new Set();
-        const hit = (0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .findNode */ .cy)(layoutRef.current, nodeId);
+        const hit = _model_js__WEBPACK_IMPORTED_MODULE_3__/* .findNode */ .cy(layoutRef.current, nodeId);
         const walk = (n) => {
             set.add(n.id);
             if (n.type === "split")
@@ -10980,7 +11429,7 @@ function DockArea(props) {
         const container = { width: el.clientWidth, height: el.clientHeight };
         const l = layoutRef.current;
         if (s.type === "panel") {
-            const hit = (0,_hitTest_js__WEBPACK_IMPORTED_MODULE_4__/* .hitTest */ .CB)({
+            const hit = _hitTest_js__WEBPACK_IMPORTED_MODULE_4__/* .hitTest */ .CB({
                 point: p,
                 container,
                 groups: geo.groups,
@@ -10989,11 +11438,11 @@ function DockArea(props) {
                 source: { kind: "panel", nodeId: s.nodeId, panelCount: s.panelCount },
                 ratio: dockRatio,
             });
-            const floatRect = (0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .clampFloatingRect */ .MV)({ x: p.x - Math.min(60, s.size.width / 2), y: p.y - 14, ...s.size }, container);
+            const floatRect = _model_js__WEBPACK_IMPORTED_MODULE_3__/* .clampFloatingRect */ .MV({ x: p.x - Math.min(60, s.size.width / 2), y: p.y - 14, ...s.size }, container);
             return { hit, floatRect };
         }
         if (s.type === "node") {
-            const hit = (0,_hitTest_js__WEBPACK_IMPORTED_MODULE_4__/* .hitTest */ .CB)({
+            const hit = _hitTest_js__WEBPACK_IMPORTED_MODULE_4__/* .hitTest */ .CB({
                 point: p,
                 container,
                 groups: geo.groups,
@@ -11004,7 +11453,7 @@ function DockArea(props) {
                 excludeWindow: s.moveWindow ? s.windowId : null,
                 ratio: dockRatio,
             });
-            const floatRect = (0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .clampFloatingRect */ .MV)({ x: p.x - s.grab.x, y: p.y - s.grab.y, ...s.size }, container);
+            const floatRect = _model_js__WEBPACK_IMPORTED_MODULE_3__/* .clampFloatingRect */ .MV({ x: p.x - s.grab.x, y: p.y - s.grab.y, ...s.size }, container);
             return { hit, floatRect };
         }
         throw new Error("unreachable");
@@ -11038,28 +11487,28 @@ function DockArea(props) {
         const l = layoutRef.current;
         const p = lastPointRef.current;
         if (s.type === "divider") {
-            commit((0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .setSplitSizes */ .p_)(l, s.splitId, s.latest));
+            commit(_model_js__WEBPACK_IMPORTED_MODULE_3__/* .setSplitSizes */ .p_(l, s.splitId, s.latest));
         }
         else if (s.type === "resize") {
             const el = containerRef.current;
-            commit((0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .moveFloating */ .mZ)(l, s.windowId, (0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .clampFloatingRect */ .MV)(s.latest, { width: el.clientWidth, height: el.clientHeight })));
+            commit(_model_js__WEBPACK_IMPORTED_MODULE_3__/* .moveFloating */ .mZ(l, s.windowId, _model_js__WEBPACK_IMPORTED_MODULE_3__/* .clampFloatingRect */ .MV(s.latest, { width: el.clientWidth, height: el.clientHeight })));
         }
         else if (s.dragging && p) {
             const { hit, floatRect } = computeHit(s, p);
             if (s.type === "panel") {
                 if (hit.target)
-                    commit((0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .movePanel */ .c_)(l, s.panelId, hit.target, { ratio: dockRatio }));
+                    commit(_model_js__WEBPACK_IMPORTED_MODULE_3__/* .movePanel */ .c_(l, s.panelId, hit.target, { ratio: dockRatio }));
                 else if (hit.zone === "float" && floatRect)
-                    commit((0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .movePanel */ .c_)(l, s.panelId, { kind: "float", rect: floatRect }));
+                    commit(_model_js__WEBPACK_IMPORTED_MODULE_3__/* .movePanel */ .c_(l, s.panelId, { kind: "float", rect: floatRect }));
             }
             else {
                 if (hit.target)
-                    commit((0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .moveNode */ .A5)(l, s.nodeId, hit.target, { ratio: dockRatio }));
+                    commit(_model_js__WEBPACK_IMPORTED_MODULE_3__/* .moveNode */ .A5(l, s.nodeId, hit.target, { ratio: dockRatio }));
                 else if (hit.zone === "float" && floatRect) {
                     if (s.moveWindow && s.windowId)
-                        commit((0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .moveFloating */ .mZ)(l, s.windowId, floatRect));
+                        commit(_model_js__WEBPACK_IMPORTED_MODULE_3__/* .moveFloating */ .mZ(l, s.windowId, floatRect));
                     else
-                        commit((0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .moveNode */ .A5)(l, s.nodeId, { kind: "float", rect: floatRect }));
+                        commit(_model_js__WEBPACK_IMPORTED_MODULE_3__/* .moveNode */ .A5(l, s.nodeId, { kind: "float", rect: floatRect }));
                 }
                 else if (s.moveWindow && s.startRect && windowElRef.current) {
                     applyRect(windowElRef.current, s.startRect);
@@ -11076,7 +11525,7 @@ function DockArea(props) {
             return;
         if (s.type === "divider") {
             const delta = (s.row ? p.x : p.y) - s.start;
-            s.latest = (0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .resizeSizes */ .Rq)(s.sizes, s.index, delta, s.total);
+            s.latest = _model_js__WEBPACK_IMPORTED_MODULE_3__/* .resizeSizes */ .Rq(s.sizes, s.index, delta, s.total);
             s.children.forEach((c, i) => (c.style.flexGrow = String(s.latest[i])));
             return;
         }
@@ -11110,7 +11559,7 @@ function DockArea(props) {
         }
         const { hit, floatRect } = computeHit(s, p);
         if (s.type === "node" && s.moveWindow && s.startRect && windowElRef.current) {
-            const r = (0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .clampFloatingRect */ .MV)({ ...s.startRect, x: s.startRect.x + p.x - s.start.x, y: s.startRect.y + p.y - s.start.y }, { width: containerRef.current.clientWidth, height: containerRef.current.clientHeight });
+            const r = _model_js__WEBPACK_IMPORTED_MODULE_3__/* .clampFloatingRect */ .MV({ ...s.startRect, x: s.startRect.x + p.x - s.start.x, y: s.startRect.y + p.y - s.start.y }, { width: containerRef.current.clientWidth, height: containerRef.current.clientHeight });
             Object.assign(windowElRef.current.style, { left: `${r.x}px`, top: `${r.y}px` });
         }
         const showFloat = !(s.type === "node" && s.moveWindow);
@@ -11189,14 +11638,14 @@ function DockArea(props) {
         setFocusedGroup: (id) => setFocusedGroup((cur) => (cur === id ? cur : id)),
         getHost,
         commit,
-        raiseWindow: (windowId) => commit((0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .bringWindowToFront */ .tC)(layoutRef.current, windowId)),
+        raiseWindow: (windowId) => commit(_model_js__WEBPACK_IMPORTED_MODULE_3__/* .bringWindowToFront */ .tC(layoutRef.current, windowId)),
         startTabDrag(e, panelId, nodeId, windowId) {
             if (!isPrimary(e))
                 return;
             e.preventDefault();
             e.currentTarget.focus({ preventScroll: true });
-            commit((0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .activatePanel */ .id)(layoutRef.current, panelId));
-            const loc = (0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .findPanel */ .UN)(layoutRef.current, panelId);
+            commit(_model_js__WEBPACK_IMPORTED_MODULE_3__/* .activatePanel */ .id(layoutRef.current, panelId));
+            const loc = _model_js__WEBPACK_IMPORTED_MODULE_3__/* .findPanel */ .UN(layoutRef.current, panelId);
             const groupEl = e.currentTarget.closest("[data-imr-group]");
             const w = windowId ? layoutRef.current.floating.find((f) => f.id === windowId) : null;
             const size = w
@@ -11226,13 +11675,13 @@ function DockArea(props) {
             const w = windowId ? l.floating.find((f) => f.id === windowId) : undefined;
             const moveWindow = !!w && w.node.id === nodeId;
             const local = toLocal(e.clientX, e.clientY);
-            const hit = (0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .findNode */ .cy)(l, nodeId);
-            const first = hit ? (hit.node.type === "tabs" ? hit.node.active : (0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .getPanelIds */ .Jj)({ ...l, root: hit.node, floating: [] })[0]) : nodeId;
+            const hit = _model_js__WEBPACK_IMPORTED_MODULE_3__/* .findNode */ .cy(l, nodeId);
+            const first = hit ? (hit.node.type === "tabs" ? hit.node.active : _model_js__WEBPACK_IMPORTED_MODULE_3__/* .getPanelIds */ .Jj({ ...l, root: hit.node, floating: [] })[0]) : nodeId;
             const groupEl = e.currentTarget.closest("[data-imr-group]");
             if (moveWindow && w) {
                 windowElRef.current = e.currentTarget.closest("[data-imr-window-frame]");
                 if (!isTopWindow(l, w.id))
-                    commit((0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .bringWindowToFront */ .tC)(l, w.id));
+                    commit(_model_js__WEBPACK_IMPORTED_MODULE_3__/* .bringWindowToFront */ .tC(l, w.id));
             }
             const size = w
                 ? { width: w.rect.width, height: w.rect.height }
@@ -11265,7 +11714,7 @@ function DockArea(props) {
             const divider = e.currentTarget;
             divider.focus({ preventScroll: true });
             const splitEl = divider.parentElement;
-            const hit = (0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .findNode */ .cy)(layoutRef.current, splitId);
+            const hit = _model_js__WEBPACK_IMPORTED_MODULE_3__/* .findNode */ .cy(layoutRef.current, splitId);
             if (!hit || hit.node.type !== "split")
                 return;
             const row = hit.node.direction === "row";
@@ -11321,9 +11770,9 @@ function DockArea(props) {
             const bounds = { width: el.clientWidth, height: el.clientHeight };
             let next = l;
             for (const w of l.floating) {
-                const r = (0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .clampFloatingRect */ .MV)(w.rect, bounds);
+                const r = _model_js__WEBPACK_IMPORTED_MODULE_3__/* .clampFloatingRect */ .MV(w.rect, bounds);
                 if (r.x !== w.rect.x || r.y !== w.rect.y || r.width !== w.rect.width || r.height !== w.rect.height) {
-                    next = (0,_model_js__WEBPACK_IMPORTED_MODULE_3__/* .moveFloating */ .mZ)(next, w.id, r);
+                    next = _model_js__WEBPACK_IMPORTED_MODULE_3__/* .moveFloating */ .mZ(next, w.id, r);
                 }
             }
             commit(next);
@@ -11355,8 +11804,8 @@ function applyRect(el, r) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   H: () => (/* binding */ DragOverlay)
 /* harmony export */ });
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 
 
 const boxStyle = (b) => ({ left: b.left, top: b.top, width: b.width, height: b.height });
@@ -11376,11 +11825,14 @@ function DragOverlay({ store }) {
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Es: () => (/* binding */ useIsomorphicLayoutEffect),
+/* harmony export */   GM: () => (/* binding */ PanelContext),
+/* harmony export */   fV: () => (/* binding */ DockContext),
 /* harmony export */   vU: () => (/* binding */ useDockInternals)
 /* harmony export */ });
 /* unused harmony exports useDockApi, usePanel */
 /* unused harmony import specifier */ var React;
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3650);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(6540);
 
 const DockContext = react__WEBPACK_IMPORTED_MODULE_0__.createContext(null);
 function useDockInternals() {
@@ -11403,12 +11855,6 @@ function usePanel() {
 }
 /** useLayoutEffect in the browser, useEffect on the server (no warning). */
 const useIsomorphicLayoutEffect = typeof document !== "undefined" ? react__WEBPACK_IMPORTED_MODULE_0__.useLayoutEffect : react__WEBPACK_IMPORTED_MODULE_0__.useEffect;
-
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "Es", 0, /* binding */ useIsomorphicLayoutEffect,
-/* harmony export */   "GM", 0, /* binding */ PanelContext,
-/* harmony export */   "fV", 0, /* binding */ DockContext
-/* harmony export */ ]);
 
 
 /***/ },
@@ -11661,7 +12107,7 @@ function hitTest(input) {
 /* unused harmony import specifier */ var movePanel;
 /* unused harmony import specifier */ var parseLayout;
 /* unused harmony import specifier */ var serializeLayout;
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3650);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(6540);
 
 
 
@@ -12482,7 +12928,7 @@ function parseLayout(input, options = {}) {
         }
     }
     pending.forEach((t) => (t.id = freshId()));
-    return (0,_model_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeLayout */ .CN)({ version: 1, root, floating });
+    return _model_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeLayout */ .CN({ version: 1, root, floating });
 }
 function isObject(v) {
     return typeof v === "object" && v !== null && !Array.isArray(v);
@@ -12500,8 +12946,8 @@ function isObject(v) {
 /* harmony export */   t1: () => (/* binding */ PanelScope)
 /* harmony export */ });
 /* unused harmony export renderPanelContent */
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3050);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3650);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4848);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6540);
 /* harmony import */ var _model_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4686);
 /* harmony import */ var _context_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(4968);
 /* harmony import */ var _ids_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(2605);
@@ -12522,7 +12968,7 @@ function NodeView({ node, windowId }) {
     return node.type === "tabs" ? ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(TabGroup, { node: node, windowId: windowId })) : ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(SplitView, { node: node, windowId: windowId }));
 }
 function SplitView({ node, windowId }) {
-    const dock = (0,_context_js__WEBPACK_IMPORTED_MODULE_3__/* .useDockInternals */ .vU)();
+    const dock = _context_js__WEBPACK_IMPORTED_MODULE_3__/* .useDockInternals */ .vU();
     const ref = react__WEBPACK_IMPORTED_MODULE_1__.useRef(null);
     const isRow = node.direction === "row";
     const onDividerKey = (e, index) => {
@@ -12544,8 +12990,8 @@ function SplitView({ node, windowId }) {
         else
             return;
         e.preventDefault();
-        const sizes = (0,_model_js__WEBPACK_IMPORTED_MODULE_2__/* .resizeSizes */ .Rq)(node.sizes, index, delta, total, MIN_PANE_PX);
-        dock.commit((0,_model_js__WEBPACK_IMPORTED_MODULE_2__/* .setSplitSizes */ .p_)(dock.api.getLayout(), node.id, sizes));
+        const sizes = _model_js__WEBPACK_IMPORTED_MODULE_2__/* .resizeSizes */ .Rq(node.sizes, index, delta, total, MIN_PANE_PX);
+        dock.commit(_model_js__WEBPACK_IMPORTED_MODULE_2__/* .setSplitSizes */ .p_(dock.api.getLayout(), node.id, sizes));
     };
     const parts = [];
     node.children.forEach((child, i) => {
@@ -12558,12 +13004,12 @@ function SplitView({ node, windowId }) {
     return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { ref: ref, className: `imr-split imr-split-${node.direction}`, "data-imr-split": node.id, children: parts }));
 }
 function TabGroup({ node, windowId }) {
-    const dock = (0,_context_js__WEBPACK_IMPORTED_MODULE_3__/* .useDockInternals */ .vU)();
+    const dock = _context_js__WEBPACK_IMPORTED_MODULE_3__/* .useDockInternals */ .vU();
     const slotRef = react__WEBPACK_IMPORTED_MODULE_1__.useRef(null);
     const tabRefs = react__WEBPACK_IMPORTED_MODULE_1__.useRef(new Map());
     const prefix = dock.idPrefix;
-    const regionId = `${prefix}-region-${(0,_ids_js__WEBPACK_IMPORTED_MODULE_4__/* .domSafe */ .E)(node.id)}`;
-    const tabId = (p) => `${prefix}-tab-${(0,_ids_js__WEBPACK_IMPORTED_MODULE_4__/* .domSafe */ .E)(p)}`;
+    const regionId = `${prefix}-region-${_ids_js__WEBPACK_IMPORTED_MODULE_4__/* .domSafe */ .E(node.id)}`;
+    const tabId = (p) => `${prefix}-tab-${_ids_js__WEBPACK_IMPORTED_MODULE_4__/* .domSafe */ .E(p)}`;
     const focused = dock.focusedGroup === node.id;
     // Move each panel's persistent host element into this group's body.
     (0,_context_js__WEBPACK_IMPORTED_MODULE_3__/* .useIsomorphicLayoutEffect */ .Es)(() => {
@@ -12602,7 +13048,7 @@ function TabGroup({ node, windowId }) {
             // Reorder: Alt+Shift+Arrow moves the tab.
             e.preventDefault();
             const to = e.key === "ArrowRight" ? Math.min(n, index + 2) : Math.max(0, index - 1);
-            dock.commit((0,_model_js__WEBPACK_IMPORTED_MODULE_2__/* .movePanel */ .c_)(dock.api.getLayout(), panelId, { kind: "tabs", nodeId: node.id, index: to }));
+            dock.commit(_model_js__WEBPACK_IMPORTED_MODULE_2__/* .movePanel */ .c_(dock.api.getLayout(), panelId, { kind: "tabs", nodeId: node.id, index: to }));
             requestAnimationFrame(() => focusTab(panelId));
             return;
         }
@@ -12616,7 +13062,7 @@ function TabGroup({ node, windowId }) {
         if (e.key === "Delete" && dock.panels[panelId]?.closable !== false) {
             e.preventDefault();
             const neighbour = node.panels[index + 1] ?? node.panels[index - 1];
-            dock.commit((0,_model_js__WEBPACK_IMPORTED_MODULE_2__/* .removePanel */ .FC)(dock.api.getLayout(), panelId));
+            dock.commit(_model_js__WEBPACK_IMPORTED_MODULE_2__/* .removePanel */ .FC(dock.api.getLayout(), panelId));
             if (neighbour)
                 requestAnimationFrame(() => focusTab(neighbour));
         }
@@ -12654,7 +13100,7 @@ const HANDLES = [
     { cls: "sw", edges: { bottom: true, left: true } },
 ];
 function FloatingWindowView({ window: w, zIndex, isTop }) {
-    const dock = (0,_context_js__WEBPACK_IMPORTED_MODULE_3__/* .useDockInternals */ .vU)();
+    const dock = _context_js__WEBPACK_IMPORTED_MODULE_3__/* .useDockInternals */ .vU();
     return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: `imr-window${isTop ? " imr-window-top" : ""}`, "data-imr-window-frame": w.id, role: "dialog", "aria-label": "Floating panel", style: { left: w.rect.x, top: w.rect.y, width: w.rect.width, height: w.rect.height, zIndex }, onPointerDownCapture: () => {
             if (!isTop)
                 dock.raiseWindow(w.id);
@@ -12663,7 +13109,7 @@ function FloatingWindowView({ window: w, zIndex, isTop }) {
 /** Provides `usePanel()` and renders one panel's content. */
 function PanelScope({ panelId, def }) {
     const dock = react__WEBPACK_IMPORTED_MODULE_1__.useContext(_context_js__WEBPACK_IMPORTED_MODULE_3__/* .DockContext */ .fV);
-    const loc = (0,_model_js__WEBPACK_IMPORTED_MODULE_2__/* .findPanel */ .UN)(dock.layout, panelId);
+    const loc = _model_js__WEBPACK_IMPORTED_MODULE_2__/* .findPanel */ .UN(dock.layout, panelId);
     const nodeId = loc?.node.id ?? "";
     const windowId = loc?.windowId ?? null;
     const isActive = loc?.node.active === panelId;
@@ -12718,6 +13164,7 @@ const PanelContent = react__WEBPACK_IMPORTED_MODULE_1__.memo(function PanelConte
 /* harmony export */   Vp: () => (/* reexport safe */ _WindowChrome_js__WEBPACK_IMPORTED_MODULE_22__.V),
 /* harmony export */   ZZ: () => (/* reexport safe */ _QuickActions_js__WEBPACK_IMPORTED_MODULE_7__.Z),
 /* harmony export */   Zp: () => (/* reexport safe */ _Card_js__WEBPACK_IMPORTED_MODULE_6__.Z),
+/* harmony export */   _Z: () => (/* reexport safe */ _NodeGraphEditor_js__WEBPACK_IMPORTED_MODULE_53__._),
 /* harmony export */   _k: () => (/* reexport safe */ _Workspace_js__WEBPACK_IMPORTED_MODULE_1__._),
 /* harmony export */   aF: () => (/* reexport safe */ _Modal_js__WEBPACK_IMPORTED_MODULE_15__.a),
 /* harmony export */   aR: () => (/* reexport safe */ _Workspace_js__WEBPACK_IMPORTED_MODULE_1__.a),
@@ -12811,6 +13258,9 @@ const PanelContent = react__WEBPACK_IMPORTED_MODULE_1__.memo(function PanelConte
 /* harmony import */ var _Pagination_js__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(4401);
 /* harmony import */ var _AdaptiveSplitView_js__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(9066);
 /* harmony import */ var _ResponsiveNavigation_js__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(2289);
+/* harmony import */ var _NodeGraphEditor_js__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(1888);
+
+
 
 
 
@@ -13021,6 +13471,210 @@ function restoreTab(root, group, tab, edge = "center", newId = "") {
 
 /***/ },
 
+/***/ 5828
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Bz: () => (/* binding */ createNodeGraphValidator),
+/* harmony export */   Q1: () => (/* binding */ nodeGraphRefEqual),
+/* harmony export */   Q6: () => (/* binding */ nodeGraphGestureSnapshot),
+/* harmony export */   WS: () => (/* binding */ placeNodeGraphNode),
+/* harmony export */   Xc: () => (/* binding */ nodeGraphRefKey),
+/* harmony export */   dv: () => (/* binding */ resizeNodeGraphNode),
+/* harmony export */   eT: () => (/* binding */ nodeGraphSize),
+/* harmony export */   k8: () => (/* binding */ nodeGraphAnchor),
+/* harmony export */   wh: () => (/* binding */ nodeGraphMetrics),
+/* harmony export */   yD: () => (/* binding */ nodeGraphWire)
+/* harmony export */ });
+/* unused harmony exports validateNodeGraph, proposeNodeGraphConnection */
+const nodeGraphMetrics = { header: 34, row: 28, footer: 16, minWidth: 180, maxWidth: 560, maxBodyHeight: 320 };
+const finite = (x) => typeof x === "number" && Number.isFinite(x);
+const safeId = (x) => typeof x === "string" && x.trim().length > 0 && x.length <= 128 && !/[\x00-\x1f\x7f]/.test(x);
+const safeType = (x) => safeId(x) && x.length <= 64;
+const clamp = (n, lo, hi) => Math.max(lo, Math.min(Math.max(lo, hi), n));
+function nodeGraphRefKey(ref) { return JSON.stringify([ref.nodeId, ref.portId]); }
+function nodeGraphRefEqual(a, b) { return a.nodeId === b.nodeId && a.portId === b.portId; }
+function indexGraph(nodes, edges) {
+    const ports = new Map(), issues = [];
+    const nodeIds = new Set(), edgeIds = new Set(), links = new Set(), counts = new Map(), incoming = new Map();
+    const result = { ports, issues, counts, incoming, links };
+    if (!Array.isArray(nodes) || !Array.isArray(edges))
+        return { ...result, issues: ["Nodes and edges must be arrays."] };
+    if (nodes.length > 256 || edges.length > 4096)
+        return { ...result, issues: ["Graph exceeds the editor limit (256 nodes, 4096 edges)."] };
+    for (const node of nodes) {
+        if (!node || typeof node !== "object" || !safeId(node.id) || nodeIds.has(node.id)) {
+            issues.push("Node ID is empty, invalid or duplicated.");
+            continue;
+        }
+        nodeIds.add(node.id);
+        if (!finite(node.x) || !finite(node.y) || !safeId(node.label) || (node.width !== undefined && !finite(node.width)) ||
+            (node.height !== undefined && !finite(node.height)) || (node.bodyHeight !== undefined && !finite(node.bodyHeight)))
+            issues.push("Invalid node geometry or label: " + node.id);
+        if (!Array.isArray(node.inputs) || !Array.isArray(node.outputs)) {
+            issues.push("Invalid port lists: " + node.id);
+            continue;
+        }
+        if (node.inputs.length > 32 || node.outputs.length > 32) {
+            issues.push("Node has too many ports: " + node.id);
+            continue;
+        }
+        for (const direction of ["input", "output"]) {
+            const list = direction === "input" ? node.inputs : node.outputs;
+            list.forEach((port, index) => {
+                if (!port || typeof port !== "object" || !safeId(port.id) || !safeId(port.label) || !safeType(port.type) ||
+                    (port.maxConnections !== undefined && (!Number.isInteger(port.maxConnections) || port.maxConnections < 0 || port.maxConnections > 4096))) {
+                    issues.push("Invalid port in node: " + node.id);
+                    return;
+                }
+                const key = nodeGraphRefKey({ nodeId: node.id, portId: port.id });
+                if (ports.has(key)) {
+                    issues.push("Duplicate port ID in node: " + node.id);
+                    return;
+                }
+                ports.set(key, { port, direction, index });
+            });
+        }
+    }
+    for (const edge of edges) {
+        if (!edge || typeof edge !== "object" || !safeId(edge.id) || edgeIds.has(edge.id)) {
+            issues.push("Edge ID is empty, invalid or duplicated.");
+            continue;
+        }
+        edgeIds.add(edge.id);
+        if (!edge.from || !edge.to || !safeId(edge.from.nodeId) || !safeId(edge.from.portId) || !safeId(edge.to.nodeId) || !safeId(edge.to.portId)) {
+            issues.push("Invalid endpoint: " + edge.id);
+            continue;
+        }
+        const a = nodeGraphRefKey(edge.from), b = nodeGraphRefKey(edge.to), fp = ports.get(a), tp = ports.get(b), pair = JSON.stringify([a, b]);
+        if (!fp || !tp) {
+            issues.push("Dangling edge: " + edge.id);
+            continue;
+        }
+        if (fp.direction !== "output" || tp.direction !== "input") {
+            issues.push("Wire direction must be output to input: " + edge.id);
+            continue;
+        }
+        if (edge.from.nodeId === edge.to.nodeId) {
+            issues.push("Self connection is not supported: " + edge.id);
+            continue;
+        }
+        if (fp.port.type !== tp.port.type) {
+            issues.push("Incompatible port types: " + edge.id);
+            continue;
+        }
+        if (links.has(pair)) {
+            issues.push("Duplicate connection: " + edge.id);
+            continue;
+        }
+        links.add(pair);
+        const ids = incoming.get(b);
+        if (ids)
+            ids.push(edge.id);
+        else
+            incoming.set(b, [edge.id]);
+        counts.set(a, (counts.get(a) ?? 0) + 1);
+        counts.set(b, (counts.get(b) ?? 0) + 1);
+    }
+    for (const [key, count] of counts) {
+        const p = ports.get(key);
+        if (count > capacity(p))
+            issues.push("Port capacity exceeded: " + p.port.label);
+    }
+    return result;
+}
+function capacity(p) { return p.port.maxConnections ?? (p.direction === "input" ? 1 : Infinity); }
+function validateNodeGraph(nodes, edges) {
+    return indexGraph(nodes, edges).issues;
+}
+/** Replacement is explicit, and only permitted for one already occupied single-input port. */
+function proposeNodeGraphConnection(nodes, edges, from, to, replace = false) {
+    return createNodeGraphValidator(nodes, edges).propose(from, to, replace);
+}
+/** Build once for one immutable controlled graph revision; proposed links are O(1). */
+function createNodeGraphValidator(nodes, edges) {
+    const index = indexGraph(nodes, edges);
+    function propose(from, to, replace = false) {
+        const fail = (reason) => ({ ok: false, reason });
+        if (index.issues.length)
+            return fail("Fix the graph's invalid data first.");
+        if (!from || !to || !safeId(from.nodeId) || !safeId(from.portId) || !safeId(to.nodeId) || !safeId(to.portId))
+            return fail("Invalid connection endpoint.");
+        const output = index.ports.get(nodeGraphRefKey(from)), input = index.ports.get(nodeGraphRefKey(to));
+        if (!output || !input)
+            return fail("This port is no longer available.");
+        if (output.direction !== "output" || input.direction !== "input")
+            return fail("Choose an output and then an input.");
+        if (from.nodeId === to.nodeId)
+            return fail("Connections within one node are not supported.");
+        if (output.port.type !== input.port.type)
+            return fail("The port types do not match.");
+        const a = nodeGraphRefKey(from), b = nodeGraphRefKey(to);
+        if (index.links.has(JSON.stringify([a, b])))
+            return fail("That connection already exists.");
+        const outgoing = index.counts.get(a) ?? 0;
+        const incoming = index.incoming.get(b) ?? [];
+        if (outgoing >= capacity(output))
+            return fail("The output has reached its connection limit.");
+        let replaceEdgeIds = [];
+        if (incoming.length >= capacity(input)) {
+            if (capacity(input) !== 1 || incoming.length !== 1)
+                return fail("The input has reached its connection limit.");
+            if (!replace)
+                return fail("The input is full. Shift-activate to replace a single existing wire.");
+            replaceEdgeIds = [incoming[0]];
+        }
+        return { ok: true, connection: { from: { ...from }, to: { ...to } }, replaceEdgeIds };
+    }
+    return { issues: index.issues, propose };
+}
+/** Conservative semantic snapshot for gesture validity, not an identity comparison. */
+function nodeGraphGestureSnapshot(nodes, edges, w, h, grid) {
+    const ports = (ps) => ps.map(p => [p.id, p.label, p.type, p.maxConnections ?? null]);
+    return JSON.stringify([w, h, grid, nodes.map(n => [n.id, n.label, n.x, n.y, n.width ?? null, n.height ?? null, n.bodyHeight ?? null, ports(n.inputs), ports(n.outputs)]), edges.map(e => [e.id, e.from.nodeId, e.from.portId, e.to.nodeId, e.to.portId])]);
+}
+function nodeGraphSize(node) {
+    const m = nodeGraphMetrics;
+    const width = clamp(finite(node.width) ? node.width : 220, m.minWidth, m.maxWidth);
+    const rows = Math.max(1, node.inputs.length, node.outputs.length);
+    const minHeight = m.header + rows * m.row + m.footer;
+    const bodyHeight = clamp(finite(node.height) ? node.height - minHeight : finite(node.bodyHeight) ? node.bodyHeight : 0, 0, m.maxBodyHeight);
+    return { width, height: minHeight + bodyHeight, rows, bodyHeight, minHeight };
+}
+function placeNodeGraphNode(node, canvasWidth, canvasHeight, grid = 0) {
+    const size = nodeGraphSize(node), spacing = clamp(finite(grid) ? grid : 0, 0, 256);
+    const snap = (v) => spacing ? Math.round(v / spacing) * spacing : v;
+    const cw = finite(canvasWidth) ? Math.max(0, canvasWidth) : size.width, ch = finite(canvasHeight) ? Math.max(0, canvasHeight) : size.height;
+    return { ...node, x: clamp(snap(finite(node.x) ? node.x : 0), 0, Math.max(0, cw - size.width)),
+        y: clamp(snap(finite(node.y) ? node.y : 0), 0, Math.max(0, ch - size.height)), width: size.width, height: size.height };
+}
+/** Resize a controlled rectangle from one corner, keeping the opposite corner fixed. */
+function resizeNodeGraphNode(node, corner, delta, canvasWidth, canvasHeight) {
+    const n = placeNodeGraphNode(node, canvasWidth, canvasHeight), size = nodeGraphSize(n);
+    const right = n.x + size.width, bottom = n.y + size.height;
+    const west = corner === "nw" || corner === "sw", north = corner === "nw" || corner === "ne";
+    const dx = finite(delta.x) ? delta.x : 0, dy = finite(delta.y) ? delta.y : 0;
+    const cw = finite(canvasWidth) ? Math.max(0, canvasWidth) : right, ch = finite(canvasHeight) ? Math.max(0, canvasHeight) : bottom;
+    const width = clamp(size.width + (west ? -dx : dx), nodeGraphMetrics.minWidth, Math.min(nodeGraphMetrics.maxWidth, west ? right : cw - n.x));
+    const height = clamp(size.height + (north ? -dy : dy), size.minHeight, Math.min(size.minHeight + nodeGraphMetrics.maxBodyHeight, north ? bottom : ch - n.y));
+    return { x: west ? right - width : n.x, y: north ? bottom - height : n.y, width, height };
+}
+/** Header and rows have fixed logical height; optional body below never shifts the port anchors. */
+function nodeGraphAnchor(node, portId, direction) {
+    const index = (direction === "input" ? node.inputs : node.outputs).findIndex(p => p.id === portId);
+    if (index < 0)
+        return;
+    const size = nodeGraphSize(node);
+    return { x: node.x + (direction === "output" ? size.width : 0), y: node.y + nodeGraphMetrics.header + (index + .5) * nodeGraphMetrics.row };
+}
+function nodeGraphWire(from, to) {
+    const dx = Math.min(240, Math.max(32, Math.abs(to.x - from.x) * .5));
+    return "M " + from.x + " " + from.y + " C " + (from.x + dx) + " " + from.y + ", " + (to.x - dx) + " " + to.y + ", " + to.x + " " + to.y;
+}
+
+
+/***/ },
+
 /***/ 6861
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
@@ -13135,6 +13789,7 @@ function layoutOrgChart(source, collapsed = new Set(), geometry = {}) {
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   P4: () => (/* binding */ isRelationshipActivation),
 /* harmony export */   S$: () => (/* binding */ layoutRelationships)
 /* harmony export */ });
 /* unused harmony export MAX_RELATIONSHIP_NODES */
@@ -13199,10 +13854,6 @@ function layoutRelationships(input, edges, style = {}) {
     return { width, height, step, nodeWidth, nodeHeight, nodes: ordered.map(({ children: _, ...n }) => n), curves };
 }
 const isRelationshipActivation = (key) => key === undefined || key === "Enter" || key === " ";
-
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "P4", 0, /* binding */ isRelationshipActivation
-/* harmony export */ ]);
 
 
 /***/ },
@@ -13270,17 +13921,17 @@ function treeKeyAction(rows, expanded, id, key) {
 /******/ 	});
 /************************************************************************/
 /******/ 	// The module cache
-/******/ 	const __webpack_module_cache__ = {};
+/******/ 	var __webpack_module_cache__ = {};
 /******/ 	
 /******/ 	// The require function
 /******/ 	function __webpack_require__(moduleId) {
 /******/ 		// Check if module is in cache
-/******/ 		const cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
 /******/ 		if (cachedModule !== undefined) {
 /******/ 			return cachedModule.exports;
 /******/ 		}
 /******/ 		// Create a new module (and put it into the cache)
-/******/ 		const module = __webpack_module_cache__[moduleId] = {
+/******/ 		var module = __webpack_module_cache__[moduleId] = {
 /******/ 			// no module.id needed
 /******/ 			// no module.loaded needed
 /******/ 			exports: {}
@@ -13295,36 +13946,27 @@ function treeKeyAction(rows, expanded, id, key) {
 /******/ 	
 /************************************************************************/
 /******/ 	/* webpack/runtime/define property getters */
-/******/ 	(() => {
-/******/ 		// define getter/value functions for harmony exports
-/******/ 		__webpack_require__.d = (exports, definition) => {
-/******/ 			if(Array.isArray(definition)) {
-/******/ 				var i = 0;
-/******/ 				while(i < definition.length) {
-/******/ 					var key = definition[i++];
-/******/ 					var binding = definition[i++];
-/******/ 					if(!__webpack_require__.o(exports, key)) {
-/******/ 						if(binding === 0) {
-/******/ 							Object.defineProperty(exports, key, { enumerable: true, value: definition[i++] });
-/******/ 						} else {
-/******/ 							Object.defineProperty(exports, key, { enumerable: true, get: binding });
-/******/ 						}
-/******/ 					} else if(binding === 0) { i++; }
-/******/ 				}
-/******/ 			} else {
-/******/ 				for(var key in definition) {
-/******/ 					if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
-/******/ 						Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
-/******/ 					}
+/******/ 	// define getter/value functions for harmony exports
+/******/ 	__webpack_require__.d = (exports, definition) => {
+/******/ 		if(Array.isArray(definition)) {
+/******/ 			var i = 0;
+/******/ 			while(i < definition.length) {
+/******/ 				var key = definition[i++];
+/******/ 				var binding = definition[i++];
+/******/ 				var descriptor = { enumerable: true, [binding ? "get" : "value"]: binding || definition[i++] };
+/******/ 				if(!__webpack_require__.o(exports, key)) Object.defineProperty(exports, key, descriptor);
+/******/ 			}
+/******/ 		} else {
+/******/ 			for(var key in definition) {
+/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
 /******/ 				}
 /******/ 			}
-/******/ 		};
-/******/ 	})();
+/******/ 		}
+/******/ 	};
 /******/ 	
 /******/ 	/* webpack/runtime/hasOwnProperty shorthand */
-/******/ 	(() => {
-/******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
-/******/ 	})();
+/******/ 	__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop));
 /******/ 	
 /************************************************************************/
 let __webpack_exports__ = {};
@@ -13353,8 +13995,8 @@ let __webpack_exports__ = {};
 /* harmony import */ var _examples_composition_charts_jsx_source__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(2943);
 /* harmony import */ var _examples_candlestick_chart_jsx__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(6603);
 /* harmony import */ var _examples_candlestick_chart_jsx_source__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(4033);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(3650);
-/* harmony import */ var react_dom_client__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(8524);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(6540);
+/* harmony import */ var react_dom_client__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(5338);
 /* harmony import */ var _examples_dock_default_jsx__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(711);
 /* harmony import */ var _examples_dock_default_jsx_source__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(7176);
 /* harmony import */ var _examples_dock_light_jsx__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(2683);
@@ -13501,15 +14143,17 @@ let __webpack_exports__ = {};
 /* harmony import */ var _examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_170__ = __webpack_require__(9679);
 /* harmony import */ var _examples_diagram_canvas_jsx__WEBPACK_IMPORTED_MODULE_171__ = __webpack_require__(5397);
 /* harmony import */ var _examples_diagram_canvas_jsx_source__WEBPACK_IMPORTED_MODULE_172__ = __webpack_require__(8491);
-/* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_173__ = __webpack_require__(4509);
-/* harmony import */ var _examples_markdown_viewer_jsx__WEBPACK_IMPORTED_MODULE_174__ = __webpack_require__(9903);
-/* harmony import */ var _examples_markdown_viewer_jsx_source__WEBPACK_IMPORTED_MODULE_175__ = __webpack_require__(3493);
-/* harmony import */ var _examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_176__ = __webpack_require__(8666);
-/* harmony import */ var _examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_177__ = __webpack_require__(5289);
-/* harmony import */ var _examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_178__ = __webpack_require__(7177);
-/* harmony import */ var _examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_179__ = __webpack_require__(6951);
-/* harmony import */ var _examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_180__ = __webpack_require__(1155);
-/* harmony import */ var _examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_181__ = __webpack_require__(1169);
+/* harmony import */ var _examples_node_graph_editor_jsx__WEBPACK_IMPORTED_MODULE_173__ = __webpack_require__(8110);
+/* harmony import */ var _examples_node_graph_editor_jsx_source__WEBPACK_IMPORTED_MODULE_174__ = __webpack_require__(1010);
+/* harmony import */ var dear_imreact__WEBPACK_IMPORTED_MODULE_175__ = __webpack_require__(4509);
+/* harmony import */ var _examples_markdown_viewer_jsx__WEBPACK_IMPORTED_MODULE_176__ = __webpack_require__(9903);
+/* harmony import */ var _examples_markdown_viewer_jsx_source__WEBPACK_IMPORTED_MODULE_177__ = __webpack_require__(3493);
+/* harmony import */ var _examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_178__ = __webpack_require__(8666);
+/* harmony import */ var _examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_179__ = __webpack_require__(5289);
+/* harmony import */ var _examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_180__ = __webpack_require__(7177);
+/* harmony import */ var _examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_181__ = __webpack_require__(6951);
+/* harmony import */ var _examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_182__ = __webpack_require__(1155);
+/* harmony import */ var _examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_183__ = __webpack_require__(1169);
 
 
 
@@ -13706,14 +14350,16 @@ const h=react__WEBPACK_IMPORTED_MODULE_25__.createElement;
 
 
 
+
+
 const widgets=[
- {id:"before-after-viewer",name:"Before / After Viewer",tag:"Controls",symbol:"◧",summary:"Compare two layers in one frame with a draggable divider and keyboard controls.",examples:[["Compare color treatments","Reveal the original or a warm edit of the same landscape.",_examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_178__/* ["default"] */ .A,_examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_179__]]},
+ {id:"before-after-viewer",name:"Before / After Viewer",tag:"Controls",symbol:"◧",summary:"Compare two layers in one frame with a draggable divider and keyboard controls.",examples:[["Compare color treatments","Reveal the original or a warm edit of the same landscape.",_examples_before_after_jsx__WEBPACK_IMPORTED_MODULE_180__/* ["default"] */ .A,_examples_before_after_jsx_source__WEBPACK_IMPORTED_MODULE_181__]]},
  {id:"adaptive-split-view",name:"Adaptive Split View",tag:"Layout",symbol:"▥",summary:"Keep two panes side by side on wide layouts and switch between them on phones.",examples:[["Tasks and draft","Resize and switch panes while preserving unsaved input.",_examples_adaptive_split_view_jsx__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A,_examples_adaptive_split_view_jsx_source__WEBPACK_IMPORTED_MODULE_1__]]},
  {id:"canvas-2d",name:"Canvas2D",tag:"Media",symbol:"◈",summary:"Draw layered sprites from a host-owned atlas with optional animation and hit testing.",examples:[["Atlas sprites","Move or select a sprite using the preview or regular buttons. Pause the animation to inspect the atlas frame.",_examples_canvas_2d_jsx__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A,_examples_canvas_2d_jsx_source__WEBPACK_IMPORTED_MODULE_3__]]},
  {id:"canvas-3d",name:"Canvas3D",tag:"Controls",symbol:"◇",summary:"An embeddable 3D viewer with optional playback controls and a host control API.",examples:[["Live avatar viewer","Try the Talking Skull, Expressive Robot, Fox, and Darkness Shibu.",_examples_canvas_3d_jsx__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A,_examples_canvas_3d_jsx_source__WEBPACK_IMPORTED_MODULE_5__]]},
  {id:"media-gallery",name:"Media Gallery",tag:"Controls",symbol:"▧",summary:"Browse images and video with a large preview and scrolling thumbnails.",examples:[["Landscape previews","Explore illustrated field studies with a scene inspector that follows the selected image or video. Use the arrows or thumbnail strip to browse.",_examples_media_gallery_jsx__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A,_examples_media_gallery_jsx_source__WEBPACK_IMPORTED_MODULE_10__],["Storefront layout","A flush package preview with thumbnails directly below. Media labels and position announcements remain available to assistive technology.",_examples_media_gallery_jsx__WEBPACK_IMPORTED_MODULE_9__/* .StorefrontMediaGalleryDemo */ .k,_examples_media_gallery_jsx_source__WEBPACK_IMPORTED_MODULE_10__]]},
- {id:"markdown-viewer",name:"Markdown Viewer",tag:"Data",symbol:"M",summary:"Preview help or generated Markdown as safe, readable content with copyable code.",examples:[["Live Markdown preview","Edit the text, try a safe link, or copy the fenced command.",_examples_markdown_viewer_jsx__WEBPACK_IMPORTED_MODULE_174__/* ["default"] */ .A,_examples_markdown_viewer_jsx_source__WEBPACK_IMPORTED_MODULE_175__]]},
- {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",_examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_176__/* ["default"] */ .A,_examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_177__]]},
+ {id:"markdown-viewer",name:"Markdown Viewer",tag:"Data",symbol:"M",summary:"Preview help or generated Markdown as safe, readable content with copyable code.",examples:[["Live Markdown preview","Edit the text, try a safe link, or copy the fenced command.",_examples_markdown_viewer_jsx__WEBPACK_IMPORTED_MODULE_176__/* ["default"] */ .A,_examples_markdown_viewer_jsx_source__WEBPACK_IMPORTED_MODULE_177__]]},
+ {id:"code-view",name:"Code View",tag:"Controls",symbol:"<>",summary:"Display or edit code as text, with a themed Copy control.",examples:[["View and edit code","Switch modes, edit the sample, or copy the current draft. The example never runs the text.",_examples_code_view_jsx__WEBPACK_IMPORTED_MODULE_178__/* ["default"] */ .A,_examples_code_view_jsx_source__WEBPACK_IMPORTED_MODULE_179__]]},
  {id:"item-picker",name:"Item Picker",tag:"Controls",symbol:"+",summary:"Show the current choice on a large button, then choose from a floating picker with search and keyboard navigation.",examples:[["Palette choices","Open the palette picker. Use arrows to preview, Enter to choose, or Escape to keep the current palette.",_examples_item_picker_jsx__WEBPACK_IMPORTED_MODULE_139__/* ["default"] */ .A,_examples_item_picker_jsx_source__WEBPACK_IMPORTED_MODULE_140__],["Background choices","Choose an animated gradient, an illustration, or a pattern. The large preview respects reduced-motion settings.",_examples_background_picker_jsx__WEBPACK_IMPORTED_MODULE_145__/* ["default"] */ .A,_examples_background_picker_jsx_source__WEBPACK_IMPORTED_MODULE_146__],
     ["Avatar and Background","Preview committed artwork or sample video, and try mock browse and upload actions. Candidate thumbnails stay still.",_examples_media_item_picker_jsx__WEBPACK_IMPORTED_MODULE_141__/* ["default"] */ .A,_examples_media_item_picker_jsx_source__WEBPACK_IMPORTED_MODULE_142__],
     ["Animated Background Picker","A large live selection opens a grid of animated previews. Choose None to clear the animation.",_examples_animated_background_picker_jsx__WEBPACK_IMPORTED_MODULE_143__/* ["default"] */ .A,_examples_animated_background_picker_jsx_source__WEBPACK_IMPORTED_MODULE_144__]]},
@@ -13732,7 +14378,7 @@ const widgets=[
     ["Floating title bar","Minimize, maximize, or close; the demo owns window state.",_examples_window_chrome_jsx__WEBPACK_IMPORTED_MODULE_147__/* ["default"] */ .A,_examples_window_chrome_jsx_source__WEBPACK_IMPORTED_MODULE_150__],
     ["Taskbar windows","Launch Notes and Counter, then minimize, restore or close them without losing their app state.",_examples_window_taskbar_jsx__WEBPACK_IMPORTED_MODULE_148__/* ["default"] */ .A,_examples_window_taskbar_jsx_source__WEBPACK_IMPORTED_MODULE_149__]]}
   ]},
- {id:"filter-bar",name:"Filter Bar",tag:"Controls",symbol:"≡",summary:"Group dependent filters and announce how many rows match.",examples:[["Filter a list of assignments","Pick a workspace to narrow the project options, then refine by status. The example owns its filters and result count.",_examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_180__/* ["default"] */ .A,_examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_181__]]},
+ {id:"filter-bar",name:"Filter Bar",tag:"Controls",symbol:"≡",summary:"Group dependent filters and announce how many rows match.",examples:[["Filter a list of assignments","Pick a workspace to narrow the project options, then refine by status. The example owns its filters and result count.",_examples_filter_bar_jsx__WEBPACK_IMPORTED_MODULE_182__/* ["default"] */ .A,_examples_filter_bar_jsx_source__WEBPACK_IMPORTED_MODULE_183__]]},
  {id:"toggle-controls",name:"Switch and Button Group",tag:"Controls",symbol:"↔",summary:"Toggle a setting, choose one mode, or independently enable several overlays.",examples:[["View controls","Compare immediate and sliding switches, then use arrows to skip the unavailable split layout.",_examples_toggle_controls_jsx__WEBPACK_IMPORTED_MODULE_151__/* ["default"] */ .A,_examples_toggle_controls_jsx_source__WEBPACK_IMPORTED_MODULE_152__],["Split button","A primary action and a separate menu trigger.",_examples_split_button_jsx__WEBPACK_IMPORTED_MODULE_153__/* ["default"] */ .A,_examples_split_button_jsx_source__WEBPACK_IMPORTED_MODULE_154__]]},
  {id:"toast",name:"Toast Notifications",tag:"Feedback",symbol:"!",summary:"Display a timed or sticky announcement in one of six controlled positions.",examples:[["Notifications and positions","Place a notification in a corner, then dismiss it or wait for the timed one.",_examples_toast_demo_jsx__WEBPACK_IMPORTED_MODULE_167__/* ["default"] */ .A,_examples_toast_demo_jsx_source__WEBPACK_IMPORTED_MODULE_168__],["Rich message and icon","Show a longer, scrollable message with a custom icon and a concise announcement.",_examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_169__/* ["default"] */ .A,_examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_170__],["Countdown bar variants","Compare solid, segmented, and numeric countdowns. Hover or focus the toast to pause it.",_examples_toast_rich_demo_jsx__WEBPACK_IMPORTED_MODULE_169__/* .ToastProgressDemo */ .E,_examples_toast_rich_demo_jsx_source__WEBPACK_IMPORTED_MODULE_170__],["Async preview action","Run a local preview simulation. The first run fails; retry to see the progress and success states.",_examples_async_toast_jsx__WEBPACK_IMPORTED_MODULE_165__/* ["default"] */ .A,_examples_async_toast_jsx_source__WEBPACK_IMPORTED_MODULE_166__]]},
 
@@ -13758,6 +14404,7 @@ const widgets=[
  {id:"audio-visualizer",name:"Audio Visualizer",tag:"Data",symbol:"~",summary:"Draw waveform or frequency data from any source. Includes retro styles and Voice Pulse.",examples:[["Visualization styles","Compare fifteen styles on the same silent, simulated input.",_examples_audio_visualizer_jsx__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A,_examples_audio_visualizer_jsx_source__WEBPACK_IMPORTED_MODULE_16__]]},
  {id:"volume-meter",name:"Volume Meter",tag:"Data",symbol:"~",summary:"Display an existing normalized volume level as an analog needle, bar, or segmented meter. The widget never requests audio.",examples:[["Meter styles","Compare eight styles. Drag either Color Meter directly or use the sample slider. No microphone or audio capture.",_examples_volume_meter_jsx__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A,_examples_volume_meter_jsx_source__WEBPACK_IMPORTED_MODULE_18__]]},
  {id:"diagram-canvas",name:"Diagram Canvas",tag:"Layout",symbol:"⇢",summary:"Arrange controlled nodes and inspect directed connections.",examples:[["Avatar states","Drag Idle, Walk or Run, or focus a state and nudge it with the arrow keys.",_examples_diagram_canvas_jsx__WEBPACK_IMPORTED_MODULE_171__/* ["default"] */ .A,_examples_diagram_canvas_jsx_source__WEBPACK_IMPORTED_MODULE_172__]]},
+ {id:"node-graph-editor",name:"Node Graph Editor",tag:"Layout",symbol:"⇄",summary:"Edit a controlled typed graph with dedicated input/output sockets, resizable nodes and explicit connection proposals.",examples:[["Typed signal graph","Drag a node header or any corner. Connect a number output to a number input; try the text input for a rejection. Shift-connect to replace a single occupied input, or disconnect an edge in Connections.",_examples_node_graph_editor_jsx__WEBPACK_IMPORTED_MODULE_173__/* ["default"] */ .A,_examples_node_graph_editor_jsx_source__WEBPACK_IMPORTED_MODULE_174__]]},
  {id:"relationship-graph",name:"Relationship Graph",tag:"Layout",symbol:"↳",
   summary:"Show a bounded single-parent system map with selectable nodes and a controllable viewport.",
   examples:[["System map","Select a node with click or Enter, drag to pan, or use Zoom in. Try light canvas and alternate column labels.",_examples_system_map_jsx__WEBPACK_IMPORTED_MODULE_97__/* ["default"] */ .A,_examples_system_map_jsx_source__WEBPACK_IMPORTED_MODULE_98__]]},
@@ -13831,7 +14478,7 @@ function CatalogSidebarTree({activeId}){
  react__WEBPACK_IMPORTED_MODULE_25__.useEffect(()=>{
   if(activeCategory)setExpanded(current=>current.includes(activeCategory)?current:[...current,activeCategory]);
  },[activeId,activeCategory]);
- return h(dear_imreact__WEBPACK_IMPORTED_MODULE_173__/* .TreeView */ .GS,{nodes:catalogTreeNodes,label:"Catalog widget tree",className:"catalog-tree",
+ return h(dear_imreact__WEBPACK_IMPORTED_MODULE_175__/* .TreeView */ .GS,{nodes:catalogTreeNodes,label:"Catalog widget tree",className:"catalog-tree",
   selectedId:activeId,expandedIds:expanded,onExpandedChange:setExpanded,showGuides:true,
   getHref:node=>node.data?.href,
   renderIcon:node=>node.data?.symbol??"▱",
@@ -13863,15 +14510,15 @@ function Example({item,index,catalogTheme}){
        h("button",{key:value,type:"button","aria-pressed":theme===value,onClick:()=>setThemeOverride(value)},label)))),
     h("div",{className:"preview-content"},h(Preview))),
    h("section",{className:"code catalog-source","data-preview-theme":theme,"aria-label":title+" source code"},
-    h(dear_imreact__WEBPACK_IMPORTED_MODULE_173__/* .CollapsiblePanel */ .je,{title:"React example",defaultOpen:false,headingLevel:3,className:"catalog-source-panel"},
-     h(dear_imreact__WEBPACK_IMPORTED_MODULE_173__/* .CodeView */ .xi,{value:source,label:"Source for "+title,language:"JSX"}))
+    h(dear_imreact__WEBPACK_IMPORTED_MODULE_175__/* .CollapsiblePanel */ .je,{title:"React example",defaultOpen:false,headingLevel:3,className:"catalog-source-panel"},
+     h(dear_imreact__WEBPACK_IMPORTED_MODULE_175__/* .CodeView */ .xi,{value:source,label:"Source for "+title,language:"JSX"}))
    )));
 }
 function useCatalogUpdate(){
  const [release,setRelease]=react__WEBPACK_IMPORTED_MODULE_25__.useState(null);
  react__WEBPACK_IMPORTED_MODULE_25__.useEffect(()=>{
    if(!/^https?:$/.test(window.location.protocol))return;
-   const current=(0,_catalog_release_mjs__WEBPACK_IMPORTED_MODULE_8__/* .catalogRelease */ .H)(document,window.location.href);
+   const current=_catalog_release_mjs__WEBPACK_IMPORTED_MODULE_8__/* .catalogRelease */ .H(document,window.location.href);
    if(!current)return;
    const abort=new AbortController();
    let pending=false,lastCheck=0;
@@ -13883,7 +14530,7 @@ function useCatalogUpdate(){
      url.searchParams.set("catalog-check",String(lastCheck));
      const response=await fetch(url,{cache:"no-store",redirect:"error",signal:abort.signal});
      if(!response.ok)return;
-     const next=(0,_catalog_release_mjs__WEBPACK_IMPORTED_MODULE_8__/* .catalogRelease */ .H)(new DOMParser().parseFromString(await response.text(),"text/html"),url.href);
+     const next=_catalog_release_mjs__WEBPACK_IMPORTED_MODULE_8__/* .catalogRelease */ .H(new DOMParser().parseFromString(await response.text(),"text/html"),url.href);
      if(next&&next!==current&&!abort.signal.aborted)setRelease(next);
     }catch{/* Offline and blocked checks leave the current demo alone. */}
     finally{pending=false;}
