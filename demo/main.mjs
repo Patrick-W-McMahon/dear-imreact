@@ -182,6 +182,8 @@ import toastRichCode from "./examples/toast-rich-demo.jsx?source";
 
 import DiagramCanvasDemo from "./examples/diagram-canvas.jsx";
 import diagramCanvasSource from "./examples/diagram-canvas.jsx?source";
+import NodeGraphDemo from "./examples/node-graph-editor.jsx";
+import nodeGraphSource from "./examples/node-graph-editor.jsx?source";
 import {CodeView,CollapsiblePanel,TreeView} from "dear-imreact";
 import MarkdownViewerDemo from "./examples/markdown-viewer.jsx";
 import markdownViewerSource from "./examples/markdown-viewer.jsx?source";
@@ -246,6 +248,7 @@ const widgets=[
  {id:"audio-visualizer",name:"Audio Visualizer",tag:"Data",symbol:"~",summary:"Draw waveform or frequency data from any source. Includes retro styles and Voice Pulse.",examples:[["Visualization styles","Compare fifteen styles on the same silent, simulated input.",AudioVisualizerDemo,audioVisualizerSource]]},
  {id:"volume-meter",name:"Volume Meter",tag:"Data",symbol:"~",summary:"Display an existing normalized volume level as an analog needle, bar, or segmented meter. The widget never requests audio.",examples:[["Meter styles","Compare eight styles. Drag either Color Meter directly or use the sample slider. No microphone or audio capture.",VolumeMeterDemo,volumeMeterSource]]},
  {id:"diagram-canvas",name:"Diagram Canvas",tag:"Layout",symbol:"⇢",summary:"Arrange controlled nodes and inspect directed connections.",examples:[["Avatar states","Drag Idle, Walk or Run, or focus a state and nudge it with the arrow keys.",DiagramCanvasDemo,diagramCanvasSource]]},
+ {id:"node-graph-editor",name:"Node Graph Editor",tag:"Layout",symbol:"⇄",summary:"Edit a controlled typed graph with dedicated input/output sockets, resizable nodes and explicit connection proposals.",examples:[["Typed signal graph","Drag a node header or any corner. Connect a number output to a number input; try the text input for a rejection. Shift-connect to replace a single occupied input, or disconnect an edge in Connections.",NodeGraphDemo,nodeGraphSource]]},
  {id:"relationship-graph",name:"Relationship Graph",tag:"Layout",symbol:"↳",
   summary:"Show a bounded single-parent system map with selectable nodes and a controllable viewport.",
   examples:[["System map","Select a node with click or Enter, drag to pan, or use Zoom in. Try light canvas and alternate column labels.",SystemMapDemo,systemMapCode]]},

@@ -73,6 +73,7 @@ Each demo has an interactive preview and a **React example** panel you can expan
 | [Volume Meter](https://patrick-w-mcmahon.github.io/dear-imreact/#volume-meter) | Display a normalized level with an analog needle, bar, or segments, without capturing audio. |
 | [Charts](https://patrick-w-mcmahon.github.io/dear-imreact/#basic-charts) | Compare vertical, horizontal, grouped, and stacked bars; line, area, pie, donut, bubble, and candlestick charts; and package and language breakdowns. |
 | [Relationship Graph](https://patrick-w-mcmahon.github.io/dear-imreact/#relationship-graph) | Read, pan, zoom, and select nodes in a connected graph. |
+| [Node Graph Editor](https://patrick-w-mcmahon.github.io/dear-imreact/#node-graph-editor) | Connect typed ports, move and resize controlled nodes, and edit edges without graph execution. |
 | [Organization Chart](https://patrick-w-mcmahon.github.io/dear-imreact/#org-chart) | Collapse branches and inspect a reporting hierarchy. |
 | [Code View](https://patrick-w-mcmahon.github.io/dear-imreact/#code-view) | View syntax-colored JavaScript, TypeScript, JSX, Python, or JSON; customize token colors with [syntaxColors](docs/code-view.md). Plain-text editing, line numbers, minimap, and Copy. |
 
