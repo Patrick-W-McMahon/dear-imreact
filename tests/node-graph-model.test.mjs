@@ -110,3 +110,23 @@ test("cached validation agrees with both ordinary and Shift replacement proposal
  assert.equal(cached.propose(z,b,false).ok,false);
  assert.deepEqual(cached.propose(z,b,true).replaceEdgeIds,["edge1"]);
 });
+
+test("explicit fan-in and existing fan-out can coexist without duplicate edges",()=>{
+ const multi={...sink,inputs:[{...sink.inputs[0],maxConnections:2}]};
+ const second={...sink,id:"second"};
+ const ns=[source,other,multi,second,incompatible];
+ const incomingB={id:"incoming-b",from:z,to:b};
+ const fanout={id:"fanout",from:a,to:ref("second","in")};
+ assert.equal(proposeNodeGraphConnection(ns,[existing],z,b).ok,true);
+ assert.deepEqual(proposeNodeGraphConnection(ns,[existing],z,b,true).replaceEdgeIds,[]);
+ assert.equal(proposeNodeGraphConnection(ns,[existing,incomingB],a,fanout.to).ok,true);
+ assert.deepEqual(validateNodeGraph(ns,[existing,incomingB,fanout]),[]);
+ assert.equal(proposeNodeGraphConnection(ns,[existing,incomingB,fanout],a,b,true).ok,false);
+ const extra={...other,id:"extra"};
+ assert.equal(proposeNodeGraphConnection([...ns,extra],[existing,incomingB],ref("extra","out"),b,true).ok,false);
+ assert.ok(validateNodeGraph([...ns,extra],[existing,incomingB,{id:"over",from:ref("extra","out"),to:b}]).length);
+ // Deleting exactly one edge leaves the other two unaffected and frees capacity.
+ const remaining=[incomingB,fanout];
+ assert.equal(proposeNodeGraphConnection(ns,remaining,a,b).ok,true);
+ assert.deepEqual(validateNodeGraph(ns,remaining),[]);
+});

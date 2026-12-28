@@ -24,9 +24,11 @@ export interface NodeGraphEditorProps {
   className?:string;
 }
 type LayoutGesture={kind:"move"|"resize";id:string;pointer:number;capture:HTMLButtonElement;start:NodeGraphPoint;
-  initial:NodeGraphNode;original:NodeGraphNode;next:NodeGraphNode;moved:boolean;snapshot:string;corner?:NodeGraphCorner};
+  initial:NodeGraphNode;original:NodeGraphNode;next:NodeGraphNode;moved:boolean;snapshot:string;corner?:NodeGraphCorner;pointerType:string};
 type WireGesture={kind:"wire";from:NodeGraphPortRef;pointer:number;capture:HTMLButtonElement;start:NodeGraphPoint;moved:boolean;snapshot:string};
 type Gesture=LayoutGesture|WireGesture;
+type EdgePressKind="curve"|"midpoint"|"canvas-disconnect"|"list-select"|"list-disconnect";
+const edgeIdentity=(edge:NodeGraphEdge)=>JSON.stringify([edge.id,edge.from.nodeId,edge.from.portId,edge.to.nodeId,edge.to.portId]);
 type GesturePointer=Pick<globalThis.PointerEvent,"pointerId"|"clientX"|"clientY"|"shiftKey">;
 type WirePreview={from:NodeGraphPortRef;point:NodeGraphPoint;target?:NodeGraphPortRef};
 const bound=(x:number|undefined,fallback:number,min:number,max:number)=>typeof x==="number"&&Number.isFinite(x)?Math.max(min,Math.min(max,x)):fallback;
@@ -53,12 +55,37 @@ export function NodeGraphEditor({label,nodes,edges,width=1200,height=800,grid=16
   const [armed,setArmed]=useState<NodeGraphPortRef|null>(null);
   const armedSnapshot=useRef<string|null>(null);
   const [shift,setShift]=useState(false);
+  const [wireAction,setWireAction]=useState<{id:string;snapshot:string}|null>(null);
+  const wirePress=useRef<{identity:string;kind:EdgePressKind;snapshot:string}|null>(null);
+  const portCounts=useMemo(()=>{
+    const counts=new Map<string,number>();
+    if(!issues.length)for(const edge of edges)for(const ref of [edge.from,edge.to]){
+      const key=nodeGraphRefKey(ref);counts.set(key,(counts.get(key)??0)+1);
+    }
+    return counts;
+  },[edges,issues]);
   const snapshot=useMemo(()=>issues.length?"invalid":nodeGraphGestureSnapshot(nodes,edges,w,h,step),[nodes,edges,w,h,step,issues]);
   const committedSnapshot=useRef<string|null>(null);
   useLayoutEffect(()=>{
     committedSnapshot.current=snapshot;
-    return ()=>{committedSnapshot.current=null;};
+    return ()=>{committedSnapshot.current=null;wirePress.current=null;};
   },[snapshot]);
+  const actionEdge=wireAction?.snapshot===snapshot?wireAction.id:null;
+  useEffect(()=>{if(wireAction&&wireAction.snapshot!==snapshot)setWireAction(null);},[wireAction,snapshot]);
+  useLayoutEffect(()=>{
+    if(actionEdge===null)return;
+    // Scope an outside press to this graph instance. Do not intercept the
+    // target's own action or shift focus; the listener exists only while open.
+    function outside(e:globalThis.PointerEvent){
+      if(!e.isPrimary||e.button!==0)return;
+      const target=e.target;
+      if(target instanceof Element&&stage.current?.contains(target)&&
+        target.closest(".di-node-graph-wire-action,.di-node-graph-wire-hit"))return;
+      setWireAction(null);wirePress.current=null;
+    }
+    document.addEventListener("pointerdown",outside,true);
+    return ()=>document.removeEventListener("pointerdown",outside,true);
+  },[actionEdge]);
   const setArmedCurrent=(ref:NodeGraphPortRef|null)=>{armedSnapshot.current=ref?snapshot:null;setArmed(ref);};
   const eligibility=useMemo(()=>{const valid=new Set<string>();if(armed&&armedSnapshot.current===snapshot&&!issues.length)for(const n of nodes)for(const p of n.inputs){const ref={nodeId:n.id,portId:p.id};if(validator.propose(armed,ref,shift).ok)valid.add(nodeGraphRefKey(ref));}return valid;},[armed,snapshot,issues,nodes,validator,shift]);
   const [preview,setPreview]=useState<WirePreview|null>(null);
@@ -81,11 +108,11 @@ export function NodeGraphEditor({label,nodes,edges,width=1200,height=800,grid=16
     if(g)release(g);
   }
   function cancel(){
-    clearGesture();setArmed(null);setMessage("Connection or edit cancelled.");
+    clearGesture();setArmed(null);setWireAction(null);wirePress.current=null;setMessage("Connection or edit cancelled.");
   }
   useEffect(()=>{
     function blur(){const active=gesture.current;gesture.current=null;
-      if(active)release(active);setDraft(null);setPreview(null);setPendingResize(false);setArmed(null);armedSnapshot.current=null;setShift(false);}
+      if(active)release(active);setDraft(null);setPreview(null);setPendingResize(false);setArmed(null);armedSnapshot.current=null;setShift(false);setWireAction(null);wirePress.current=null;}
     const keys=(e:globalThis.KeyboardEvent)=>setShift(e.shiftKey);
     window.addEventListener("blur",blur);window.addEventListener("keydown",keys);window.addEventListener("keyup",keys);
     return ()=>{window.removeEventListener("blur",blur);window.removeEventListener("keydown",keys);window.removeEventListener("keyup",keys);const active=gesture.current;gesture.current=null;if(active)release(active);};
@@ -123,7 +150,7 @@ export function NodeGraphEditor({label,nodes,edges,width=1200,height=800,grid=16
   function startWire(e:PointerEvent<HTMLButtonElement>,ref:NodeGraphPortRef){
     if(e.button!==0||!e.isPrimary||e.altKey||e.ctrlKey||e.metaKey||gesture.current||!onConnect)return;
     const at=point(e.clientX,e.clientY);if(!at)return;
-    e.stopPropagation();suppressClick.current=null;
+    e.stopPropagation();suppressClick.current=null;setWireAction(null);wirePress.current=null;
     gesture.current={kind:"wire",from:ref,pointer:e.pointerId,capture:e.currentTarget,start:at,moved:false,snapshot};
     try{e.currentTarget.setPointerCapture(e.pointerId);}catch{/* window routing remains active */}
   }
@@ -163,8 +190,8 @@ export function NodeGraphEditor({label,nodes,edges,width=1200,height=800,grid=16
     if(e.button!==0||!e.isPrimary||e.altKey||e.ctrlKey||e.metaKey||gesture.current||
        (kind==="move"?!onMove:!onResize))return;
     const at=point(e.clientX,e.clientY),source=nodes.find(q=>q.id===n.id);if(!at||!source)return;
-    e.stopPropagation();suppressClick.current=null;
-    gesture.current={kind,id:n.id,pointer:e.pointerId,capture:e.currentTarget,start:at,initial:n,original:{...source},next:n,moved:false,snapshot,corner};
+    e.stopPropagation();suppressClick.current=null;setWireAction(null);wirePress.current=null;
+    gesture.current={kind,id:n.id,pointer:e.pointerId,capture:e.currentTarget,start:at,initial:n,original:{...source},next:n,moved:false,snapshot,corner,pointerType:e.pointerType};
     try{e.currentTarget.setPointerCapture(e.pointerId);}catch{/* window routing remains active */}
     setPendingResize(kind==="resize");
   }
@@ -211,16 +238,35 @@ export function NodeGraphEditor({label,nodes,edges,width=1200,height=800,grid=16
       if(g.next.x!==current.x||g.next.y!==current.y)onMove?.(g.id,{x:g.next.x,y:g.next.y},"pointer");
     }else if(!sameGeometry(g.next,current)){const size=nodeGraphSize(g.next);onResize?.(g.id,{x:g.next.x,y:g.next.y,width:size.width,height:size.height},"pointer");}
   }
+  function lostLayoutCapture(e:PointerEvent<HTMLButtonElement>){
+    const active=gesture.current;
+    if(!active||active.kind==="wire"||active.pointer!==e.pointerId||active.capture!==e.currentTarget)return;
+    // Browsers can lose a grip's capture while the primary button is still held.
+    // Keep only the same valid mouse resize alive through the existing window router.
+    // Other losses, pointer cancellation, blur, stale controlled data and unmount cancel.
+    if(active.kind==="resize"&&active.pointerType==="mouse"&&e.pointerType==="mouse"&&(e.buttons&1)!==0&&
+        active.capture.isConnected&&layoutStillCurrent(active))return;
+    endLayout(e,false);
+  }
   // Route an active gesture once, even when native pointer capture silently disappears.
   // The registered handlers are from the latest committed render, including controlled snapshot.
-  // Actual lostpointercapture, cancellation, blur, stale data and unmount still cancel.
+  // A mouse resize owns the primary button, regardless of capture state. A chord can
+  // release primary through pointermove before the last button generates pointerup.
   useLayoutEffect(()=>{
     function routeMove(e:globalThis.PointerEvent){
       const active=gesture.current;if(!active||active.pointer!==e.pointerId)return;
+      if(active.kind==="resize"&&active.pointerType==="mouse"&&(e.buttons&1)===0){
+        endLayout(e,false);return;
+      }
       if(active.kind==="wire")moveWire(e);else moveLayout(e);
     }
     function routeEnd(e:globalThis.PointerEvent){
       const active=gesture.current;if(!active||active.pointer!==e.pointerId)return;
+      if(active.kind==="resize"&&active.pointerType==="mouse"&&e.type==="pointerup"&&
+          (e.button!==0||(e.buttons&1)!==0)){
+        if((e.buttons&1)===0)endLayout(e,false);
+        return;
+      }
       const commit=e.type==="pointerup";
       if(active.kind==="wire")endWire(e,commit);else endLayout(e,commit);
     }
@@ -245,9 +291,33 @@ export function NodeGraphEditor({label,nodes,edges,width=1200,height=800,grid=16
     const next=resizeNodeGraphNode(n,corner,{x:a.x*amount,y:a.y*amount},w,h);
     if(next.x!==n.x||next.y!==n.y||next.width!==size.width||next.height!==size.height)onResize(n.id,next,"keyboard");
   }
+  function selectWire(edgeId:string,toggle=false){
+    if(gesture.current||committedSnapshot.current!==snapshot||!edges.some(e=>e.id===edgeId))return;
+    onSelectEdge?.(edgeId);
+    // Selection is a host callback; a synchronous revision or unmount invalidates the action.
+    if(committedSnapshot.current!==snapshot)return;
+    if(onDisconnect)setWireAction(toggle&&actionEdge===edgeId?null:{id:edgeId,snapshot});
+  }
   function disconnect(edgeId:string,input:NodeGraphEditInput){
-    if(!onDisconnect||!edges.some(e=>e.id===edgeId))return;
-    onDisconnect(edgeId,input);setMessage("Disconnection proposed.");
+    if(!onDisconnect||gesture.current||committedSnapshot.current!==snapshot||!edges.some(e=>e.id===edgeId))return;
+    setWireAction(null);wirePress.current=null;setMessage("Disconnection proposed.");
+    onDisconnect(edgeId,input);
+  }
+  function startEdgePress(e:PointerEvent<Element>,edge:NodeGraphEdge,kind:EdgePressKind){
+    wirePress.current=e.isPrimary&&e.button===0&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&
+      !gesture.current&&committedSnapshot.current===snapshot?{identity:edgeIdentity(edge),kind,snapshot}:null;
+  }
+  function acceptEdgeClick(e:MouseEvent<Element>,edge:NodeGraphEdge,kind:EdgePressKind){
+    const press=wirePress.current;wirePress.current=null;
+    if(e.altKey||e.ctrlKey||e.metaKey||gesture.current||committedSnapshot.current!==snapshot)return false;
+    // Native keyboard/assistive activation has no pointer press. Any pointer click
+    // requires the exact edge endpoints, control and committed revision that were pressed.
+    if(e.detail===0)return kind!=="curve";
+    return !!press&&press.identity===edgeIdentity(edge)&&press.kind===kind&&press.snapshot===snapshot;
+  }
+  function disconnectButton(e:MouseEvent<HTMLButtonElement>,edge:NodeGraphEdge,kind:"canvas-disconnect"|"list-disconnect"){
+    if(!acceptEdgeClick(e,edge,kind)||(kind==="canvas-disconnect"&&actionEdge!==edge.id))return;
+    disconnect(edge.id,e.detail===0?"keyboard":"pointer");
   }
   const canvasStyle:CSSProperties={width:w,height:h,position:"relative",isolation:"isolate",
     backgroundSize:step?step+"px "+step+"px":undefined,backgroundImage:step?undefined:"none"};
@@ -257,24 +327,25 @@ export function NodeGraphEditor({label,nodes,edges,width=1200,height=800,grid=16
     const ref={nodeId:node.id,portId:port.id};
     const active=side==="output"&&armed!==null&&armedSnapshot.current===snapshot&&nodeGraphRefEqual(armed,ref);
     const compatible=side==="input"&&eligibility.has(nodeGraphRefKey(ref));
+    const cardinality=port.maxConnections===undefined?null:(portCounts.get(nodeGraphRefKey(ref))??0)+"/"+port.maxConnections;
     return <button type="button" key={port.id} className="di-node-graph-port" data-side={side}
       data-di-graph-port={side} data-node-id={node.id} data-port-id={port.id}
       data-panzoom-interactive="" data-compatible={compatible||undefined}
-      aria-label={node.label+" "+side+" "+port.label+", "+port.type}
+      aria-label={node.label+" "+side+" "+port.label+", "+port.type+(cardinality?", "+cardinality+" connections":"")}
       aria-pressed={side==="output"?active:undefined} disabled={!onConnect}
       onClick={e=>portClick(e,ref,side)} onKeyDown={e=>portKey(e,ref,side)}
       onPointerDown={side==="output"?e=>startWire(e,ref):undefined}
       onLostPointerCapture={side==="output"?e=>endWire(e,false):undefined}>
       <span className="di-node-graph-socket" aria-hidden="true"/>
       <span className="di-node-graph-port-name">{port.label}</span>
-      <small className="di-node-graph-port-type">{port.type}</small>
+      <small className="di-node-graph-port-type">{port.type}{cardinality&&" · "+cardinality}</small>
     </button>;
   }
   if(issues.length)return <section aria-label={label} className="di-node-graph"><p role="alert">Invalid graph. Fix the controlled data before editing.</p>
     <ul>{issues.map((issue,i)=><li key={i}>{issue}</li>)}</ul></section>;
   return <section aria-label={label} className={["di-node-graph",className].filter(Boolean).join(" ")} style={css}
-    onKeyDown={e=>{if(e.key==="Escape"&&(gesture.current||armed)&&!(e.target instanceof Element&&e.target.closest(editableSelector))){e.preventDefault();e.stopPropagation();cancel();}}}>
-    <p id={helpId} className="di-node-graph-help">Drag a header or use its arrow keys. Drag an output to an input, or activate an output then an input. Shift-activate the input to replace a single wire. Escape cancels.</p>
+    onKeyDown={e=>{if(e.key==="Escape"&&(gesture.current||armed||actionEdge)&&!(e.target instanceof Element&&e.target.closest(editableSelector))){e.preventDefault();e.stopPropagation();cancel();}}}>
+    <p id={helpId} className="di-node-graph-help">Drag a header or use its arrow keys. Drag an output to an input, or activate an output then an input. Shift-activate a single input to replace its wire. Select a wire or its midpoint to open wire actions; disconnect explicitly. Escape cancels.</p>
     <p role="status" aria-live="polite" className="di-node-graph-status">{message}</p>
     <PanZoomViewport label={label+" viewport"} value={viewport} onChange={onViewportChange} wheelZoom className="di-node-graph-viewport">
       <div ref={stage} className="di-node-graph-stage" style={canvasStyle} aria-describedby={helpId} data-resizing={pendingResize||undefined}>
@@ -282,16 +353,36 @@ export function NodeGraphEditor({label,nodes,edges,width=1200,height=800,grid=16
           {edges.map(edge=>{
             const from=portAt(edge.from,"output"),to=portAt(edge.to,"input");if(!from||!to)return null;
             const curve=nodeGraphWire(from,to),selected=selectedEdgeId===edge.id;
-            return <g key={edge.id}>
+            return <g key={edgeIdentity(edge)}>
               <path d={curve} className="di-node-graph-wire" data-selected={selected||undefined}/>
-              {onSelectEdge&&<path d={curve} className="di-node-graph-wire-hit" data-panzoom-interactive=""
-                onPointerDown={e=>{if(e.button===0&&!e.altKey)e.stopPropagation();}} onClick={e=>{if(!e.altKey&&!e.ctrlKey&&!e.metaKey)onSelectEdge(edge.id);}}/>}
+              {(onSelectEdge||onDisconnect)&&<path d={curve} className="di-node-graph-wire-hit" data-panzoom-interactive=""
+                onPointerDown={e=>{startEdgePress(e,edge,"curve");if(e.button===0&&!e.altKey)e.stopPropagation();}}
+                onPointerCancel={()=>{wirePress.current=null;}} onClick={e=>{if(acceptEdgeClick(e,edge,"curve"))selectWire(edge.id);}}/>}
             </g>;
           })}
           {shownPreview&&preview&&<path className="di-node-graph-wire di-node-graph-preview" d={nodeGraphWire(shownPreview,
             preview.target?portAt(preview.target,"input")??preview.point:preview.point)}
             data-valid={preview.target&&eligibility.has(nodeGraphRefKey(preview.target))||undefined}/>}
         </svg>
+        {(onSelectEdge||onDisconnect)&&edges.map(edge=>{
+          const from=portAt(edge.from,"output"),to=portAt(edge.to,"input");if(!from||!to)return null;
+          const opened=actionEdge===edge.id&&!!onDisconnect;
+          const description=describeRef(nodes,edge.from)+" to "+describeRef(nodes,edge.to);
+          // Symmetric cubic control offsets make this the actual t=.5 midpoint.
+          return <div key={edgeIdentity(edge)} className="di-node-graph-wire-action"
+            style={{left:(from.x+to.x)/2,top:(from.y+to.y)/2,zIndex:1}} data-open={opened||undefined} data-panzoom-interactive="">
+            <button type="button" className="di-node-graph-wire-midpoint" aria-label={"Wire actions: "+description}
+              aria-expanded={onDisconnect?opened:undefined} aria-pressed={!onDisconnect?selectedEdgeId===edge.id:undefined}
+              onPointerDown={e=>startEdgePress(e,edge,"midpoint")} onPointerCancel={()=>{wirePress.current=null;}}
+              onClick={e=>{if(acceptEdgeClick(e,edge,"midpoint"))selectWire(edge.id,true);}}>⋯</button>
+            {opened&&<button type="button" className="di-node-graph-wire-disconnect" aria-label={"Remove wire "+description}
+              onPointerDown={e=>startEdgePress(e,edge,"canvas-disconnect")}
+              onPointerCancel={()=>{wirePress.current=null;}}
+              onKeyDown={e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();setWireAction(null);wirePress.current=null;
+                e.currentTarget.parentElement?.querySelector<HTMLButtonElement>(".di-node-graph-wire-midpoint")?.focus();}}}
+              onClick={e=>disconnectButton(e,edge,"canvas-disconnect")}>Disconnect</button>}
+          </div>;
+        })}
         {[...placed.values()].map(n=>{
           const node=shown(n),size=nodeGraphSize(node),selected=selectedNodeId===node.id;
           return <article key={node.id} className="di-node-graph-node" aria-label={node.label} data-panzoom-interactive=""
@@ -309,17 +400,20 @@ export function NodeGraphEditor({label,nodes,edges,width=1200,height=800,grid=16
             {onResize&&(["nw","ne","sw","se"] as const).map(corner=><button type="button" key={corner} className="di-node-graph-resize" data-corner={corner}
               aria-label={"Resize "+node.label+" from "+({nw:"top left",ne:"top right",sw:"bottom left",se:"bottom right"}[corner])+" corner"}
               onKeyDown={e=>resizeKey(e,node,corner)} onPointerDown={e=>startLayout(e,node,"resize",corner)}
-              onLostPointerCapture={e=>endLayout(e,false)}><span aria-hidden="true"/></button>)}
+              onLostPointerCapture={lostLayoutCapture}><span aria-hidden="true"/></button>)}
           </article>;
         })}
       </div>
     </PanZoomViewport>
     {edges.length>0&&<details className="di-node-graph-connections"><summary>Connections ({edges.length})</summary>
-      <ul>{edges.map(edge=><li key={edge.id}>
+      <ul>{edges.map(edge=><li key={edgeIdentity(edge)}>
         <span>{describeRef(nodes,edge.from)} to {describeRef(nodes,edge.to)}</span>
-        {onSelectEdge&&<button type="button" aria-pressed={selectedEdgeId===edge.id} onClick={e=>{if(!e.altKey&&!e.ctrlKey&&!e.metaKey)onSelectEdge(edge.id);}}>Select wire</button>}
+        {onSelectEdge&&<button type="button" aria-pressed={selectedEdgeId===edge.id}
+          onPointerDown={e=>startEdgePress(e,edge,"list-select")} onPointerCancel={()=>{wirePress.current=null;}}
+          onClick={e=>{if(acceptEdgeClick(e,edge,"list-select"))onSelectEdge(edge.id);}}>Select wire</button>}
         {onDisconnect&&<button type="button" aria-label={"Disconnect "+describeRef(nodes,edge.from)+" to "+describeRef(nodes,edge.to)}
-          onClick={e=>disconnect(edge.id,e.detail===0?"keyboard":"pointer")}>Disconnect</button>}
+          onPointerDown={e=>startEdgePress(e,edge,"list-disconnect")} onPointerCancel={()=>{wirePress.current=null;}}
+          onClick={e=>disconnectButton(e,edge,"list-disconnect")}>Disconnect</button>}
       </li>)}</ul></details>}
   </section>;
 }
