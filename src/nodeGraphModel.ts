@@ -1,5 +1,10 @@
 /** Pure, caller-owned graph model. No execution, persistence, ID allocation or implicit mutation. */
-export interface NodeGraphPort { id:string; label:string; type:string; maxConnections?:number }
+export interface NodeGraphPort {
+  id:string; label:string; type:string;
+  /** Per-port capacity (0–4096). Default: one input, multiple output connections.
+   * Inputs can opt into fan-in by explicitly specifying a capacity greater than one. */
+  maxConnections?:number;
+}
 export interface NodeGraphNode {
   id:string; label:string; x:number; y:number;
   width?:number; height?:number; /** Optional initial body height if height is omitted. */ bodyHeight?:number;

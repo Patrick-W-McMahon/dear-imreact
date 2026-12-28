@@ -1748,12 +1748,22 @@ a.di-tree-row{color:inherit;text-decoration:none}
 .di-node-graph-body{box-sizing:border-box;overflow:auto;padding:8px;border-top:1px solid var(--di-graph-outline);cursor:auto;user-select:auto}
 .di-node-graph-footer{box-sizing:border-box;height:16px;display:flex;justify-content:flex-end;border-radius:0 0 7px 7px}
 .di-node-graph-resize{position:absolute;width:15px;height:15px;border:0;padding:2px;background:transparent;color:var(--di-graph-muted);cursor:nwse-resize;touch-action:none;z-index:5}
-.di-node-graph-resize span{display:block;width:8px;height:8px;border:1px solid currentColor;border-radius:2px;background:var(--di-graph-canvas)}
+.di-node-graph-resize span{display:block;width:8px;height:8px;border-left:2px solid currentColor;border-top:2px solid currentColor;border-radius:2px 0 0 0;box-sizing:border-box;opacity:.68}
+.di-node-graph-resize[data-corner=ne] span{transform:rotate(90deg)}
+.di-node-graph-resize[data-corner=se] span{transform:rotate(180deg)}
+.di-node-graph-resize[data-corner=sw] span{transform:rotate(270deg)}
+.di-node-graph-resize:hover span,.di-node-graph-resize:focus-visible span{opacity:1;color:var(--di-graph-accent)}
 .di-node-graph-resize[data-corner=nw]{top:-3px;left:-3px}
 .di-node-graph-resize[data-corner=ne]{top:-3px;right:-3px;cursor:nesw-resize}
 .di-node-graph-resize[data-corner=sw]{bottom:-3px;left:-3px;cursor:nesw-resize}
 .di-node-graph-resize[data-corner=se]{bottom:-3px;right:-3px}
-.di-node-graph-resize:focus-visible span{background:var(--di-graph-accent)}
+/* Midpoint actions are intentionally separate from the destructive control. */
+.di-node-graph-wire-action{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:22px;height:22px;pointer-events:none}
+.di-node-graph-wire-action button{pointer-events:auto;box-sizing:border-box;font:inherit;color:var(--di-graph-ink);background:var(--di-graph-surface);border:1px solid var(--di-graph-outline);cursor:pointer}
+.di-node-graph-wire-midpoint{width:22px;height:22px;border-radius:50%;padding:0;line-height:18px;text-align:center;font-weight:600}
+.di-node-graph-wire-action[data-open] .di-node-graph-wire-midpoint{border-color:var(--di-graph-accent)}
+.di-node-graph-wire-disconnect{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 8px;border-radius:5px;font-size:12px!important;box-shadow:0 2px 6px #0004}
+.di-node-graph-wire-action button:focus-visible{outline:2px solid var(--di-graph-accent);outline-offset:2px}
 .di-node-graph-connections{margin-top:.6rem}
 .di-node-graph-connections ul{padding-left:1.2rem}
 .di-node-graph-connections li{margin:.35rem 0;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
