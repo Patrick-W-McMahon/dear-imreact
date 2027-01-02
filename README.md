@@ -419,3 +419,18 @@ sidebar, rail, or top-bar overlay from the container width (default cutoffs 600
 and 960 pixels). Links are native and routing/permissions remain in the app.
 `collapsed` and `onCollapsedChange` optionally let the host own the wide-layout
 preference. The workspace children stay mounted when navigation changes.
+
+
+## Hosting existing DOM panels
+
+`createPanelDepot(nodes)` parks existing DOM nodes in a hidden container while keeping them connected to the document. `HostedPanel` moves a parked node into a workspace slot while that slot is mounted, and parks it again when the slot unmounts. `restore()` puts every node back at its original position.
+
+```jsx
+const depot = createPanelDepot({tools, canvas});
+const panels = {
+  tools: {title: "Tools", content: <HostedPanel depot={depot} name="tools" />},
+  canvas: {title: "Canvas", content: <HostedPanel depot={depot} name="canvas" />},
+};
+// Later, when the workspace is removed:
+depot.restore();
+```
