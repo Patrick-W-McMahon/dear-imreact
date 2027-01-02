@@ -24,6 +24,8 @@ export * from "./MenuBar.js";
 export * from "./Ribbon.js";
 
 export * from "./ItemPicker.js";
+export * from "./ItemPickerAppearance.js";
+export * from "./ItemPickerMount.js";
 
 export * from "./WindowChrome.js";
 
