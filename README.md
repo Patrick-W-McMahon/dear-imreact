@@ -353,6 +353,22 @@ and pass a frame to the component. If an audio graph already exists, tap that
 graph rather than wrapping the same element again. Cross-origin media needs
 CORS permission for Web Audio access.
 
+### Live event-driven Volume Meter
+
+`LiveVolumeMeter` displays readings from an existing CustomEvent. It subscribes only while `enabled`, visible and on a visible page, combines updates into animation frames, and clears readings after `staleAfterMs` (650 ms by default). Change `contextKey` to discard the previous context's reading. Use `readEvent` to accept or reject events supplied by the host. Set `storageKey` to remember the selected style when local storage is available. Like `VolumeMeter`, it never opens an audio device.
+
+~~~tsx
+<LiveVolumeMeter
+  eventName="audio-level"
+  contextKey={conversationId}
+  storageKey="audio-meter-style"
+  readEvent={(event) => {
+    const detail = (event as CustomEvent).detail;
+    return detail?.measured ? {level: detail.level, label: "Reply volume"} : null;
+  }}
+/>
+~~~
+
 ### Adjustable Volume Meter
 
 `VolumeMeter` has two color-meter variants: `color-horizontal` and
