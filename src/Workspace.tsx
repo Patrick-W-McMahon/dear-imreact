@@ -19,6 +19,15 @@ export const lightTheme: WorkspaceTheme = {
 
 export interface FloatingPanel { readonly tab: string; readonly group: string; readonly x: number; readonly y: number; }
 
+export interface WorkspacePanel {
+  title:string;
+  content:React.ReactNode;
+  closable?:boolean;
+  /** Controls shown in the header while this panel is active or floating. */
+  headerActions?:React.ReactNode;
+}
+const hasHeaderActions=(actions:React.ReactNode)=>actions!=null&&typeof actions!=="boolean"&&actions!=="";
+
 export interface WorkspaceProps {
   /** Keeps tab selection available while preventing layout changes by the user. */
   locked?: boolean;
@@ -32,7 +41,7 @@ export interface WorkspaceProps {
   onFloatingPanelsChange?: (panels: readonly FloatingPanel[]) => void;
   layout: Layout;
   onLayoutChange: (layout: Layout) => void;
-  panels: Readonly<Record<string,{title:string;content:React.ReactNode;closable?:boolean}>>;
+  panels: Readonly<Record<string,WorkspacePanel>>;
   /** Default for tabs without a per-panel closable override. */
   closableTabs?:boolean;
   /** Optional diagonal cut on the logical leading or trailing tab edge. */
@@ -113,6 +122,17 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
     }
     return null;
   }
+  function renderHeaderActions(id:string) {
+    const panel=panels[id];
+    if(!panel||!hasHeaderActions(panel.headerActions))return null;
+    return <div key={id} className="di-header-actions" role="group" aria-label={panel.title+" actions"}
+      onPointerDown={e=>{
+        // Floating headers check the action target themselves so the window still comes to the front.
+        if(!e.currentTarget.closest(".di-floating-header"))e.stopPropagation();
+      }}
+      onDoubleClick={e=>e.stopPropagation()}
+      onDragStart={e=>e.stopPropagation()}>{panel.headerActions}</div>;
+  }
   function renderFloating(panel: FloatingPanel) {
     const name=panels[panel.tab]?.title??panel.tab;
     const label=scope+"-float-title-"+encodeURIComponent(panel.tab);
@@ -133,6 +153,8 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
           if(windowBox&&workspaceBox)moveFloating(panel,windowBox.left-workspaceBox.left+offset.x,windowBox.top-workspaceBox.top+offset.y);
         }}
         onPointerDown={e=>{
+          const action=e.currentTarget.querySelector(".di-header-actions");
+          if(action&&action.contains(e.target as Node))return;
           if(locked||e.button!==0||!e.isPrimary||!root.current)return;
           const box=e.currentTarget.parentElement?.getBoundingClientRect(), space=root.current.getBoundingClientRect();
           if(!box)return;
@@ -144,6 +166,7 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
         }}
         onLostPointerCapture={()=>{if(floatingDrag.current?.tab===panel.tab){floatingDrag.current=null;setTarget(null);}}}>
         <strong id={label}>{name}</strong>
+        {renderHeaderActions(panel.tab)}
         {!locked&&<button type="button" onPointerDown={e=>e.stopPropagation()} onClick={()=>dockTab(panel)}
           aria-label={"Dock "+name}>Dock</button>}
       </header>
@@ -291,7 +314,7 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
     });
   }
   function renderStack(node:Stack) {
-    const hideSingle = locked && !showSingleTabsWhenLocked && node.tabs.length === 1;
+    const hideSingle = locked && !showSingleTabsWhenLocked && node.tabs.length === 1 && !hasHeaderActions(panels[node.active]?.headerActions);
     const headerTab = allowFloating && floatOnDrop && node.tabs.length === 1 ? node.active : undefined;
     return <section className="di-stack" data-dock-stack={node.id} data-single-tab-hidden={hideSingle||undefined}>
       <header className="di-header" hidden={hideSingle} data-layout-locked={locked||undefined} onPointerDown={e=>begin(e,node,headerTab)}
@@ -327,6 +350,7 @@ export function Workspace({layout,onLayoutChange,panels,className,theme,tabShape
           </span>;
         })}
         </div>
+        {node.tabs.length>0&&renderHeaderActions(node.active)}
         {!locked&&allowFloating&&!floatOnDrop&&node.active&&<button type="button" className="di-float-action"
           aria-label={"Float "+(panels[node.active]?.title??node.active)}
           onPointerDown={e=>e.stopPropagation()} onClick={()=>floatTab(node.id,node.active)}>Float</button>}
