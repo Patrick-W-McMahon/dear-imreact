@@ -261,6 +261,10 @@ Use `presentation="media"` on `FloatingItemPicker` for a full-width selected pre
 
 Supply a still or pause the renderer when `motionAllowed` is false. The picker allows tile motion only while the tile is visible, the document is visible, and reduced motion is off. Closing the floating panel unmounts its tiles. The selected trigger reuses `renderItemPreview` unless you supply `renderTriggerPreview`; it pauses while the panel is open. Renderers are decorative and should not contain interactive controls. To offer no animation, include a regular choice labeled **None**.
 
+### One renderer for all item picker surfaces
+
+Pass `renderItem(item, { surface, motionAllowed })` to `ItemPicker` or `FloatingItemPicker` to render the closed trigger (`trigger`), item tiles (`tile`) and the committed preview (`preview`) from one callback. Surface-specific callbacks (`renderTriggerPreview`, `renderItemPreview` and `renderSelectedPreview`) take precedence for their own surface. Tiles and triggers fall back to the item's `preview` when the renderer returns nothing. Use `ItemPickerTriggerPreview` inside an application-owned trigger. Set `triggerAppearance="square"` on `FloatingItemPicker` for a compact visual trigger; its size can be set with `--di-picker-trigger-size`. If the selected item has no artwork, the standard text trigger is shown.
+
 ### Theme the Canvas 3D pop-outs
 
 Scope these CSS custom properties to a Canvas 3D wrapper (or use its `className`). The pop-out surface, text and border also inherit the shared `--di-surface`, `--di-text` and `--di-border` tokens when available. This does not change the rendered 3D scene.
