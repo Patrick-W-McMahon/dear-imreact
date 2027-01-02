@@ -9,6 +9,15 @@ export interface PickerItem<T extends PickerValue> {
 export interface PickerSection<T extends PickerValue> {id:string;label?:string;items:readonly PickerItem<T>[];empty?:ReactNode;}
 export interface ItemPickerHandle {focusSelected():void;}
 export interface ItemPickerPreviewContext { readonly motionAllowed:boolean }
+export type ItemPickerSurface="trigger"|"tile"|"preview";
+export interface ItemPickerRenderContext extends ItemPickerPreviewContext { readonly surface:ItemPickerSurface }
+/** Shared decorative artwork for the closed trigger, item tiles and committed preview. */
+export type ItemPickerRenderer<T extends PickerValue>=(item:PickerItem<T>,context:ItemPickerRenderContext)=>ReactNode;
+/** Visual for a closed trigger owned by the application, using the same renderer as its picker. */
+export function ItemPickerTriggerPreview<T extends PickerValue>({item,renderItem}:{item?:PickerItem<T>;renderItem?:ItemPickerRenderer<T>}) {
+ const visual=item?(renderItem?.(item,{surface:"trigger",motionAllowed:false})??item.preview):null;
+ return <span className="di-item-picker-trigger-visual" aria-hidden="true">{visual}</span>;
+}
 export interface ItemPickerContextAction<T extends PickerValue> {
  readonly id:string; readonly label:string; readonly disabled?:boolean;
  readonly onAction:(selected:PickerItem<T>|undefined)=>void;
@@ -24,6 +33,8 @@ export interface ItemPickerProps<T extends PickerValue> {
  presentation?:"standard"|"media";
  /** Render decorative tile artwork. Use motionAllowed to pause or unmount animated media. */
  renderItemPreview?:(item:PickerItem<T>,context:ItemPickerPreviewContext)=>ReactNode;
+ /** Provide artwork for every surface. A surface-specific renderer takes precedence; returning nullish falls back to item.preview on triggers and tiles. */
+ renderItem?:ItemPickerRenderer<T>;
  /** The caller owns each action, availability check, and any permission or I/O. */
  contextActions?:readonly ItemPickerContextAction<T>[];
  /** Opt into a committed preview beside a searchable, independently scrolling item list. */
@@ -72,18 +83,22 @@ function PickerTilePreview<T extends PickerValue>({item,render,enabled,motion,me
  </span>;
 }
 
-function PickerContext<T extends PickerValue>({selected,label,disabled,renderSelectedPreview,contextActions,reservePreview=false}:{
- selected:PickerItem<T>|undefined; label:string; disabled?:boolean;
+function PickerContext<T extends PickerValue>({selected,label,disabled,renderSelectedPreview,contextActions,reservePreview=false,pauseWhenHidden=false}:{
+ selected:PickerItem<T>|undefined; label:string; disabled?:boolean; pauseWhenHidden?:boolean;
  renderSelectedPreview?:ItemPickerProps<T>["renderSelectedPreview"]; contextActions?:ItemPickerProps<T>["contextActions"]; reservePreview?:boolean;
 }) {
  const [motion,setMotion]=useState(false);
  useEffect(()=>{
   if(!renderSelectedPreview||typeof window.matchMedia!=="function")return;
   const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
-  const sync=()=>setMotion(!preference.matches);
+  const sync=()=>setMotion(!preference.matches&&(!pauseWhenHidden||!document.hidden));
   sync();preference.addEventListener?.("change",sync);
-  return()=>preference.removeEventListener?.("change",sync);
- },[!!renderSelectedPreview]);
+  if(pauseWhenHidden)document.addEventListener("visibilitychange",sync);
+  return()=>{
+   preference.removeEventListener?.("change",sync);
+   if(pauseWhenHidden)document.removeEventListener("visibilitychange",sync);
+  };
+ },[!!renderSelectedPreview,pauseWhenHidden]);
  const preview=selected&&renderSelectedPreview?.(selected,{motionAllowed:motion&&!disabled&&!selected.disabled});
  if(preview==null&&!contextActions?.length&&!reservePreview)return null;
  return <div className="di-item-picker-context">
@@ -117,7 +132,9 @@ function PickerMediaFrame({src,label,poster,motionAllowed,loop=true}:ItemPickerP
   {active&&!ready&&<span className="di-item-picker-media-status" role="status">Loading preview…</span>}
  </div>;
 }
-export function ItemPicker<T extends PickerValue>({value,label,sections,onPick,onPreviewChange,variant="cards",searchable=false,disabled=false,loading=false,className,slots,pickerRef,renderSelectedPreview,contextActions,layout="stack",presentation="standard",renderItemPreview}:ItemPickerProps<T>){
+export function ItemPicker<T extends PickerValue>({value,label,sections,onPick,onPreviewChange,variant="cards",searchable=false,disabled=false,loading=false,className,slots,pickerRef,renderSelectedPreview:selectedRenderer,renderItem,contextActions,layout="stack",presentation="standard",renderItemPreview:tileRenderer}:ItemPickerProps<T>){
+ const renderSelectedPreview=selectedRenderer??(renderItem?((item:PickerItem<T>,context:ItemPickerPreviewContext)=>renderItem(item,{...context,surface:"preview"})):undefined);
+ const renderItemPreview=tileRenderer??(renderItem?((item:PickerItem<T>,context:ItemPickerPreviewContext)=>renderItem(item,{...context,surface:"tile"})):undefined);
  const id=useId();
  const media=presentation==="media"&&variant==="cards";
  const motion=usePreviewMotion(!!renderItemPreview&&!disabled);
@@ -142,7 +159,7 @@ export function ItemPicker<T extends PickerValue>({value,label,sections,onPick,o
  useImperativeHandle(pickerRef,()=>({focusSelected(){if(roving!==null)buttons.current.get(roving)?.focus();else input.current?.focus();}}),[roving]);
  useEffect(()=>()=>{onPreviewChange?.(null);},[onPreviewChange]);
  const context=(renderSelectedPreview||contextActions?.length)?<PickerContext selected={selectedItem(value,sections)} label={label} disabled={disabled}
-    renderSelectedPreview={renderSelectedPreview} contextActions={contextActions} reservePreview={layout==="split"&&!!renderSelectedPreview}/>:null;
+    renderSelectedPreview={renderSelectedPreview} contextActions={contextActions} reservePreview={layout==="split"&&!!renderSelectedPreview} pauseWhenHidden={!selectedRenderer&&!!renderItem}/>:null;
  const changeQuery=(value:string)=>{setQuery(value);setActive(null);onPreviewChange?.(null);};
  const search=searchable&&<div className="di-item-search-shell">
   <input ref={input} type="search" aria-label={"Search "+label} placeholder="Search items" className="di-item-search"
@@ -199,19 +216,26 @@ export interface FloatingItemPickerProps<T extends PickerValue> extends Omit<Ite
  placeholder?:string;
  /** Optional trigger artwork; in media presentation, defaults to renderItemPreview. */
  renderTriggerPreview?:(item:PickerItem<T>,context:ItemPickerPreviewContext)=>ReactNode;
+ /** Use a square visual trigger with an accessible name. Falls back to the standard trigger when no selected artwork is available. */
+ triggerAppearance?:"card"|"square";
  /** Keep a picker open during selection; an explicit close button appears when false. */
  closeOnSelect?:boolean;
 }
-export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose an item",renderSelectedPreview,renderTriggerPreview,contextActions,closeOnSelect=true,...props}:FloatingItemPickerProps<T>){
+export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose an item",renderSelectedPreview:selectedRenderer,renderTriggerPreview,renderItem,triggerAppearance="card",contextActions,closeOnSelect=true,...props}:FloatingItemPickerProps<T>){
+ const sharedSelected=renderItem?((item:PickerItem<T>,context:ItemPickerPreviewContext)=>renderItem(item,{...context,surface:"preview"})):undefined;
+ const renderSelectedPreview=selectedRenderer??sharedSelected;
  const {value,label,sections,disabled,onPick}=props;
  const selected=selectedItem(value,sections);
  const media=props.presentation==="media";
  const [open,setOpen]=useState(false);
- const [artRef,artVisible]=usePreviewVisibility<HTMLSpanElement>(media&&!!(renderTriggerPreview||props.renderItemPreview)&&!!selected);
- const motion=usePreviewMotion(!!(renderTriggerPreview||(media&&props.renderItemPreview))&&!disabled);
- const artwork=selected&&((renderTriggerPreview??(media?props.renderItemPreview:undefined))?.(selected,{
-  motionAllowed:motion&&!selected.disabled&&(!media||artVisible&&!open),
- })??selected.preview);
+ const sharedTrigger=renderTriggerPreview?undefined:renderItem;
+ const watchTrigger=media||!!sharedTrigger;
+ const [artRef,artVisible]=usePreviewVisibility<HTMLSpanElement>(watchTrigger&&!!(renderTriggerPreview||renderItem||props.renderItemPreview)&&!!selected);
+ const motion=usePreviewMotion(!!(renderTriggerPreview||renderItem||(media&&props.renderItemPreview))&&!disabled);
+ const triggerContext={motionAllowed:motion&&!selected?.disabled&&(!watchTrigger||artVisible&&!open)};
+ const artwork=selected&&((sharedTrigger?sharedTrigger(selected,{...triggerContext,surface:"trigger"}):
+  (renderTriggerPreview??(media?props.renderItemPreview:undefined))?.(selected,triggerContext))??selected.preview);
+ const square=triggerAppearance==="square"&&artwork!=null;
  const hasArtwork=media||artwork!=null||sections.some(section=>section.items.some(item=>!item.disabled&&item.preview!=null));
  const id=useId(),trigger=useRef<HTMLButtonElement>(null),panel=useRef<HTMLDivElement>(null),picker=useRef<ItemPickerHandle>(null);
  const acceptsPick=useRef(false),restoreFocus=useRef(false);
@@ -273,24 +297,26 @@ export function FloatingItemPicker<T extends PickerValue>({placeholder="Choose a
  useEffect(()=>{if(disabled)close(false);},[disabled]);
  return <div className="di-floating-picker" data-presentation={media?"media":undefined}>
   {media&&<span className="di-floating-picker-label">{label}</span>}
-  <button ref={trigger} type="button" className="di-floating-picker-trigger" disabled={disabled}
+  <button ref={trigger} type="button" className="di-floating-picker-trigger" data-appearance={square?"square":undefined} disabled={disabled}
     aria-haspopup="dialog" aria-expanded={open&&!disabled} aria-controls={open&&!disabled?id:undefined}
     aria-label={label+": "+(selected?.label??placeholder)}
     onClick={()=>open?close(true):openPanel()}
     onKeyDown={e=>{if(e.key==="ArrowDown"&&!open){e.preventDefault();openPanel();}else if(e.key==="Escape"&&open){e.preventDefault();e.stopPropagation();close(true);}}}>
-    {hasArtwork&&<span ref={artRef} className="di-floating-picker-art" data-empty={artwork==null||undefined} aria-hidden="true">{artwork??(media?<span className="di-item-preview-empty">—</span>:null)}</span>}
-    <span className="di-floating-picker-copy">{!media&&<small>{label}</small>}<strong>{selected?.label??placeholder}</strong>
-    {!media&&selected?.description&&<span>{selected.description}</span>}</span><span aria-hidden="true" className="di-floating-picker-caret">⌄</span>
+    {hasArtwork&&<span ref={artRef} className="di-floating-picker-art" data-empty={artwork==null||undefined} aria-hidden="true">{sharedTrigger&&artwork!=null?<span className="di-item-picker-trigger-visual">{artwork}</span>:(artwork??(media?<span className="di-item-preview-empty">—</span>:null))}</span>}
+    {!square&&<span className="di-floating-picker-copy">{!media&&<small>{label}</small>}<strong>{selected?.label??placeholder}</strong>
+    {!media&&selected?.description&&<span>{selected.description}</span>}</span>}<span aria-hidden="true" className="di-floating-picker-caret">⌄</span>
   </button>
   {!split&&(renderSelectedPreview||contextActions?.length)?<PickerContext selected={selected} label={label} disabled={disabled}
-    renderSelectedPreview={renderSelectedPreview} contextActions={contextActions}/>:null}
+    renderSelectedPreview={renderSelectedPreview} contextActions={contextActions} pauseWhenHidden={!selectedRenderer&&!!renderItem}/>:null}
   {open&&!disabled&&<div ref={panel} id={id} role="dialog" aria-label={label} tabIndex={-1}
     className="di-floating-picker-panel" onKeyDown={e=>{
      if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close(true);}
      if(e.key==="Tab"&&e.shiftKey&&e.target===e.currentTarget){e.preventDefault();close(true);}
     }}>
     {!closeOnSelect&&<div className="di-floating-picker-dismiss"><button type="button" aria-label={"Close "+label} title={"Close "+label} onClick={()=>close(true)}>&times;</button></div>}
-    <ItemPicker {...props} renderSelectedPreview={split?renderSelectedPreview:undefined} contextActions={split?contextActions:undefined} pickerRef={picker} onPick={(next,item)=>{
+    <ItemPicker {...props} renderItem={split?renderItem:undefined}
+     renderItemPreview={!split&&!props.renderItemPreview&&renderItem?((item,context)=>renderItem(item,{...context,surface:"tile"})):props.renderItemPreview}
+     renderSelectedPreview={split?selectedRenderer:undefined} contextActions={split?contextActions:undefined} pickerRef={picker} onPick={(next,item)=>{
      if(!acceptsPick.current)return;
      if(closeOnSelect)close(true);
      else {

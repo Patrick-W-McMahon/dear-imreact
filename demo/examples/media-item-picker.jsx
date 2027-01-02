@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {FloatingItemPicker,ItemPickerPreviewVideo} from "dear-imreact";
+import {FloatingItemPicker,ItemPickerPreviewVideo,ItemPickerTriggerPreview} from "dear-imreact";
 import motionSample from "../media/motion-sample.webm";
 
 const artwork=(color,shine,portrait=false)=>"data:image/svg+xml,"+encodeURIComponent(
@@ -55,7 +55,23 @@ function SplitPickerDemo(){
   <p role="status">Selected {splitChoices[value].label}. Choices made: {commits}.</p>
  </section>;
 }
+function SharedRendererPickerDemo(){
+ const choices=assets.background;
+ const [value,setValue]=useState(choices[0].value);
+ const custom=<span style={{display:"inline-block",inlineSize:48,blockSize:48,verticalAlign:"middle"}}><ItemPickerTriggerPreview item={choices.find(o=>o.value===value)} renderItem={renderItem}/></span>;
+ function renderItem(item,{surface,motionAllowed}){
+  if(surface==="preview"&&item.video)return <ItemPickerPreviewVideo src={item.video} poster={item.poster} label={item.label} motionAllowed={motionAllowed}/>;
+  return <img className="di-item-picker-preview-media" src={item.poster} alt=""/>;
+ }
+ return <section className="demo-item-media-card demo-item-media-split" aria-label="Shared renderer example">
+  <h3>One renderer for every surface</h3>
+  <FloatingItemPicker label="Shared background" value={value} sections={[{id:"backgrounds",label:"Backgrounds",items:choices}]}
+   onPick={setValue} renderItem={renderItem} triggerAppearance="square" layout="split" closeOnSelect={false}/>
+  <p>Application-owned trigger preview: {custom}</p>
+ </section>;
+}
 export default function MediaItemPickerDemo(){
  return <div className="demo-item-media"><DemoMediaCard kind="avatar" title="Avatar"/><DemoMediaCard kind="background" title="Background"/>
-  <SplitPickerDemo/>\n  <p>Sample media only. Browse and Upload illustrate host actions without accessing files.</p></div>;
+  <SplitPickerDemo/><SharedRendererPickerDemo/>
+  <p>Sample media only. Browse and Upload illustrate host actions without accessing files.</p></div>;
 }
