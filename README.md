@@ -126,6 +126,18 @@ Drag a tab to reorder it, move it into another group, or dock it along an edge. 
 
 Enable `allowFloating` to let a tab become a movable panel inside the workspace. Select a tab and click **Float** (or hold Alt while dragging it), move it by its header, and drop it on another tab strip. The **Dock** button returns it to its original group when that group still exists. Use `floatingPanels` and `onFloatingPanelsChange` if your app needs to save or reset the positions.
 
+Set `headerActions` on a panel to put that panel's controls in its header. Only the active tab's actions are shown, and they travel with the panel when it floats. The controls sit outside the tab list in a labeled group and do not start a drag. They remain available when the layout is locked, including for a single panel whose header would otherwise be hidden. Each panel can be typed as `WorkspacePanel`.
+
+~~~tsx
+const panels: Record<string, WorkspacePanel> = {
+  layers: {
+    title: "Layers",
+    content: <LayerList />,
+    headerActions: <button type="button" onClick={addLayer}>Add layer</button>,
+  },
+};
+~~~
+
 Use `theme` to customize a workspace without changing its layout. For example, this gives a light workspace square tabs:
 
 ~~~tsx
