@@ -277,6 +277,23 @@ Supply a still or pause the renderer when `motionAllowed` is false. The picker a
 
 Pass `renderItem(item, { surface, motionAllowed })` to `ItemPicker` or `FloatingItemPicker` to render the closed trigger (`trigger`), item tiles (`tile`) and the committed preview (`preview`) from one callback. Surface-specific callbacks (`renderTriggerPreview`, `renderItemPreview` and `renderSelectedPreview`) take precedence for their own surface. Tiles and triggers fall back to the item's `preview` when the renderer returns nothing. Use `ItemPickerTriggerPreview` inside an application-owned trigger. Set `triggerAppearance="square"` on `FloatingItemPicker` for a compact visual trigger; its size can be set with `--di-picker-trigger-size`. If the selected item has no artwork, the standard text trigger is shown.
 
+### Mount an item picker in a plain DOM host
+
+`mountItemPicker(element, props)` mounts a controlled `ItemPicker` into an element owned by a non-React application. The element's existing children are kept as fallback content. Call `update(props)` to change the selection or choices, `focus()` to focus the picker, and `dispose()` to remove it and restore the fallback. It returns `null` and restores the fallback if mounting fails.
+
+`ItemPickerAppearancePreview` renders data-only previews for themes, images, workspace or sign-in layouts, and menu highlights. Theme colors must be literal hex or RGB colors. Images must be HTTP(S) addresses on the same origin as the host; set `baseUrl` when rendering on the server. Unsafe or broken images fall back to local layout artwork.
+
+~~~tsx
+const picker = mountItemPicker(element, {
+  label: "Theme", value: "dark",
+  sections: [{id: "themes", items: [{
+    value: "dark", label: "Dark",
+    preview: <ItemPickerAppearancePreview appearance={{kind: "theme", background: "#111827", accent: "#78baff"}} />,
+  }]}],
+  onPick: next => saveTheme(next),
+});
+~~~
+
 ### Theme the Canvas 3D pop-outs
 
 Scope these CSS custom properties to a Canvas 3D wrapper (or use its `className`). The pop-out surface, text and border also inherit the shared `--di-surface`, `--di-text` and `--di-border` tokens when available. This does not change the rendered 3D scene.
