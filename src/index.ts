@@ -1,5 +1,7 @@
 export * from "./layout.js";
 export * from "./Workspace.js";
+export * from "./panelDepot.js";
+export * from "./HostedPanel.js";
 export * from "./treeState.js";
 export * from "./TreeView.js";
 export * from "./CollapsiblePanel.js";
